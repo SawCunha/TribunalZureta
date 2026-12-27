@@ -18,7 +18,7 @@ Voz e texto são duas entradas para a mesma conversa: a LLM sempre recebe texto.
 
 ## Estado atual
 
-O projeto Unity (6000.7.1f1) fica em `jogo/`. Já existem a base de save, progressão e conquistas (`docs/progressao.md`) e a cena `Assets/Scenes/Menu.unity`, com a abertura, o menu inicial, os saves, as conquistas e as opções. O save leva a `Selecao.unity` (mural de casos, escolha do juiz e livro do regulamento) e ela a `Tribunal.unity`, animada mas ainda sem julgamento. Não há comando de build.
+O projeto Unity (6000.7.1f1) fica em `jogo/`. Já existem a base de save, progressão e conquistas (`docs/progressao.md`) e a cena `Assets/Scenes/Menu.unity`, com a abertura, o menu inicial, os saves, as conquistas e as opções. O save leva a `Selecao.unity` (mural de casos, escolha do juiz e livro do regulamento) e ela a `Tribunal.unity`, animada mas ainda sem julgamento.
 
 Cenas depois do menu herdam de `Jogo/Cenas/TelaDeCena.cs` (som, seleção, cortina e relógio) e passam dados por `Partida`. Animação: contas em `Animacao.cs`, personagens com `Boneco`, sempre com `translate`, `scale` e `rotate`.
 
@@ -36,6 +36,8 @@ Código em `jogo/Assets/TribunalZureta/`: `Nucleo/` é C# puro, sem `UnityEngine
 As regras do julgamento ficam em `Nucleo/Julgamento/` e os números de equilíbrio, em `Resources/Dados/regras-do-tribunal.json`; como usar, em "No código" de `docs/tribunal.md`.
 
 O motor de IA (LLM, voz e ouvido) está pronto e testado no Linux; leia `docs/motor.md` antes de usá-lo ou mudá-lo. `Motor/` também é C# puro: abre os servidores locais e o sherpa-onnx de `Plugins/`; a conversa fica em `Nucleo/Conversa/` e a ligação com a cena, em `Jogo/Voz/`. `dotnet run --project scripts/motor` testa tudo com os modelos de verdade, mesmo com o editor aberto.
+
+Build de Linux e Windows: `bash scripts/compilar.sh`, em `dist/`, mesmo com o editor aberto; no GitHub, `.github/workflows/compilar.yml`. Ver `docs/compilar.md`.
 
 Testes, a partir da raiz do repositório e com o editor fechado neste projeto (cerca de 1 minuto):
 

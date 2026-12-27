@@ -1,0 +1,194 @@
+# Testa o jogo e gera Linux e Windows. Com uma versão informada, também a lança. Como configurar: docs/compilar.md
+name: Compilar
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Versão a lançar, como 0.1.0. Vazio: só testa e compila'
+        type: string
+  push:
+    branches: [main]
+    paths: ['jogo/**', 'scripts/empacotar.sh', '.github/workflows/compilar.yml']
+
+permissions:
+  contents: read
+
+# Uma execução por vez: a licença Personal tem poucas vagas, e cancelar no meio pode prender uma.
+concurrency:
+  group: unity
+  cancel-in-progress: false
+
+env:
+  # Versão fixa: este programa recebe a senha da conta Unity.
+  GAMECI_CLI: v0.1.86
+
+jobs:
+  preparar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      versao: ${{ steps.versao.outputs.versao }}
+      commit: ${{ steps.versao.outputs.commit }}
+    steps:
+      - name: Conferir os secrets
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ]; then
+            echo "::error::Faltam os secrets UNITY_EMAIL e UNITY_PASSWORD. Veja docs/compilar.md."
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # O commit da versão vem antes do build, para a tag apontar para o que foi compilado.
+      # Se o build falhar, basta rodar de novo com a mesma versão.
+      - name: Definir a versão
+        id: versao
+        env:
+          VERSAO: ${{ inputs.versao }}
+        run: |
+          if [ -z "$VERSAO" ]; then
+            VERSAO="${GITHUB_SHA::7}"
+          else
+            if [ "$GITHUB_REF" != refs/heads/main ]; then echo "::error::Lance versões a partir da main."; exit 1; fi
+            if ! [[ "$VERSAO" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::Use uma versão como 0.1.0."; exit 1; fi
+            if git ls-remote --exit-code --tags origin "refs/tags/v$VERSAO" > /dev/null; then
+              echo "::error::A versão v$VERSAO já foi lançada."; exit 1
+            fi
+            projeto=jogo/ProjectSettings/ProjectSettings.asset
+            sed -i -E "s/^(  bundleVersion:) .*/\1 $VERSAO/" "$projeto"
+            grep -qxF "  bundleVersion: $VERSAO" "$projeto"
+            if ! git diff --quiet; then
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git commit -qam "Versão $VERSAO"
+              git push origin HEAD:main
+            fi
+          fi
+          echo "versao=$VERSAO" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  testar:
+    needs: preparar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.preparar.outputs.commit }}
+          persist-credentials: false
+
+      - &espaco
+        name: Liberar espaço para a imagem da Unity
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: jogo/Library
+          key: Library-testes-${{ hashFiles('jogo/ProjectSettings/ProjectVersion.txt', 'jogo/Packages/packages-lock.json') }}-${{ github.sha }}
+          restore-keys: Library-testes-${{ hashFiles('jogo/ProjectSettings/ProjectVersion.txt', 'jogo/Packages/packages-lock.json') }}-
+
+      - uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a # v4.4.1
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: ${{ env.GAMECI_CLI }}
+          projectPath: jogo
+          testMode: editmode
+          coverageEnabled: false
+          artifactsPath: resultados
+          githubToken: ''
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: resultados-dos-testes
+          path: resultados
+          if-no-files-found: ignore
+
+  compilar:
+    needs: [preparar, testar]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - sistema: linux
+            alvo: StandaloneLinux64
+          - sistema: windows
+            alvo: StandaloneWindows64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.preparar.outputs.commit }}
+          persist-credentials: false
+
+      - *espaco
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: jogo/Library
+          key: Library-${{ matrix.sistema }}-${{ hashFiles('jogo/ProjectSettings/ProjectVersion.txt', 'jogo/Packages/packages-lock.json') }}-${{ github.sha }}
+          restore-keys: Library-${{ matrix.sistema }}-${{ hashFiles('jogo/ProjectSettings/ProjectVersion.txt', 'jogo/Packages/packages-lock.json') }}-
+
+      - uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          cliVersion: ${{ env.GAMECI_CLI }}
+          projectPath: jogo
+          targetPlatform: ${{ matrix.alvo }}
+          buildName: TribunalZureta
+          buildsPath: build
+          buildMethod: TribunalZureta.Compilacao.Compilador.Compilar
+          customParameters: -versaoDoJogo ${{ needs.preparar.outputs.versao }}
+          versioning: None
+
+      - name: Empacotar
+        run: bash scripts/empacotar.sh "$SISTEMA" "build/$ALVO" "$VERSAO" dist
+        env:
+          SISTEMA: ${{ matrix.sistema }}
+          ALVO: ${{ matrix.alvo }}
+          VERSAO: ${{ needs.preparar.outputs.versao }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TribunalZureta-${{ matrix.sistema }}
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  publicar:
+    if: inputs.versao != ''
+    needs: [preparar, compilar]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: TribunalZureta-*
+          path: dist
+          merge-multiple: true
+
+      - name: Criar a tag e a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ needs.preparar.outputs.versao }}
+          COMMIT: ${{ needs.preparar.outputs.commit }}
+        run: |
+          gh release create "v$VERSAO" dist/* --repo "$GITHUB_REPOSITORY" --target "$COMMIT" \
+            --title "Tribunal Zureta $VERSAO" --generate-notes

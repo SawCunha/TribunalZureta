@@ -56,6 +56,12 @@ python3 scripts/jogar.py
 unity test jogo --mode EditMode --output /tmp/edit.xml
 ```
 
+**Gerar o jogo** para Linux e Windows, em `dist/` ([detalhes](docs/compilar.md)):
+
+```bash
+bash scripts/compilar.sh
+```
+
 ## Pastas
 
 | Pasta | Conteúdo |

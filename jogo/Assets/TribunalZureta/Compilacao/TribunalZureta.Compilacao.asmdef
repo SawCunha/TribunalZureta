@@ -1,0 +1,8 @@
+{
+  "name": "TribunalZureta.Compilacao",
+  "rootNamespace": "TribunalZureta.Compilacao",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false,
+  "noEngineReferences": false
+}
