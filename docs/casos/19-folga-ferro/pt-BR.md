@@ -1,6 +1,6 @@
 # Caso 19: A Folga do Ferro
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** passar roupa em dia de folga do ferro
 - **Pena mínima:** dar bom-dia ao ferro
@@ -42,7 +42,7 @@ A tábua não fala; o narrador lê a carta uma vez, durante o interrogatório.
 **Brecha:** ela diz que passou o domingo dobrada atrás da porta, de cara para a parede, mas afirma que viu o réu ligar o ferro na cozinha.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o micro-ondas
 **Entrada:** Uma testemunha aceitou falar, com a identidade protegida. Está atrás de um biombo, com a voz disfarçada. O escrivão deixou o café ao lado dela. Voltou fervendo na borda e gelado no meio.

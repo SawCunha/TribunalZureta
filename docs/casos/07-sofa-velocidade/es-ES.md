@@ -1,6 +1,6 @@
 # Caso 07: El Sofá a Setenta
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** conducir un sofá por encima del límite del salón
 - **Pena mínima:** perder tres cojines del carné
@@ -40,7 +40,7 @@ La mesa no habla; el narrador lee la carta una vez, durante el interrogatorio.
 **Grieta:** dice que solo vio un bulto y que no distinguió nada, pero reconoce a la parte acusada y describe hasta la foto del carné.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el helecho de la estantería
 **Entrada:** Un testigo solo ha aceptado declarar en secreto. Está detrás de un biombo, con la voz distorsionada. Ha pedido semisombra y un vaso de agua. Se lo ha echado por encima.

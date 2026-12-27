@@ -1,6 +1,6 @@
 # Bravúrdio Marchante: discipline without a war
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: treats the courtroom as a barracks and the Defendant as a recruit. He is brave against anything that does not fight back.
 - Starting level: 5

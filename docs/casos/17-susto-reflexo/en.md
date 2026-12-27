@@ -1,6 +1,6 @@
 # Case 17: The Frightened Reflection
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** scaring one's own reflection
 - **Minimum sentence:** send flowers to the mirror
@@ -44,7 +44,7 @@ The mirror does not speak; the narrator reads the letter once, during questionin
 **Loophole:** it swears a reflection only copies and never starts anything, but says the reflection was already making a duck face when the defendant walked in. Who was it copying?
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the bathroom scale
 **Entrance:** One witness will only speak in confidence. It is behind a screen, with a disguised voice. The bailiff stepped on it by accident, and came back not wanting dinner.

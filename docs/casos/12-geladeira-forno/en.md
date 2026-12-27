@@ -1,6 +1,6 @@
 # Case 12: The Fridge That Woke Up an Oven
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** hypnotizing a refrigerator into believing it is an oven
 - **Minimum sentence:** apologize to the yogurt
@@ -42,7 +42,7 @@ The yogurt does not speak, it only bubbles; the narrator reads, once, during que
 **Loophole:** it blames the Defendant for turning it sour last Wednesday, but brags about being seven months past its date.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the pizza magnet
 **Entrance:** A confidential witness comes in, behind a screen and with a disguised voice. On the way, it picked up three paper clips, a key, and the bailiff's badge.

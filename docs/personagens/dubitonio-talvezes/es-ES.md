@@ -1,6 +1,6 @@
 # Dubitônio Talvezes: demasiado justo para decidirse
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: da la razón a las dos partes en todo. Se empeña tanto en ser justo que casi nunca le da tiempo a ser juez.
 - Nivel inicial: 3

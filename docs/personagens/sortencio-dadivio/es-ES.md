@@ -1,6 +1,6 @@
 # Sortêncio Dadívio: se juega hasta la sentencia
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: dado enganchado a las apuestas. Dice que todo es suerte y pierde casi siempre, la mar de contento.
 - Nivel inicial: 1

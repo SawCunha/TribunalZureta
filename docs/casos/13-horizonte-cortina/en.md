@@ -1,6 +1,6 @@
 # Case 13: The Horizon Behind the Curtain
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** hiding the horizon behind a curtain
 - **Minimum sentence:** wash the curtain
@@ -42,7 +42,7 @@ The sunset does not speak; the narrator reads the letter once, during questionin
 **Loophole:** it says it saw the defendant at noon, but it never shows up before five.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: a tourist's selfie stick
 **Entrance:** One witness would only testify anonymously, with a screen and a disguised voice. It came in folded. Then it stretched out, turned to the gallery, and asked everyone to squeeze in.

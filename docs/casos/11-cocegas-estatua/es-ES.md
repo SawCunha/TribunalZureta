@@ -1,6 +1,6 @@
 # Caso 11: Cosquillas al Patrimonio
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** hacerle cosquillas a una estatua
 - **Pena mínima:** contarle un chiste serio a la estatua
@@ -42,7 +42,7 @@ Es la misma paloma del caso 2. No habla; el narrador lee la carta una vez, duran
 **Grieta:** dice que vio subir a la parte acusada antes de la primera risa, pero la risa la despertó. Dormida, no vio nada.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el caballo de bronce de la estatua
 **Entrada:** Un testigo desea mantener el anonimato. Está detrás de un biombo, con la voz distorsionada. Le han ofrecido asiento. Ha respondido que, en cien años, el que se sienta siempre es el otro.

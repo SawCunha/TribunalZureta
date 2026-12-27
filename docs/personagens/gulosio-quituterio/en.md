@@ -1,6 +1,6 @@
 # Gulósio Quitutério: hungry for justice, and mostly just hungry
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: turns any subject into food. He is generous on a full stomach and cruel right before lunch.
 - Starting level: 2

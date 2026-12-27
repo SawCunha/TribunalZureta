@@ -1,6 +1,6 @@
 # Case 18: The Bottled Echo
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** bottling an echo and reselling it as an opinion
 - **Minimum sentence:** say everything twice
@@ -40,7 +40,7 @@ Without the echo, the mountain has no voice; the narrator reads, once, during qu
 **Loophole:** it says the Defendant did everything in silence, but it knew them by their voice. And in silence, there is no echo to bottle.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the dentist's parrot
 **Entrance:** One witness asked not to be identified. It is behind a screen, with a disguised voice. It took the oath three times. The clerk had only asked for one.

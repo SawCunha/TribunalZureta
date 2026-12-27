@@ -1,6 +1,6 @@
 # Caso 03: El Olor de la Panadería
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** robar el olor de una panadería
 - **Pena mínima:** devolver el olor en un tarro
@@ -42,7 +42,7 @@ El pan no habla; el narrador lee una vez, durante el interrogatorio, lo que ven�
 **Grieta:** dice que lo vio todo a las ocho, pero se despertó al mediodía. Si el jugador lo señala, la declaración queda en lo que es: un sueño.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: la servilleta masticada
 **Entrada:** Este testigo solo ha aceptado declarar en secreto. Está detrás de un biombo, con la voz distorsionada. Le faltan algunos trozos. El cliente pide perdón y la receta.

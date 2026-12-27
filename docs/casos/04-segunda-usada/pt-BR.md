@@ -1,6 +1,6 @@
 # Caso 04: A Segunda-Feira Usada
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** vender segunda-feira usada como se fosse sexta
 - **Pena mínima:** reembolsar um domingo
@@ -42,7 +42,7 @@ A sexta-feira chegou atrasada, deixou uma carta e já estava de saída; o narrad
 **Brecha:** ela diz que a etiqueta é falsificada e que jamais venderia o próprio nome, mas na frase seguinte conta que vendeu a etiqueta ao réu.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o despertador do comprador
 **Entrada:** Uma testemunha pediu proteção. Está atrás de um biombo, com a voz disfarçada. O depoimento foi marcado para as nove. Ela começou às seis, e ninguém conseguiu alcançar o botão.

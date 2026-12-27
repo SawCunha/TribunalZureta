@@ -1,6 +1,6 @@
 # Cronúncio Ponteirudo: always rushing, never arriving
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: a wall clock obsessed with punctuality. He cuts everyone off to save time and loses twice as much explaining why.
 - Starting level: 4

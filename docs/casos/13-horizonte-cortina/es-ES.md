@@ -1,6 +1,6 @@
 # Caso 13: El Horizonte Detrás de la Cortina
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** esconder el horizonte detrás de una cortina
 - **Pena mínima:** lavar la cortina
@@ -42,7 +42,7 @@ La puesta de sol no habla; el narrador lee la carta una vez, durante el interrog
 **Grieta:** dice que vio a la parte acusada a mediodía, pero nunca aparece antes de las cinco.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el palo selfi de un turista
 **Entrada:** Un testigo solo ha aceptado declarar desde el anonimato, con biombo y voz distorsionada. Ha entrado plegado. Luego se ha estirado, se ha vuelto hacia el público y ha pedido que se junten más.

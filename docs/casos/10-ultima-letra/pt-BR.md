@@ -1,6 +1,6 @@
 # Caso 10: A Última da Fila
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** sequestrar a última letra do alfabeto
 - **Pena mínima:** escrever 100 vezes "zebra"
@@ -40,7 +40,7 @@ O ípsilon não fala, porque quase nenhuma palavra o chama; o narrador lê a car
 **Brecha:** ele diz que não desconfiava de nada, mas um mês antes do sumiço já tinha encomendado cartões como a última letra.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o ene deitado
 **Entrada:** Uma testemunha faz questão do anonimato. Está atrás de um biombo, com a voz disfarçada. O oficial pediu que ficasse de pé. Ela respondeu que, de pé, é outra pessoa.

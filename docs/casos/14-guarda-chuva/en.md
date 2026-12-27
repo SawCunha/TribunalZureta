@@ -1,6 +1,6 @@
 # Case 14: The Unauthorized Umbrella
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** using an umbrella without a permit from the rain
 - **Minimum sentence:** say "excuse me" to every drop
@@ -42,7 +42,7 @@ The drop does not speak; the narrator reads the statement once, during questioni
 **Loophole:** it says it never reached the ground, but it watched the getaway from down on the ground.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the doormat
 **Entrance:** A witness was placed behind a screen, with a disguised voice. The three bailiffs who carried it in wiped their feet on it without noticing. It thanked them for stopping by.

@@ -1,6 +1,6 @@
 # Case 08: Twelve Yards of Silence
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** smuggling silence into a party
 - **Minimum sentence:** clap for one hour
@@ -46,7 +46,7 @@ The glass does not speak; the narrator reads the report once, during questioning
 **Loophole:** it swears it did not leave the neighbor's wall, but it saw the defendant walk by at the snack table, inside the party. If it wasn't on the wall, it didn't hear any plan either.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the speaker from the party
 **Entrance:** A witness demands secrecy. It is behind a screen, with its voice disguised. It was asked to keep its volume down. It asked what down is.

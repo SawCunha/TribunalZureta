@@ -1,6 +1,6 @@
 # Automácio Parafúncio: moderno de segunda mano
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: robot viejo que presume de estar actualizado. Obedece la ley al pie de la letra, y la letra le vino de fábrica con un defecto.
 - Nivel inicial: 4. Es `formalista`: se cuelga con los artículos contradictorios.

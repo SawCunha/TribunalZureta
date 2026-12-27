@@ -1,6 +1,6 @@
 # Caso 12: La Nevera que Amaneció Horno
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** hipnotizar a una nevera para que se crea un horno
 - **Pena mínima:** pedirle perdón al yogur
@@ -42,7 +42,7 @@ El yogur no habla, solo burbujea; el narrador lee una vez, durante el interrogat
 **Grieta:** culpa al Bandido de haberse agriado el miércoles pasado, pero presume de llevar siete meses caducado.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el imán de pizzería
 **Entrada:** Entra un testigo protegido, detrás de un biombo y con la voz distorsionada. Por el camino se ha llevado tres clips, una llave y la placa del guardia.

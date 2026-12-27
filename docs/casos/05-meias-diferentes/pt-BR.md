@@ -1,6 +1,6 @@
 # Caso 05: As Meias Que Não Eram Par
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** casar duas meias de pares diferentes
 - **Pena mínima:** pagar a terapia das meias
@@ -40,7 +40,7 @@ O pé não fala; o narrador lê a declaração uma vez, durante o interrogatóri
 **Brecha:** ele diz que ficou dormente do começo ao fim, mas descreve a assinatura, a avó e o bolo, que ainda repetiu. Se o jogador apontar a contradição, a acusação de casamento forçado perde força.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o carimbo do cartório
 **Entrada:** A testemunha pediu para não ser reconhecida. Está atrás de um biombo, com a voz disfarçada. Para jurar dizer a verdade, bateu três vezes na mesa. Ficou marcado.

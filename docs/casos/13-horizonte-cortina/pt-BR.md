@@ -1,6 +1,6 @@
 # Caso 13: O Horizonte Atrás da Cortina
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** esconder o horizonte atrás de uma cortina
 - **Pena mínima:** lavar a cortina
@@ -42,7 +42,7 @@ O pôr do sol não fala; o narrador lê a carta uma vez, durante o interrogatór
 **Brecha:** ele diz que viu o réu ao meio-dia, mas nunca aparece antes das cinco.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o pau de selfie de um turista
 **Entrada:** Uma testemunha só aceitou depor no anonimato, com biombo e voz disfarçada. Entrou dobrada. Depois se esticou, virou-se para a plateia e pediu que todos chegassem mais perto.

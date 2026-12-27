@@ -1,6 +1,6 @@
 # Caso 10: La Última de la Fila
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** secuestrar la última letra del alfabeto
 - **Pena mínima:** escribir 100 veces "zorro"
@@ -40,7 +40,7 @@ La i griega no habla: solo sirve para unir lo que dicen los demás. El narrador 
 **Grieta:** dice que no sospechaba nada, pero un mes antes de la desaparición ya había encargado tarjetas como la última letra.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: la ene tumbada
 **Entrada:** Un testigo insiste en mantener el anonimato. Está detrás de un biombo, con la voz distorsionada. El ujier le ha pedido que se ponga de pie. Ha respondido que, de pie, es otra persona.

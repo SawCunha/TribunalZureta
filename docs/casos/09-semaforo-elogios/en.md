@@ -1,6 +1,6 @@
 # Case 09: What an Elegant Red
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** bribing a traffic light with compliments
 - **Minimum sentence:** compliment a road sign for free
@@ -44,7 +44,7 @@ The crosswalk does not speak; the narrator reads the letter once, during questio
 **Loophole:** it says the defendant has never said one word to it, but it repeats the compliment it heard from them, including the day and the weather. If they compliment even someone without a title, maybe it is good manners, not bribery.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the yellow light, adviser to the traffic light
 **Entrance:** A witness has asked to testify out of sight. It is behind a screen, with its voice disguised. It will be brief. The moment it shows up, everybody speeds up.

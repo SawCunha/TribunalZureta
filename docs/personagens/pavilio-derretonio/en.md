@@ -1,6 +1,6 @@
 # Pavílio Derretônio: cheerful about his own end
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: a candle who sees the end in everything and announces it serenely. He comforts people, and they leave feeling worse.
 - Starting level: 3

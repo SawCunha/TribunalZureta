@@ -58,15 +58,14 @@ Base: pesquisa em documentação oficial e testes no PC de desenvolvimento (Ryze
 - [x] Imagens dos 3 juízes e do Narrador aprovadas (`arte/personagens/previa.png`)
 - [x] Outros 17 juízes: nomes aprovados; desenhados e no jogo, com ficha, números, gancho nos 20 casos e história em 3 idiomas
 - [x] 17 fichas novas, 20 histórias e juiz responsável de cada caso aprovados pelo usuário em 27/12/2026 (`docs/personagens/indice.md`)
-- [ ] Usuário ver os desenhos dos 17 (`arte/personagens/previa.png`) e os 340 ganchos novos
+- [x] Desenhos dos 17 e os 340 ganchos novos aprovados pelo usuário em 27/12/2026
 - [x] História do juiz: `QuadroDaHistoria`, com botão para reler na seleção. Falta a tela de resultado abri-la na primeira absolvição (`ResumoProgresso.HistoriaLiberada`)
 - [x] Uma pasta por caso e por personagem em `docs/`, `arte/` e `Resources/`; código, `docs/` e `scripts/` agrupados por assunto
 - [x] Juiz responsável por caso (pedido do usuário), nas regras e na tela de seleção (`docs/jogo/progressao.md`)
 - [x] Caso 2 (pombo) aprovado; guia, modelo e índice prontos
 - [x] Outros 19 casos: liberados pelo usuário e no jogo, em português
-- [x] Inglês e os dois espanhóis: 20 casos completos no jogo e fichas dos 20 juízes, em rascunho (guia em `docs/casos/traducao.md`)
-- [x] Piadas refeitas dos casos 10 e 16 em inglês e espanhol aprovadas pelo usuário em 27/12/2026
-- [ ] Usuário aprovar o resto das adaptações; ouvir na voz "ebra", "ucchini", "orro", "Desecho" e "Doctor of Lawn"
+- [x] Inglês e os dois espanhóis: 20 casos completos no jogo e fichas dos 20 juízes, aprovados pelo usuário em 27/12/2026 (guia em `docs/casos/traducao.md`)
+- [ ] Ouvir na voz "ebra", "ucchini", "orro", "Desecho" e "Doctor of Lawn"
 - [ ] `gerar-juizes.py` e `direcao-<idioma>.json` só em português: a IA ainda não julga nos outros idiomas
 - [x] Tribunal de cada caso refeito conforme o texto e a carta, com bancada, palanque e mesa próprios (`arte/casos/<id>/`)
 - [x] 20 tribunais aprovados pelo usuário em 27/12/2026 (`arte/casos/<id>/previa.png`)

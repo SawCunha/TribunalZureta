@@ -25,7 +25,7 @@ A IA **interpreta**; o jogo **decide**. No teste, a Maritaca inventou álibi, co
 - Voz: gênero, tom normal e tom sob pressão
 
 ## Imagens (aprovadas pelo usuário em 27/12/2026)
-Prévia com todas em `arte/personagens/previa.svg` e só com o rosto calmo em `previa.png`. As dos 17 novos ainda não foram aprovadas; as expressões de cada um estão no `desenho.py` dele. Cada expressão tem boca fechada e boca aberta (`-fala`); trocar entre elas com `SaidaDeVoz.Nivel`.
+Prévia com todas em `arte/personagens/previa.svg` e só com o rosto calmo em `previa.png`. As dos 17 novos também estão aprovadas; as expressões de cada um estão no `desenho.py` dele. Cada expressão tem boca fechada e boca aberta (`-fala`); trocar entre elas com `SaidaDeVoz.Nivel`.
 
 | Personagem | Expressões |
 |---|---|
@@ -91,7 +91,7 @@ Nomes, fichas, histórias e caso de cada um aprovados pelo usuário em 27/12/202
 
 ### Falta
 - [x] Fichas, histórias e juiz de cada caso aprovados pelo usuário
-- [ ] O usuário ver os desenhos dos 17 e os ganchos
+- [x] Desenhos dos 17, ganchos e versões em inglês e espanhol aprovados pelo usuário
 - [ ] Testar cada um na Maritaca, com o caso do pombo
 - [ ] Voz de cada um, com gravação autorizada
 - [ ] Bordões e falas em inglês e espanhol (as histórias já estão nos três idiomas)

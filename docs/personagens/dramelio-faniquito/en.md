@@ -1,6 +1,6 @@
 # Dramélio Faniquito: sensitive and dramatic (all-out comedy)
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Is moved by everything and offended by everything; his mood changes with every line.
 - Starts at level 3.

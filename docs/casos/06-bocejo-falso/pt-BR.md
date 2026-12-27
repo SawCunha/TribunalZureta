@@ -1,6 +1,6 @@
 # Caso 06: O Bocejo Sem Autenticidade
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** falsificar o próprio bocejo
 - **Pena mínima:** bocejar com testemunha
@@ -42,7 +42,7 @@ O travesseiro não fala; o narrador lê o laudo uma vez, durante o interrogatór
 **Brecha:** ele ensina que bocejo falso não pega em ninguém, mas admite que bocejou junto três vezes. Pela regra dele, o bocejo era verdadeiro.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a planta de plástico da sala de reunião
 **Entrada:** A testemunha depõe em sigilo. Está atrás de um biombo, com a voz disfarçada. Um servidor gentil resolveu regá-la. A água está toda no chão, e ela agradeceu mesmo assim.

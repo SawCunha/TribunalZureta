@@ -1,6 +1,6 @@
 # Caso 16: O Abacaxi Advogado
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** criar um abacaxi com diploma falso de advogado
 - **Pena mínima:** pagar o cursinho do abacaxi
@@ -40,7 +40,7 @@ O abacaxi só abre a boca com honorários adiantados; o narrador lê a petição
 **Brecha:** ele jura que nunca viu o Bandido, mas reclama de como era regado por ele.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a batata do carimbo
 **Entrada:** Por acordo com a justiça, esta testemunha depõe atrás de um biombo, com a voz disfarçada. Chegou num saco de rede. Os colegas de saco preferiram o silêncio.

@@ -1,6 +1,6 @@
 # Caso 17: O Susto no Reflexo
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** dar um susto no próprio reflexo
 - **Pena mínima:** mandar flores ao espelho
@@ -44,7 +44,7 @@ O espelho não fala; o narrador lê a carta uma vez, durante o interrogatório.
 **Brecha:** ele jura que reflexo só imita e nunca começa nada, mas conta que o reflexo já fazia biquinho quando o réu entrou. Estava imitando quem?
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a balança do banheiro
 **Entrada:** Uma testemunha só fala sob sigilo. Está atrás de um biombo, com a voz disfarçada. O oficial de justiça pisou nela por engano. Voltou de lá sem querer jantar.

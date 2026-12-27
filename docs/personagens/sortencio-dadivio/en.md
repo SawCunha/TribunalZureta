@@ -1,6 +1,6 @@
 # Sortêncio Dadívio: bets everything, sentence included
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: a die addicted to betting. He says it is all luck and nearly always loses, in excellent spirits.
 - Starting level: 1

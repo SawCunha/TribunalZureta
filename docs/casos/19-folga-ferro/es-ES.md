@@ -1,6 +1,6 @@
 # Caso 19: El Día Libre de la Plancha
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** planchar ropa en el día libre de la plancha
 - **Pena mínima:** darle los buenos días a la plancha
@@ -42,7 +42,7 @@ La tabla no habla; el narrador lee la carta una vez, durante el interrogatorio.
 **Grieta:** dice que pasó el domingo plegada detrás de la puerta, de cara a la pared, pero afirma que vio a la parte acusada encender la plancha en la cocina.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el microondas
 **Entrada:** Un testigo ha aceptado hablar con la identidad protegida. Está detrás de un biombo, con la voz distorsionada. El secretario ha dejado su café al lado. Ha vuelto hirviendo por el borde y helado por el centro.

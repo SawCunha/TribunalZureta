@@ -1,6 +1,6 @@
 # Estrelúcia Palcovaz: the trial is hers
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: a diva who turns every session into a show. She wants applause and sees the Defendant as an extra.
 - Starting level: 2

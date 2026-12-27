@@ -1,6 +1,6 @@
 # Caso 15: A Corrida Contra a Sombra
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** apostar corrida com a própria sombra e trapacear
 - **Pena mínima:** entregar a medalha à sombra
@@ -42,7 +42,7 @@ O poste não fala; o narrador lê a súmula uma vez, durante o interrogatório.
 **Brecha:** ele jura que a sombra cruzou a linha na frente, mas diz que ela sumiu um metro antes.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o cachorro que estava no poste
 **Entrada:** Depõe em segredo, atrás de um biombo e de voz disfarçada, alguém que deu três voltas na cadeira antes de sentar. O escrivão já foi cheirado.

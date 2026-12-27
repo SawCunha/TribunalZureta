@@ -1,6 +1,6 @@
 # Caso 14: O Guarda-chuva Clandestino
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** usar guarda-chuva sem autorização da chuva
 - **Pena mínima:** pedir licença a cada gota
@@ -42,7 +42,7 @@ A gota não fala; o narrador lê a declaração uma vez, durante o interrogatór
 **Brecha:** ela diz que nunca chegou ao chão, mas viu a fuga lá do chão.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o capacho da porta
 **Entrada:** Uma testemunha foi colocada atrás de um biombo, com a voz disfarçada. Os três oficiais que a trouxeram limparam os pés nela sem perceber. Ela agradeceu a visita.

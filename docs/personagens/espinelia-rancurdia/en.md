@@ -1,6 +1,6 @@
 # Espinélia Rancúrdia: affectionate and unforgiving
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: resents everything, with date and time. She wants a hug and will not admit it.
 - Starting level: 4

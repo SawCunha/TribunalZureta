@@ -1,6 +1,6 @@
 # Rimálio Versejundo: lírico e implacable con la métrica
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: poeta que perdona un delito bien contado, pero jamás un verso cojo. Se conmueve con su propia voz.
 - Nivel inicial: 3

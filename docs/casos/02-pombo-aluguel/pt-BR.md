@@ -46,7 +46,7 @@ O pombo não fala; o narrador lê a carta uma vez, durante o interrogatório.
 **Brecha:** ele culpa o réu pela ideia, mas admite que cobra desde filhote. Se o jogador apontar a contradição, o depoimento perde força.
 
 ## Testemunha oculta
-Situação: testemunha 1 aprovada pelo usuário em 27/12/2026; 2 e 3 escritas pelo Claude no mesmo padrão. O jogo sorteia a testemunha e o lado, e não conta quem é nem de que lado está.
+Situação: aprovado pelo usuário em 27/12/2026. O jogo sorteia a testemunha e o lado, e não conta quem é nem de que lado está.
 
 ### Testemunha 1: a estátua da praça
 **Entrada:** Uma testemunha pediu para depor sem ser identificada. Está atrás de um biombo, com a voz disfarçada. Para trazê-la, foram necessários quatro carregadores.

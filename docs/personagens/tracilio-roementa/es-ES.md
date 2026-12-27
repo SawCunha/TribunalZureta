@@ -1,6 +1,6 @@
 # Tracílio Roementa: hombre de letras, y se las come
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: polilla erudita que se come los autos. Conoce cada prueba por dentro y le da pena cuando se termina.
 - Nivel inicial: 1

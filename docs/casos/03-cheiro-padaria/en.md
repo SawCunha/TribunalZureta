@@ -1,6 +1,6 @@
 # Case 03: The Smell of the Bakery
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** stealing the smell of a bakery
 - **Minimum sentence:** return the smell in a jar
@@ -42,7 +42,7 @@ The loaf does not speak; the narrator reads once, during questioning, what came 
 **Loophole:** it says it saw everything at eight, but it only woke up at noon. If the player points this out, the statement becomes what it is: a dream.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the chewed napkin
 **Entrance:** This witness would only testify in secret. It is behind a screen, with its voice disguised. A few pieces of it are missing. The customer sends his apologies, and asks for the recipe.

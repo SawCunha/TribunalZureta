@@ -1,6 +1,6 @@
 # Caso 07: O Sofá a Setenta
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** dirigir um sofá acima da velocidade da sala
 - **Pena mínima:** perder três almofadas na carteira
@@ -40,7 +40,7 @@ A mesa não fala; o narrador lê a carta uma vez, durante o interrogatório.
 **Brecha:** ela diz que só viu um vulto e não distinguiu nada, mas reconhece o réu e descreve até a foto da carteira.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a samambaia da estante
 **Entrada:** Uma testemunha só aceitou depor em sigilo. Está atrás de um biombo, com a voz disfarçada. Pediu meia-sombra e um copo d'água. Despejou o copo em si mesma.

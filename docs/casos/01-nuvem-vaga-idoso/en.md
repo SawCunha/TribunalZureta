@@ -1,6 +1,6 @@
 # Case 01: The Cloud in the Parking Space
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** parking a cloud in a senior citizen space
 - **Minimum sentence:** apologize to the sky
@@ -44,7 +44,7 @@ The cone does not speak; the narrator reads the letter once, during questioning.
 **Loophole:** it swears it saw everything and never leaves its post, but the cloud was already there when it got back from coffee. The "back in five minutes" at the end is the same line as the note in the evidence.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the parking meter at the space
 **Entrance:** A witness wishes to testify without being recognized. It is behind a screen, with its voice disguised. It only began to speak after the bailiff put in a quarter. We have fifteen minutes.

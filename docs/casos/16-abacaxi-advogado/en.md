@@ -1,6 +1,6 @@
 # Case 16: The Pineapple Attorney
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** raising a pineapple with a fake law degree
 - **Minimum sentence:** pay for the pineapple's bar exam prep course
@@ -40,7 +40,7 @@ The pineapple does not open its mouth without a retainer; the narrator reads the
 **Loophole:** it swears it has never seen the Defendant, but complains about how they watered it.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the potato from the seal
 **Entrance:** Under a deal with the authorities, this witness testifies behind a screen, with a disguised voice. It arrived in a mesh sack. The others in the sack chose to remain silent.

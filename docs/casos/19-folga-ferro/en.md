@@ -1,6 +1,6 @@
 # Case 19: The Iron's Day Off
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** ironing on the iron's day off
 - **Minimum sentence:** say good morning to the iron
@@ -42,7 +42,7 @@ The ironing board does not speak; the narrator reads the letter once, during que
 **Loophole:** it says it spent Sunday folded up behind the door, with its face to the wall, but claims it saw the defendant turn on the iron in the kitchen.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the microwave
 **Entrance:** One witness agreed to talk anonymously. It is behind a screen, with a disguised voice. The clerk left a coffee next to it. It came back boiling at the rim and frozen in the middle.

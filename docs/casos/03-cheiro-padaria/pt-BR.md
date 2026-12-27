@@ -1,6 +1,6 @@
 # Caso 03: O Cheiro da Padaria
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** roubar o cheiro de uma padaria
 - **Pena mínima:** devolver o cheiro num pote
@@ -42,7 +42,7 @@ O pão não fala; o narrador lê uma vez, durante o interrogatório, o que veio 
 **Brecha:** ele diz que viu tudo às oito, mas só acordou ao meio-dia. Se o jogador apontar isso, o depoimento vira o que é: um sonho.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o guardanapo mastigado
 **Entrada:** Esta testemunha só aceitou depor em sigilo. Está atrás de um biombo, com a voz disfarçada. Faltam alguns pedaços dela. O cliente pede desculpas e a receita.

@@ -1,6 +1,6 @@
 # Caso 16: La Piña Abogada
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** criar una piña con un título falso de abogada
 - **Pena mínima:** pagarle la academia a la piña
@@ -40,7 +40,7 @@ La piña solo abre la boca con honorarios por adelantado; el narrador lee el esc
 **Grieta:** jura que no ha visto al Bandido en su vida, pero se queja de cómo la regaba.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: la patata del sello
 **Entrada:** Por acuerdo con la justicia, este testigo declara detrás de un biombo, con la voz distorsionada. Ha llegado en una malla. Sus compañeras de malla se han acogido a su derecho a no declarar.

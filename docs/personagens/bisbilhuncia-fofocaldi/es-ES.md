@@ -1,6 +1,6 @@
 # Bisbilhúncia Fofocaldi: discreta a voces
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: cambia penas por cotilleos y jura que de su boca no sale nada. Le interesa todo, menos el delito.
 - Nivel inicial: 2

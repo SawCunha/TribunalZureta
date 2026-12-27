@@ -1,6 +1,6 @@
 # Case 11: Tickling a Landmark
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** tickling a statue
 - **Minimum sentence:** tell the statue a serious joke
@@ -42,7 +42,7 @@ This is the same pigeon from case 2. It does not speak; the narrator reads the l
 **Loophole:** it says it saw the defendant climb up before the first laugh, but it was the laugh that woke it. Asleep, it saw nothing.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the statue's bronze horse
 **Entrance:** A witness wishes to remain anonymous. It is behind a screen, with a disguised voice. It was offered a seat. It said that, for a century, the other guy has done the sitting.

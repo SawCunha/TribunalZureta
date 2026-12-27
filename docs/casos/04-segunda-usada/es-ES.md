@@ -1,6 +1,6 @@
 # Caso 04: El Lunes Usado
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** vender un lunes usado como si fuera viernes
 - **Pena mínima:** reembolsar un domingo
@@ -42,7 +42,7 @@ El viernes ha llegado tarde, ha dejado una carta y ya se marchaba; el narrador l
 **Grieta:** dice que la etiqueta es falsificada y que jamás vendería su nombre, pero en la frase siguiente cuenta que le vendió la etiqueta a la parte acusada.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el despertador del comprador
 **Entrada:** Un testigo ha pedido protección. Está detrás de un biombo, con la voz distorsionada. Estaba citado a las nueve. Ha empezado a las seis, y nadie ha conseguido darle al botón.

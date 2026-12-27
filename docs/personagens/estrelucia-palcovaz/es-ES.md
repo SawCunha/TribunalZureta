@@ -1,6 +1,6 @@
 # Estrelúcia Palcovaz: el juicio es suyo
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: diva que convierte cada sesión en una función. Quiere aplausos y el Bandido le parece un figurante.
 - Nivel inicial: 2

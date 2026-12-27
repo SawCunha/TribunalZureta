@@ -1,6 +1,6 @@
 # Caso 01: A Nuvem na Vaga
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** estacionar uma nuvem em vaga de idoso
 - **Pena mínima:** pedir desculpas ao céu
@@ -44,7 +44,7 @@ O cone não fala; o narrador lê a carta uma vez, durante o interrogatório.
 **Brecha:** ele jura que viu tudo e que nunca sai do posto, mas a nuvem já estava lá quando ele voltou do café. O "volto em cinco minutos" do final é a mesma frase do bilhete das provas.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o parquímetro da vaga
 **Entrada:** Uma testemunha quer depor sem ser reconhecida. Está atrás de um biombo, com a voz disfarçada. Só começou a falar depois que o oficial pôs uma moeda. Tem quinze minutos.

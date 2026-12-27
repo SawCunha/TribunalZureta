@@ -1,6 +1,6 @@
 # Case 15: The Race Against the Shadow
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** racing one's own shadow for a bet, and cheating
 - **Minimum sentence:** hand the medal over to the shadow
@@ -42,7 +42,7 @@ The lamppost does not speak; the narrator reads the report once, during question
 **Loophole:** it swears the shadow crossed the line first, but says it vanished one yard before the line.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the dog that was at the lamppost
 **Entrance:** Testifying in secret, behind a screen and with a disguised voice, is someone who circled the chair three times before sitting. The clerk has already been sniffed.

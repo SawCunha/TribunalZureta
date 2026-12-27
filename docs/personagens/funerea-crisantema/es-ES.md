@@ -1,6 +1,6 @@
 # Funérea Crisântema: amabilidad de tanatorio
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: lleva la sesión como un velatorio y trata a todo el mundo como si fuera de la familia. De todos los jueces es la más delicada, y la que más miedo da.
 - Nivel inicial: 4

@@ -1,6 +1,6 @@
 # Cartomâncio Profetúrio: harto de saberlo todo
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: vidente que juzga lo que el Bandido aún no ha hecho. Se entera de todo antes de tiempo y sueña con llevarse una sorpresa.
 - Nivel inicial: 1

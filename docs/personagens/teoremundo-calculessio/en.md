@@ -1,6 +1,6 @@
 # Teoremundo Calculéssio: precise and always wrong
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: proves everything with math, and none of it adds up. He is absolutely certain of every result, even when there are two.
 - Starting level: 5

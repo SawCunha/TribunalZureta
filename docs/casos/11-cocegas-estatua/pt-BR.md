@@ -1,6 +1,6 @@
 # Caso 11: As Cócegas no Patrimônio
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** fazer cócegas em uma estátua
 - **Pena mínima:** contar uma piada séria à estátua
@@ -42,7 +42,7 @@ Situação: rascunho, aguardando aprovação do usuário.
 **Brecha:** ele diz que viu o réu subir antes da primeira risada, mas foi a risada que o acordou. Dormindo, não viu nada.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o cavalo de bronze da estátua
 **Entrada:** Uma testemunha quer permanecer anônima. Está atrás de um biombo, com a voz disfarçada. Ofereceram um assento. Ela disse que, em cem anos, quem senta é sempre o outro.

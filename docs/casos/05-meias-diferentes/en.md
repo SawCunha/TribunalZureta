@@ -1,6 +1,6 @@
 # Case 05: The Socks That Didn't Match
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** joining two mismatched socks in marriage
 - **Minimum sentence:** pay for the socks' therapy
@@ -40,7 +40,7 @@ The foot does not speak; the narrator reads the statement once, during questioni
 **Loophole:** it says it was asleep from beginning to end, but it describes the signing, the grandmother, and the cake, which it even had seconds of. If the player points out the contradiction, the charge of a forced marriage loses force.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the rubber stamp from the clerk's office
 **Entrance:** The witness has asked not to be recognized. It is behind a screen, with its voice disguised. To swear to tell the truth, it banged on the table three times. It left marks.

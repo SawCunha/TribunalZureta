@@ -1,6 +1,6 @@
 # Caso 09: Que Vermelho Elegante
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** subornar um semáforo com elogios
 - **Pena mínima:** elogiar uma placa de graça
@@ -44,7 +44,7 @@ A faixa não fala; o narrador lê a carta uma vez, durante o interrogatório.
 **Brecha:** ela diz que o réu nunca lhe dirigiu uma palavra, mas repete o elogio que ouviu dele, com dia e clima. Se ele elogia até quem não tem cargo, talvez seja educação, e não suborno.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a luz amarela, assessora do semáforo
 **Entrada:** Uma testemunha pediu para depor escondida. Está atrás de um biombo, com a voz disfarçada. Será breve. Assim que ela aparece, todo mundo acelera.

@@ -1,6 +1,6 @@
 # Case 02: The Rent Pigeon
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** teaching a pigeon to collect rent
 - **Minimum sentence:** pay the pigeon one month's rent
@@ -46,7 +46,7 @@ The pigeon does not speak; the narrator reads the letter once, during questionin
 **Loophole:** it blames the defendant for the idea, but admits it has been collecting since it was a chick. If the player points out the contradiction, the statement loses force.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval. The game draws the witness and the side, and never reveals who it is or whose side it is on.
+Status: approved by the user on 2026-12-27. The game draws the witness and the side, and never reveals who it is or whose side it is on.
 
 ### Witness 1: the statue in the park
 **Entrance:** A witness has asked to testify without being identified. It is behind a screen, with its voice disguised. Bringing it in took four movers and a ramp.

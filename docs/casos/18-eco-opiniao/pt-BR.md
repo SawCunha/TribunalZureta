@@ -1,6 +1,6 @@
 # Caso 18: O Eco Engarrafado
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** engarrafar o eco e revender como opinião
 - **Pena mínima:** repetir tudo duas vezes
@@ -40,7 +40,7 @@ Sem o eco, a montanha ficou sem voz; o narrador lê uma vez, durante o interroga
 **Brecha:** ela diz que o Bandido fez tudo em silêncio, mas o reconheceu pela voz. E, em silêncio, não há eco para engarrafar.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o papagaio do dentista
 **Entrada:** Uma testemunha pediu para não ser identificada. Está atrás de um biombo, com a voz disfarçada. Fez o juramento três vezes. O escrivão só tinha pedido uma.

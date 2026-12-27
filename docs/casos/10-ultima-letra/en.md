@@ -1,6 +1,6 @@
 # Case 10: The Last in Line
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** kidnapping the last letter of the alphabet
 - **Minimum sentence:** write "zebra" 100 times
@@ -40,7 +40,7 @@ The letter Y does not speak, because every time it says its name, people take it
 **Loophole:** it says it never suspected a thing, but a month before the disappearance it had already ordered business cards as the last letter.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the N on its side
 **Entrance:** A witness insists on staying anonymous. It is behind a screen, with its voice disguised. The bailiff asked it to stand up straight. It replied that, standing up, it's somebody else.

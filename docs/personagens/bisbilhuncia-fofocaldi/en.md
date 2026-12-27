@@ -1,6 +1,6 @@
 # Bisbilhúncia Fofocaldi: discreet at the top of her voice
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: trades penalties for gossip and swears she will not tell a soul. She is interested in everything except the crime.
 - Starting level: 2

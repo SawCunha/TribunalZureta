@@ -1,6 +1,6 @@
 # Caso 05: Los Calcetines Que No Eran Par
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** casar dos calcetines desparejados
 - **Pena mínima:** pagarles la terapia a los calcetines
@@ -40,7 +40,7 @@ El pie no habla; el narrador lee la declaración una vez, durante el interrogato
 **Grieta:** dice que estuvo dormido de principio a fin, pero describe la firma, a la abuela y la tarta, de la que además repitió. Si el jugador señala la contradicción, la acusación de boda forzada pierde fuerza.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el sello del registro civil
 **Entrada:** El testigo ha pedido que no se le reconozca. Está detrás de un biombo, con la voz distorsionada. Para jurar que dirá la verdad, ha golpeado tres veces la mesa. Se ha quedado marcada.

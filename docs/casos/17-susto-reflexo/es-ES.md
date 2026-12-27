@@ -1,6 +1,6 @@
 # Caso 17: El Susto al Reflejo
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** darle un susto al propio reflejo
 - **Pena mínima:** mandarle flores al espejo
@@ -44,7 +44,7 @@ El espejo no habla; el narrador lee la carta una vez, durante el interrogatorio.
 **Grieta:** jura que un reflejo solo imita y nunca empieza nada, pero cuenta que el reflejo ya ponía morritos cuando la parte acusada entró. ¿A quién estaba imitando?
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: la báscula del baño
 **Entrada:** Un testigo solo habla en secreto. Está detrás de un biombo, con la voz distorsionada. El ujier lo ha pisado sin querer. Ha vuelto sin ganas de cenar.

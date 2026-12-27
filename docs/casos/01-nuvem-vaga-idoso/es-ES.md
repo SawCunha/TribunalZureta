@@ -1,6 +1,6 @@
 # Caso 01: La Nube Estacionada
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** aparcar una nube en una plaza para mayores
 - **Pena mínima:** pedirle perdón al cielo
@@ -44,7 +44,7 @@ El cono no habla; el narrador lee la carta una vez, durante el interrogatorio.
 **Grieta:** jura que lo vio todo y que nunca abandona su puesto, pero la nube ya estaba allí cuando él volvió del café. El "vuelvo en cinco minutos" del final es la misma frase de la nota de las pruebas.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el parquímetro de la plaza
 **Entrada:** Un testigo quiere declarar sin que lo reconozcan. Está detrás de un biombo, con la voz distorsionada. No ha dicho ni mu hasta que el ujier le ha echado una moneda. Tiene quince minutos.

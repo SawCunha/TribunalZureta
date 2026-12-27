@@ -1,6 +1,6 @@
 # Caso 15: La Carrera Contra la Sombra
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** echarle una carrera a la propia sombra, con apuesta y con trampas
 - **Pena mínima:** entregarle la medalla a la sombra
@@ -42,7 +42,7 @@ La farola no habla; el narrador lee el acta una vez, durante el interrogatorio.
 **Grieta:** jura que la sombra cruzó la línea la primera, pero dice que desapareció un metro antes.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el perro que estaba en la farola
 **Entrada:** Declara en secreto, detrás de un biombo y con la voz distorsionada, alguien que ha dado tres vueltas en la silla antes de sentarse. Al secretario ya lo ha olido.

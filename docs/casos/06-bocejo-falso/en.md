@@ -1,6 +1,6 @@
 # Case 06: The Counterfeit Yawn
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** forging one's own yawn
 - **Minimum sentence:** yawn in front of a witness
@@ -42,7 +42,7 @@ The pillow does not speak; the narrator reads the report once, during questionin
 **Loophole:** it teaches that nobody ever catches a fake yawn, but admits that it yawned along three times. By its own rule, the yawn was real.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the plastic plant in the meeting room
 **Entrance:** The witness is testifying in secret. It is behind a screen, with its voice disguised. A kind clerk decided to water it. The water is all over the floor, and it said thank you anyway.

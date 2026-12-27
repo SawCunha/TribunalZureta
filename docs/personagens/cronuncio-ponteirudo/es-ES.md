@@ -1,6 +1,6 @@
 # Cronúncio Ponteirudo: siempre con prisas y nunca a tiempo
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: reloj de pared obsesionado con la puntualidad. Corta a todo el mundo para ganar tiempo y pierde el doble explicando el porqué.
 - Nivel inicial: 4

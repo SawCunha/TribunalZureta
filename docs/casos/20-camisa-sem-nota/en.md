@@ -1,6 +1,6 @@
 # Case 20: The Shirt with No Receipt
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** planting buttons and harvesting a shirt without a receipt
 - **Minimum sentence:** declare the sleeves
@@ -42,7 +42,7 @@ The scarecrow does not speak; the narrator reads the label once, during question
 **Loophole:** it says that before the defendant the garden grew nothing but lettuce and that it would never wear clothes from there, but complains that last year's shirt was itchy in the shoulders.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the lettuce from the garden
 **Entrance:** A witness has come to testify in secret. It is behind a screen, with a disguised voice. The clerk, who is on a diet, has already said hello to it. Without enthusiasm.

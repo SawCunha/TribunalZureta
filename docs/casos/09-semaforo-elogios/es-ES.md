@@ -1,6 +1,6 @@
 # Caso 09: Qué Rojo Tan Elegante
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** sobornar a un semáforo con piropos
 - **Pena mínima:** piropear gratis a una señal de tráfico
@@ -44,7 +44,7 @@ El paso de cebra no habla; el narrador lee la carta una vez, durante el interrog
 **Grieta:** dice que la parte acusada nunca le ha dirigido la palabra, pero repite el piropo que le echó, con el día y el tiempo que hacía. Si piropea hasta a quien no tiene cargo, quizá sea educación y no soborno.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: la luz ámbar, asesora del semáforo
 **Entrada:** Un testigo ha pedido declarar sin que lo vean. Está detrás de un biombo, con la voz distorsionada. Será breve. En cuanto aparece, todo el mundo acelera.

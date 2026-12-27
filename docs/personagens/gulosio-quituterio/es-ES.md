@@ -1,6 +1,6 @@
 # Gulósio Quitutério: tiene hambre de justicia, pero más hambre que otra cosa
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: lo lleva todo al terreno de la comida. Es generoso con el estómago lleno y cruel a la hora de comer.
 - Nivel inicial: 2

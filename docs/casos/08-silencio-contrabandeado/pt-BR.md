@@ -1,6 +1,6 @@
 # Caso 08: Doze Metros de Silêncio
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** contrabandear silêncio para dentro de uma festa
 - **Pena mínima:** bater palmas por uma hora
@@ -46,7 +46,7 @@ O copo não fala; o narrador lê o relatório uma vez, durante o interrogatório
 **Brecha:** ele jura que não desgrudou da parede do vizinho, mas viu o réu passar na mesa dos salgados, dentro da festa. Se não estava na parede, também não ouviu plano nenhum.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a caixa de som da festa
 **Entrada:** Uma testemunha exige sigilo. Está atrás de um biombo, com a voz disfarçada. Pediram que falasse mais baixo. Ela perguntou o que é baixo.

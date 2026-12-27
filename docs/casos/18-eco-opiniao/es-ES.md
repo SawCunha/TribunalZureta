@@ -1,6 +1,6 @@
 # Caso 18: El Eco Embotellado
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** embotellar el eco y revenderlo como opinión
 - **Pena mínima:** repetirlo todo dos veces
@@ -40,7 +40,7 @@ Sin el eco, la montaña se ha quedado sin voz; el narrador lee una vez, durante 
 **Grieta:** dice que el Bandido lo hizo todo en silencio, pero lo reconoció por la voz. Y, en silencio, no hay eco que embotellar.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el loro del dentista
 **Entrada:** Un testigo ha pedido que no se le identifique. Está detrás de un biombo, con la voz distorsionada. Ha prestado juramento tres veces. El secretario solo le había pedido una.

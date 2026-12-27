@@ -1,6 +1,6 @@
 # Caso 12: A Geladeira que Acordou Forno
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** hipnotizar uma geladeira para ela se achar um forno
 - **Pena mínima:** pedir perdão ao iogurte
@@ -42,7 +42,7 @@ O iogurte não fala, só borbulha; o narrador lê uma vez, durante o interrogat�
 **Brecha:** ele culpa o Bandido por ter azedado na quarta-feira passada, mas se gaba de estar vencido há sete meses.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o ímã de pizzaria
 **Entrada:** Entra uma testemunha sob sigilo, atrás de um biombo e com a voz disfarçada. No caminho, levou três clipes, uma chave e o distintivo do guarda.

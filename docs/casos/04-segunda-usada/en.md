@@ -1,6 +1,6 @@
 # Case 04: The Used Monday
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** selling a used Monday as a Friday
 - **Minimum sentence:** refund one Sunday
@@ -42,7 +42,7 @@ Friday arrived late, dropped off a letter, and was already on its way out; the n
 **Loophole:** it says the label is a forgery and that it would never sell its own name, but in the very next sentence it says it sold the defendant the label.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the buyer's alarm clock
 **Entrance:** A witness has asked for protection. It is behind a screen, with its voice disguised. Its testimony was set for nine. It started at six, and nobody could reach the button.

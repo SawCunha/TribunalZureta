@@ -1,6 +1,6 @@
 # Funérea Crisântema: funeral-parlor kindness
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: runs the session like a wake and treats everyone as family. She is the gentlest of the judges, and the most frightening.
 - Starting level: 4

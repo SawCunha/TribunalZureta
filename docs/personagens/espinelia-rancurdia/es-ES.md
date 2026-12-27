@@ -1,6 +1,6 @@
 # Espinélia Rancúrdia: cariñosa, pero no perdona una
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: se la guarda a todo el mundo, con fecha y hora. Le vendría bien un abrazo y no piensa reconocerlo.
 - Nivel inicial: 4

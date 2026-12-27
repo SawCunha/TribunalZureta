@@ -1,6 +1,6 @@
 # Pavílio Derretônio: ilusionado con su propio final
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: vela que ve el final en todo y lo anuncia con serenidad. Da consuelo, y la gente sale peor de lo que entró.
 - Nivel inicial: 3

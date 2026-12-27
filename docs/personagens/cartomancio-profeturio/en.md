@@ -1,6 +1,6 @@
 # Cartomâncio Profetúrio: tired of knowing
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: a seer who judges what the Defendant has yet to do. He knows everything in advance and dreams of a surprise.
 - Starting level: 1

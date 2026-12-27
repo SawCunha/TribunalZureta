@@ -1,6 +1,6 @@
 # Case 07: The Sofa Doing Seventy
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** driving a sofa over the living room speed limit
 - **Minimum sentence:** three cushions docked from their license
@@ -40,7 +40,7 @@ The table does not speak; the narrator reads the letter once, during questioning
 **Loophole:** it says all it saw was a blur and it couldn't make out a thing, but it recognizes the defendant and even describes the photo on the license.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the fern on the bookshelf
 **Entrance:** A witness would only testify in secret. It is behind a screen, with its voice disguised. It asked for partial shade and a glass of water. It poured the glass on itself.

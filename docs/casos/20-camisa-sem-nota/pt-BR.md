@@ -1,6 +1,6 @@
 # Caso 20: A Camisa sem Nota
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** plantar botões e colher uma camisa sem nota fiscal
 - **Pena mínima:** declarar as mangas
@@ -42,7 +42,7 @@ O espantalho não fala; o narrador lê a etiqueta uma vez, durante o interrogat�
 **Brecha:** ele diz que antes do réu a horta só dava alface e que jamais vestiria roupa dali, mas reclama que a do ano passado pinicava no ombro.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a alface da horta
 **Entrada:** Uma testemunha veio depor em segredo. Está atrás de um biombo, com a voz disfarçada. O escrivão, que está de dieta, já a cumprimentou. Sem entusiasmo.
