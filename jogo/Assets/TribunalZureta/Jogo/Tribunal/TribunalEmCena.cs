@@ -186,6 +186,13 @@ namespace TribunalZureta
             Bloquear(recolhidos);
         }
 
+        /// <summary>Põe outro personagem da IA no lugar, sem cena: quem continua um recurso já viu a troca.</summary>
+        internal void Sentar(string juizId)
+        {
+            _juizNaCena = juizId;
+            Expressar("calmo");
+        }
+
         public void BaterMartelo()
         {
             _marteladas = 0;

@@ -14,6 +14,7 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 conquistas e a
 - Arquivo estragado é guardado com final `.corrompido-*`, nunca apagado.
 - Save de uma versão mais nova do jogo não é aberto nem sobrescrito.
 - O save guarda também os artigos descobertos e, por caso, os depoimentos ocultos já ouvidos (versão 3), se foi vencido (versão 4) e cada julgamento terminado, com data, caso, juiz, recurso e veredito (versão 5, `Perfil.Historico`). Os julgamentos de saves antigos continuam só nos totais.
+- Também guarda um julgamento pela metade por caso (versão 6; ver abaixo).
 - Mudou o formato? Suba `DadosPerfil.VersaoAtual`, crie a migração em `Migracoes` e guarde um save da versão antiga em `Testes/Fixtures/`.
 - Trocar `companyName` ou `productName` na Unity muda a pasta e "some" com os saves. Decidir antes de lançar.
 
@@ -65,7 +66,13 @@ Volume da música, dos efeitos e da voz, saída de som, microfone, idioma, respo
 
 **Botões da partida:** cada uma das 6 ações rápidas (falar, escrever, artigos, provas, depoimento e segredo) tem uma tecla e um botão de controle, que o jogador troca. Botão ocupado troca de lugar com o outro; os que movem, confirmam e voltam são fixos. O código fica em `Jogo/Acoes/`.
 
+## Julgamento pela metade
+O jogo salva sozinho a cada vez do jogador e quando a pena sai. Sair no meio volta para essa última vez.
+- **Um por caso.** Na seleção, o botão vira "Continuar", com o juiz daquele julgamento já escolhido. No tribunal, o jogador escolhe entre continuar e começar de novo. Outro juiz começa do zero e, na primeira vez de falar, toma o lugar do guardado.
+- **O que vai para o save** (`PartidaSalva`): o sorteio e cada jogada (`DiarioDoJulgamento`), e a conversa com o juiz (`EstadoDaSessao`). Ao continuar, `Julgamento.Abrir` refaz as jogadas pelas regras.
+- **As regras mudaram?** Se o julgamento refeito não para no mesmo ponto, o jogo o descarta e começa outro.
+- Toda ação nova que mude o `Julgamento` precisa de um `TipoDePasso`, senão ela some ao continuar.
+
 ## Falta
-- Salvar no meio de um julgamento
 - Testar a saída de som no Windows: a Unity não permite escolher o aparelho, então lá o jogo abre a tela de som do sistema
 - Conquistas para quem joga como Juiz

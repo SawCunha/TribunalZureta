@@ -13,4 +13,4 @@ A licença MIT do projeto vale para o que os autores criaram. Os itens abaixo es
 | Skills de `Unity-Technologies/skills` | `.agents/skills/`: `create-ui`, `sprite-editor`, `optimize-audio`, `project-auditor-fixes`, `analyze-profiler-captures` e `unity-pipeline` | [Unity Companion License](https://unity3d.com/legal/licenses/unity_companion_license) |
 | Arquivos do modelo de projeto da Unity | `jogo/Assets/TutorialInfo/`, `jogo/Assets/Settings/` e `jogo/Assets/Readme.asset` | Termos da Unity |
 
-A Unity, os modelos de IA e as vozes não estão no repositório. Os scripts de instalação os baixam das fontes originais, e cada um tem a sua licença. As vozes prontas são só para teste e não devem ser distribuídas com o jogo.
+A Unity, os modelos de IA e as vozes não estão no repositório. Os scripts de instalação os baixam das fontes originais, e cada um tem a sua licença. As vozes prontas vêm com o ZONOS3-Mini, cuja página declara Apache-2.0. Quando os modelos forem incluídos no pacote do jogo, as licenças deles vão junto.

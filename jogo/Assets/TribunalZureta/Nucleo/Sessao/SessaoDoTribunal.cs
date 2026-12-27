@@ -32,8 +32,9 @@ namespace TribunalZureta
         /// <param name="fichaDe">Ficha pelo id do juiz: no recurso, entra outro.</param>
         /// <param name="novaConversa">Cria a conversa com ou sem voz; ver MotorDoJogo.NovaConversa.</param>
         /// <param name="vozDe">Voz pelo id do juiz, ou null para jogar só com texto.</param>
+        /// <param name="continuar">O que <see cref="Guardar"/> devolveu, ou null para começar.</param>
         public SessaoDoTribunal(Julgamento julgamento, ILinguagem llm, Causa causa, Func<string, FichaDoJuiz> fichaDe,
-            Func<Interprete, Conversa> novaConversa, Idioma idioma, bool palavraoLivre, Func<string, Voz> vozDe = null)
+            Func<Interprete, Conversa> novaConversa, Idioma idioma, bool palavraoLivre, Func<string, Voz> vozDe = null, EstadoDaSessao continuar = null)
         {
             Julgamento = julgamento ?? throw new ArgumentNullException(nameof(julgamento));
             _llm = llm ?? throw new ArgumentNullException(nameof(llm));
@@ -44,8 +45,17 @@ namespace TribunalZureta
             _idioma = idioma;
             _palavraoLivre = palavraoLivre;
             _reconhecedor = new Reconhecedor(llm, causa);
+            if (continuar != null) (_recurso, _depoimentoLido, _semPalavras) = (continuar.Recurso, continuar.DepoimentoLido, continuar.SemPalavras);
             Sentar();
+            if (continuar != null) _conversa.Lembrar(continuar.Conversa);
         }
+
+        /// <summary>Cópia para o save, junto com <see cref="Julgamento.Diario"/>. Não chame enquanto o juiz responde.</summary>
+        public EstadoDaSessao Guardar() =>
+            new EstadoDaSessao { Conversa = _conversa.Historico.ToList(), Recurso = _recurso, DepoimentoLido = _depoimentoLido, SemPalavras = _semPalavras };
+
+        /// <summary>A última fala do juiz, ou null se ele ainda não falou.</summary>
+        public string UltimaFala => _conversa.Historico.LastOrDefault(m => m.Autor == Autor.Ia)?.Texto;
 
         public Julgamento Julgamento { get; }
         public FichaDoJuiz Juiz { get; private set; }

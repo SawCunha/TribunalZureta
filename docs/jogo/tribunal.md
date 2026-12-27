@@ -14,7 +14,7 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 3. Pena conforme o crime: cada crime tem pena mínima e máxima; ver `docs/jogo/crimes.md`. Alguns crimes têm a Pena Suprema: pedir desculpas até o juiz aceitar.
 4. Avisar antes de punir: a primeira falta de respeito gera advertência; punição, só se repetir.
 
-**Controle:** o jogo calcula o nível e libera cada desvio; a IA só interpreta. Regras inventadas saem de uma lista pronta do jogo.
+**Controle:** o jogo calcula o nível e libera cada desvio; a IA só interpreta. Regras inventadas são livres (decidido pelo usuário em 27/12/2026: "o céu é o limite"): a IA cria a regra na hora, sem lista pronta. Continuam valendo os crimes nunca graves e o filtro de palavrão. Ainda falta no código.
 
 **Narrador:** quando o juiz entra, um narrador conta o crime e a história do caso. Depois começa a acusação. A voz dele tem de ser clara e respeitar a pontuação: pausa em vírgula, ponto e parágrafo. Aprovado em português: estilo da voz Leonor, com 0,45 s entre frases e 0,95 s entre parágrafos.
 
@@ -125,5 +125,4 @@ Decididas pelo usuário em 27/12/2026:
 Para depois da primeira versão:
 - Jogador como Juiz: quanto cada desvio enche o medidor de suspeita, e se ele pode baixar
 
-Não são regras, mas faltam:
-- Nome e voz do narrador (a aparência está em `docs/personagens/indice.md`)
+O narrador é o Microfônio Vozeirão, com voz feminina em todos os idiomas (`docs/personagens/indice.md`)

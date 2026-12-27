@@ -12,9 +12,11 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 
 - **20 casos** absurdos, nunca graves, abertos em sequência.
 - **20 juízes**, cada um com o seu caso, a sua mania e uma história que ele só conta depois de absolver você.
+- **Pare quando quiser:** o julgamento fica guardado, e você continua de onde parou.
 - **69 artigos** no regulamento, que você descobre e coleciona.
 - **Voz ou texto:** o juiz ouve e responde falando. Cada um dos 20 tem a sua voz, e grita ou sussurra quando perde a paciência.
 - **Testemunha oculta:** depõe atrás de um biombo, com a voz disfarçada, e ninguém avisa de que lado ela está.
+- **Regras inventadas:** nos planos, o juiz poderá criar qualquer regra na hora.
 - **IA no seu computador:** sem conta, sem API e sem custo por uso.
 - **Idiomas:** português do Brasil, inglês e espanhol (América Latina e Espanha). Os casos e a interface estão traduzidos; a IA ainda só julga em português.
 
@@ -59,7 +61,7 @@ python3 scripts/testes-ia/jogar.py
 python3 scripts/testes-ia/testar-vozes-juizes.py
 ```
 
-As vozes atuais são provisórias; as definitivas dependem de gravações autorizadas.
+As vozes são geradas por IA, a partir das que vêm com o ZONOS3-Mini.
 
 **Testes**, com o editor fechado:
 

@@ -457,5 +457,78 @@ namespace TribunalZureta.Testes
         [TestCase(Idioma.Espanhol, "¿Puedo hacer una pregunta?", 9)]
         [TestCase(Idioma.Espanhol, "Con todo el respeto, no", 2)]
         public void Infracao_NosTresIdiomas(Idioma idioma, string fala, int? artigo) => Assert.AreEqual(artigo, LeituraDaFala.Infracao(fala, idioma));
+
+        private static string Retrato(Julgamento j) =>
+            $"{j.Fase} {j.Fala} {j.Juiz.Id} {j.JuizAnterior?.Id} n{j.Nivel} p{j.Paciencia} i{j.Irritacao} v{j.Provas} h{j.Humor} {j.Pena} {j.PenaAntesDoRecurso} {j.OcultaDepos} {j.JuizEncerrou} "
+            + string.Join(",", j.ArtigosDescobertos) + "|" + string.Join(",", j.HistoriasAceitas) + "|" + string.Join(",", j.EventosAteAqui.Select(e => $"{e.Fala}{e.Tipo}{e.Numero}"));
+
+        /// <summary>Um passo qualquer, entre os que a fase aceita.</summary>
+        private static void Improvisar(Julgamento j, Random sorteio, bool grosso)
+        {
+            switch (j.Fase)
+            {
+                case Fase.DefesaRecusada: j.RecusarDefesa(); return;
+                case Fase.Sentenca:
+                    if (j.JuizAnterior == null && sorteio.Next(4) > 0) j.Recorrer((Recurso)sorteio.Next(2));
+                    else j.AceitarPena();
+                    return;
+                case Fase.PenaSuprema: j.PedirDesculpa("Desculpa, excelência, prometo nunca mais fazer isso, vez " + sorteio.Next(1000)); return;
+            }
+            var dado = sorteio.Next(12);
+            if (dado == 0) j.Silenciar();
+            else if (dado == 1) j.ConsultarRegulamento();
+            else
+            {
+                var possiveis = j.JogadasPossiveis.ToList();
+                var jogada = grosso ? Jogada.Ofender : possiveis[sorteio.Next(possiveis.Count)];
+                var artigo = sorteio.Next(1, 70);
+                var lance = j.Jogar("Argumento " + sorteio.Next(1000), jogada, jogada == Jogada.CitarArtigo ? new Citacao(artigo, sorteio.Next(3) == 0 ? (int?)null : artigo, sorteio.Next(2) == 0) : null);
+                if (lance.PedeReacao) j.Reagir((ReacaoDoJuiz)sorteio.Next(3));
+            }
+            j.OuvirJuiz("O artigo " + sorteio.Next(1, 70) + " não perdoa.");
+        }
+
+        [Test]
+        public void Diario_RefazOJulgamento_EmQualquerPonto()
+        {
+            var regras = Regras();
+            var fases = new HashSet<Fase>();
+            for (var semente = 0; semente < 60; semente++)
+            {
+                var sorteio = new Random(semente);
+                var depoimento = DepoimentoOculto.Todos[semente % DepoimentoOculto.Todos.Count];
+                var j = Julgamento.Abrir(regras, new DiarioDoJulgamento { CasoId = regras.CasosComPenaSuprema.First(), JuizId = regras.Juizes[semente % regras.Juizes.Count].Id, Papel = Papel.Bandido, Depoimento = depoimento.Id, Semente = semente });
+                while (j.Fase != Fase.Encerrado)
+                {
+                    Improvisar(j, sorteio, grosso: semente % 3 == 0); // só os grossos chegam à Pena Suprema
+                    fases.Add(j.Fase);
+                    if (sorteio.Next(5) > 0 && j.Fase == Fase.Interrogatorio) continue;
+                    // Daqui em diante, quem joga é a cópia: ela precisa sortear igual à original.
+                    var copia = Julgamento.Abrir(regras, j.Diario());
+                    Assert.AreEqual(Retrato(j), Retrato(copia), "Semente " + semente);
+                    j = copia;
+                }
+                Assert.AreEqual(j.Diario().Id, j.Resultado().Id);
+            }
+            CollectionAssert.IsSupersetOf(fases, new[] { Fase.DefesaFinal, Fase.DefesaRecusada, Fase.Sentenca, Fase.SegundaInstancia, Fase.PenaSuprema, Fase.Encerrado });
+        }
+
+        [Test]
+        public void Diario_QueNaoCombinaComAsRegras_ERecusado()
+        {
+            var novo = new DiarioDoJulgamento { CasoId = Pombo, JuizId = Dramelio, Papel = Papel.Bandido, Semente = 1 };
+            var j = Julgamento.Abrir(Regras(), novo);
+            Passar(j, 2);
+            foreach (var estragar in new Action<DiarioDoJulgamento>[]
+            {
+                d => d.Fala = 9, d => d.JuizId = "ninguem", d => d.Depoimento = "Contra 9", d => d.Passos.RemoveAt(d.Passos.Count - 1),
+                d => d.Passos.Add(new Passo { Tipo = TipoDePasso.AceitarPena }), d => d.Passos[0] = new Passo { Tipo = TipoDePasso.Jogar }, d => d.Passos[0] = null
+            })
+            {
+                var diario = j.Diario();
+                estragar(diario);
+                Assert.Throws<FormatException>(() => Julgamento.Abrir(Regras(), diario));
+            }
+        }
     }
 }

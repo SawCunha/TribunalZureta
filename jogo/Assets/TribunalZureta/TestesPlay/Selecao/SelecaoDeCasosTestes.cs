@@ -427,5 +427,26 @@ namespace TribunalZureta.Testes
                 Assert.AreNotEqual(antes, folha.resolvedStyle.translate, $"{caso.Id}: o cenário está parado.");
             }
         }
+
+        [UnityTest]
+        public IEnumerator CasoPelaMetade_OfereceContinuar_NosQuatroIdiomas()
+        {
+            ServicoPerfil.Atual.GuardarAndamento(new PartidaSalva
+            {
+                Diario = new DiarioDoJulgamento { CasoId = _casos[0].Id, JuizId = _casos[0].Juiz }, Sessao = new EstadoDaSessao(), Idioma = "pt-BR"
+            });
+            Assert.IsTrue(ServicoPerfil.Atual.Salvar(out var erro), erro);
+            ServicoPerfil.Abrir(1);
+            foreach (var idioma in Textos.Idiomas)
+            {
+                Opcoes.Idioma = idioma;
+                yield return Abrir();
+                var jogar = _cena.Tela.Q<Button>("jogar");
+                Assert.AreEqual(Textos.De("casos.continuar"), jogar.text);
+                foreach (var texto in new TextElement[] { jogar, _cena.Tela.Q<Label>("situacao") })
+                    Assert.LessOrEqual(texto.MeasureTextSize(texto.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x, texto.contentRect.width + 1f, $"{idioma}: {texto.text}");
+            }
+            Assert.AreEqual(Textos.De("casos.pela-metade"), _cena.Tela.Q<Label>("situacao").text);
+        }
     }
 }

@@ -10,14 +10,11 @@ Das 5 etapas (no fim deste arquivo), a 1 ainda tem testes de PC e microfone em a
 
 ## Falta decisão do usuário
 
-1. **O jogo será vendido?** Define o rigor com as licenças das vozes.
-2. **Vozes definitivas:** Leonor e Thiago são só de teste e não podem ir junto com o jogo. Gravar pessoas com autorização, ou confirmar se a licença delas permite o uso?
-3. **Narrador:** falta o nome. Em inglês e espanhol, falta também escolher uma voz nativa (em inglês, a atual sai embolada).
-4. **Como o jogador recebe as IAs:** baixar na primeira vez que abrir ou vir tudo no pacote? São de 10 a 16 GB. O plano era baixar, mas isso não foi confirmado.
-5. **Salvar no meio de um julgamento:** entra na primeira versão? Hoje, sair da partida perde o andamento.
-6. **Lista de regras inventadas** pelos juízes: falta escrever e o usuário aprovar.
-7. **Placa mais fraca (RX 580 8 GB):** vale fazer um modo leve?
-8. **Depois da primeira versão, com o jogador de Juiz:** quanto cada desvio enche o medidor de suspeita, se ele pode baixar, e quais as conquistas.
+Nada no momento.
+
+Adiado pelo usuário para depois da primeira versão:
+- Jogador no papel de Juiz (medidor de suspeita e conquistas)
+- Modo leve para placas mais fracas, como a RX 580 8 GB (`docs/tecnico/requisitos.md`)
 
 ## Em aberto
 
@@ -29,9 +26,10 @@ Das 5 etapas (no fim deste arquivo), a 1 ainda tem testes de PC e microfone em a
 - [ ] Ver as aberturas e as cenas de final dos casos, e aprovar as frases dos finais nos quatro textos (português, inglês e os dois espanhóis)
 
 **Para fazer no código**
-- [ ] IA julgando em inglês e espanhol: `gerar-juizes.py` e `direcao-<idioma>.json` só existem em português; faltam também os bordões e as falas dos juízes
+- [ ] IA julgando em inglês e espanhol (até lá, a partida é em português, e a voz nativa do narrador não toca): `gerar-juizes.py` e `direcao-<idioma>.json` só existem em português; faltam também os bordões e as falas dos juízes
 - [ ] Juiz que pula ou inverte fases: regra aprovada, ainda fora do código
-- [ ] Baixar ou incluir as IAs no pacote do jogo (depende da decisão 4)
+- [ ] Incluir no pacote do jogo todas as IAs, com as duas LLMs (Maritaca e Qwen), e as licenças delas: cerca de 12 GB, mais o jogo
+- [ ] Regras inventadas livres: o juiz cria qualquer regra na hora, sem lista pronta; o jogo continua decidindo quando ele pode e quanto isso pesa
 - [ ] Dramélio ainda repete "balde" e "pano"
 - [ ] Frases de uma palavra às vezes saem com sílabas a mais na voz
 
@@ -58,6 +56,7 @@ Das 5 etapas (no fim deste arquivo), a 1 ainda tem testes de PC e microfone em a
 - [x] Limites da fala, cobrança por silêncio, palavrão do jogador como ofensa e filtro ligado ou livre nas Opções
 - [x] Testemunha oculta com lado sorteado e voz disfarçada
 - [x] Barra de ações, com troca de botões, e livro do regulamento, também durante a partida, com punição pela consulta
+- [x] Salvar no meio de um julgamento e continuar depois, um por caso (`docs/jogo/progressao.md`)
 - [x] Save, conquistas, casos já jogados e artigos descobertos (`docs/jogo/progressao.md`)
 - [x] Livro dos juízes, com histórias e placar, e tela de status com a carreira
 - [x] História do juiz na primeira absolvição, com botão para reler
@@ -74,15 +73,16 @@ Das 5 etapas (no fim deste arquivo), a 1 ainda tem testes de PC e microfone em a
 - [x] 20 juízes: nomes, fichas, histórias, ganchos por caso e juiz responsável, aprovados (`docs/personagens/indice.md`)
 
 **Arte**
-- [x] Narrador e 20 juízes desenhados e aprovados
+- [x] Narrador, o Microfônio Vozeirão, e 20 juízes desenhados e aprovados
 - [x] Mural de seleção e tribunal próprio dos 20 casos, animados e aprovados
 - [x] Abertura própria de cada caso e outra no recurso; finais de vitória, pena mínima, pena máxima e recurso, mais o da Pena Suprema. Falta o usuário ver
 
 **Voz**
-- [x] Vozes provisórias dos 20 juízes e da testemunha aprovadas pelo usuário e ligadas ao jogo (`Resources/Dados/atores.json`)
+- [x] Vozes dos 20 juízes, geradas por IA, e da testemunha aprovadas pelo usuário e ligadas ao jogo (`Resources/Dados/atores.json`)
 - [x] Volume igual e tom estável na fala normal, com gritos e sussurros só na hora certa
 - [x] Disfarce da testemunha aprovado (altura 0,72, em `DisfarceDeVoz.cs`)
 - [x] Narrador em português aprovado: voz e pausas da amostra `pt-leonor.wav`
+- [x] Narrador em inglês (Savannah) e espanhol (Ximena), vozes femininas escolhidas pelo usuário e ligadas em `atores.json`
 - [x] Sotaque brasileiro aprovado
 
 **IA e testes** (`docs/tecnico/motor.md` e `docs/tecnico/testes-ia.md`)
@@ -100,6 +100,12 @@ Das 5 etapas (no fim deste arquivo), a 1 ainda tem testes de PC e microfone em a
 - [x] Maritaca S5-nano Q8, Qwen3.5-9B Q4, ZONOS3-Mini compilado para CPU, Nemotron 3.5, Whisper small e Silero
 
 ## Decidido pelo usuário
+- O jogo não será vendido
+- As vozes do jogo são as geradas por IA, sem gravar pessoas
+- As IAs vão todas dentro do pacote, sem download separado
+- Dá para salvar no meio de um julgamento
+- Os juízes podem inventar qualquer regra: "o céu é o limite"
+- O narrador se chama Microfônio Vozeirão e tem voz feminina em todos os idiomas: Leonor, Savannah e Ximena
 - Tudo local, sem custo de API; mínimo de 8 GB de RAM e 8 GB de VRAM
 - Primeira versão só com os juízes na IA; o jogador é o Bandido
 - Crimes sempre doidos, nunca graves
@@ -138,9 +144,9 @@ Das 5 etapas (no fim deste arquivo), a 1 ainda tem testes de PC e microfone em a
 2. **Protótipo por texto:** uma sala, um caso, IA como Juiz e jogador como Bandido, arte provisória.
 3. **Voz:** apertar para falar, resposta falada frase a frase, boca sincronizada, texto sempre disponível.
 4. **Arte e conteúdo:** Juiz, Bandido, tribunal, interface e mais casos.
-5. **Outros idiomas e lançamento:** inglês e espanhol, download dos modelos, teste em um PC Windows com GPU.
+5. **Outros idiomas e lançamento:** inglês e espanhol, modelos dentro do pacote, teste em um PC Windows com GPU.
 
 ## Riscos
 - Um modelo de 4B pode se perder em sessões longas; por isso resumo do caso e turnos curtos.
-- A licença do Supertonic (OpenRAIL-M) restringe uso em "administração da justiça" e o projeto original foi arquivado. Um tribunal fictício deve ficar fora disso, mas confirme com advogado antes de vender. Reserva: vozes Piper, cujo motor é GPL.
+- A licença do Supertonic (OpenRAIL-M) restringe uso em "administração da justiça" e o projeto original foi arquivado. Um tribunal fictício deve ficar fora disso, e o jogo não será vendido. Reserva: vozes Piper, cujo motor é GPL.
 - A Steam exige declarar IA gerada ao vivo e descrever as proteções.

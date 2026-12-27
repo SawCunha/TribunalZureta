@@ -193,5 +193,35 @@ namespace TribunalZureta.Testes
             StringAssert.Contains(resumo, llm.Instrucoes.Last());
             StringAssert.Contains(s.Juiz.Nome, llm.Instrucoes.Last());
         }
+
+        [Test]
+        public void Guardar_ContinuaAConversaEORecurso()
+        {
+            var llm = new LlmFalsa();
+            SessaoDoTribunal Abrir(DiarioDoJulgamento diario, EstadoDaSessao estado) => new SessaoDoTribunal(Julgamento.Abrir(Regras(), diario), llm, Causa(Pombo, Contra1), Ficha,
+                i => new Conversa(llm, i), Idioma.Portugues, false, null, estado);
+
+            var s = Abrir(new DiarioDoJulgamento { CasoId = Pombo, JuizId = Dramelio, Papel = Papel.Bandido, Depoimento = Contra1.Id, Semente = 4 }, null);
+            Assert.IsNull(s.UltimaFala);
+            llm.Fala = "O pombo já me contou tudo.";
+            llm.Escolhas.Enqueue("J");
+            llm.Escolhas.Enqueue("C");
+            Falar(s, "Eu sou inocente.");
+            var guardada = s.Guardar();
+            Assert.AreEqual(2, guardada.Conversa.Count);
+
+            var outra = Abrir(s.Julgamento.Diario(), guardada);
+            Assert.AreEqual("O pombo já me contou tudo.", outra.UltimaFala);
+            Assert.AreEqual(s.Juiz.Nome, outra.Juiz.Nome);
+            llm.Escolhas.Enqueue("J");
+            llm.Escolhas.Enqueue("C");
+            Falar(outra, "Continuo inocente.");
+            Assert.AreEqual(4, outra.Guardar().Conversa.Count);
+            Assert.AreEqual(2, guardada.Conversa.Count, "O que foi para o save mudou junto com a partida.");
+
+            guardada.Recurso = "O colega condenou o réu.";
+            Abrir(s.Julgamento.Diario(), guardada).AbrirAsync(null, CancellationToken.None).GetAwaiter().GetResult();
+            StringAssert.Contains("O colega condenou o réu.", llm.Instrucoes.Last());
+        }
     }
 }

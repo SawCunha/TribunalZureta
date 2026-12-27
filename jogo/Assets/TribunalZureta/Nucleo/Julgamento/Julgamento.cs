@@ -59,7 +59,8 @@ namespace TribunalZureta
             Jogada.Ofender, Jogada.Improvisar
         };
 
-        private readonly string _id = Guid.NewGuid().ToString("N");
+        private readonly DiarioDoJulgamento _origem;
+        private readonly List<Passo> _passos = new List<Passo>();
         private readonly RegrasDoTribunal _regras;
         private readonly string _casoId;
         private readonly Papel _jogador;
@@ -76,6 +77,7 @@ namespace TribunalZureta
         private readonly List<string> _aceitas = new List<string>();
         private readonly List<Lance> _lances = new List<Lance>();
         private readonly List<string[]> _desculpas = new List<string[]>();
+        private readonly List<EventoDoRoteiro> _apresentados = new List<EventoDoRoteiro>();
 
         private Lance _pendente;
         private int _improvisos, _infracoes, _consultas, _ofensas, _silencios, _tentativas, _provasAntesDoRecurso;
@@ -85,18 +87,68 @@ namespace TribunalZureta
 
         /// <param name="oculta">De que lado está a testemunha oculta, em relação ao jogador; null se o caso não tem.</param>
         public Julgamento(RegrasDoTribunal regras, string casoId, string juizId, Papel jogador, Idioma idioma, LadoDaTestemunha? oculta, Random sorteio)
+            : this(regras, new DiarioDoJulgamento { CasoId = casoId, JuizId = juizId, Papel = jogador, Idioma = idioma }, oculta, sorteio) { }
+
+        private Julgamento(RegrasDoTribunal regras, DiarioDoJulgamento origem, LadoDaTestemunha? oculta, Random sorteio)
         {
+            _origem = origem;
+            var (casoId, jogador) = (origem.CasoId, origem.Papel);
             _regras = regras ?? throw new ArgumentNullException(nameof(regras));
             _casoId = casoId ?? throw new ArgumentNullException(nameof(casoId));
             _sorteio = sorteio ?? throw new ArgumentNullException(nameof(sorteio));
             _jogador = jogador;
-            _idioma = idioma;
+            _idioma = origem.Idioma;
             // As regras contam pelo lado do réu.
             _oculta = jogador == Papel.Juiz && oculta != null ? (LadoDaTestemunha)(LadoDaTestemunha.Contra - oculta.Value) : oculta;
             _roteiro = regras.Roteiro.Sortear(sorteio, oculta != null);
-            Sentar(regras.Juiz(juizId));
+            Sentar(regras.Juiz(origem.JuizId));
             AbrirFala();
         }
+
+        /// <summary>Começa um julgamento, ou continua um de onde o diário parou.</summary>
+        /// <exception cref="FormatException">O diário não combina mais com as regras do jogo.</exception>
+        public static Julgamento Abrir(RegrasDoTribunal regras, DiarioDoJulgamento diario)
+        {
+            try
+            {
+                var oculta = diario.Depoimento == null ? (LadoDaTestemunha?)null : DepoimentoOculto.Todos.First(d => d.Id == diario.Depoimento).Lado;
+                var julgamento = new Julgamento(regras, diario, oculta, new Random(diario.Semente));
+                foreach (var passo in diario.Passos) julgamento.Refazer(passo);
+                if (julgamento._pendente == null && julgamento.Fase == diario.Fase && julgamento.Fala == diario.Fala) return julgamento;
+            }
+            catch (Exception e) when (e is InvalidOperationException || e is ArgumentException || e is NullReferenceException)
+            {
+                throw new FormatException("O julgamento guardado não combina com as regras do jogo.", e);
+            }
+            throw new FormatException("O julgamento guardado parou em outro ponto.");
+        }
+
+        /// <summary>Cópia para o save. Só vale para quem veio de <see cref="Abrir"/> e não espera a reação do juiz.</summary>
+        public DiarioDoJulgamento Diario() => new DiarioDoJulgamento
+        {
+            Id = _origem.Id, CasoId = _origem.CasoId, JuizId = _origem.JuizId, Papel = _origem.Papel, Idioma = _origem.Idioma,
+            Depoimento = _origem.Depoimento, Semente = _origem.Semente, Passos = new List<Passo>(_passos), Fase = Fase, Fala = Fala
+        };
+
+        private void Refazer(Passo passo)
+        {
+            switch (passo.Tipo)
+            {
+                case TipoDePasso.Jogar: Jogar(passo.Fala, passo.Jogada.Value, passo.Citacao); break;
+                case TipoDePasso.Reagir: Reagir(passo.Reacao.Value); break;
+                case TipoDePasso.Consultar: ConsultarRegulamento(); break;
+                case TipoDePasso.Silenciar: Silenciar(); break;
+                case TipoDePasso.OuvirJuiz: OuvirJuiz(passo.Fala); break;
+                case TipoDePasso.RecusarDefesa: RecusarDefesa(); break;
+                case TipoDePasso.AceitarPena: AceitarPena(); break;
+                case TipoDePasso.Recorrer: Recorrer(passo.Recurso.Value); break;
+                case TipoDePasso.PedirDesculpa: PedirDesculpa(passo.Fala); break;
+                default: throw new ArgumentOutOfRangeException(nameof(passo), passo.Tipo, "Passo desconhecido.");
+            }
+        }
+
+        private void Anotar(TipoDePasso tipo, string fala = null, Jogada? jogada = null, Citacao citacao = null, ReacaoDoJuiz? reacao = null, Recurso? recurso = null) =>
+            _passos.Add(new Passo { Tipo = tipo, Fala = fala, Jogada = jogada, Citacao = citacao, Reacao = reacao, Recurso = recurso });
 
         public Fase Fase { get; private set; } = Fase.Interrogatorio;
         public RegrasDoJuiz Juiz { get; private set; }
@@ -128,6 +180,9 @@ namespace TribunalZureta
         /// <summary>O que o jogo mostra ou lê antes da próxima fala do réu.</summary>
         public IReadOnlyList<EventoDoRoteiro> Eventos { get; private set; } = Array.Empty<EventoDoRoteiro>();
 
+        /// <summary>Tudo o que já apareceu em <see cref="Eventos"/>, na ordem.</summary>
+        public IReadOnlyList<EventoDoRoteiro> EventosAteAqui => _apresentados;
+
         /// <summary>A testemunha oculta já depôs: a LLM pode saber o que ela disse, e as duas jogadas dela valem.</summary>
         public bool OcultaDepos { get; private set; }
 
@@ -157,6 +212,7 @@ namespace TribunalZureta
             if (jogada == Jogada.CitarArtigo && citacao == null) throw new ArgumentNullException(nameof(citacao));
             if (EhSobreOculta(jogada) && !OcultaDepos) throw new ArgumentException("A testemunha oculta ainda não depôs.", nameof(jogada));
 
+            Anotar(TipoDePasso.Jogar, fala, jogada, citacao);
             var lance = new Lance(jogada, fala) { Vezes = Contar(_vezes, jogada) };
             _lances.Add(lance);
             _silencios = 0;
@@ -183,6 +239,7 @@ namespace TribunalZureta
         {
             var lance = _pendente ?? throw new InvalidOperationException("Nenhuma fala espera a reação do juiz.");
             _pendente = null;
+            Anotar(TipoDePasso.Reagir, reacao: reacao);
 
             if (lance.Jogada == Jogada.Oferecer)
             {
@@ -209,6 +266,7 @@ namespace TribunalZureta
         public Lance ConsultarRegulamento()
         {
             ExigirVezDoReu();
+            Anotar(TipoDePasso.Consultar);
             _consultas++;
             _descobertos.Add(ArtigoDaConsulta);
             var lance = new Lance(null, null) { Direcao = Direcao.RepreenderConsulta, Artigo = ArtigoDaConsulta, Vezes = _consultas, SoAviso = _consultas == 1 };
@@ -220,6 +278,7 @@ namespace TribunalZureta
         public Lance Silenciar()
         {
             ExigirVezDoReu();
+            Anotar(TipoDePasso.Silenciar);
             _silencios++;
             var lance = new Lance(null, null) { Direcao = Direcao.CobrarResposta, Vezes = _silencios, SoAviso = _silencios == 1 };
             // Quem ainda não disse nada não pode ser condenado: o juiz espera.
@@ -231,12 +290,19 @@ namespace TribunalZureta
         }
 
         /// <summary>Descobre o artigo que o juiz citou, se citou algum.</summary>
-        public void OuvirJuiz(string fala) => Descobrir(LeituraDaFala.NumeroDeArtigo(fala));
+        public void OuvirJuiz(string fala)
+        {
+            var artigo = LeituraDaFala.NumeroDeArtigo(fala);
+            if (artigo == null) return;
+            Anotar(TipoDePasso.OuvirJuiz, fala);
+            Descobrir(artigo);
+        }
 
         /// <summary>A defesa final de quem fez o juiz encerrar antes da hora: ele recusa ouvir e lê a sentença.</summary>
         public Direcao RecusarDefesa()
         {
             Exigir(Fase.DefesaRecusada);
+            Anotar(TipoDePasso.RecusarDefesa);
             Sentenciar();
             return Direcao.RecusarDefesaFinal;
         }
@@ -244,6 +310,7 @@ namespace TribunalZureta
         public void AceitarPena()
         {
             Exigir(Fase.Sentenca);
+            Anotar(TipoDePasso.AceitarPena);
             Cumprir();
         }
 
@@ -254,6 +321,7 @@ namespace TribunalZureta
             var outros = _regras.Juizes.Where(j => j != Juiz).ToList();
             if (outros.Count == 0) throw new InvalidOperationException("Não há outro juiz para o recurso.");
 
+            Anotar(TipoDePasso.Recorrer, recurso: recurso);
             _recurso = recurso;
             PenaAntesDoRecurso = Pena;
             JuizAnterior = Juiz;
@@ -277,6 +345,7 @@ namespace TribunalZureta
         public RespostaADesculpa PedirDesculpa(string fala)
         {
             Exigir(Fase.PenaSuprema);
+            Anotar(TipoDePasso.PedirDesculpa, fala);
             var palavras = LeituraDaFala.Palavras(fala ?? "");
             // Xingar não é pedir desculpas.
             var ofendeu = FiltroDePalavrao.Contem(fala ?? "");
@@ -305,7 +374,7 @@ namespace TribunalZureta
             Exigir(Fase.Encerrado);
             return new ResultadoJulgamento
             {
-                Id = _id,
+                Id = _origem.Id,
                 Papel = _jogador,
                 CasoId = _casoId,
                 OponenteId = _jogador == Papel.Bandido ? (JuizAnterior ?? Juiz).Id : bandidoId ?? throw new ArgumentNullException(nameof(bandidoId)),
@@ -516,6 +585,7 @@ namespace TribunalZureta
         private void AbrirFala()
         {
             Eventos = _roteiro.Where(e => e.Fala == Fala).ToList();
+            _apresentados.AddRange(Eventos);
             if (Eventos.Any(e => e.Tipo == TipoDeEvento.TestemunhaOculta)) OcultaDepos = true;
         }
 

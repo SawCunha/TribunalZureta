@@ -43,7 +43,7 @@ Criado e testado em 27/12/2026 com os modelos de verdade, nos três idiomas. Usa
 - **Microfone e voz real:** este PC não tem microfone; o ouvido só foi testado com arquivos de áudio.
 - **Windows:** o caminho está previsto, mas nada foi testado. Falta compilar o `zonos3-server` no Windows e extrair o `llama.cpp` em `llama.cpp/windows/`.
 - **Frase de uma palavra** ("Prossiga."): a voz às vezes solta sílabas a mais (2 de 4 no último teste). Em frases maiores, o `Locutor` corta a sobra. Peça à LLM frases com 3 palavras ou mais.
-- **Vozes:** Leonor e Thiago são só de teste, e a Leonor sai embolada em inglês.
+- **Vozes:** Leonor e Thiago vêm com o ZONOS3-Mini (Apache-2.0) e são as do jogo em português. A Leonor sai embolada em inglês: por isso o narrador usa Savannah em inglês e Ximena em espanhol, também do modelo (`nativos`, em `atores.json`; `Ator.Em`). Faltam as vozes nativas dos juízes.
 - Uma classificação levou 6 s no primeiro teste e não se repetiu. Suspeita: o driver da GPU compilando shaders, o que agora acontece no carregamento.
 - Tudo junto num PC com 8 GB de RAM.
 

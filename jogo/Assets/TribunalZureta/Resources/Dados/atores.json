@@ -59,6 +59,6 @@
   "vetustia-naftalina": {"voz": "Leonor", "altura": 285, "alturaSobPressao": 334, "agrada": "saudosa", "irrita": "escandalizada",
     "tom": {"identity.age": 2, "pitch.pitch": 0.8, "texture.raspy": 1.5, "delivery.conversational": -1.5, "delivery.tempo": -0.25},
     "pressao": {"mood.arousal": 1.5, "delivery.tempo": 0.0, "delivery.loud": 1}},
-  "narrador": {"voz": "Leonor", "altura": 228},
+  "narrador": {"voz": "Leonor", "altura": 228, "nativos": {"Ingles": {"voz": "Savannah", "altura": 208}, "Espanhol": {"voz": "Ximena", "altura": 163}}},
   "testemunha-oculta": {"voz": "Thiago", "altura": 112}
 }

@@ -5,11 +5,14 @@ namespace TribunalZureta
     /// <summary>Como um personagem aparece e soa no julgamento. Fica em Resources/Dados/atores.json, pelo id dele.</summary>
     public sealed class Ator
     {
-        /// <summary>Nome do timbre em <c>ArquivosDeIA.VozDeTeste</c>, até haver gravações próprias.</summary>
+        /// <summary>Nome do timbre em <c>ArquivosDeIA.VozDeTeste</c>. As vozes são geradas por IA.</summary>
         public string Voz { get; set; }
 
         /// <summary>Altura do timbre em Hz, para quem lê textos longos soar sempre igual; ver <see cref="TribunalZureta.Voz.AlturaFixa"/>.</summary>
         public float? Altura { get; set; }
+
+        /// <summary>Quem fala no lugar deste em outro idioma, para o sotaque ser do país.</summary>
+        public Dictionary<Idioma, Ator> Nativos { get; set; }
 
         /// <summary>O jeito de falar: controles do ZONOS3 somados ao timbre.</summary>
         public Dictionary<string, float> Tom { get; set; }
@@ -21,6 +24,8 @@ namespace TribunalZureta
         /// <summary>Expressões de quando gosta e de quando se irrita: cada um tem as suas em Resources/Personagens.</summary>
         public string Agrada { get; set; }
         public string Irrita { get; set; }
+
+        public Ator Em(Idioma idioma) => Nativos != null && Nativos.TryGetValue(idioma, out var nativo) ? nativo : this;
 
         /// <param name="arquivo">Caminho do timbre <see cref="Voz"/>.</param>
         /// <param name="aoVivo">Para a conversa; em texto pronto, a voz fica mais firme sem isto.</param>

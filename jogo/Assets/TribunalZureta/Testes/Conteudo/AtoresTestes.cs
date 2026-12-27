@@ -34,5 +34,13 @@ namespace TribunalZureta.Testes
             var calmo = ator.CriarVoz("x", Idioma.Portugues);
             Assert.AreEqual((100f, 0f, false), (calmo.AlturaFixa.Value, calmo.Tom["delivery.loud"], calmo.AoVivo));
         }
+
+        [Test]
+        public void Narrador_TemVozNativaEmCadaIdioma()
+        {
+            var narrador = Ator.LerTodos(Resources.Load<TextAsset>("Dados/atores").text)["narrador"];
+            CollectionAssert.AreEqual(new[] { "Leonor", "Savannah", "Ximena" }, new[] { Idioma.Portugues, Idioma.Ingles, Idioma.Espanhol }.Select(i => narrador.Em(i).Voz));
+            foreach (var idioma in new[] { Idioma.Ingles, Idioma.Espanhol }) Assert.That(narrador.Em(idioma).Altura, Is.InRange(95f, 400f));
+        }
     }
 }

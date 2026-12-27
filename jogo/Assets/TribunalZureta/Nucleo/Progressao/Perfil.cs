@@ -140,6 +140,14 @@ namespace TribunalZureta
             if (ouvidos.Count >= DepoimentoOculto.Todos.Count) ouvidos.Clear();
         }
 
+        /// <summary>O julgamento deixado pela metade neste caso, ou null.</summary>
+        public PartidaSalva Andamento(string casoId) => _dados.Andamentos.TryGetValue(casoId, out var partida) ? partida : null;
+
+        /// <summary>Troca o que havia pela metade neste caso. Chame <see cref="Salvar"/> depois.</summary>
+        public void GuardarAndamento(PartidaSalva partida) => _dados.Andamentos[partida.Diario.CasoId] = partida;
+
+        public void EsquecerAndamento(string casoId) => _dados.Andamentos.Remove(casoId);
+
         public bool Conquistou(string conquistaId) => _dados.Conquistas.ContainsKey(conquistaId);
 
         /// <summary>Quando ganhou, em UTC, ou null.</summary>
@@ -174,6 +182,7 @@ namespace TribunalZureta
                 resumo.CasoLiberado = fechados.FirstOrDefault(c => Liberado(c.Id));
             }
 
+            EsquecerAndamento(r.CasoId);
             resumo.Salvo = Salvar(out var erro);
             resumo.ErroAoSalvar = erro;
             return resumo;

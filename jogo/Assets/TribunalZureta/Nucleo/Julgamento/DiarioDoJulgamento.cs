@@ -1,0 +1,44 @@
+using System;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+
+namespace TribunalZureta
+{
+    /// <summary>Um acontecimento do julgamento. Os nomes vão para o save: não mude.</summary>
+    public enum TipoDePasso { Jogar, Reagir, Consultar, Silenciar, OuvirJuiz, RecusarDefesa, AceitarPena, Recorrer, PedirDesculpa }
+
+    [JsonObject(ItemNullValueHandling = NullValueHandling.Ignore)]
+    public sealed class Passo
+    {
+        public TipoDePasso Tipo { get; set; }
+        public string Fala { get; set; }
+        public Jogada? Jogada { get; set; }
+        public Citacao Citacao { get; set; }
+        public ReacaoDoJuiz? Reacao { get; set; }
+        public Recurso? Recurso { get; set; }
+    }
+
+    /// <summary>
+    /// Tudo o que o julgamento precisa para ser refeito: com a mesma semente e os mesmos passos, as regras chegam ao mesmo ponto.
+    /// Para continuar um, passe-o a <see cref="Julgamento.Abrir"/>.
+    /// </summary>
+    public sealed class DiarioDoJulgamento
+    {
+        public string Id { get; set; } = Guid.NewGuid().ToString("N");
+        public string CasoId { get; set; }
+
+        /// <summary>Quem julga a primeira instância. O do recurso sai do sorteio.</summary>
+        public string JuizId { get; set; }
+        public Papel Papel { get; set; }
+        public Idioma Idioma { get; set; }
+
+        /// <summary>Id do <see cref="DepoimentoOculto"/>, ou null se o caso não tem.</summary>
+        public string Depoimento { get; set; }
+        public int Semente { get; set; }
+        public List<Passo> Passos { get; set; } = new List<Passo>();
+
+        /// <summary>Onde o julgamento estava, para notar se as regras do jogo mudaram desde então.</summary>
+        public Fase Fase { get; set; }
+        public int Fala { get; set; } = 1;
+    }
+}

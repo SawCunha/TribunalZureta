@@ -11,7 +11,7 @@ namespace TribunalZureta
     /// </summary>
     public sealed class DadosPerfil
     {
-        public const int VersaoAtual = 5;
+        public const int VersaoAtual = 6;
 
         public int Versao { get; set; } = VersaoAtual;
         public string UltimoJulgamentoId { get; set; } = "";
@@ -30,6 +30,9 @@ namespace TribunalZureta
         /// <summary>Cada julgamento terminado, do mais antigo para o mais novo. Os de antes da versão 5 só estão nos totais.</summary>
         public List<Registro> Historico { get; set; } = new List<Registro>();
 
+        /// <summary>Id do caso → julgamento deixado pela metade. Um por caso.</summary>
+        public Dictionary<string, PartidaSalva> Andamentos { get; set; } = new Dictionary<string, PartidaSalva>();
+
         public EstatisticasPapel Do(Papel papel) => papel == Papel.Juiz ? Juiz : Bandido;
 
         /// <summary>Conserta valores ausentes ou impossíveis vindos de um arquivo editado.</summary>
@@ -47,6 +50,9 @@ namespace TribunalZureta
             }
             Historico ??= new List<Registro>();
             Historico.RemoveAll(r => r == null || string.IsNullOrEmpty(r.CasoId) || string.IsNullOrEmpty(r.OponenteId));
+            Andamentos ??= new Dictionary<string, PartidaSalva>();
+            foreach (var caso in new List<string>(Andamentos.Keys))
+                if (Andamentos[caso]?.Completa(caso) != true) Andamentos.Remove(caso);
             Bandido ??= new EstatisticasPapel();
             Juiz ??= new EstatisticasPapel();
             Bandido.Normalizar();

@@ -63,6 +63,9 @@ namespace TribunalZureta
 
         public IReadOnlyList<Mensagem> Historico => _historico;
 
+        /// <summary>Lembra uma conversa guardada, antes da primeira fala.</summary>
+        public void Lembrar(IEnumerable<Mensagem> historico) => _historico.AddRange(historico);
+
         /// <param name="fala">O que o jogador disse, por voz ou texto. Null quando a IA fala primeiro.</param>
         /// <param name="direcao">Ordem do jogo para esta fala: fase, emoção, o que revelar. O jogador não vê.</param>
         /// <param name="tom">Voz desta fala; null usa a do intérprete.</param>

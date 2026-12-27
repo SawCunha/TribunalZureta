@@ -33,5 +33,5 @@ Situação: proposta de 27/12/2026. "Medido" = no PC de desenvolvimento (Ryzen 5
 ## Falta validar
 - Tudo ligado ao mesmo tempo com 8 GB de RAM, no Windows.
 - GPU AMD e uma GPU mais fraca de 8 GB.
-- **Modo leve para RX 580 8 GB:** ainda não é requisito. Deve rodar com a Maritaca Q4 (2,8 GB) e respostas curtas, em 3 a 6 s (estimativa); o Qwen3.5-9B deve ser lento demais.
+- **Modo leve para RX 580 8 GB:** adiado pelo usuário para depois da primeira versão. Escolhido sozinho pelo jogo ao medir a placa; muda só a IA, nunca a imagem. Deve rodar com a Maritaca Q4 (2,8 GB) e respostas curtas, em 3 a 6 s (estimativa); o Qwen3.5-9B deve ser lento demais.
 - Qwen3.5-9B em 8 GB de VRAM com o jogo aberto.
