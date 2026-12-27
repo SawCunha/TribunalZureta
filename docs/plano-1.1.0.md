@@ -329,7 +329,13 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 | Parte | O que o jogador faz | O que vê ou ouve |
 |---|---|---|
 | **Som** | Aperta "Ouvir" em Música, Efeitos ou Voz | Um trecho de cada, no volume e na saída escolhidos. Na voz, o Microfônio aparece e fala: "Testando. Se você me ouve, o problema não sou eu." |
-| **Microfone** | Aperta "Gravar" e fala por até 5 segundos | Uma barra que sobe com a voz; depois ouve a própria gravação e lê o que o jogo entendeu |
+| **Microfone** | Aperta "Gravar" e fala por até 5 segundos | Uma barra que sobe com a voz e **a transcrição ao vivo**, palavra por palavra; depois ouve a própria gravação e lê o texto final |
+
+**Transcrição ao vivo. [Usuário]**
+- **Na partida, já está no código:** `JulgamentoEmCena.OuvirAsync` põe `IEscuta.Parcial` na legenda, com o nome "Você", enquanto o jogador fala. Falta ver com microfone de verdade.
+- **No teste, usa a mesma `Parcial`.** Sem a IA ligada não há transcrição; a barra continua.
+- As últimas palavras podem mudar enquanto se fala. O texto que vale é o final, de `TerminarAsync`.
+- **[Proposta]** Ao começar a gravar, a legenda mostra "Você: …" na hora. Hoje, a última fala do juiz fica na tela até sair a primeira palavra do jogador.
 
 **Resultado do microfone**
 
@@ -355,12 +361,15 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - [ ] `Jogo/Menu/TesteDeSom.cs`: a placa, usada pelo menu e pelo tribunal; botões, foco por teclado e controle, e Esc para fechar
 - [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções já tem 10 linhas; conferir se a 11ª cabe
 - [ ] Volume da voz: `MotorDoJogo` só o aplica em `LigarAsync`. Aplicar também quando muda nas Opções, senão o teste sai no volume antigo
+- [ ] Transcrição ao vivo na placa, trocando o texto só quando `Parcial` muda
+- [ ] Na partida, legenda "Você: …" assim que o microfone abre
 - [ ] Fala do Microfônio pronta em áudio, por idioma, para o teste não depender da IA
 - [ ] Textos nos idiomas
 
 **Pronto quando**
 - Testes EditMode do medidor, com som nulo, baixo, bom e estourado gerados no código
-- Testes PlayMode, com captura falsa: sem microfone, IA carregando, e fechar a placa no meio da gravação solta o aparelho
+- Com microfone de verdade, a primeira palavra aparece em até 1 segundo, na placa e na partida
+- Testes PlayMode, com captura falsa: a transcrição muda durante a fala, sem microfone, IA carregando, e fechar a placa no meio da gravação solta o aparelho
 - Funciona com microfone de verdade no Linux e no Windows (item 11). Este PC não tem microfone: até lá, a parte de gravar fica **não testada**
 
 ---
