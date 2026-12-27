@@ -99,10 +99,60 @@ namespace TribunalZureta.Testes
             alvo.SendEvent(e);
         }
 
+        // Quem testa o vídeo não precisa esperar os quadros de aviso.
+        private IEnumerator PassarAvisos()
+        {
+            for (var limite = Time.realtimeSinceStartup + 10f; !_menu.AvisosTerminaram && Time.realtimeSinceStartup < limite;)
+            {
+                Confirmar(_menu.Tela);
+                yield return null;
+            }
+            Assert.IsTrue(_menu.AvisosTerminaram);
+            Assert.IsFalse(_menu.AberturaTerminou, "Pular os avisos pulou também o vídeo.");
+        }
+
+        private string QuadroVisivel()
+        {
+            foreach (var nome in new[] { "quadro-zueira", "quadro-doida", "quadro-ia", "quadro-creditos" })
+                if (_menu.Tela.Q(nome).resolvedStyle.display == DisplayStyle.Flex) return nome;
+            return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Avisos_PassamSozinhos_NaOrdem_ECabemNaTela()
+        {
+            foreach (var nome in new[] { "quadro-zueira", "quadro-doida", "quadro-ia", "quadro-creditos" })
+            {
+                for (var limite = Time.realtimeSinceStartup + 10f; QuadroVisivel() != nome && Time.realtimeSinceStartup < limite;) yield return null;
+                Assert.AreEqual(nome, QuadroVisivel());
+                yield return new WaitForSecondsRealtime(1f);
+                Assert.IsFalse(_menu.GetComponent<UnityEngine.Video.VideoPlayer>().isPlaying, "O vídeo começou atrás dos avisos.");
+                var palco = _menu.Tela.Q("palco").worldBound;
+                var placa = _menu.Tela.Q(nome).Q(className: "quadro-placa").worldBound;
+                Assert.Greater(placa.width, 100f, nome);
+                Assert.IsTrue(placa.xMin >= palco.xMin && placa.xMax <= palco.xMax && placa.yMin >= palco.yMin && placa.yMax <= palco.yMax, $"{nome}: {placa}");
+            }
+            for (var limite = Time.realtimeSinceStartup + 10f; !_menu.AvisosTerminaram && Time.realtimeSinceStartup < limite;) yield return null;
+            Assert.IsTrue(_menu.AvisosTerminaram);
+            Assert.IsFalse(_menu.AberturaTerminou);
+        }
+
+        [UnityTest]
+        public IEnumerator UmToque_PulaUmAvisoSo()
+        {
+            while (QuadroVisivel() != "quadro-zueira") yield return null;
+            Confirmar(_menu.Tela);
+            Confirmar(_menu.Tela); // tecla e confirmação do mesmo toque
+            yield return new WaitForSecondsRealtime(0.6f);
+            Assert.AreEqual("quadro-doida", QuadroVisivel());
+            Cancelar(_menu.Tela);
+            Assert.IsTrue(_menu.AberturaTerminou, "Cancelar não pulou tudo.");
+        }
+
         [UnityTest]
         public IEnumerator Abertura_TocaAteOFim_EPassaParaOMenu()
         {
-            Assert.IsFalse(_menu.AberturaTerminou);
+            yield return PassarAvisos();
             var inicio = Time.realtimeSinceStartup;
             var video = _menu.GetComponent<UnityEngine.Video.VideoPlayer>();
             var maiorDesvio = 0f;
@@ -128,6 +178,8 @@ namespace TribunalZureta.Testes
         {
             yield return SceneManager.LoadSceneAsync("Menu");
             _menu = Object.FindAnyObjectByType<MenuInicial>();
+            yield return EsperarMenu();
+            yield return PassarAvisos();
             System.Threading.Thread.Sleep(5500);
             for (var i = 0; i < 10; i++) yield return null;
             Assert.IsFalse(_menu.AberturaTerminou);
@@ -136,6 +188,7 @@ namespace TribunalZureta.Testes
         [UnityTest]
         public IEnumerator FimFalsoDoVideo_RecomecaAAbertura()
         {
+            yield return PassarAvisos();
             var video = _menu.GetComponent<UnityEngine.Video.VideoPlayer>();
             for (var vez = 0; vez < 2; vez++)
             {
@@ -158,6 +211,7 @@ namespace TribunalZureta.Testes
         [UnityTest]
         public IEnumerator Travada_NoComecoDoVideo_SomAcompanhaAImagem()
         {
+            yield return PassarAvisos();
             var video = _menu.GetComponent<UnityEngine.Video.VideoPlayer>();
             while (!video.isPlaying) yield return null;
             System.Threading.Thread.Sleep(1500);
@@ -169,7 +223,9 @@ namespace TribunalZureta.Testes
         [UnityTest]
         public IEnumerator PularAbertura_NaoApertaJogarSemQuerer()
         {
+            yield return PassarAvisos();
             Assert.IsFalse(Botao("jogar").enabledInHierarchy);
+            yield return new WaitForSecondsRealtime(0.3f); // passa do intervalo entre dois pulos
             Confirmar(_menu.Tela);
             Assert.IsTrue(_menu.AberturaTerminou);
             Assert.IsFalse(Botao("jogar").enabledInHierarchy);

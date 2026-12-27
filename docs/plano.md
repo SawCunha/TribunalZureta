@@ -94,6 +94,7 @@ Base: pesquisa em documentação oficial e testes no PC de desenvolvimento (Ryze
 **Arte dos casos (27/12/2026)**
 - [x] Mural de seleção e tribunal dos 20 casos desenhados (`arte/casos/`), importados e conferidos na Unity
 - [x] Arte aprovada pelo usuário, com o pedido de que toda cena tenha animação
+- [x] Abertura com quadros antes do vídeo: é tudo zueira, feito na doida, conversas com IA e créditos (Mateus Fraga e Samuel Cunha)
 - [x] Cena `Selecao`: mural animado, pasta do caso e escolha do juiz, aberta pelos saves do menu
 - [x] Cena `Tribunal`: os 20 casos animados com o juiz escolhido, ainda sem julgamento; o aviso "em obras" fica no alto, à esquerda
 - [x] Livro do regulamento, aberto pelo livrinho ao lado de Jogar (usa o último save) e pela seleção. Sem nenhum artigo, ensina como obter: mostra os artigos descobertos; os outros, só o número

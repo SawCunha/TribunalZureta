@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="Posicoes.uss" />
     <ui:Style src="Menu.uss" />
+    <ui:Style src="Avisos.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
     <ui:VisualElement name="tela" class="tela" focusable="true">
         <ui:VisualElement name="palco" class="palco">
@@ -114,6 +115,47 @@
             </ui:VisualElement>
             <ui:Instance template="Regulamento" name="regulamento" class="camada" picking-mode="Ignore" />
             <ui:VisualElement name="abertura" class="abertura" picking-mode="Ignore">
+                <ui:VisualElement name="avisos" class="camada avisos" picking-mode="Ignore">
+                    <ui:VisualElement name="avisos-raios" class="avisos-raios" picking-mode="Ignore" />
+                    <ui:VisualElement name="quadro-zueira" class="camada quadro" picking-mode="Ignore">
+                        <ui:VisualElement class="quadro-figura" picking-mode="Ignore" />
+                        <ui:VisualElement class="quadro-lugar" picking-mode="Ignore">
+                            <ui:VisualElement class="quadro-placa" picking-mode="Ignore">
+                                <ui:Label text="#abertura.zueira.titulo" class="quadro-titulo" picking-mode="Ignore" />
+                                <ui:Label text="#abertura.zueira.texto" class="quadro-texto" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="quadro-doida" class="camada quadro quadro--direita" picking-mode="Ignore">
+                        <ui:VisualElement class="quadro-figura" picking-mode="Ignore" />
+                        <ui:VisualElement class="quadro-lugar" picking-mode="Ignore">
+                            <ui:VisualElement class="quadro-placa" picking-mode="Ignore">
+                                <ui:Label text="#abertura.doida.titulo" class="quadro-titulo" picking-mode="Ignore" />
+                                <ui:Label text="#abertura.doida.texto" class="quadro-texto" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="quadro-ia" class="camada quadro" picking-mode="Ignore">
+                        <ui:VisualElement class="quadro-figura" picking-mode="Ignore" />
+                        <ui:VisualElement class="quadro-lugar" picking-mode="Ignore">
+                            <ui:VisualElement class="quadro-placa" picking-mode="Ignore">
+                                <ui:Label text="#abertura.ia.titulo" class="quadro-titulo" picking-mode="Ignore" />
+                                <ui:Label text="#abertura.ia.texto" class="quadro-texto" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="quadro-creditos" class="camada quadro quadro--direita" picking-mode="Ignore">
+                        <ui:VisualElement class="quadro-figura" picking-mode="Ignore" />
+                        <ui:VisualElement class="quadro-lugar" picking-mode="Ignore">
+                            <ui:VisualElement class="quadro-placa" picking-mode="Ignore">
+                                <ui:Label text="#abertura.creditos.titulo" class="quadro-titulo" picking-mode="Ignore" />
+                                <ui:Label text="#abertura.creditos.texto" class="quadro-texto" picking-mode="Ignore" />
+                                <ui:Label text="Mateus Fraga" class="quadro-nome" picking-mode="Ignore" />
+                                <ui:Label text="Samuel Cunha" class="quadro-nome" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
                 <ui:Label name="pular" text="#menu.pular" class="pular" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>

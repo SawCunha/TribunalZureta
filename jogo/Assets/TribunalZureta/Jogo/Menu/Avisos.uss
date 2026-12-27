@@ -1,0 +1,88 @@
+/* Quadros de aviso e créditos, antes do vídeo de abertura. */
+.avisos {
+    background-color: var(--vinho);
+    overflow: hidden;
+}
+
+.avisos-raios {
+    position: absolute;
+    left: -390px;
+    top: -810px;
+    width: 2700px;
+    height: 2700px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/raios.svg");
+}
+
+.quadro {
+    display: none;
+}
+
+.quadro-figura {
+    position: absolute;
+    left: 60px;
+    bottom: -40px;
+    width: 800px;
+    height: 880px;
+}
+
+.quadro--direita .quadro-figura {
+    left: auto;
+    right: 60px;
+}
+
+.quadro-lugar {
+    position: absolute;
+    left: 880px;
+    top: 0;
+    bottom: 60px;
+    width: 960px;
+    justify-content: center;
+}
+
+.quadro--direita .quadro-lugar {
+    left: 80px;
+}
+
+.quadro-placa {
+    padding: 48px 56px;
+    align-items: center;
+    border-width: 8px;
+    border-bottom-width: 18px;
+    border-radius: 36px;
+    border-color: var(--tinta);
+    background-color: var(--creme);
+}
+
+.quadro-titulo {
+    width: 100%;
+    margin: 0 0 20px 0;
+    padding: 0;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 76px;
+}
+
+.quadro-texto {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    font-size: 44px;
+}
+
+.quadro-nome {
+    margin: 18px 0 0 0;
+    padding: 6px 36px 10px 36px;
+    border-width: 7px;
+    border-radius: 24px;
+    border-color: var(--tinta);
+    background-color: var(--ouro);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 68px;
+}

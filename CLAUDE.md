@@ -24,6 +24,8 @@ Cenas depois do menu herdam de `Jogo/Cenas/TelaDeCena.cs` (som, seleção, corti
 
 Todo texto da interface fica em `Resources/Dados/textos.json`, em PT-BR, inglês e espanhol (América Latina e Espanha): no UXML, escreva `text="#chave"`; no código, `Textos.De("chave")`. As opções do jogador ficam em `Opcoes.cs`, fora do save.
 
+A abertura tem duas partes: os quadros de aviso e créditos, na interface por causa dos idiomas (`Jogo/Menu/AvisosDaAbertura.cs` e `Avisos.uss`), e depois o vídeo do logo.
+
 Arte e som do menu são gerados por script; edite o script, não o arquivo exportado para `Jogo/Menu/`:
 - `arte/abertura/`: `gerar_svg.py` (logo e cenário) e depois `animar_abertura.py` (vídeo, pelo AniCraft)
 - `arte/acoes/gerar_acoes.py`: símbolos e teclas da barra de ações rápidas, copiados para `Resources/Acoes/` e `Jogo/Acoes/Arte/`

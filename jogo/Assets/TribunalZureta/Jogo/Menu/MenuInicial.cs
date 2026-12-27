@@ -6,12 +6,13 @@ using UnityEngine.Video;
 
 namespace TribunalZureta
 {
-    /// <summary>Toca o vídeo de abertura e passa para o menu, que começa no mesmo quadro em que o vídeo termina.</summary>
+    /// <summary>Mostra os avisos, toca o vídeo de abertura e passa para o menu, que começa no mesmo quadro em que o vídeo termina.</summary>
     [RequireComponent(typeof(PanelRenderer), typeof(VideoPlayer))]
     public sealed class MenuInicial : MonoBehaviour
     {
         private const float LimiteParaCarregarVideo = 5f;
         private const long DuracaoDoSumico = 260; // ms; um pouco mais que a transição em Menu.uss
+        private const float EsperaEntrePulos = 0.25f; // s; o mesmo toque chega como tecla e como confirmação
         private const float GiroDoMartelo = 16f;  // igual a Posicoes.uss
 
         private const float BatidasPorMinuto = 112f; // da música, igual a arte/som/gerar_som.py
@@ -28,6 +29,9 @@ namespace TribunalZureta
         private int _versaoDaTela;
         private int _recomecos;
         private float _espera; // pelo vídeo
+        private bool _videoFalhou;
+        private AvisosDaAbertura _avisos;
+        private float _ultimoPulo = -1f;
 
         private VisualElement _botoes, _aviso, _opcoes, _botoesDaPartida, _conquistas, _perfis, _apagar, _abertura, _raios, _martelo;
         private readonly VisualElement[] _letras = new VisualElement[6];
@@ -47,6 +51,9 @@ namespace TribunalZureta
         public VisualElement Tela { get; private set; }
 
         public bool AberturaTerminou { get; private set; }
+
+        /// <summary>Os quadros de aviso já passaram: agora é a vez do vídeo.</summary>
+        public bool AvisosTerminaram => _avisos != null && _avisos.Terminou;
 
         private void Awake()
         {
@@ -150,14 +157,14 @@ namespace TribunalZureta
             Tela.Query<Seletor>().ForEach(LigarFoco);
             _livro = new LivroDoRegulamento(Tela.Q("regulamento"), LigarFocoDoLivro, FecharLivro);
 
-            Tela.RegisterCallback<KeyDownEvent>(_ => TerminarAbertura(), TrickleDown.TrickleDown);
+            Tela.RegisterCallback<KeyDownEvent>(_ => Pular(), TrickleDown.TrickleDown);
             Tela.RegisterCallback<PointerDownEvent>(e =>
             {
                 if (AberturaTerminou) ManterFoco(e);
-                TerminarAbertura();
+                Pular();
             }, TrickleDown.TrickleDown);
             Tela.RegisterCallback<PointerMoveEvent>(e => _mouse = e.position, TrickleDown.TrickleDown);
-            Tela.RegisterCallback<NavigationSubmitEvent>(_ => TerminarAbertura(), TrickleDown.TrickleDown);
+            Tela.RegisterCallback<NavigationSubmitEvent>(_ => Pular(), TrickleDown.TrickleDown);
             Tela.RegisterCallback<NavigationCancelEvent>(_ => AoCancelar(), TrickleDown.TrickleDown);
 
             _cortina = new Cortina(Tela.Q("palco"), AberturaTerminou);
@@ -169,6 +176,9 @@ namespace TribunalZureta
                 return;
             }
             _abertura.style.backgroundImage = Background.FromRenderTexture(_quadroDoVideo);
+            var jaPassaram = AvisosTerminaram;
+            _avisos = new AvisosDaAbertura(Tela.Q("avisos"), () => _efeitos.PlayOneShot(somDeConfirmar));
+            if (jaPassaram) _avisos.Terminar();
             _botoes.SetEnabled(false);
             Tela.Focus();
         }
@@ -178,6 +188,12 @@ namespace TribunalZureta
             if (Tela == null) return;
             if (!AberturaTerminou)
             {
+                if (!_avisos.Terminou)
+                {
+                    _avisos.Atualizar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+                    if (_avisos.Terminou) TocarVideo();
+                    return;
+                }
                 // Uma travada no carregamento conta como um quadro só: ela não pode pular a abertura.
                 if (!_video.isPrepared) _espera += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
                 if (_espera > LimiteParaCarregarVideo) TerminarAbertura();
@@ -227,9 +243,14 @@ namespace TribunalZureta
             }
         }
 
-        private void AoCarregarVideo(VideoPlayer video)
+        private void AoCarregarVideo(VideoPlayer video) => TocarVideo();
+
+        // O vídeo carrega durante os avisos e espera o último sair.
+        private void TocarVideo()
         {
-            if (!AberturaTerminou) video.Play();
+            if (AberturaTerminou || !AvisosTerminaram) return;
+            if (_videoFalhou) TerminarAbertura();
+            else if (_video.isPrepared) _video.Play();
         }
 
         private void AoComecarVideo(VideoPlayer video)
@@ -263,17 +284,31 @@ namespace TribunalZureta
         private void AoFalharVideo(VideoPlayer video, string erro)
         {
             Debug.LogWarning("Abertura não tocou: " + erro);
-            TerminarAbertura();
+            _videoFalhou = true;
+            TocarVideo();
         }
 
-        /// <summary>Mostra o menu, no fim do vídeo ou quando o jogador pula.</summary>
+        // Cada toque pula um quadro de aviso ou o vídeo; Esc (AoCancelar) pula tudo.
+        private void Pular()
+        {
+            if (AberturaTerminou || Time.unscaledTime - _ultimoPulo < EsperaEntrePulos) return;
+            _ultimoPulo = Time.unscaledTime;
+            if (AvisosTerminaram) TerminarAbertura();
+            else _avisos.Avancar();
+        }
+
+        /// <summary>Mostra o menu, no fim do vídeo ou quando o jogador pula tudo.</summary>
         public void TerminarAbertura() => TerminarAbertura(true);
 
         private void TerminarAbertura(bool calarAbertura)
         {
             if (AberturaTerminou || Tela == null) return;
             AberturaTerminou = Partida.JaViuAbertura = true;
-            if (calarAbertura) _somDaAbertura.Stop();
+            if (calarAbertura)
+            {
+                _somDaAbertura.Stop();
+                _efeitos.Stop();
+            }
             _musica.Play();
             _abertura.AddToClassList("abertura--fora");
             // Espera a abertura sumir: o mesmo toque que pulou não pode apertar "Jogar".
