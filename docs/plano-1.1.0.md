@@ -5,7 +5,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 **Objetivo:** uma partida que o jogador termina rindo, entende por que ganhou ou perdeu e quer repetir. A 1.1.0 melhora o julgamento que já existe; não cria modo novo.
 
 **Como ler**
-- **[Usuário]** foi pedido ou decidido pelo usuário. **[Proposta]** é sugestão do Claude e só entra depois de aprovada.
+- **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo.
 - **P0** segura o lançamento, **P1** deve entrar, **P2** entra se sobrar tempo.
 - Os caminhos partem de `jogo/Assets/TribunalZureta/`, salvo quando começam por `docs/`, `scripts/` ou `arte/`.
 
@@ -16,33 +16,34 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | 1 | Microfônio aparece quando narra | P0 | Usuário |
 | 2 | Microfônio anuncia o depoimento | P0 | Usuário |
 | 3 | Elogio a uma peça deixa de virar ofensa | P0 | Plano anterior |
-| 4 | Registro da partida, para analisar depois de jogar | P0 | Proposta |
-| 5 | Simulador de equilíbrio | P0 | Proposta |
-| 6 | Vitória que não se decide em duas falas | P0 | Proposta |
-| 7 | Ritmo: encurtar ou poder pedir a sentença | P0 | Proposta |
-| 8 | Mostrar que a jogada funcionou | P1 | Proposta |
-| 9 | Primeira partida guiada | P1 | Proposta |
+| 4 | Registro da partida, para analisar depois de jogar | P0 | Aprovado |
+| 5 | Simulador de equilíbrio | P0 | Interno |
+| 6 | Vitória que não se decide em duas falas | P0 | Aprovado |
+| 7 | Ritmo: interrogatório de 22 falas | P0 | Aprovado |
+| 8 | Mostrar que a jogada funcionou | P1 | Aprovado |
+| 9 | Primeira partida guiada | P1 | Aprovado |
 | 10 | Juízes: artigo repetido, artigo inexistente e personalidade | P1 | Plano anterior |
 | 11 | Testes de PC, Windows, microfone e controle | P0 | Plano anterior |
-| 12 | Número da versão, novidades e pacote | P0 | Proposta |
-| 13 | Ata do julgamento, para guardar e compartilhar | P2 | Proposta |
+| 12 | Número da versão, novidades e pacote | P0 | Interno |
+| 13 | Ata do julgamento, para guardar e compartilhar | P1 | Aprovado |
 | 14 | Vozes nativas em inglês e espanhol | P2 | Plano anterior |
 | 15 | Testar o som e o microfone dentro do jogo | P0 | Usuário |
 | 16 | VSync | P1 | Usuário |
 
-## Falta decisão do usuário
+## Decidido pelo usuário em 27/12/2026
 
-| | Pergunta | Recomendação |
+| Assunto | Decisão | Item |
 |---|---|---|
-| D1 | Como resolver o ritmo (item 7)? | Manter 34 como máximo e criar o botão "Pedir a sentença". Comparar com 22 falas, jogando |
-| D2 | Quanto custa ser absolvido (item 6)? | Subir de 6 para 7 e só valer jogada sobre o que já foi mostrado |
-| D3 | A dificuldade deve crescer com os casos? | Sim, com um limite de absolvição por caso (6, 7 ou 8), sem trocar o juiz de ninguém |
-| D4 | O que o Microfônio diz antes do depoimento (item 2)? | O texto proposto no item 2 |
-| D5 | O estado atual vira a versão 1.0.0? | Sim: marcar `v1.0.0` no `main` antes de juntar esta branch |
-| D6 | O registro da partida (item 4) vem ligado? | Não: opção desligada, e o arquivo nunca sai do PC |
-| D7 | O que o VSync faz em monitor que não é múltiplo de 60 Hz (item 16)? | Seguir o divisor mais perto de 60 |
+| Ritmo | O interrogatório passa de 34 para **22 falas** | 7 |
+| Absolvição | O limite sobe de 6 para **7**, e só vale jogada sobre o que já foi mostrado | 6 |
+| Dificuldade | Cresce ao longo da carreira, com limite 6, 7 ou 8 por caso | 6 |
+| Microfônio | Aprovados o anúncio e o fecho do depoimento | 2 |
+| Extras | Entram todos: mostrar a jogada, partida guiada, ata e teste de microfone na partida | 8, 9, 13, 15 |
+| VSync | Fica perto de 60 nos monitores de 75, 144 e 165 Hz | 16 |
+| Registro da partida | Opção desligada por padrão; o arquivo nunca sai do PC | 4 |
+| Versão atual | O `main` de hoje vira a `v1.0.0` | 12 |
 
-Os itens 1 a 5 e o 15 não dependem de D1, D2 nem D3 e podem começar já.
+Nenhuma decisão de regra em aberto. Os textos novos (avisos da partida guiada, carimbos e mensagens do microfone) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
 
 ## O que a medição mostrou
 
@@ -126,7 +127,7 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 
 **Como fica.** Um anúncio antes e um fecho depois, iguais em todos os casos:
 
-| Chave em `textos.json` | pt-BR (proposta, ver D4) |
+| Chave em `textos.json` | pt-BR (aprovado) |
 |---|---|
 | `partida.depoimento.anuncio` | "Atenção: depoimento por escrito. Quem assina é {0}. Eu só empresto a voz." |
 | `partida.depoimento.fim` | "Fim do depoimento. Volto a ser eu." |
@@ -168,9 +169,9 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - As outras jogadas não pioram: hoje, 103 de 108 em português e 38 de 41 em inglês e espanhol
 
 ## 4. Registro da partida
-**P0. [Proposta].** Jogar e dizer "achei injusto" não mostra o que ajustar. O registro mostra.
+**P0. [Aprovado].** Jogar e dizer "achei injusto" não mostra o que ajustar. O registro mostra.
 
-- Opção "Guardar registro das partidas", desligada por padrão (D6). Um arquivo de texto por partida, na pasta de dados do usuário. Nada é enviado.
+- Opção "Guardar registro das partidas", desligada por padrão. Um arquivo de texto por partida, na pasta de dados do usuário. Nada é enviado.
 - **Por fala:** número, fase, segundos até responder, letras ou voz, texto do réu, jogada reconhecida, reação, provas, humor, nível, paciência, irritação, total e resposta do juiz com o tempo que levou.
 - **No fim:** duração, pena, fala em que o total passou do limite, versão do jogo, idioma e juiz.
 - O arquivo mostra o lado da testemunha oculta. **A tela continua sem mostrar**, como decidido.
@@ -184,7 +185,7 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 **Pronto quando** uma partida inteira gera um arquivo que explica a sentença sem abrir o código.
 
 ## 5. Simulador de equilíbrio
-**P0. [Proposta].** Trazer para o repositório a medição deste plano.
+**P0. [Interno].** Trazer para o repositório a medição deste plano.
 
 - [ ] `scripts/equilibrio/`: projeto .NET que compila `Nucleo/`, como `scripts/motor/`, sem Unity, LLM nem GPU
 - [ ] Recebe um arquivo de regras, para comparar candidatas sem tocar no do jogo
@@ -195,13 +196,13 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 **Pronto quando** repete as tabelas deste plano, com diferença de até 2 pontos.
 
 ## 6. Vitória que não se decide em duas falas
-**P0. [Proposta], depende de D2 e D3.**
+**P0. [Aprovado]**
 
 1. **Só vale o que já apareceu.** Contestar a prova falsa exige que ela tenha sido mostrada; apontar a contradição, que o depoimento tenha sido lido. Antes disso, a fala vira improviso, e o juiz pode estranhar: "que foto?".
    - A trava fica em `Julgamento.JogadasPossiveis`, que já faz isso com a testemunha oculta.
    - Cuidado: `Reconhecedor` monta duas listas fixas de letras (com e sem a oculta) e passaria a precisar de mais. Alternativa mais simples: deixar a LLM reconhecer e converter a jogada no `Julgamento`.
 2. **Limite de absolvição de 6 para 7**, em `regras-do-tribunal.json`. Conferir também a pena mínima (2,5) e o recurso, que usa o mesmo limite.
-3. **Dificuldade por caso (D3).** Um limite opcional por caso, no mesmo arquivo. Ponto de partida, para simular antes:
+3. **Dificuldade por caso.** Um limite opcional por caso, no mesmo arquivo. Conferir no simulador antes de fechar os números:
 
 | Limite | Casos | Por quê |
 |---|---|---|
@@ -213,7 +214,7 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 
 **Tarefas**
 - [ ] Trava no núcleo, com testes nas duas jogadas e ao repetir um caso
-- [ ] Simular as candidatas nos 20 juízes, com o item 7 já escolhido
+- [ ] Simular os limites nos 20 juízes, já com 22 falas
 - [ ] Atualizar `docs/jogo/tribunal.md`
 
 **Pronto quando**
@@ -224,36 +225,38 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 **Cuidado com o save.** `Julgamento.Abrir` refaz a partida pelas regras atuais e descarta a que não termina no mesmo ponto. Mudar falas, roteiro ou trava pode descartar julgamentos pela metade. Carreira, casos e conquistas não são afetados. Avisar o jogador na tela, em vez de só no log, e dizer isso nas novidades.
 
 ## 7. Ritmo
-**P0. [Proposta], depende de D1.** Com 30 a 60 segundos por fala, contando a resposta do juiz, o interrogatório de 34 falas leva de 17 a 34 minutos. É estimativa; o item 4 vai medir.
+**P0. [Aprovado]:** o interrogatório passa de 34 para 22 falas. Com 30 a 60 segundos por fala, contando a resposta do juiz, cai de 17 a 34 minutos para 11 a 22. É estimativa; o registro (item 4) vai medir.
 
-| | Opção | A favor | Contra |
-|---|---|---|---|
-| **A** | 34 como máximo, com **"Pedir a sentença"** | Respeita a piada do 69 e da metade; quem está gostando continua; o jogador arrisca | Precisa de um sinal de como a causa está (item 8) |
-| B | 22 falas | Simples; 9 provas e assuntos ainda cabem com folga | Mais difícil para quem começa |
-| C | 15 falas | Partida curta | Quase todo turno vira evento; pouco espaço para conversa |
+**Números para `regras-do-tribunal.json`** (os mesmos usados na medição deste plano):
 
-**Recomendação: A.** Regras propostas:
-- O botão acende depois do depoimento e da testemunha oculta, entre as falas 14 e 20.
-- Leva à defesa final e depois à sentença. Não custa paciência.
-- O juiz reage do jeito dele: Cronúncio agradece, Dramélio se sente abandonado.
-- É uma ação nova: precisa de um `TipoDePasso`, senão some ao continuar uma partida guardada, e de subir a versão do save (hoje, 7), com migração e fixture.
+| Chave | Hoje | 1.1.0 |
+|---|---|---|
+| `balanco.falas` | 34 | 22 |
+| `roteiro.provasEAssuntos` | 4, 7, 10, 15, 19, 22, 25, 28, 31 | 2, 4, 6, 8, 11, 13, 16, 18, 20 |
+| `roteiro.depoimento` | 11, 12, 13 | 7 |
+| `roteiro.testemunhaOculta` | 14, 16, 17, 18, 20 | 9, 10, 12 |
+| `trocaDeFase.falasDoCorte` | 24, 26, 28, 30 | 17, 19 |
+| `regraInventada.intervalo` | 6 | 5 |
 
-**Se B ou C vencer:** mudam `falas`, `roteiro`, `falasDoCorte` e `intervalo` no JSON. O carregamento recusa um roteiro que passe do total. O número 34 está fixo em `JulgamentoEmCenaTestes.cs` e `DesviosTestes.cs`; trocar por `Balanco.Falas`.
+As quatro provas e os cinco assuntos continuam. O recurso segue com 4 falas na revisão e 3 na redução.
 
-**Tarefas (opção A)**
-- [ ] Núcleo: `PodePedirSentenca` e `PedirSentenca()`, com testes, inclusive com fase trocada
-- [ ] `SessaoDoTribunal` e `direcao-<idioma>.json`: um `Momento` novo, nos quatro idiomas
-- [ ] Sétima ação na barra, com tecla, botão de controle e símbolo gerado por `arte/acoes/gerar_acoes.py`
-- [ ] Perguntar antes: "Encerrar as perguntas e ir para a defesa final?"
+**Atenção:** 22 falas e limite 7 dificultam juntos. No simulador, a absolvição do jogador atento cai de 61% para 29%, e a do iniciante, de 16% para 6%. Perder ainda leva ao recurso, que a medição não contou. Se nos testes quase ninguém for absolvido, baixar primeiro o limite dos casos 1 a 6, sem voltar às 34 falas.
+
+**Tarefas**
+- [ ] Trocar os números acima; o carregamento recusa um roteiro que não caiba no total
+- [ ] Paciência: simular de novo, porque ela foi pensada para 34 falas e agora tem menos tempo para acabar
+- [ ] `JulgamentoEmCenaTestes.cs` e `DesviosTestes.cs`: o 34 está fixo; usar `Balanco.Falas`
+- [ ] Roteiros de teste com 33 falas em `scripts/testes-ia/` e o protótipo `jogar.py`: conferir se ainda servem
+- [ ] `docs/jogo/tribunal.md`: trocar a duração e as falas da testemunha oculta. A piada da "metade de 69" sai
 
 **Pronto quando** três pessoas terminam uma partida sem perguntar quanto falta.
 
 ## 8. Mostrar que a jogada funcionou
-**P1. [Proposta].** O painel mostra paciência, regras e irritação, mas nada diz se a defesa está convencendo. `Lance.BoaJogada` existe e a interface não usa.
+**P1. [Aprovado].** O painel mostra paciência, regras e irritação, mas nada diz se a defesa está convencendo. `Lance.BoaJogada` existe e a interface não usa.
 
 - **Boa jogada:** martelada, um "Ooooh" da plateia e um carimbo na tela, com o nome do que aconteceu ("Prova derrubada!").
 - **Falta:** o medidor que caiu pisca, para ligar a causa ao efeito.
-- **Como está a causa:** a plateia muda em três estados (contra, dividida, a favor), sem número. Assim o jogador sabe quando arriscar o "Pedir a sentença".
+- **Como está a causa:** a plateia muda em três estados (contra, dividida, a favor), sem número. Assim o jogador sabe se precisa arriscar mais.
 - O lado da testemunha oculta continua secreto. O carimbo ao desmenti-la acabaria revelando: para ela, usar só a reação do juiz.
 
 **Tarefas**
@@ -264,7 +267,7 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 **Pronto quando** alguém que nunca jogou diz, no meio da partida, se está ganhando ou perdendo, e acerta.
 
 ## 9. Primeira partida guiada
-**P1. [Proposta].** Não há explicação dentro do jogo. Quem chega não sabe que existe prova falsa, contradição ou segredo.
+**P1. [Aprovado].** Não há explicação dentro do jogo. Quem chega não sabe que existe prova falsa, contradição ou segredo.
 
 - Só no primeiro julgamento do save, com o Microfônio falando do jeito dele. Pode ser pulada e revista nas Opções.
 - Quatro avisos curtos, cada um na hora em que serve:
@@ -299,9 +302,9 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lançamento. A exceção é o Windows: sem teste, sai só o pacote de Linux.
 
 ## 12. Versão e pacote
-**P0. [Proposta].**
+**P0. [Interno].**
 
-- [ ] Marcar `v1.0.0` no `main` (D5). Hoje não há nenhuma tag, e `bundleVersion` está em `1.0`
+- [ ] Marcar `v1.0.0` no commit `b602e5e` do `main`, antes de juntar esta branch. Hoje não há nenhuma tag, e `bundleVersion` está em `1.0`
 - [ ] `ProjectSettings`: `bundleVersion` em `1.1.0`, que o menu já mostra
 - [ ] `CHANGELOG.md` em linguagem de jogador, com o aviso sobre julgamentos pela metade
 - [ ] README: tirar "Em desenvolvimento" do que já foi jogado e testado
@@ -309,7 +312,7 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - [ ] Atualizar `ias.sha256` e `licencas/TERCEIROS.md`, se alguma IA ou voz mudar
 
 ## 13. Ata do julgamento
-**P2. [Proposta].** Na tela de resultado, um papel timbrado com crime, juiz, pena, a melhor fala do réu e a melhor do juiz. "Guardar imagem" salva um PNG para o jogador compartilhar.
+**P1. [Aprovado].** Na tela de resultado, um papel timbrado com crime, juiz, pena, a melhor fala do réu e a melhor do juiz. "Guardar imagem" salva um PNG para o jogador compartilhar.
 
 - A melhor fala sai de `FatosParaResumo`, que já ordena as jogadas por interesse.
 - O filtro de palavrão vale para a imagem, mesmo no modo livre.
@@ -326,7 +329,7 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - Mudar o volume da voz toca um som de efeito, não uma voz.
 - O microfone só é usado no julgamento. Quem escolheu o aparelho errado descobre na primeira fala, com "Não ouvi nada".
 
-**Como fica.** Um botão "Testar som e microfone" nas Opções abre uma placa com duas partes. **[Proposta]:** a mesma placa abre também no tribunal, quando o jogo não ouviu nada ou não achou microfone, sem gastar a fala nem contar silêncio.
+**Como fica.** Um botão "Testar som e microfone" nas Opções abre uma placa com duas partes. **[Aprovado]:** a mesma placa abre também no tribunal, quando o jogo não ouviu nada ou não achou microfone, sem gastar a fala nem contar silêncio.
 
 | Parte | O que o jogador faz | O que vê ou ouve |
 |---|---|---|
@@ -337,11 +340,11 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - **Na partida, já está no código:** `JulgamentoEmCena.OuvirAsync` põe `IEscuta.Parcial` na legenda, com o nome "Você", enquanto o jogador fala. Falta ver com microfone de verdade.
 - **No teste, usa a mesma `Parcial`.** Sem a IA ligada não há transcrição; a barra continua.
 - As últimas palavras podem mudar enquanto se fala. O texto que vale é o final, de `TerminarAsync`.
-- **[Proposta]** Ao começar a gravar, a legenda mostra "Você: …" na hora. Hoje, a última fala do juiz fica na tela até sair a primeira palavra do jogador.
+- **[Aprovado]** Ao começar a gravar, a legenda mostra "Você: …" na hora. Hoje, a última fala do juiz fica na tela até sair a primeira palavra do jogador.
 
 **Resultado do microfone**
 
-| Situação | Mensagem proposta |
+| Situação | Mensagem |
 |---|---|
 | Nenhum aparelho | "Não achei microfone. Dá para jogar escrevendo." |
 | Aparelho não abre | "Este microfone não quis abrir. Escolha outro ou confira a permissão no sistema." |
@@ -361,7 +364,7 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - [ ] `Nucleo/Conversa/`: `MedidorDeEntrada`, em C# puro, com nível, pico e a classificação da tabela (nulo, baixo, bom, estourando). Os limites ficam como constantes e são ajustados com microfone de verdade
 - [ ] Uma `IEscuta` que mede, guarda até 5 segundos e repassa o som à escuta do `Ouvido`, se houver. Assim `CapturaDeMicrofone` é usada sem mudança, e o teste passa pelo mesmo caminho da partida
 - [ ] `Jogo/Menu/TesteDeSom.cs`: a placa, usada pelo menu e pelo tribunal; botões, foco por teclado e controle, e Esc para fechar
-- [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções tem 9 linhas e já é justa em 1080p; com esta e a do VSync (item 16) serão 11, então as linhas precisam ficar mais baixas (hoje, 72 px). `MenuInicialTestes` e `TelaDeBotoesTestes` contam as linhas e mudam junto
+- [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções tem 9 linhas e já é justa em 1080p; com esta, a do VSync (item 16) e a do registro (item 4) serão 12, então as linhas precisam ficar mais baixas (hoje, 72 px). `MenuInicialTestes` e `TelaDeBotoesTestes` contam as linhas e mudam junto
 - [ ] Volume da voz: `MotorDoJogo` só o aplica em `LigarAsync`. Aplicar também quando muda nas Opções, senão o teste sai no volume antigo
 - [ ] Transcrição ao vivo na placa, trocando o texto só quando `Parcial` muda
 - [ ] Na partida, legenda "Você: …" assim que o microfone abre
@@ -390,7 +393,7 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 | 165 Hz | 3 | 55 |
 | 240 Hz | 4 | 60 |
 
-Isso muda a decisão de "60 quadros fixos" nos monitores que não são múltiplos de 60 (D7).
+**[Aprovado]:** nos monitores que não são múltiplos de 60, fica no valor mais próximo. Isso substitui a decisão de "60 quadros fixos" quando o VSync está ligado.
 
 **Como fica.** Opção "VSync" nas Opções, ligada por padrão. Desligada, vale o limite de 60 de hoje.
 
@@ -429,10 +432,10 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 |---|---|---|
 | 1. Correções | 1, 2, 3, 15 | O Microfônio aparece, anuncia o depoimento, elogio é elogio, e dá para testar som e microfone |
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
-| 3. Equilíbrio | 6 e 7, depois de D1 a D3 | O simulador passa nos critérios e o usuário joga de novo |
+| 3. Equilíbrio | 6 e 7 | O simulador passa nos critérios e o usuário joga de novo |
 | 4. Clareza | 8, 9, 10, 16 | Três pessoas jogam e as metas são atingidas |
 | 5. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
-| Se sobrar | 13, 14 | |
+| Por último | 13, 14 | A ata sai como imagem; as vozes, só se der tempo |
 
 Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes EditMode e PlayMode passando.
 
