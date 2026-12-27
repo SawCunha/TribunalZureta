@@ -37,7 +37,7 @@ Prévia com todas em `arte/personagens/previa.svg` e só com o rosto calmo em `p
 **Narrador:** microfone de rádio antigo, de terno e gravata-borboleta, com cara séria. Ainda sem nome.
 
 ## Regras dos juízes
-**Quantidade:** 20, seguindo `docs/personagens/modelo.md`. Os 3 primeiros têm a ficha aprovada; as dos outros 17 são rascunho.
+**Quantidade:** 20, seguindo `docs/personagens/modelo.md`. Todas as fichas em português estão aprovadas.
 
 **Nomes:** inventados, que não existam na vida real. O Claude sugere e o usuário escolhe. 
 
@@ -76,7 +76,7 @@ Cada um tem uma pasta aqui, com a ficha.
 | 20 | [Cartomâncio Profetúrio](cartomancio-profeturio/ficha.md) | 17 |
 
 ### Do 4 ao 20
-Nomes e personalidades aprovados pelo usuário em 27/12/2026. **As fichas são rascunho do Claude até o usuário ler.** O guia para criar outros, em `docs/personagens/modelo.md`.
+Nomes, fichas, histórias e caso de cada um aprovados pelo usuário em 27/12/2026. O guia para criar outros, em `docs/personagens/modelo.md`.
 
 - **Números de cada um** (nível, paciência, chance de citar artigo): `Resources/Dados/regras-do-tribunal.json`.
 - **História**, contada na primeira absolvição: `Resources/Personagens/<id>/historia.json`, nos três idiomas.
@@ -90,7 +90,8 @@ Nomes e personalidades aprovados pelo usuário em 27/12/2026. **As fichas são r
 | Humor sombrio | Corúncio, Pavílio, Espinélia, Funérea, Tracílio, Cartomâncio |
 
 ### Falta
-- [ ] O usuário ler e aprovar as fichas, as histórias e os ganchos
+- [x] Fichas, histórias e juiz de cada caso aprovados pelo usuário
+- [ ] O usuário ver os desenhos dos 17 e os ganchos
 - [ ] Testar cada um na Maritaca, com o caso do pombo
 - [ ] Voz de cada um, com gravação autorizada
 - [ ] Bordões e falas em inglês e espanhol (as histórias já estão nos três idiomas)

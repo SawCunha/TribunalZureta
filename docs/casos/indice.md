@@ -34,7 +34,7 @@ Os 20 casos em português foram liberados pelo usuário para o jogo em 27/12/202
 ## Idiomas
 Cada caso tem a sua pasta, com um arquivo por idioma: `pt-BR.md`, `en.md`, `es-419.md` (América Latina) e `es-ES.md` (Espanha). As piadas são adaptadas, não traduzidas ao pé da letra.
 - Os 20 estão no jogo em inglês e nos dois espanhóis, em rascunho, seguindo `traducao.md`. Se o português mudar na aprovação, mudar também aqui.
-- Refeitas por causa da língua: 4, 10, 11 e 16. No 10, em espanhol, a zebra é uma raposa (`zorro`), porque zebra se escreve com C. No 16, o diploma é de `Doctor of Lawn` (inglês) e `licenciada en Desecho` (espanhol).
+- Refeitas por causa da língua: 4, 10, 11 e 16. No 10, em espanhol, a zebra é uma raposa (`zorro`), porque zebra se escreve com C. No 16, o diploma é de `Doctor of Lawn` (inglês) e `licenciada en Desecho` (espanhol). As do 10 e do 16 foram aprovadas pelo usuário em 27/12/2026.
 
 ## A testar na voz da IA
 - Caso 10: "arro", "ebra" e "ene deitado"

@@ -57,18 +57,19 @@ Base: pesquisa em documentação oficial e testes no PC de desenvolvimento (Ryze
 - [x] Falas de exemplo dos 3 juízes aprovadas
 - [x] Imagens dos 3 juízes e do Narrador aprovadas (`arte/personagens/previa.png`)
 - [x] Outros 17 juízes: nomes aprovados; desenhados e no jogo, com ficha, números, gancho nos 20 casos e história em 3 idiomas
-- [ ] Usuário ler e aprovar as 17 fichas, os desenhos, as 20 histórias, os 340 ganchos novos e o par caso-juiz (`docs/personagens/indice.md`)
+- [x] 17 fichas novas, 20 histórias e juiz responsável de cada caso aprovados pelo usuário em 27/12/2026 (`docs/personagens/indice.md`)
+- [ ] Usuário ver os desenhos dos 17 (`arte/personagens/previa.png`) e os 340 ganchos novos
 - [x] História do juiz: `QuadroDaHistoria`, com botão para reler na seleção. Falta a tela de resultado abri-la na primeira absolvição (`ResumoProgresso.HistoriaLiberada`)
 - [x] Uma pasta por caso e por personagem em `docs/`, `arte/` e `Resources/`; código, `docs/` e `scripts/` agrupados por assunto
 - [x] Juiz responsável por caso (pedido do usuário), nas regras e na tela de seleção (`docs/jogo/progressao.md`)
-- [ ] Usuário aprovar qual juiz cuida de cada caso
 - [x] Caso 2 (pombo) aprovado; guia, modelo e índice prontos
 - [x] Outros 19 casos: liberados pelo usuário e no jogo, em português
 - [x] Inglês e os dois espanhóis: 20 casos completos no jogo e fichas dos 20 juízes, em rascunho (guia em `docs/casos/traducao.md`)
-- [ ] Usuário aprovar as adaptações; ouvir na voz "ebra", "ucchini", "orro", "Desecho" e "Doctor of Lawn"
+- [x] Piadas refeitas dos casos 10 e 16 em inglês e espanhol aprovadas pelo usuário em 27/12/2026
+- [ ] Usuário aprovar o resto das adaptações; ouvir na voz "ebra", "ucchini", "orro", "Desecho" e "Doctor of Lawn"
 - [ ] `gerar-juizes.py` e `direcao-<idioma>.json` só em português: a IA ainda não julga nos outros idiomas
 - [x] Tribunal de cada caso refeito conforme o texto e a carta, com bancada, palanque e mesa próprios (`arte/casos/<id>/`)
-- [ ] Usuário aprovar os 20 tribunais (`arte/casos/<id>/previa.png`)
+- [x] 20 tribunais aprovados pelo usuário em 27/12/2026 (`arte/casos/<id>/previa.png`)
 - [x] Narrador em português aprovado pelo usuário: voz e pausas da amostra `pt-leonor.wav`
 - [ ] Narrador em inglês (embolado) e espanhol: precisam de voz nativa
 - [ ] Voz do narrador para o jogo: gravação autorizada no estilo da Leonor, ou confirmar se a licença dela permite o uso
@@ -79,7 +80,7 @@ Base: pesquisa em documentação oficial e testes no PC de desenvolvimento (Ryze
 - [x] Regras do julgamento em C# (`Nucleo/Julgamento/`), da primeira fala à Pena Suprema; ver "No código" em `docs/jogo/tribunal.md`
 - [ ] Ligar as regras à LLM e à cena, nesta ordem:
   1. **Feito:** textos dos 20 casos em português no jogo, liberados pelo usuário em 27/12/2026 (`scripts/gerar-casos.py`)
-  2. **Feito:** instruções dos 20 juízes, tiradas das fichas (`scripts/gerar-juizes.py`; 17 fichas ainda em rascunho), e texto de cada `Direcao` (`Resources/Dados/direcao-pt-BR.json`), em português
+  2. **Feito:** instruções dos 20 juízes, tiradas das fichas (`scripts/gerar-juizes.py`), e texto de cada `Direcao` (`Resources/Dados/direcao-pt-BR.json`), em português
   3. **Feito:** jogada, artigo e reação reconhecidos pela IA, e partida inteira por `SessaoDoTribunal`, com recurso (`docs/tecnico/testes-ia.md`)
   4. Cena: narração, eventos, fala do réu, painel do juiz, sentença, recurso e Pena Suprema
   5. `Perfil.SortearDepoimento` no lugar de `Testemunha.Sortear` em `SelecaoDeCasos.cs`; tela de resultado
