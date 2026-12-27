@@ -18,7 +18,7 @@ Adiado pelo usuário para depois da primeira versão:
 - Jogador no papel de Juiz (medidor de suspeita e conquistas)
 - Modo leve para placas mais fracas, como a RX 580 8 GB (`docs/tecnico/requisitos.md`)
 
-No radar, ainda sem data: caso criado pela IA (ver "No radar", abaixo)
+O caso criado pela IA entrou na 1.1.0: item 17 de [plano-1.1.0.md](plano-1.1.0.md), que substitui a seção "No radar", abaixo
 
 ## Em aberto
 
@@ -54,6 +54,8 @@ No radar, ainda sem data: caso criado pela IA (ver "No radar", abaixo)
 ## No radar
 
 ### Caso criado pela IA
+**Substituído em 27/12/2026** pelo item 17 de [plano-1.1.0.md](plano-1.1.0.md), já com as respostas do usuário. O texto abaixo fica como histórico.
+
 Ideia do usuário (27/12/2026): um modo em que a IA cria o caso inteiro sozinha. A criação acontece na tela de carregamento e, quando ela acaba, o julgamento começa. Nada abaixo da linha "O usuário decidiu" está aprovado; é ponto de partida para pensar.
 
 **O usuário decidiu:** tudo automático, com a criação durante o carregamento; botão próprio no menu; modo à parte, com conquistas só dele, sem liberar juízes nem casos da carreira.

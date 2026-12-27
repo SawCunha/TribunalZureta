@@ -2,7 +2,7 @@
 
 Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md), que segue valendo para o que não está aqui.
 
-**Objetivo:** uma partida que o jogador termina rindo, entende por que ganhou ou perdeu e quer repetir. A 1.1.0 melhora o julgamento que já existe; não cria modo novo.
+**Objetivo:** uma partida que o jogador termina rindo, entende por que ganhou ou perdeu e quer repetir. A 1.1.0 melhora o julgamento que já existe e, sobre ele, cria o modo em que a IA inventa o caso.
 
 **Como ler**
 - **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo.
@@ -29,6 +29,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | 14 | Vozes nativas em inglês e espanhol | P2 | Plano anterior |
 | 15 | Testar o som e o microfone dentro do jogo | P0 | Usuário |
 | 16 | VSync | P1 | Usuário |
+| 17 | Novo modo: caso criado pela IA | P1 | Usuário |
 
 ## Decidido pelo usuário em 27/12/2026
 
@@ -42,8 +43,9 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | VSync | Fica perto de 60 nos monitores de 75, 144 e 165 Hz | 16 |
 | Registro da partida | Opção desligada por padrão; o arquivo nunca sai do PC | 4 |
 | Versão atual | O `main` de hoje vira a `v1.0.0` | 12 |
+| Novo modo | Entra o caso criado pela IA: tema sempre surpresa, até 1 minuto de espera, e o jogador escolhe quais casos guardar | 17 |
 
-Nenhuma decisão de regra em aberto. Os textos novos (avisos da partida guiada, carimbos e mensagens do microfone) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
+Nenhuma decisão de regra em aberto. Os textos novos (avisos da partida guiada, carimbos, mensagens do microfone, nome e conquistas do novo modo) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
 
 ## O que a medição mostrou
 
@@ -408,6 +410,103 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - Num monitor de 60 Hz, a abertura passa sem cortes na imagem
 - A resposta da LLM não fica mais lenta com o VSync ligado: comparar o tempo por fala com ele ligado e desligado
 
+## 17. Novo modo: caso criado pela IA
+**P1. [Usuário].** A IA inventa um caso inteiro, sempre surpresa. Botão próprio no menu, conquistas só dele, sem liberar casos nem juízes da carreira. Vem depois dos itens 5 a 7, porque usa as mesmas regras.
+
+**Decidido pelo usuário:** criação automática no carregamento; tema sempre surpresa; até 1 minuto de espera; no fim, o jogador escolhe se guarda o caso.
+
+### Como o jogador vê
+1. No menu, aperta o botão do modo (nome a aprovar; rascunho: "Caso inventado").
+2. O "Diário Zureta" aparece com manchetes prontas sobre um crime que ainda está sendo apurado. Dá para desistir.
+3. O julgamento começa e segue como os outros: narração, provas, depoimento, testemunha oculta, sentença e recurso.
+4. No resultado: "Guardar este caso?". Os guardados ficam numa lista, para jogar de novo ou apagar.
+
+### Ingredientes sorteados pelo jogo
+A LLM só escreve; não desenha. Por isso, o jogo sorteia primeiro **os desenhos que já existem**, e a IA inventa um crime novo com eles. Assim, o que se vê combina com o que se ouve.
+
+| Ingrediente | De onde sai |
+|---|---|
+| Testemunha e objeto do crime | Desenhos dos 20 casos, misturados |
+| Cenário | Um dos 20 |
+| Juiz | Um dos responsáveis pelos casos que o jogador já abriu, para não revelar os outros |
+| Tipo de absurdo | Lista escrita à mão: burocracia, profissão impossível, objeto com sentimentos, tempo, comida... |
+
+- O jogo guarda os últimos 10 sorteios e não repete a mesma testemunha com o mesmo objeto.
+- As cenas de final dos casos não servem, porque mostram a história deles. Desenhar 5 finais genéricos, um por desfecho.
+
+### O que a IA escreve
+Só o que uma partida usa: cerca de 5 mil letras, contra 15 mil de um caso completo. Em etapas curtas, porque o modelo é pequeno e um pedido único se perderia:
+
+| Etapa | Escreve | O código confere |
+|---|---|---|
+| 1 | Crime, penas, fatos e segredo | Crime absurdo e nada grave; pena que não machuca |
+| 2 | 4 provas com brecha, uma delas falsa | Quatro nomes diferentes; exatamente uma falsa |
+| 3 | Narração | Tamanho; cita o crime; não conta o segredo |
+| 4 | Depoimento e a contradição dele | Os dois trechos que se contradizem existem no texto |
+| 5 | Uma testemunha oculta, no lado sorteado | Tem a chave; não diz quem ela é nem de que lado está |
+| 6 | 5 perguntas, o interesse do juiz e as frases dos finais | Quantidade; sem repetição |
+
+- Cada etapa usa gramática (`OpcoesDeGeracao.Gramatica`), como o jornal, para o formato sair sempre certo.
+- Na etapa 4, a IA escreve a contradição **antes** do depoimento, e o pedido manda incluir os dois trechos. É a parte mais difícil: sem ela, some uma das boas jogadas.
+- O que falha é refeito uma vez, só aquela etapa. O filtro de palavrão vale para tudo, sempre no modo bloqueado.
+- Se houver recurso, o interesse do novo juiz é escrito na hora.
+- Cada idioma cria direto na própria língua, com a Maritaca ou o Qwen, sem tradução. Um caso guardado só se joga no idioma em que nasceu.
+
+### Tempo
+A conta dá de 20 a 30 segundos sem erros, a 70 tokens por segundo. **Ainda não foi medida.**
+- Aos 45 segundos, o jogo não refaz mais nada.
+- Aos 60, ou se uma etapa falhar de vez, entra um **caso de reserva**: 5 por idioma, criados pela própria IA e lidos pelo usuário. O jogador não fica preso nem recebe erro.
+- Enquanto a IA cria, o jornal não pede notícias a ela, para não dividir a GPU.
+
+### No código
+O julgamento já roda qualquer `TextosDoCaso`, mas várias partes supõem um caso do catálogo:
+
+| Onde | O que supõe hoje | O que muda |
+|---|---|---|
+| `TextosDoCaso.Ler` | 9 depoimentos ocultos e ganchos dos 20 juízes | Aceitar um caso com 1 depoimento e o gancho do juiz da partida |
+| `Perfil.RegistrarJulgamento` e `OponentesDisponiveis` | Recusam caso fora do catálogo | Registro próprio do modo, sem somar na carreira |
+| `JulgamentoEmCena` | Lê o texto por `TextosDoCaso.Caminho` e o nome por `caso.<id>.nome` | Receber o caso pronto e o título dele |
+| `TribunalEmCena` e `CenaDoCaso` | Um id dá todos os desenhos | Um id por peça |
+| `RegrasDoTribunal.TemPenaSuprema` e limite por caso (item 6) | Buscam pelo id | Pena Suprema sorteada em 1 a cada 3; limite 7, ou 6 com juiz de nível 1 |
+| `PartidaSalva` | Guarda só o id do caso | Guardar o caso inteiro, senão a partida pela metade não abre |
+
+**Save.** Casos guardados num arquivo próprio por slot, com no máximo 20, para o save da carreira não crescer. Um arquivo estragado nunca pode impedir a carreira de abrir. Subir a versão do save, com migração e fixture.
+
+**Artigos** descobertos neste modo contam no livro do regulamento, que é um só.
+
+### Conquistas (rascunho; nomes a aprovar)
+| Nome | Como ganhar |
+|---|---|
+| Crime Inédito | Terminar um caso criado pela IA |
+| Freguês do Absurdo | Terminar 10 |
+| Inocente de Improviso | Ser absolvido em 5 |
+| Arquivo Morto | Guardar 5 casos |
+
+As conquistas da carreira não avançam aqui.
+
+### Tarefas
+**Primeiro, o protótipo, sem Unity**
+- [ ] `scripts/testes-ia/criar-casos.py`: sorteio, 6 etapas, conferência e tempo por etapa
+- [ ] Criar 20 casos com a Maritaca, e o usuário ler todos
+- [ ] Repetir em inglês e espanhol com o Qwen, 10 em cada
+- [ ] **Só seguir se**, em português, 16 de 20 passarem na conferência em até 60 segundos, 16 tiverem uma contradição justa e o usuário achar graça em pelo menos 10. Se não, mostrar o resultado ao usuário e decidir com ele: ajustar, simplificar ou deixar para a 1.2.0
+
+**Depois, no jogo**
+- [ ] `Nucleo/Criacao/`: sorteio, etapas e conferência em C# puro, com testes de LLM falsa: formato errado, demora, cancelamento e palavrão
+- [ ] As mudanças da tabela "No código"
+- [ ] Botão no menu, lista de casos guardados, pergunta no resultado e textos nos idiomas
+- [ ] 5 finais genéricos em `arte/casos/comum/`
+- [ ] Manchetes prontas para a espera, 6 por idioma
+- [ ] 5 casos de reserva por idioma
+- [ ] Conquistas, com símbolos por `arte/conquistas/gerar_conquistas.py`
+- [ ] `docs/jogo/caso-da-ia.md`, com as regras do modo
+
+**Pronto quando**
+- 10 casos seguidos chegam à sentença sem erro, em até 60 segundos de espera cada
+- Sair no meio e continuar funciona, inclusive depois de fechar o jogo
+- Desistir durante a criação volta ao menu na hora e para a LLM
+- A carreira fica idêntica antes e depois de jogar o modo, fora os artigos
+
 ---
 
 ## Teste com pessoas
@@ -434,13 +533,13 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7 | O simulador passa nos critérios e o usuário joga de novo |
 | 4. Clareza | 8, 9, 10, 16 | Três pessoas jogam e as metas são atingidas |
-| 5. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
+| 5. Novo modo | 17 | O protótipo passa na medição e uma partida criada pela IA vai até o fim |
+| 6. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
 | Por último | 13, 14 | A ata sai como imagem; as vozes, só se der tempo |
 
 Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes EditMode e PlayMode passando.
 
 ## Fora da 1.1.0
-- **Caso criado pela IA:** candidato à 1.2.0. Usa as mesmas regras, então vale acertar o equilíbrio antes
 - **Jogar como Juiz**
 - **Modo leve para placas fracas**
 - **Casos e juízes novos:** os 20 atuais bastam para aprender o que funciona
@@ -453,4 +552,6 @@ Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes Edi
 | Os perfis inventados não parecerem com gente | Trocar pelos números do registro |
 | O Microfônio cobrir a testemunha em algum caso | Conferir os 20 na prévia |
 | Mudança de regra descartar partida guardada | Avisar na tela e nas novidades |
+| A IA criar casos sem graça ou incoerentes | Medir no protótipo antes de mexer na Unity (item 17) |
+| O novo modo atrasar o resto | Ele vem depois das etapas 1 a 4, que já fazem uma versão completa |
 | O plano crescer | Ideia nova vai para "Fora da 1.1.0", a não ser que substitua um item |
