@@ -235,3 +235,9 @@ A segunda-feira era do próprio comprador. Ele a jogou fora na semana anterior, 
 - **Abertura do recurso:** O recurso foi marcado para segunda. Ninguém quis assinar.
 - **Vitória no recurso:** O réu pegou a onda da semana e só desceu na sexta. A quarta-feira ficou molhada.
 - **Derrota no recurso:** A segunda foi presa ao pé do réu. Ela também não está feliz.
+
+## Jornal
+- **Homem compra sexta-feira, abre em casa e sai uma reunião de dentro:** Ela já veio com ata e bolachinha murcha.
+- **Funcionário vai trabalhar de chinelo por engano e vira diretor:** A empresa agora exige unha feita.
+- **Golpista vende feriado prolongado, e vítima recebe uma terça esticada:** Ela rasgou no meio do expediente.
+- **Cliente digita um para reclamar, dois para desistir e três para chorar:** O três foi o mais elogiado.

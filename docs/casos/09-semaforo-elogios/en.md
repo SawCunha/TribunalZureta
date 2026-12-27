@@ -240,3 +240,9 @@ The first compliment was sincere and slipped out. The traffic light liked it, an
 - **Appeal opening:** The traffic light spent recess admiring itself in a puddle. It is still red.
 - **Victory on appeal:** Green lights all over the city. Nobody knows where to go, but they're going fast.
 - **Defeat on appeal:** The defendant complimented just one traffic light. The others found out.
+
+## Newspaper
+- **Traffic light gets a compliment, turns bright red and stops the city:** Nobody noticed it was blushing.
+- **Child leaves for a seven-year-old's party and arrives with a beard:** The cake had become a historic landmark.
+- **Stop sign asks people not to stop complimenting it:** Traffic is still confused, and the sign is gorgeous.
+- **Yellow light gets promoted and works three seconds a day:** The union called it grueling.

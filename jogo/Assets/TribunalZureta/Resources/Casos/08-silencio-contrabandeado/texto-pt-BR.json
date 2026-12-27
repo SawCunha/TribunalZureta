@@ -218,5 +218,23 @@
     "recurso": "O tribunal pediu silêncio. A defesa pediu que constasse como prova.",
     "vitoria-recurso": "O silêncio foi legalizado. O réu vende a metro, e a fila não dá um pio.",
     "derrota-recurso": "A festa se mudou para a casa do réu. O copo levou outro copo."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Silêncio invade a festa, e convidados são obrigados a se conhecer",
+      "linha": "Dois já pediram transferência de cidade."
+    },
+    {
+      "titulo": "Torta é revistada na alfândega e confessa o recheio",
+      "linha": "O fiscal repetiu a revista. Com garfo."
+    },
+    {
+      "titulo": "Vizinho chama a polícia porque ninguém está incomodando",
+      "linha": "“Isso é hora de respeito?”, berrou, de pijama."
+    },
+    {
+      "titulo": "Casal passa dez minutos sem música e descobre que é casado com outra pessoa",
+      "linha": "A outra pessoa também estava na festa."
+    }
+  ]
 }

@@ -17,6 +17,11 @@ def testemunha():             # empresário: gravata, contrato, doze chaves e ne
         + papel(292, 244, 88, 112, 3, CREME, 10) + pata(330, 334, .8, CARMIM) + circ(362, 322, 9, TINTA, 0) + circ(372, 338, 4, TINTA, 0))
 
 
+def carta():                  # ele não veio, porque cobraria a visita; o recado é escrito pelo jogo, em cada idioma
+    return (forma("M64 236 L200 148 L336 236 V396 H64 Z", CREME_ESC) + girar(caixa(44, 14, 312, 262, 10, CREME) + pata(312, 222, 1.2, CARMIM) + circ(80, 220, 8, TINTA, 0) + circ(98, 232, 4, TINTA, 0), -3, 200, 145)
+        + forma("M64 236 L200 326 L336 236 V396 H64 Z", CREME) + linha("M64 396 L160 300 M336 396 L240 300", 7, CREME_ESC) + por(milho, 200, 318, .8))
+
+
 def objeto():          # contrato com a pata do dono e o rabisco de quem não leu; o aluguel é em milho
     grao = lambda x, y: circ(x, y, 11, OURO, 6)
     return (girar(papel(58, 40, 206, 276, 5) + pata(108, 262, 1.6, CARMIM) + linha("M150 276 Q160 250 168 272 Q176 290 186 264 Q194 252 204 274", 6, AZUL_ESC), -7, 160, 180)

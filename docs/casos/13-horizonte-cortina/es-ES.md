@@ -238,3 +238,9 @@ No había horizonte detrás de la cortina. Se había ido de vacaciones: cogió u
 - **Apertura de la apelación:** La cortina sigue cerrada. El barco preguntó si falta mucho.
 - **Victoria en la apelación:** El acusado navegó hasta el horizonte para comprobarlo. El horizonte retrocedió, por educación.
 - **Derrota en la apelación:** Al mirador le faltaba una cortina. El acusado tenía la altura justa.
+
+## Periódico
+- **Desaparece el horizonte y los turistas ovacionan una cortina beige:** Pidieron otra. Se volvió a cerrar.
+- **Agencia vende media entrada a quien mire con un solo ojo:** Los piratas pasan gratis y exigen ventanilla.
+- **Barco no encuentra el final del mar y ya le pitó a tres peces:** Uno le pitó de vuelta.
+- **Hombre sube al mirador con una barra de cuatro kilómetros y dice que es equipaje de mano:** Lo era. La mano quedó en otro municipio.

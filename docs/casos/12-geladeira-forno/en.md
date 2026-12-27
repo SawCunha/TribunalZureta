@@ -243,3 +243,9 @@ The one who got hypnotized was the Defendant. A week earlier, they opened the re
 - **Appeal opening:** The refrigerator held steady at four hundred degrees during recess. The yogurt is asking for shade.
 - **Victory on appeal:** The restaurant opened with five stars. The critic is past his date, but demanding.
 - **Defeat on appeal:** The defendant looked at the spoon by accident. They are now a toaster.
+
+## Newspaper
+- **Fridge discovers it's an oven and bakes the porcelain penguin:** He complimented his tan.
+- **Lasagna spends the night in a motivated fridge and leaves with a diploma:** Still raw, but very confident.
+- **Egg in crisis can't choose between the nest and the omelet:** The coach charged by the yolk.
+- **Yogurt seven months past its date runs for shelf president:** It already has culture, a mustache and opinions.

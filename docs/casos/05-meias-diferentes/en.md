@@ -236,3 +236,9 @@ The Defendant got dressed in the dark on Wednesday and went out wearing one sock
 - **Appeal opening:** The socks await the ruling hand in hand. The clerk has flagged the missing hands again.
 - **Victory on appeal:** They had three. None of them match, and the family has never looked better.
 - **Defeat on appeal:** The defendant was put inside a sock with no pair. The left foot declined to visit.
+
+## Newspaper
+- **Plaid sock leaves its pair and elopes with a gym sock:** The family could smell it coming.
+- **Wool grandmother cries at the wedding and shrinks two sizes:** She is now the groom's beanie.
+- **Registry demands a certified copy of the foot odor:** The original must be submitted in a sealed jar.
+- **Single sock becomes a dust rag and posts that it's never been better:** It was writing from the bucket.

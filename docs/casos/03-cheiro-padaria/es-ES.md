@@ -236,3 +236,9 @@ El olor era suyo. El Bandido vive encima de la panadería y quema una tostada to
 - **Apertura de la apelación:** Durante el descanso salió una horneada. El juez anterior no volvió más.
 - **Victoria en la apelación:** La nariz del acusado ahora es patrimonio de la panadería. El pan del día anterior durmió durante la coronación.
 - **Derrota en la apelación:** El pan está a un palmo. La pinza, a cero.
+
+## Periódico
+- **Roban el olor de la panadería y el pan se ve obligado a tener sabor:** El pan no estaba preparado.
+- **Hombre estornuda en plena olfateada maridada y pierde la reserva:** Al sommelier de olores tuvieron que sostenerlo.
+- **Cliente elogia el pan y descubre que se comió la servilleta:** Pidió dos más para llevar.
+- **Panadería vende la olfateada en diez plazos sin soltar el aire:** Tres clientes ya están morados de tanto ahorrar.

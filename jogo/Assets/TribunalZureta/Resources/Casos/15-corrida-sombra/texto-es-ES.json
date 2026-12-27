@@ -215,5 +215,23 @@
     "recurso": "La sombra entrenó durante el descanso. El acusado se quedó quieto, y ella también.",
     "vitoria-recurso": "La sombra llevó a cuestas al acusado en la vuelta olímpica. Dijo que ya estaba acostumbrada a ir con él.",
     "derrota-recurso": "La sombra llamó a sus primas. Todas llegaron antes."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Hombre le gana la carrera a su sombra y ella lo pisa",
+      "linha": "Fue en el pie, donde vive."
+    },
+    {
+      "titulo": "Sombra pierde la carrera y se pone a imitar al ganador por burla",
+      "linha": "Hace todo igual, pero acostada."
+    },
+    {
+      "titulo": "Comentarista narra diez minutos a la sombra y era el poste",
+      "linha": "El poste jugó bien, según él."
+    },
+    {
+      "titulo": "Patrocinador desaparece con la sombra y deja una gorra",
+      "linha": "La gorra ya dio tres entrevistas."
+    }
+  ]
 }

@@ -236,3 +236,9 @@ El Bandido se vistió a oscuras el miércoles y salió con un calcetín de cada 
 - **Apertura de la apelación:** Los calcetines esperan la decisión tomados de la mano. El registro volvió a anotar que no tienen manos.
 - **Victoria en la apelación:** Nacieron tres. Ninguno combina, y la familia nunca se vio mejor.
 - **Derrota en la apelación:** Metieron al acusado en un calcetín sin par. El pie izquierdo no quiso visitarlo.
+
+## Periódico
+- **Calcetín de cuadros deja a su pareja y se fuga con uno de deporte:** La familia lo olió de lejos.
+- **Abuela de lana llora en la boda y encoge dos tallas:** Hoy es el gorro del novio.
+- **Registro civil exige copia certificada del olor a pie:** El original se entrega en frasco cerrado.
+- **Calcetín soltero termina de trapo y publica que nunca estuvo mejor:** Lo escribió desde el cubo.

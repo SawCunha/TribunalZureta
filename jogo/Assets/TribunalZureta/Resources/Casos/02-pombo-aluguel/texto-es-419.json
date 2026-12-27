@@ -1,6 +1,6 @@
 {
   "crime": "enseñar a una paloma a cobrar alquiler",
-  "penaMinima": "pagarle un mes a la paloma",
+  "penaMinima": "devolverle un mes de alquiler a la plaza",
   "penaMaxima": "vivir de favor en el palomar",
   "penaSuprema": true,
   "narracao": [
@@ -15,7 +15,8 @@
   ],
   "testemunha": "la paloma",
   "depoimento": [
-    "Su Señoría, seré breve, porque cobro por línea.",
+    "Su Señoría, no iré al juicio. Si fuera, tendría que cobrar la visita.",
+    "Por escrito, seré breve, porque cobro por línea.",
     "Nací en la calle. Comí del suelo. Hoy, el suelo es mío.",
     "Dicen que exploté la plaza. Yo emprendí. La diferencia es la corbata.",
     "Dicen que desalojé a una pareja enamorada. Desalojé a dos morosos tomados de la mano.",
@@ -147,7 +148,7 @@
     "Una pareja fue desalojada el viernes, en plena propuesta de matrimonio. Nadie salió herido y el compromiso sigue en pie.",
     "La estatua de la plaza debe cien años de alquiler atrasado.",
     "El Bandido recibía un puñado de maíz al día.",
-    "La paloma no vino al juicio; mandó una declaración por escrito y la cuenta de la tinta.",
+    "La paloma no vino al juicio, porque cobraría la visita; mandó una declaración por escrito y la cuenta de la tinta.",
     "La paloma tiene doce bancos y ya cobraba migajas antes de las clases. La idea del alquiler fue suya; en la declaración, miente al culpar al Bandido."
   ],
   "provas": [
@@ -217,10 +218,28 @@
   },
   "desfechos": {
     "vitoria": "El contrato quedó hecho pedazos. La paloma los recogió y cobró la limpieza.",
-    "minima": "El acusado le pagó un mes a la paloma. La paloma contó los granos dos veces.",
-    "maxima": "El acusado vive de favor en el palomar. La paloma pasa los viernes, para recordarle que es de favor.",
+    "minima": "El acusado le devolvió un mes de alquiler a la plaza, grano por grano. Perdió la cuenta en el once.",
+    "maxima": "El acusado vive de favor en el palomar. Duerme de pie, se levanta a las cinco y todavía no le dieron la llave.",
     "recurso": "La paloma subió el alquiler durante el receso. El banquillo ya está incluido.",
     "vitoria-recurso": "El contrato se dio vuelta. La paloma ahora es inquilina, y se queja de la humedad.",
     "derrota-recurso": "La noticia corrió por la plaza. Vinieron cuatro palomas más, todas con contrato."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Paloma desaloja a una pareja en plena propuesta de matrimonio",
+      "linha": "Cobró la rodilla en el suelo como área construida."
+    },
+    {
+      "titulo": "Estatua queda con el nombre sucio, y esta vez no fue la paloma",
+      "linha": "Sí fue."
+    },
+    {
+      "titulo": "Paloma compra su duodécimo inmueble y sigue comiendo del suelo",
+      "linha": "“Así se hace uno rico”, arrulla."
+    },
+    {
+      "titulo": "Señora se sienta en un banco y se levanta debiendo expensas",
+      "linha": "La tasa de sombra se la cobraron de noche, con intereses de luna."
+    }
+  ]
 }

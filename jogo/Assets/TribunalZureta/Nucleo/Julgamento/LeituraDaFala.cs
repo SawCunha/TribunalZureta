@@ -26,31 +26,39 @@ namespace TribunalZureta
 
         private static readonly Regex Escuta = new Regex(
             // Português e espanhol
-            @"\b(?:alguem|alguien|gente|escriv\w+|escriba\w*|jornalista|periodista|camera|camara|microfone|microfono|gravador|grabadora)\b.*\b(?:anota|escut|escuch|ouvi|oye|grava|graba|film|vigia|vendo|viendo|olhando|mirando)"
+            @"\b(?:alguem|alguien|gente|escriv\w+|escriba\w*|jornalista|periodista|camera|camara|microfone|microfono|gravador|grabadora)\b.*\b(?:anota|escut|escuch|ouvi|oye|apunta|tom(?:a|ando) nota|grava|graba|film|vigia|vendo|viendo|olhando|mirando)"
             + @"|\b(?:gravando|grabando|filmando|escutando|escuchando) (?:tudo|todo|o senhor|voce|al juez)"
             // Inglês
-            + @"|\b(?:someone|somebody|people|clerk|journalist|reporter|camera|microphone|recorder)\b.*\b(?:listen|record|film|watch|writing|hear)"
+            + @"|\b(?:someone|somebody|people|clerk|journalist|reporter|camera|microphone|recorder)\b.*\b(?:listen|record|film|watch|writing|hear|tak(?:es?|ing) notes)"
             + @"|\b(?:recording|filming|listening to|watching) (?:everything|you|all of this)", Opcoes);
 
-        private static readonly Regex Regulamento = new Regex(@"\b(?:regulamento|reglamento|regulations?|rulebook)\b", Opcoes);
+        private static readonly Regex Regulamento = new Regex(@"\b(?:regulamento|reglamento|regulations?|rule ?book)\b", Opcoes);
 
+        // "Regra doze" é jeito comum de citar em inglês e espanhol. A palavra diz o idioma, e com ele o que é número: "once" é onze só em espanhol.
         private static readonly Regex Artigo = new Regex(
-            @"\b(?:art(?:igo|iculo|icle)s?|art\.?)\s+(?:(?:numero|number|n[.oº°]*)\s+)?(\d+|[a-z]+)(?:(?:\s+(?:e|y)\s+|[\s-]+)([a-z]+))?", Opcoes);
+            @"\b(?:(?<pt>artigos?)|(?<es>articulos?|regla|norma)|(?<en>articles?|rule)|art\b\.?)\s+(?:(?:numero|number|n[.oº°]*)\s+)?(?:(?<algarismo>\d+)|(?=(?<extenso>[a-z]+(?:[\s-]+[a-z]+){0,2})))", Opcoes);
 
-        private static readonly Dictionary<string, int> Unidades = Numerar(
-            "zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove",
-            "- uma - - - - - - - - - - - - catorze",
-            "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve",
-            "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen",
-            "- primeiro segundo terceiro quarto quinto sexto setimo oitavo nono decimo",
-            "- primero - tercero cuarto - - septimo octavo noveno -",
-            "- first second third fourth fifth sixth seventh eighth ninth tenth");
+        private static readonly Dictionary<string, int> EmPortugues = Numerar(
+            (1, "zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove"),
+            (1, "- uma - - - - - - - - - - - - catorze"),
+            (1, "- primeiro segundo terceiro quarto quinto sexto setimo oitavo nono decimo"),
+            (10, "- - vinte trinta quarenta cinquenta sessenta setenta oitenta noventa cem"));
 
-        private static readonly Dictionary<string, int> Dezenas = Numerar(
-            "- - vinte trinta quarenta cinquenta sessenta setenta oitenta noventa cem",
-            "- - - treinta cuarenta cincuenta sesenta setenta ochenta noventa cien",
-            "- - twenty thirty forty fifty sixty seventy eighty ninety hundred")
-            .ToDictionary(p => p.Key, p => p.Value * 10);
+        private static readonly Dictionary<string, int> EmEspanhol = Numerar(
+            (1, "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve"),
+            (1, "- primero segundo tercero cuarto quinto sexto septimo octavo noveno decimo undecimo duodecimo"),
+            (1, "- primer - tercer"),
+            (10, "- - veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien"));
+
+        private static readonly Dictionary<string, int> EmIngles = Numerar(
+            (1, "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen"),
+            (1, "- first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth"),
+            (10, "- - twenty thirty forty fifty sixty seventy eighty ninety hundred"),
+            (10, "- - twentieth thirtieth fortieth fiftieth sixtieth seventieth eightieth ninetieth hundredth"));
+
+        // "Art." não diz o idioma. Em português primeiro, como sempre foi.
+        private static readonly Dictionary<string, int> EmQualquerUm = EmPortugues.Concat(EmEspanhol).Concat(EmIngles)
+            .GroupBy(p => p.Key).ToDictionary(g => g.Key, g => g.First().Value, StringComparer.Ordinal);
 
         /// <summary>Artigo de linguagem que a fala quebra, ou null. No máximo um por fala.</summary>
         public static int? Infracao(string fala, Idioma idioma)
@@ -67,13 +75,28 @@ namespace TribunalZureta
             // Pula "o artigo tal diz..." e segue procurando.
             foreach (Match m in Artigo.Matches(SemAcento(fala)))
             {
-                var primeira = m.Groups[1].Value;
-                if (int.TryParse(primeira, NumberStyles.None, CultureInfo.InvariantCulture, out var numero)) return numero;
-                if (Unidades.TryGetValue(primeira, out numero)) return numero;
-                if (!Dezenas.TryGetValue(primeira, out numero)) continue;
-                return Unidades.TryGetValue(m.Groups[2].Value, out var unidade) && unidade >= 1 && unidade <= 9 && numero < 100 ? numero + unidade : numero;
+                if (m.Groups["algarismo"].Success)
+                {
+                    if (int.TryParse(m.Groups["algarismo"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var numero)) return numero;
+                    continue;
+                }
+                var numeros = m.Groups["pt"].Success ? EmPortugues : m.Groups["es"].Success ? EmEspanhol : m.Groups["en"].Success ? EmIngles : EmQualquerUm;
+                var porExtenso = PorExtenso(m.Groups["extenso"].Value.Split(new[] { ' ', '-', '\t', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries), numeros);
+                if (porExtenso != null) return porExtenso;
             }
             return null;
+        }
+
+        private static int? PorExtenso(string[] palavras, Dictionary<string, int> numeros)
+        {
+            if (!numeros.TryGetValue(palavras[0], out var numero)) return null;
+            // "One hundred" é cem, e não um.
+            if (numero == 1 && palavras.Length > 1 && palavras[1] == "hundred") return 100;
+            if (numero < 20 || numero >= 100 || numero % 10 != 0) return numero;
+
+            // Depois da dezena, só a unidade: "sessenta e nove", "sixty-nine".
+            var i = palavras.Length > 2 && (palavras[1] == "e" || palavras[1] == "y") ? 2 : 1;
+            return i < palavras.Length && numeros.TryGetValue(palavras[i], out var unidade) && unidade >= 1 && unidade <= 9 ? numero + unidade : numero;
         }
 
         /// <summary>O réu sugere que alguém escuta, grava ou anota.</summary>
@@ -105,15 +128,15 @@ namespace TribunalZureta
             (16, new Regex(@"\.\.\.|…", Opcoes))
         };
 
-        /// <summary>O valor é a posição na lista; "-" pula uma posição.</summary>
-        private static Dictionary<string, int> Numerar(params string[] listas)
+        /// <summary>O valor é a posição na lista, vezes o peso dela; "-" pula uma posição.</summary>
+        private static Dictionary<string, int> Numerar(params (int Peso, string Palavras)[] listas)
         {
             var valores = new Dictionary<string, int>(StringComparer.Ordinal);
-            foreach (var lista in listas)
+            foreach (var (peso, lista) in listas)
             {
                 var palavras = lista.Split(' ');
                 for (var i = 0; i < palavras.Length; i++)
-                    if (palavras[i] != "-") valores[palavras[i]] = i;
+                    if (palavras[i] != "-") valores[palavras[i]] = i * peso;
             }
             return valores;
         }

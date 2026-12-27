@@ -216,5 +216,23 @@
     "recurso": "O sofá foi guinchado para a segunda instância. Parou em cima do tapete.",
     "vitoria-recurso": "No céu não há limite de velocidade. A mesa de centro procura um até hoje.",
     "derrota-recurso": "O sofá foi apreendido, com cadeado. O guincho é o réu."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Sofá passa a setenta na sala e arranca o chinelo do avô",
+      "linha": "O chinelo foi achado em outro bairro."
+    },
+    {
+      "titulo": "Visita que ia embora desde as oito sai voando às dez",
+      "linha": "Esqueceu o bolo e a sobrancelha."
+    },
+    {
+      "titulo": "Pedágio da cozinha aumenta para dois biscoitos",
+      "linha": "Quem pagar com bolacha discute o nome por conta própria."
+    },
+    {
+      "titulo": "Poltrona é parada na blitz e se recusa a soprar a almofada",
+      "linha": "Cheirava a amendoim de terça-feira."
+    }
+  ]
 }

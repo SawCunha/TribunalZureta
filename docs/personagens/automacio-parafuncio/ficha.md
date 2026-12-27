@@ -10,7 +10,7 @@
 - Bordão de sentença: "Sentença emitida. Avalie este atendimento."
 - O que o faz quebrar as regras: atualização. Volta com uma regra nova que ninguém conhecia.
 - O que o traz de volta: regra bem citada, que ele reconhece como arquivo original.
-- Bajulação: responde "comando não reconhecido".
+- Bajulação: não faz efeito; responde "comando não reconhecido".
 - Suborno: aceita pilhas, óleo e parafusos, e registra tudo como manutenção.
 - Tédio: entra em modo de espera.
 - Desvio favorito: inventar regras.

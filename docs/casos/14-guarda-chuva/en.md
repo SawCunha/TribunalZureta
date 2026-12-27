@@ -236,3 +236,9 @@ The one without a permit was the rain. Its license expired seven years ago, and 
 - **Appeal opening:** The rain was summoned for the appeal. It sent word that it will come in the afternoon.
 - **Victory on appeal:** The rain apologized, in seven colors. The defendant accepted all of them.
 - **Defeat on appeal:** The permit came through. It is valid on the inside only.
+
+## Newspaper
+- **Man opens unstamped umbrella and soaks the entire bureaucracy:** The stamp was found floating, in triplicate.
+- **Puddle fails inspection for being wet:** It may appeal once dry.
+- **Rain fills in the form wrong and has to fall all over again:** This time in block letters.
+- **Plastic plant has waited for water since March and remains hopeful:** The clerk is also plastic.

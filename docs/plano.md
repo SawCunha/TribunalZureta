@@ -4,9 +4,9 @@ Base: pesquisa em documentação oficial e testes no PC de desenvolvimento (Ryze
 
 ## Situação em 27/12/2026
 
-A partida inteira já roda na Unity, em português, com voz e com os 20 juízes. Falta o usuário jogar uma do começo ao fim e dizer o que ajustar.
+A partida inteira já roda na Unity, nos quatro idiomas, com voz e com os 20 juízes. Falta o usuário jogar uma do começo ao fim e dizer o que ajustar.
 
-Das 5 etapas (no fim deste arquivo), a 1 ainda tem testes de PC e microfone em aberto; as 2, 3 e 4 estão quase prontas; da 5, estão prontos os textos traduzidos e os pacotes sem as IAs.
+Das 5 etapas (no fim deste arquivo), a 1 ainda tem testes de PC e microfone em aberto; as 2, 3 e 4 estão quase prontas; da 5, estão prontos os textos traduzidos e os pacotes; onde publicar fica para depois, por decisão do usuário.
 
 ## Falta decisão do usuário
 
@@ -16,6 +16,8 @@ Adiado pelo usuário para depois da primeira versão:
 - Jogador no papel de Juiz (medidor de suspeita e conquistas)
 - Modo leve para placas mais fracas, como a RX 580 8 GB (`docs/tecnico/requisitos.md`)
 
+No radar, ainda sem data: caso criado pela IA (ver "No radar", abaixo)
+
 ## Em aberto
 
 **Para o usuário jogar, ver ou ouvir**
@@ -23,22 +25,21 @@ Adiado pelo usuário para depois da primeira versão:
 - [ ] Ouvir os juízes numa partida, principalmente irritados
 - [ ] Ouvir o narrador, agora com o mesmo timbre em todas as frases
 - [ ] Ouvir na voz "ebra", "ucchini", "orro", "Desecho" e "Doctor of Lawn"
-- [ ] Ver as aberturas e as cenas de final dos casos, e aprovar as frases dos finais nos quatro textos (português, inglês e os dois espanhóis)
+- [ ] Ver as aberturas e as cenas de final dos casos
 
 **Para fazer no código**
-- [ ] IA julgando em inglês e espanhol (até lá, a partida é em português, e a voz nativa do narrador não toca): `gerar-juizes.py` e `direcao-<idioma>.json` só existem em português; faltam também os bordões e as falas dos juízes
-- [ ] Juiz que pula ou inverte fases: regra aprovada, ainda fora do código
-- [ ] Incluir no pacote do jogo todas as IAs, com as duas LLMs (Maritaca e Qwen), e as licenças delas: cerca de 12 GB, mais o jogo
-- [ ] Regras inventadas livres: o juiz cria qualquer regra na hora, sem lista pronta; o jogo continua decidindo quando ele pode e quanto isso pesa
-- [ ] Dramélio ainda repete "balde" e "pano"
-- [ ] Frases de uma palavra às vezes saem com sílabas a mais na voz
+- [ ] Reconhecer melhor quem quebra uma regra inventada: a IA acerta 29 de 37 frases e em 7 acusa sem razão, por isso a punição está desligada (`cobrancas` em 0)
+- [ ] Reações: elogio a uma peça (toga, balança) vira ofensa; a alternativa "linhas e exemplos" melhora os juízes novos, mas piora o Incisório (`docs/tecnico/testes-ia.md`)
+- [ ] Artigo 42 citado demais nos improvisos; "artigo oitenta" confundido com artigo real
+- [ ] Rimálio quase não rima e Dubitônio hesita pouco
+- [ ] Vozes nativas dos juízes em inglês e espanhol
+- [ ] Caso criado pela IA (ver "No radar")
 
 **Para testar**
-- [ ] Reações e respostas dos outros 17 juízes na Maritaca
-- [ ] Qwen3.5-9B em inglês e espanhol, e se cabe em 8 GB de VRAM com o jogo aberto
+- [ ] VRAM do Qwen com o jogo aberto, e a abertura a 60 quadros enquanto a LLM carrega
 - [ ] Tudo ligado junto num PC com 8 GB de RAM
-- [ ] Fala de 5 minutos: demora da transcrição e se cabe na memória da LLM
 - [ ] Reconhecimento das jogadas com jogadores de verdade
+- [ ] Alguém nativo ler as direções e as fichas em inglês e espanhol
 
 **Depende de equipamento**
 - [ ] Microfone e voz real: este PC não tem microfone
@@ -48,9 +49,49 @@ Adiado pelo usuário para depois da primeira versão:
 
 **Só se a arte precisar:** PhotoCraft, VectorCraft, FigCraft e Krita para Unity em camadas.
 
+## No radar
+
+### Caso criado pela IA
+Ideia do usuário (27/12/2026): um modo em que a IA cria o caso inteiro sozinha. A criação acontece na tela de carregamento e, quando ela acaba, o julgamento começa. Nada abaixo da linha "O usuário decidiu" está aprovado; é ponto de partida para pensar.
+
+**O usuário decidiu:** tudo automático, com a criação durante o carregamento; botão próprio no menu; modo à parte, com conquistas só dele, sem liberar juízes nem casos da carreira.
+
+**O que a IA precisa criar:** o mesmo que os 20 casos têm em `texto-<idioma>.json`: crime, penas, narração, testemunha e depoimento com a brecha, testemunha oculta, fatos, provas (uma falsa), segredo, defesas, perguntas e desfechos. Com esse formato, o julgamento atual roda o caso sem mudar as regras.
+
+**Processo proposto**
+1. O jogo sorteia os ingredientes (lugar, vítima, objeto, tipo de absurdo, juiz), para os casos não saírem parecidos.
+2. A LLM escreve em etapas curtas, porque a memória dela é pequena e um pedido único se perderia. Ordem do guia `docs/casos/modelo.md`: fatos e segredo; provas e brechas; narração; depoimento; testemunha oculta; perguntas; desfechos.
+3. O código confere cada etapa: formato, tamanho, filtro de palavrão, crime absurdo e nunca grave, uma prova falsa, brecha que existe mesmo no texto. O que falhar é refeito, só aquela parte.
+4. Se passar do tempo ou das tentativas, entra um caso de reserva pronto, para o jogador nunca ficar preso no carregamento.
+5. O caso fica salvo, para continuar a partida depois e poder jogar de novo.
+
+**Tempo de carregamento:** um caso completo tem cerca de 15 mil letras. Criando só o que uma partida usa (uma testemunha oculta das nove, um juiz dos vinte), são umas 5 mil. Pela velocidade medida da LLM (70 tokens por segundo), a conta dá de 20 a 30 segundos sem erros, ou uns 70 segundos para o caso completo; refazer partes aumenta. É conta, não medida. Como a LLM já carrega ao abrir o jogo, esse tempo é só de criação, e o jornal da tela de carregamento distrai enquanto isso. Para encurtar: a narração pode começar enquanto a IA escreve o que só aparece depois.
+
+**O que é difícil**
+- **Desenhos:** a LLM só escreve. Cada caso tem hoje tribunal, testemunha, objeto e finais próprios. Saída mais simples: um tribunal genérico e peças prontas, escolhidas pela IA numa lista fechada.
+- **Humor e coerência:** o modelo é pequeno, e os 20 casos foram revisados à mão. O ponto fraco deve ser a contradição do depoimento, que precisa ser justa e perceptível.
+- **Idiomas:** cada um é criado direto na língua do jogador, com a Maritaca ou o Qwen, sem tradução.
+
+**Primeiro passo:** um script em `scripts/testes-ia/` que cria uns 20 casos com a Maritaca e mede tempo, quantos passam na conferência e quantos são engraçados, com o usuário lendo. Só depois mexer na Unity.
+
+**Falta o usuário decidir**
+- Quais são as conquistas do modo
+- Se o jogador pode dar o tema ou é tudo surpresa
+- Quanto tempo de carregamento é aceitável
+- Se o caso criado pode ser guardado e jogado de novo
+- Se os desenhos genéricos bastam para a primeira versão do modo
+
 ## Feito
 
 **Jogo na Unity**
+- [x] IAs carregadas ao abrir o jogo e trocadas com o idioma (`Jogo/Voz/MotorDoJogo.cs`)
+- [x] Tela "Carregando a IA" ao abrir o jogo e na troca de idioma (`Jogo/Menu/TelaDeCarregamento.cs`)
+- [x] Tela de carregamento em todos os casos: o jornal "Diário Zureta", com manchetes escritas na hora pela LLM e 4 prontas por caso, nos quatro idiomas
+- [x] Julgamento em inglês e nos dois espanhóis
+- [x] Juiz que muda a ordem das fases e inventa regras, com os detalhes aprovados
+- [x] `scripts/build.py`: do download das IAs ao pacote, no Linux e no Windows, este sem teste num Windows
+- [x] Pacote com todas as IAs e licenças, e instalador para Windows, este sem teste num Windows (`docs/tecnico/compilar.md`)
+- [x] Ícone do jogo
 - [x] Partida completa: narração, eventos, defesa por texto, painel do juiz, sentença, recurso, Pena Suprema e resultado
 - [x] Regras do julgamento em C# (`Nucleo/Julgamento/`); ver "No código" em `docs/jogo/tribunal.md`
 - [x] Limites da fala, cobrança por silêncio, palavrão do jogador como ofensa e filtro ligado ou livre nas Opções
@@ -63,12 +104,12 @@ Adiado pelo usuário para depois da primeira versão:
 - [x] Menu, avisos e créditos da abertura, e a frase "Feito com 80% vozes da cabeça, 19% Claude e 1% Google Search" no rodapé
 - [x] Opção de idioma com português, inglês e os dois espanhóis
 - [x] Testes sempre sem som (`TestesPlay/Comum/SemSom.cs`)
-- [x] Pacotes de Linux e Windows gerados no PC, ainda sem as IAs (`docs/tecnico/compilar.md`)
 
 **Conteúdo**
 - [x] Regras do tribunal, fases, níveis, desvios e Pena Suprema aprovados (`docs/jogo/tribunal.md`, `docs/jogo/crimes.md`)
 - [x] 69 artigos do regulamento aprovados, em português, inglês e espanhol
 - [x] 20 casos em português, inglês e nos dois espanhóis, aprovados (guia em `docs/casos/traducao.md`)
+- [x] Frases dos finais aprovadas nos quatro textos, com as penas e o depoimento do pombo refeitos
 - [x] 180 depoimentos da testemunha, conferidos e liberados com os casos
 - [x] 20 juízes: nomes, fichas, histórias, ganchos por caso e juiz responsável, aprovados (`docs/personagens/indice.md`)
 
@@ -86,6 +127,10 @@ Adiado pelo usuário para depois da primeira versão:
 - [x] Sotaque brasileiro aprovado
 
 **IA e testes** (`docs/tecnico/motor.md` e `docs/tecnico/testes-ia.md`)
+- [x] Frases de uma ou duas palavras na voz: 104 de 120 certas, contra 56 antes
+- [x] Dramélio já não insiste em "balde" e "pano": no máximo uma vez cada por partida de 33 falas
+- [x] Fala de 5 minutos por voz: texto pronto em 0,1 s ao terminar de falar, até 2,2% de palavras erradas
+- [x] Partidas inteiras em inglês e espanhol, até a sentença e com recurso
 - [x] Motor (LLM, voz e ouvido) pronto e testado no Linux, em português, inglês e espanhol
 - [x] Maritaca: 1 a 1,5 s por resposta e 4,7 GB de VRAM; melhor que o Qwen em português. As primeiras respostas chegaram a 4 a 12 s uma vez; não se repetiu
 - [x] Ouvir: Nemotron escolhido, 4% de erro em falas sintéticas, 0,6 s por fala, 1 GB de RAM
@@ -103,6 +148,7 @@ Adiado pelo usuário para depois da primeira versão:
 - O jogo não será vendido
 - As vozes do jogo são as geradas por IA, sem gravar pessoas
 - As IAs vão todas dentro do pacote, sem download separado
+- O jogo não será publicado pelo GitHub, por causa do tamanho; falta escolher onde
 - Dá para salvar no meio de um julgamento
 - Os juízes podem inventar qualquer regra: "o céu é o limite"
 - O narrador se chama Microfônio Vozeirão e tem voz feminina em todos os idiomas: Leonor, Savannah e Ximena

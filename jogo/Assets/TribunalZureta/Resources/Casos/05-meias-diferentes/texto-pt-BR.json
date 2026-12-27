@@ -215,5 +215,23 @@
     "recurso": "As meias esperam a decisão de mãos dadas. O cartório voltou a anotar a pendência.",
     "vitoria-recurso": "Nasceram três. Nenhuma combina, e a família nunca esteve tão bonita.",
     "derrota-recurso": "O réu foi posto numa meia sem par. O pé esquerdo não quis visitar."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Meia xadrez larga o par e foge com meia de ginástica",
+      "linha": "A família sentiu o cheiro de longe."
+    },
+    {
+      "titulo": "Avó de lã chora no casamento e encolhe dois números",
+      "linha": "Hoje serve de touca para o noivo."
+    },
+    {
+      "titulo": "Cartório exige a cópia autenticada do chulé",
+      "linha": "O original deve ser apresentado em pote fechado."
+    },
+    {
+      "titulo": "Meia solteira vira pano de pó e posta que nunca esteve tão bem",
+      "linha": "Escreveu do balde."
+    }
+  ]
 }

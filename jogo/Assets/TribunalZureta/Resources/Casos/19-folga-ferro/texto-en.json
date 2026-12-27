@@ -216,5 +216,23 @@
     "recurso": "The strike went on during recess. The toaster is holding its sign with both slices.",
     "vitoria-recurso": "A hammock for two, by court order. The cord stayed home.",
     "derrota-recurso": "The defendant presses the whole city's laundry. By hand. The iron follows along by postcard."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Iron takes a day off, and the whole town goes out looking like a raisin",
+      "linha": "The mayor gave his speech from inside a hanger."
+    },
+    {
+      "titulo": "Fridge goes on strike but leaves the light on to gossip",
+      "linha": "It wants to see who opens it at midnight."
+    },
+    {
+      "titulo": "Blender asks for the floor, and no one's hearing has recovered",
+      "linha": "The minutes came out blended, with ice."
+    },
+    {
+      "titulo": "Man seen in a smooth shirt on a Sunday, and neighbors call the priest",
+      "linha": "Someone had to be getting married."
+    }
+  ]
 }

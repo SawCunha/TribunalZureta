@@ -236,3 +236,9 @@ The echo was the Defendant's own voice. At the top of the mountain, their family
 - **Appeal opening:** The mountain has already replied to the first verdict. The reply should arrive next week.
 - **Victory on appeal:** Sold-out tour. The defendant sings, the mountains repeat, and nobody pays royalties.
 - **Defeat on appeal:** The defendant was bottled. At the lunch table, they already agree with them.
+
+## Newspaper
+- **Brother-in-law opens a bottle of opinion at lunch, and the rice asks to be excused:** The gravy stayed, but wouldn't take sides.
+- **Baby comments on the economy, spits up and is hailed as a visionary:** Stocks rose. Diaper stocks.
+- **Tourist shouts his own name at the mountain, and no one confirms it:** He went home as “visitor.”
+- **Dentist comments on soccer with his hand in the goalkeeper's mouth:** It was the only thing the keeper stopped all year.

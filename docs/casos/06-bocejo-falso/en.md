@@ -236,3 +236,9 @@ The yawn was real. What was fake was the interest, which the Defendant has kept 
 - **Appeal opening:** The entire courtroom yawned during recess. The experts want to question everyone.
 - **Victory on appeal:** The Golden Jaw Award. The speech was long, and the audience yawned for real.
 - **Defeat on appeal:** The defendant's sleep has been suspended. The alarm clocks take turns, so they can rest.
+
+## Newspaper
+- **Yawn sweeps through company, and losses total zero:** The boss wants to know who was working before.
+- **Meeting to schedule a meeting is postponed for lack of a meeting:** A committee will meet to understand why.
+- **Finance yawns in installments and still owes half an open mouth:** A fly went in as collateral.
+- **Pillow takes the stand, and the whole court drools:** The drool was entered into evidence.

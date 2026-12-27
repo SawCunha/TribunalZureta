@@ -214,5 +214,23 @@
     "recurso": "The pineapple studied during recess. It brought a code. A zip code.",
     "vitoria-recurso": "The defendant and the pineapple opened a firm on the beach. They serve clients plain or with mint.",
     "derrota-recurso": "The pineapple called for backup. The whole fruit stand came, and nobody passed the bar."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Pineapple defends an onion, and the jury cries until it dehydrates",
+      "linha": "The judge asked for fluids and a salad."
+    },
+    {
+      "titulo": "Lawyer pokes his client with a hug and bills him for acupuncture",
+      "linha": "The client was convicted, but his back feels great."
+    },
+    {
+      "titulo": "Pineapple sues himself, wins, loses and bills both parties",
+      "linha": "Both refuse to pay."
+    },
+    {
+      "titulo": "Fake stamp was a potato, and the evidence was served with rosemary",
+      "linha": "Forensics had seconds."
+    }
+  ]
 }

@@ -217,5 +217,23 @@
     "recurso": "The traffic light spent recess admiring itself in a puddle. It is still red.",
     "vitoria-recurso": "Green lights all over the city. Nobody knows where to go, but they're going fast.",
     "derrota-recurso": "The defendant complimented just one traffic light. The others found out."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Traffic light gets a compliment, turns bright red and stops the city",
+      "linha": "Nobody noticed it was blushing."
+    },
+    {
+      "titulo": "Child leaves for a seven-year-old's party and arrives with a beard",
+      "linha": "The cake had become a historic landmark."
+    },
+    {
+      "titulo": "Stop sign asks people not to stop complimenting it",
+      "linha": "Traffic is still confused, and the sign is gorgeous."
+    },
+    {
+      "titulo": "Yellow light gets promoted and works three seconds a day",
+      "linha": "The union called it grueling."
+    }
+  ]
 }

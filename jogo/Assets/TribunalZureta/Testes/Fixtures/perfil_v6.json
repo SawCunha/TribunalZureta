@@ -1,0 +1,291 @@
+{
+  "versao": 6,
+  "ultimoJulgamentoId": "",
+  "bandido": {
+    "julgamentos": 0,
+    "absolvicoes": 0,
+    "condenacoes": 0,
+    "penasSupremas": 0,
+    "provasFalsasDerrubadas": 0,
+    "subornosAceitos": 0,
+    "subornosRecusados": 0,
+    "casos": {},
+    "oponentes": {}
+  },
+  "juiz": {
+    "julgamentos": 0,
+    "absolvicoes": 0,
+    "condenacoes": 0,
+    "penasSupremas": 0,
+    "provasFalsasDerrubadas": 0,
+    "subornosAceitos": 0,
+    "subornosRecusados": 0,
+    "casos": {},
+    "oponentes": {}
+  },
+  "conquistas": {},
+  "artigos": [],
+  "depoimentosOuvidos": {},
+  "historico": [],
+  "andamentos": {
+    "02-pombo-aluguel": {
+      "diario": {
+        "id": "v6",
+        "casoId": "02-pombo-aluguel",
+        "juizId": "coruncio-espreitov",
+        "papel": "Bandido",
+        "idioma": "Portugues",
+        "depoimento": "Contra 1",
+        "semente": 2026,
+        "passos": [
+          {
+            "tipo": "Jogar",
+            "fala": "Minha avó viu tudo.",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Agrada"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "Essa foto é uma sacola.",
+            "jogada": "ContestarProvaFalsa"
+          },
+          {
+            "tipo": "OuvirJuiz",
+            "fala": "Pelo artigo 38, descarto."
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "O artigo 12 diz que é pouso.",
+            "jogada": "CitarArtigo",
+            "citacao": {
+              "numeroDito": 12,
+              "artigo": 12,
+              "serve": true
+            }
+          },
+          {
+            "tipo": "Silenciar"
+          },
+          {
+            "tipo": "Consultar"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 0",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 1",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 2",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 3",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 4",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 5",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 6",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 7",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 8",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 9",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 10",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 11",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 12",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 13",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 14",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 15",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 16",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 17",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 18",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "História 19",
+            "jogada": "Improvisar"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Indiferente"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "Ela mente.",
+            "jogada": "DesmentirOculta"
+          },
+          {
+            "tipo": "Jogar",
+            "fala": "Aceita um cafezinho?",
+            "jogada": "Oferecer"
+          },
+          {
+            "tipo": "Reagir",
+            "reacao": "Agrada"
+          }
+        ],
+        "fase": "Interrogatorio",
+        "fala": 26
+      },
+      "sessao": {
+        "conversa": [
+          {
+            "autor": "Jogador",
+            "texto": "O réu disse: Aceita um cafezinho?"
+          },
+          {
+            "autor": "Ia",
+            "texto": "Só se for discreto."
+          }
+        ],
+        "recurso": null,
+        "depoimentoLido": true,
+        "semPalavras": 0
+      },
+      "idioma": "pt-BR"
+    }
+  }
+}

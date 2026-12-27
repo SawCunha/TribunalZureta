@@ -14,5 +14,7 @@ namespace TribunalZureta
         IReconhecimentoDeVoz Ouvido { get; }
         /// <summary>Volume do que está tocando, de 0 a 1.</summary>
         float Nivel { get; }
+        /// <summary>Para a voz já, quando a cena fecha.</summary>
+        void Calar();
     }
 }

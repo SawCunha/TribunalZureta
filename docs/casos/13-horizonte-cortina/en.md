@@ -238,3 +238,9 @@ There was no horizon behind the curtain. It had gone on vacation: it bought a pa
 - **Appeal opening:** The curtain is still closed. The ship asked if it will be much longer.
 - **Victory on appeal:** The defendant sailed to the horizon to check on it. The horizon stepped back, to be polite.
 - **Defeat on appeal:** The overlook was one curtain short. The defendant was the right height.
+
+## Newspaper
+- **Horizon disappears, and tourists give a beige curtain a standing ovation:** They asked for an encore. It closed again.
+- **Agency sells half-price tickets to anyone looking with one eye:** Pirates get in free and demand a window seat.
+- **Ship can't find the end of the sea and has honked at three fish:** One of them honked back.
+- **Man climbs to the lookout with a four-kilometer rod, says it's hand luggage:** It was. The hand was in the next town.

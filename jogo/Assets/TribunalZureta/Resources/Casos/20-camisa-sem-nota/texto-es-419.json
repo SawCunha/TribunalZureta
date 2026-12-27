@@ -216,5 +216,23 @@
     "recurso": "Durante el receso brotó un cuello. La defensa lo niega.",
     "vitoria-recurso": "Semana de la moda de la huerta. El espantapájaros desfiló quieto y lo aplaudieron de pie.",
     "derrota-recurso": "El acusado plantó la factura. Nacieron las copias."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Camisa nace en un huerto y la multan antes de abrir el primer botón",
+      "linha": "Lloró a manga suelta."
+    },
+    {
+      "titulo": "Inspector revisa el bolsillo de una planta y halla una oruga con cambio",
+      "linha": "Ella pidió factura."
+    },
+    {
+      "titulo": "Agricultor riega un calzón y cosecha un tendedero entero",
+      "linha": "La vecina jura que las semillas eran suyas."
+    },
+    {
+      "titulo": "Moda orgánica: camisa con raíces no se va en la segunda cita",
+      "linha": "Ni en la tercera. Prendió en el sofá."
+    }
+  ]
 }

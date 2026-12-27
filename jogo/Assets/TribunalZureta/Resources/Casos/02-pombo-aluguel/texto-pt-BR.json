@@ -1,6 +1,6 @@
 {
   "crime": "ensinar um pombo a cobrar aluguel",
-  "penaMinima": "pagar um mês ao pombo",
+  "penaMinima": "devolver um mês de aluguel à praça",
   "penaMaxima": "morar de favor no pombal",
   "penaSuprema": true,
   "narracao": [
@@ -15,7 +15,8 @@
   ],
   "testemunha": "o pombo",
   "depoimento": [
-    "Meritíssimo, serei breve, porque cobro por linha.",
+    "Meritíssimo, não vou ao julgamento. Se eu fosse, teria de cobrar a visita.",
+    "Por escrito, serei breve, porque cobro por linha.",
     "Nasci na rua. Comi do chão. Hoje, o chão é meu.",
     "Dizem que explorei a praça. Eu empreendi. A diferença é a gravata.",
     "Dizem que despejei um casal apaixonado. Despejei dois inadimplentes de mãos dadas.",
@@ -147,7 +148,7 @@
     "Um casal foi despejado na sexta-feira, no meio do pedido de casamento. Ninguém se machucou, e o noivado continua.",
     "A estátua da praça deve cem anos de aluguel atrasado.",
     "O Bandido recebia um punhado de milho por dia.",
-    "O pombo não veio ao julgamento; mandou um depoimento por escrito e a conta da tinta.",
+    "O pombo não veio ao julgamento, porque cobraria a visita; mandou um depoimento por escrito e a conta da tinta.",
     "O pombo tem doze bancos e já cobrava migalhas antes das aulas. A ideia do aluguel foi dele; no depoimento, ele mente ao culpar o Bandido."
   ],
   "provas": [
@@ -217,10 +218,28 @@
   },
   "desfechos": {
     "vitoria": "O contrato foi rasgado. O pombo recolheu os pedaços e cobrou a coleta.",
-    "minima": "O réu pagou um mês ao pombo. O pombo contou os grãos duas vezes.",
-    "maxima": "O réu mora de favor no pombal. O pombo passa às sextas, para lembrar que é de favor.",
+    "minima": "O réu devolveu um mês de aluguel à praça, grão por grão. Perdeu a conta no onze.",
+    "maxima": "O réu mora de favor no pombal. Dorme em pé, acorda às cinco e ainda não ganhou a chave.",
     "recurso": "O pombo reajustou o aluguel durante o intervalo. O banco dos réus já está incluído.",
     "vitoria-recurso": "O contrato virou do avesso. O pombo agora é inquilino, e reclama da umidade.",
     "derrota-recurso": "A notícia correu a praça. Vieram mais quatro pombos, todos com contrato."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Pombo despeja casal no meio do pedido de casamento",
+      "linha": "Cobrou o joelho no chão como área construída."
+    },
+    {
+      "titulo": "Estátua fica com o nome sujo, e desta vez não foi o pombo",
+      "linha": "Foi sim."
+    },
+    {
+      "titulo": "Pombo compra o décimo segundo imóvel e ainda come do chão",
+      "linha": "“É assim que se fica rico”, arrulha."
+    },
+    {
+      "titulo": "Senhora senta em banco e levanta devendo condomínio",
+      "linha": "A taxa de sombra foi cobrada à noite, com juros de lua."
+    }
+  ]
 }

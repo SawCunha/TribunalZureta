@@ -238,3 +238,9 @@ The iron used its day off to moonlight as a sandwich press in the kitchen. So as
 - **Appeal opening:** The strike went on during recess. The toaster is holding its sign with both slices.
 - **Victory on appeal:** A hammock for two, by court order. The cord stayed home.
 - **Defeat on appeal:** The defendant presses the whole city's laundry. By hand. The iron follows along by postcard.
+
+## Newspaper
+- **Iron takes a day off, and the whole town goes out looking like a raisin:** The mayor gave his speech from inside a hanger.
+- **Fridge goes on strike but leaves the light on to gossip:** It wants to see who opens it at midnight.
+- **Blender asks for the floor, and no one's hearing has recovered:** The minutes came out blended, with ice.
+- **Man seen in a smooth shirt on a Sunday, and neighbors call the priest:** Someone had to be getting married.

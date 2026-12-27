@@ -16,17 +16,17 @@ TERMOS = {
     "pt-BR": dict(crime="Crime", minima="Pena mínima", maxima="Pena máxima", suprema="Pena Suprema", sim="sim", verdadeira="Sim", falsa="Falsa",
         narracao="Narração", depoimento="Depoimento d([ao] [^\n]+)", brecha="Brecha", oculta="Testemunha oculta", testemunha="Testemunha", entrada="Entrada",
         favor="Favor", neutro="Neutro", contra="Contra", chave="Chave", fatos="Fatos", provas="Provas", segredo="Segredo do Bandido",
-        defesas="Caminhos de defesa", perguntas="Perguntas do juiz", ganchos="Ganchos por juiz", desfechos="Desfechos",
+        jornal="Jornal", defesas="Caminhos de defesa", perguntas="Perguntas do juiz", ganchos="Ganchos por juiz", desfechos="Desfechos",
         finais=("Vitória", "Pena mínima cumprida", "Pena máxima cumprida", "Abertura do recurso", "Vitória no recurso", "Derrota no recurso")),
     "en": dict(crime="Crime", minima="Minimum sentence", maxima="Maximum sentence", suprema="Supreme Sentence", sim="yes", verdadeira="Yes", falsa="False",
         narracao="Narration", depoimento="(The [^\n]+)'s statement", brecha="Loophole", oculta="Hidden witness", testemunha="Witness", entrada="Entrance",
         favor="For", neutro="Neutral", contra="Against", chave="Key", fatos="Facts", provas="Evidence", segredo="The Defendant's secret",
-        defesas="Lines of defense", perguntas="Judge's questions", ganchos="Hooks by judge", desfechos="Endings",
+        jornal="Newspaper", defesas="Lines of defense", perguntas="Judge's questions", ganchos="Hooks by judge", desfechos="Endings",
         finais=("Victory", "Minimum sentence served", "Maximum sentence served", "Appeal opening", "Victory on appeal", "Defeat on appeal")),
     "es-419": dict(crime="Delito", minima="Pena mínima", maxima="Pena máxima", suprema="Pena Suprema", sim="sí", verdadeira="Sí", falsa="Falsa",
         narracao="Narración", depoimento="Declaración de((?:l| la| los| las) [^\n]+)", brecha="Grieta", oculta="Testigo oculto", testemunha="Testigo", entrada="Entrada",
         favor="A favor", neutro="Neutral", contra="En contra", chave="Clave", fatos="Hechos", provas="Pruebas", segredo="Secreto del Bandido",
-        defesas="Caminos de defensa", perguntas="Preguntas del juez", ganchos="Ganchos por juez", desfechos="Desenlaces",
+        jornal="Periódico", defesas="Caminos de defensa", perguntas="Preguntas del juez", ganchos="Ganchos por juez", desfechos="Desenlaces",
         finais=("Victoria", "Pena mínima cumplida", "Pena máxima cumplida", "Apertura de la apelación", "Victoria en la apelación", "Derrota en la apelación")),
 }
 TERMOS["es-ES"] = TERMOS["es-419"]
@@ -109,6 +109,10 @@ def ler(texto, idioma="pt-BR"):
         "ganchos": {JUIZES[nome]: g for nome, g in ganchos.items()},
         "desfechos": {id_: limpo(achar(rf"^- \*\*{nome}:\*\* (.+?)$", parte("desfechos"), f'o desfecho "{nome}"')) for id_, nome in zip(FINAIS, t["finais"])},
     }
+    # Nas traduções, as manchetes só entram depois de aprovadas em português.
+    if idioma == "pt-BR" or re.search(rf"^## {t['jornal']}$", texto, re.M):
+        caso["jornal"] = [{"titulo": limpo(a), "linha": limpo(b)} for a, b in re.findall(r"^- \*\*(.+?):\*\* (.+)$", parte("jornal"), re.M)]
+        exigir(len(caso["jornal"]) == 4, "devem ser 4 manchetes")
     exigir(len(caso["provas"]) == 4 and sum(p["falsa"] for p in caso["provas"]) == 1, "devem ser 4 provas, 1 falsa")
     exigir(len(caso["perguntas"]) == 5, "devem ser 5 perguntas")
     exigir(all(caso[c] for c in ("narracao", "depoimento", "fatos", "defesas")), "seção vazia")

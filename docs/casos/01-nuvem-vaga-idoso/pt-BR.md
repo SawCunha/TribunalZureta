@@ -246,3 +246,9 @@ A nuvem tem noventa e um anos: a vaga era dela por direito. A credencial nunca s
 - **Abertura do recurso:** A nuvem continua na vaga. O senhor de oitenta anos continua dando a volta.
 - **Vitória no recurso:** A vaga agora é da nuvem, com credencial e coroa. A foto já não confere.
 - **Derrota no recurso:** A nuvem aceitou ir embora. Com o réu. Chove só nele.
+
+## Jornal
+- **Nuvem estaciona em vaga de idoso e diz que é rapidinho:** Está lá há três dias, chovendo de deboche.
+- **Guincho tenta levar nuvem e reboca um carro que não tinha nada a ver:** O dono do carro foi multado por estar embaixo.
+- **Senhor de oitenta anos roda atrás de vaga e faz oitenta e um no volante:** O bolo foi entregue no semáforo.
+- **Previsão do tempo: parcialmente estacionado:** À tarde, chance de guincho em áreas isoladas.

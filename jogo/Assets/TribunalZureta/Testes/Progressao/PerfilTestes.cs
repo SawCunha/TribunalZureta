@@ -275,6 +275,28 @@ namespace TribunalZureta.Testes
         }
 
         [Test]
+        public void SaveDaVersao6_ContinuaOJulgamento_SemDesvios()
+        {
+            Directory.CreateDirectory(_pasta);
+            File.Copy("Assets/TribunalZureta/Testes/Fixtures/perfil_v6.json", _repo.Caminho(1));
+            var p = Abrir();
+            Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
+            var diario = p.Andamento("02-pombo-aluguel").Diario;
+            Assert.IsFalse(diario.Desvios);
+            var regras = RegrasDoTribunal.Ler(File.ReadAllText("Assets/TribunalZureta/Resources/Dados/regras-do-tribunal.json"));
+            var j = Julgamento.Abrir(regras, diario);
+            // Os números que o jogo daquela versão tinha ao salvar.
+            Assert.AreEqual((Fase.Interrogatorio, 26, 4, 9, 7, 3), (j.Fase, j.Fala, j.Nivel, j.Paciencia, j.Provas, j.Humor));
+            while (j.Fase == Fase.Interrogatorio)
+            {
+                j.Jogar("Nada a declarar", Jogada.Improvisar);
+                j.Reagir(ReacaoDoJuiz.Indiferente);
+                Assert.IsFalse(j.PodeInventarRegra);
+            }
+            Assert.AreEqual((Fase.DefesaFinal, (TrocaDeFase?)null), (j.Fase, j.Troca));
+        }
+
+        [Test]
         public void Depoimentos_SoRepetemDepoisDeOuvirTodos()
         {
             var sorteio = new Random(1);

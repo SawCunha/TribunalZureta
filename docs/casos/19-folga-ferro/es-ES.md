@@ -238,3 +238,9 @@ La plancha aprovechó su día libre para sacarse un dinerillo en la cocina: sán
 - **Apertura de la apelación:** La huelga siguió durante el descanso. La tostadora sostiene el cartel con las dos tostadas.
 - **Victoria en la apelación:** Hamaca para dos, por orden judicial. El cable se quedó en casa.
 - **Derrota en la apelación:** El acusado plancha la ropa de toda la ciudad. Con la mano. La plancha lo sigue por postal.
+
+## Periódico
+- **La plancha descansa y la ciudad entera sale con cara de pasa:** El alcalde dio su discurso dentro de una percha.
+- **Nevera hace huelga, pero deja la luz encendida por cotilla:** Quiere ver quién la abre de madrugada.
+- **La batidora pide la palabra y nadie recupera el oído:** El acta salió batida, con hielo.
+- **Ven a un hombre con camisa lisa un domingo y los vecinos llaman al cura:** Alguien se tenía que estar casando.

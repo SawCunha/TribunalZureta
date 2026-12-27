@@ -236,3 +236,9 @@ The smell belonged to the Defendant. They live above the bakery and burn a piece
 - **Appeal opening:** A fresh batch came out of the oven during recess. The previous judge never came back.
 - **Victory on appeal:** The defendant's nose is now bakery heritage. The day-old bread slept through the coronation.
 - **Defeat on appeal:** The bread is one inch away. The clothespin is closer.
+
+## Newspaper
+- **Thief steals the bakery's smell, and the bread is forced to have a taste:** The bread wasn't ready.
+- **Man sneezes during the paired sniff and loses his reservation:** The smell sommelier had to be helped to a chair.
+- **Customer praises the bread, finds out he ate the napkin:** He ordered two more to go.
+- **Bakery offers sniffs in ten installments, no exhaling:** Three customers have already turned purple from saving.

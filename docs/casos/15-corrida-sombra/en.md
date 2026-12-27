@@ -236,3 +236,9 @@ The Defendant did not even know there was a race: they were late for the bus. Th
 - **Appeal opening:** The shadow trained during recess. The defendant just stood there, and so did it.
 - **Victory on appeal:** The shadow carried the defendant on the victory lap. It said it was used to tagging along.
 - **Defeat on appeal:** The shadow called its cousins. They all finished first.
+
+## Newspaper
+- **Man beats his own shadow in a race, and it steps on him:** On the foot, where it lives.
+- **Shadow loses race and starts copying the winner out of spite:** It does everything he does, but lying down.
+- **Commentator calls the shadow's race for ten minutes, but it was the lamppost:** The post played well, he says.
+- **Sponsor vanishes with the shadow and leaves a cap behind:** The cap has already given three interviews.

@@ -3,7 +3,7 @@
 Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** enseñar a una paloma a cobrar alquiler
-- **Pena mínima:** pagarle un mes a la paloma
+- **Pena mínima:** devolverle un mes de alquiler a la plaza
 - **Pena máxima:** vivir de prestado en el palomar
 - **Pena Suprema:** sí
 
@@ -27,7 +27,9 @@ Situación: aprobado por el usuario el 27/12/2026.
 ## Declaración de la paloma
 La paloma no habla; el narrador lee la carta una vez, durante el interrogatorio.
 
-> Señoría, seré breve, porque cobro por línea.
+> Señoría, no iré al juicio. Si fuera, tendría que cobrar la visita.
+>
+> Por escrito, seré breve, porque cobro por línea.
 >
 > Nací en la calle. Comí del suelo. Hoy, el suelo es mío.
 >
@@ -191,7 +193,7 @@ Situación: aprobado por el usuario el 27/12/2026.
 4. Una pareja fue desahuciada el viernes, en plena propuesta de matrimonio. Nadie salió herido y el compromiso sigue en pie.
 5. La estatua de la plaza debe cien años de alquiler atrasado.
 6. El Bandido recibía un puñado de maíz al día.
-7. La paloma no vino al juicio; mandó una declaración por escrito y la cuenta de la tinta.
+7. La paloma no vino al juicio, porque cobraría la visita; mandó una declaración por escrito y la cuenta de la tinta.
 8. La paloma tiene doce bancos y ya cobraba migajas antes de las clases. La idea del alquiler fue suya; en la declaración, miente al culpar al Bandido.
 
 ## Pruebas
@@ -245,8 +247,14 @@ El Bandido solo le enseñó a la paloma a contar hasta diez. Lo demás lo aprend
 
 ## Desenlaces
 - **Victoria:** El contrato quedó hecho pedazos. La paloma los recogió y cobró la limpieza.
-- **Pena mínima cumplida:** El acusado le pagó un mes a la paloma. La paloma contó los granos dos veces.
-- **Pena máxima cumplida:** El acusado vive de prestado en el palomar. La paloma pasa los viernes, para recordarle que es de prestado.
+- **Pena mínima cumplida:** El acusado le devolvió un mes de alquiler a la plaza, grano por grano. Perdió la cuenta en el once.
+- **Pena máxima cumplida:** El acusado vive de prestado en el palomar. Duerme de pie, se levanta a las cinco y todavía no le han dado la llave.
 - **Apertura de la apelación:** La paloma subió el alquiler durante el descanso. El banquillo ya está incluido.
 - **Victoria en la apelación:** El contrato se dio vuelta. La paloma ahora es inquilina, y se queja de la humedad.
 - **Derrota en la apelación:** La noticia corrió por la plaza. Vinieron cuatro palomas más, todas con contrato.
+
+## Periódico
+- **Paloma desaloja a una pareja en plena propuesta de matrimonio:** Cobró la rodilla en el suelo como área construida.
+- **Estatua queda con el nombre sucio, y esta vez no fue la paloma:** Sí fue.
+- **Paloma compra su duodécimo inmueble y sigue comiendo del suelo:** “Así se hace uno rico”, arrulla.
+- **Señora se sienta en un banco y se levanta debiendo la comunidad:** La tasa de sombra se la cobraron de noche, con intereses de luna.

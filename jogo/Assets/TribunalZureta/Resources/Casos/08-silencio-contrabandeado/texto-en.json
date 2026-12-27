@@ -218,5 +218,23 @@
     "recurso": "The court asked for silence. The defense asked to have it entered as evidence.",
     "vitoria-recurso": "Silence is now legal. The defendant sells it by the yard, and the line doesn't make a peep.",
     "derrota-recurso": "The party moved to the defendant's place. The glass brought another glass."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Silence crashes the party, and guests are forced to meet each other",
+      "linha": "Two have already asked to change cities."
+    },
+    {
+      "titulo": "Pie is searched at customs and confesses its filling",
+      "linha": "The officer repeated the search. With a fork."
+    },
+    {
+      "titulo": "Neighbor calls the police because no one is bothering him",
+      "linha": "“Is this any time to be respectful?” he yelled, in pajamas."
+    },
+    {
+      "titulo": "Couple goes ten minutes without music and learns they married other people",
+      "linha": "The other people were also at the party."
+    }
+  ]
 }

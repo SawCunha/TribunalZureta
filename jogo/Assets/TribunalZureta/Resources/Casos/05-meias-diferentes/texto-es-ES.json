@@ -215,5 +215,23 @@
     "recurso": "Los calcetines esperan la decisión tomados de la mano. El registro volvió a anotar que no tienen manos.",
     "vitoria-recurso": "Nacieron tres. Ninguno combina, y la familia nunca se vio mejor.",
     "derrota-recurso": "Metieron al acusado en un calcetín sin par. El pie izquierdo no quiso visitarlo."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Calcetín de cuadros deja a su pareja y se fuga con uno de deporte",
+      "linha": "La familia lo olió de lejos."
+    },
+    {
+      "titulo": "Abuela de lana llora en la boda y encoge dos tallas",
+      "linha": "Hoy es el gorro del novio."
+    },
+    {
+      "titulo": "Registro civil exige copia certificada del olor a pie",
+      "linha": "El original se entrega en frasco cerrado."
+    },
+    {
+      "titulo": "Calcetín soltero termina de trapo y publica que nunca estuvo mejor",
+      "linha": "Lo escribió desde el cubo."
+    }
+  ]
 }

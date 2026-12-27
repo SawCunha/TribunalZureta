@@ -236,3 +236,9 @@ O Bandido se vestiu no escuro na quarta-feira e saiu com uma meia de cada par. A
 - **Abertura do recurso:** As meias esperam a decisão de mãos dadas. O cartório voltou a anotar a pendência.
 - **Vitória no recurso:** Nasceram três. Nenhuma combina, e a família nunca esteve tão bonita.
 - **Derrota no recurso:** O réu foi posto numa meia sem par. O pé esquerdo não quis visitar.
+
+## Jornal
+- **Meia xadrez larga o par e foge com meia de ginástica:** A família sentiu o cheiro de longe.
+- **Avó de lã chora no casamento e encolhe dois números:** Hoje serve de touca para o noivo.
+- **Cartório exige a cópia autenticada do chulé:** O original deve ser apresentado em pote fechado.
+- **Meia solteira vira pano de pó e posta que nunca esteve tão bem:** Escreveu do balde.

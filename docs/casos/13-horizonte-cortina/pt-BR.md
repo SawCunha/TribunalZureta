@@ -238,3 +238,9 @@ Não havia horizonte atrás da cortina. Ele saiu de férias: comprou um pacote n
 - **Abertura do recurso:** A cortina continua fechada. O navio perguntou se falta muito.
 - **Vitória no recurso:** O réu navegou até o horizonte para conferir. O horizonte recuou, por educação.
 - **Derrota no recurso:** Faltava uma cortina no mirante. O réu tinha a altura certa.
+
+## Jornal
+- **Horizonte some, e turistas aplaudem uma cortina bege de pé:** Pediram bis. Ela fechou de novo.
+- **Agência vende meia-entrada para quem olhar com um olho só:** Pirata entra de graça e exige lugar na janela.
+- **Navio não acha o fim do mar e já buzinou para três peixes:** Um deles buzinou de volta.
+- **Homem sobe ao mirante com varão de quatro quilômetros e diz que é bagagem de mão:** Era. A mão é que ficou no outro município.

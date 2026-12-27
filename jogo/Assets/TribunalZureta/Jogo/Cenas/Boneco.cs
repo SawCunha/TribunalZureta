@@ -8,6 +8,7 @@ namespace TribunalZureta
     {
         private readonly VisualElement _corpo, _normal, _outro;
         private bool _temOutro, _mostraOutro;
+        private Label _recado;
 
         public Boneco(VisualElement lugar)
         {
@@ -49,6 +50,19 @@ namespace TribunalZureta
 
         /// <param name="expressao">Uma das que existem na pasta dele, em Resources/Personagens.</param>
         public void VestirPersonagem(string id, string expressao) => Vestir($"Personagens/{id}/{expressao}", $"Personagens/{id}/{expressao}-fala");
+
+        /// <summary>Quem não veio ao julgamento mandou uma carta, que fica no lugar dele com o recado de "carta.(id do caso)".</summary>
+        public void VestirTestemunha(string casoId)
+        {
+            var faltou = Resources.Load<VectorImage>($"Casos/{casoId}/carta") != null;
+            VestirCaso(casoId, faltou ? "carta" : "testemunha");
+            _recado?.RemoveFromHierarchy();
+            _recado = null;
+            if (!faltou) return;
+            _recado = new Label(Textos.De("carta." + casoId)) { pickingMode = PickingMode.Ignore };
+            _recado.AddToClassList("carta-da-testemunha");
+            _corpo.Add(_recado);
+        }
 
         public void Mexer(float t) => Animacao.Mexer(_corpo, _movimento, t);
 

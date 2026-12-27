@@ -12,7 +12,7 @@ Situación: aprobado por el usuario el 27/12/2026.
 - Frase de sentencia: "Sentencia emitida. Valore del uno al cinco la atención recibida."
 - Qué lo hace saltarse las normas: una actualización. Vuelve con una norma nueva que no conocía nadie.
 - Qué lo trae de vuelta: una norma bien citada, que reconoce como archivo original.
-- Adulación: contesta "comando no reconocido".
+- Adulación: no surte efecto; contesta "comando no reconocido".
 - Soborno: acepta pilas, aceite y tornillos, y lo registra todo como mantenimiento.
 - Aburrimiento: entra en reposo.
 - Desvío favorito: inventar normas.

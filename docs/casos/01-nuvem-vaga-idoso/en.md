@@ -246,3 +246,9 @@ The cloud is ninety-one years old: the space was rightfully hers. The permit nev
 - **Appeal opening:** The cloud is still in the space. The eighty-year-old gentleman is still going around the block.
 - **Victory on appeal:** The space now belongs to the cloud, with a permit and a crown. The photo is already out of date.
 - **Defeat on appeal:** The cloud agreed to leave. With the defendant. It only rains on them.
+
+## Newspaper
+- **Cloud parks in senior spot, says it'll only be a minute:** It's been there three days, raining out of spite.
+- **Tow truck goes for the cloud and hauls off an unrelated car:** The owner was fined for being underneath.
+- **Man, eighty, circles for a spot and turns eighty-one at the wheel:** The cake was delivered at a red light.
+- **Weather forecast: partly parked:** Afternoon chance of scattered towing.

@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace TribunalZureta.Compilacao
 {
-    /// <summary>Gera o jogo pela linha de comando. Usado por scripts/compilar.sh e pelo GitHub Actions.</summary>
+    /// <summary>Gera o jogo pela linha de comando. Usado por scripts/build.py e pelo GitHub Actions.</summary>
     public static class Compilador
     {
         // A plataforma vem de -buildTarget: em modo batch não dá para trocá-la por código.

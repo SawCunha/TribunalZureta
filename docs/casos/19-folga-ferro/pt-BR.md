@@ -238,3 +238,9 @@ O ferro usou a folga para fazer bico de sanduicheira na cozinha. Para não perde
 - **Abertura do recurso:** A greve continua no intervalo. A torradeira segura o cartaz com os dois pães.
 - **Vitória no recurso:** Rede para dois, por decisão judicial. O fio ficou em casa.
 - **Derrota no recurso:** O réu passa a roupa da cidade inteira. Com a mão. O ferro acompanha pelo cartão-postal.
+
+## Jornal
+- **Ferro tira folga, e a cidade inteira sai com cara de maracujá:** O prefeito discursou dentro de um cabide.
+- **Geladeira entra em greve, mas deixa a luz acesa por fofoca:** Quer ver quem abre de madrugada.
+- **Liquidificador pede a palavra e ninguém recupera a audição:** A ata saiu batida, com gelo.
+- **Homem é visto de camisa lisa num domingo e vizinhos chamam o padre:** Alguém tinha de estar casando.

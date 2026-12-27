@@ -233,3 +233,9 @@ The letter asked to disappear: it wanted a vacation. In the alphabet, vacations 
 - **Appeal opening:** The appeal got in line. Behind the last letter, naturally.
 - **Victory on appeal:** The last letter carried the defendant in triumph. It was its first time leading a parade.
 - **Defeat on appeal:** They opened one more spot after the last letter. It is the defendant's.
+
+## Newspaper
+- **Last letter vanishes, and an ebra is turned away at work:** The badge doesn't match the stripes.
+- **Cafeteria serves alphabet soup with a hole in it:** Customers fell in around the end.
+- **Letter N lies down to cover for its colleague and falls asleep:** It gets half the pay and the whole mattress.
+- **Letter A swears it saw nothing, since it only looks at itself:** It signed the statement in capitals.

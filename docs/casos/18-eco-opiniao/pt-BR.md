@@ -236,3 +236,9 @@ O eco era a voz do próprio Bandido. No alto da montanha, a família ligou para 
 - **Abertura do recurso:** A montanha já respondeu à sentença anterior. A resposta deve chegar na semana que vem.
 - **Vitória no recurso:** Turnê esgotada. O réu canta, a serra repete, e ninguém paga direitos.
 - **Derrota no recurso:** O réu foi engarrafado. Na mesa do almoço, já concordam com ele.
+
+## Jornal
+- **Cunhado abre garrafa de opinião no almoço e o arroz pede para sair:** A farofa ficou, mas em cima do muro.
+- **Bebê comenta a economia, golfa e é chamado de visionário:** A bolsa subiu. A de fraldas.
+- **Turista grita o próprio nome na montanha e ninguém confirma:** Voltou para casa como “visitante”.
+- **Dentista comenta futebol com a mão na boca do goleiro:** Foi o único gol que ele engoliu calado.

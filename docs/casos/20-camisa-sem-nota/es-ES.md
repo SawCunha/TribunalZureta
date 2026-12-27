@@ -237,3 +237,9 @@ Al cavar el bancal, el Bandido encontró el cuaderno de encargos del espantapáj
 - **Apertura de la apelación:** Durante el descanso brotó un cuello. La defensa lo niega.
 - **Victoria en la apelación:** Semana de la moda del huerto. El espantapájaros desfiló quieto y lo aplaudieron de pie.
 - **Derrota en la apelación:** El acusado plantó la factura. Nacieron las copias.
+
+## Periódico
+- **Camisa nace en un huerto y la multan antes de abrir el primer botón:** Lloró a manga suelta.
+- **Inspector revisa el bolsillo de una planta y halla una oruga con cambio:** Ella pidió factura.
+- **Agricultor riega unas bragas y cosecha un tendedero entero:** La vecina jura que las semillas eran suyas.
+- **Moda orgánica: camisa con raíces no se va en la segunda cita:** Ni en la tercera. Prendió en el sofá.

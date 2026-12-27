@@ -212,6 +212,19 @@
             </ui:VisualElement>
             <ui:Instance template="Regulamento" name="regulamento" class="camada" picking-mode="Ignore" />
             <ui:Instance template="Juizes" name="livro-dos-juizes" class="camada" picking-mode="Ignore" />
+            <ui:VisualElement name="carregamento" class="camada avisos carregamento">
+                <ui:VisualElement name="carregamento-raios" class="avisos-raios" picking-mode="Ignore" />
+                <ui:VisualElement class="quadro-figura" picking-mode="Ignore" />
+                <ui:VisualElement class="quadro-lugar" picking-mode="Ignore">
+                    <ui:VisualElement class="quadro-placa" picking-mode="Ignore">
+                        <ui:Label text="#carregamento.titulo" class="quadro-titulo" picking-mode="Ignore" />
+                        <ui:Label name="carregamento-texto" class="quadro-texto" picking-mode="Ignore" />
+                        <ui:VisualElement class="carregamento-trilho" picking-mode="Ignore">
+                            <ui:VisualElement name="carregamento-barra" class="carregamento-barra" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:VisualElement name="abertura" class="abertura" picking-mode="Ignore">
                 <ui:VisualElement name="avisos" class="camada avisos" picking-mode="Ignore">
                     <ui:VisualElement name="avisos-raios" class="avisos-raios" picking-mode="Ignore" />
@@ -255,6 +268,7 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:Label name="pular" text="#menu.pular" class="pular" picking-mode="Ignore" />
+                <ui:Label name="carregamento-selo" text="#carregamento.selo" class="pular carregamento-selo" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

@@ -217,5 +217,23 @@
     "recurso": "O semáforo passou o intervalo se olhando na poça. Está vermelho até agora.",
     "vitoria-recurso": "Onda verde na cidade inteira. Ninguém sabe para onde ir, mas vai rápido.",
     "derrota-recurso": "O réu elogiou um semáforo só. Os outros souberam."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Semáforo ouve elogio, fica todo vermelho e para a cidade",
+      "linha": "Ninguém percebeu que era vergonha."
+    },
+    {
+      "titulo": "Criança sai para festa de sete anos e chega de barba",
+      "linha": "O bolo já tinha virado patrimônio histórico."
+    },
+    {
+      "titulo": "Placa de “Pare” pede que não parem de elogiar",
+      "linha": "O trânsito continua confuso, e ela, maravilhosa."
+    },
+    {
+      "titulo": "Luz amarela é promovida e trabalha três segundos por dia",
+      "linha": "O sindicato achou puxado."
+    }
+  ]
 }

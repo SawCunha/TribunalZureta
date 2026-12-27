@@ -234,3 +234,9 @@ The pineapple is a real attorney: it graduated first in its class. At the gradua
 - **Appeal opening:** The pineapple studied during recess. It brought a code. A zip code.
 - **Victory on appeal:** The defendant and the pineapple opened a firm on the beach. They serve clients plain or with mint.
 - **Defeat on appeal:** The pineapple called for backup. The whole fruit stand came, and nobody passed the bar.
+
+## Newspaper
+- **Pineapple defends an onion, and the jury cries until it dehydrates:** The judge asked for fluids and a salad.
+- **Lawyer pokes his client with a hug and bills him for acupuncture:** The client was convicted, but his back feels great.
+- **Pineapple sues himself, wins, loses and bills both parties:** Both refuse to pay.
+- **Fake stamp was a potato, and the evidence was served with rosemary:** Forensics had seconds.

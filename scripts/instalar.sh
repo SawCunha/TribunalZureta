@@ -4,6 +4,7 @@
 #   bash scripts/instalar.sh            tudo
 #   bash scripts/instalar.sh sistema    só os pacotes de sistema (pede a senha do sudo)
 #   bash scripts/instalar.sh ia         só llama.cpp e os modelos de IA (não usa sudo)
+#   bash scripts/instalar.sh nsis       só o NSIS, que gera o instalador de Windows (não usa sudo)
 #
 # Pode ser rodado de novo: pula o que está pronto e retoma downloads interrompidos.
 set -euo pipefail
@@ -107,18 +108,35 @@ instalar_ia() {
   "$BASE/llama.cpp/linux/llama-server" --list-devices
 }
 
+instalar_nsis() {
+  local pacotes="$BASE/ferramentas/pacotes" pasta="$BASE/ferramentas/nsis" deb
+  local origem=https://launchpad.net/ubuntu/+archive/primary/+files
+  titulo "NSIS (instalador de Windows)"
+  # Os pacotes do Ubuntu, extraídos numa pasta em vez de instalados no sistema.
+  baixar a467b73f6498fa77eb7f5e69dbb3a740bff67fb5a136b74e2d85d5f077478538 "$pacotes/nsis_3.10-2ubuntu2_amd64.deb" "$origem/nsis_3.10-2ubuntu2_amd64.deb"
+  baixar 85235ccadf16de6ea9d9893f06e37e4767fba23c18030a0b6f29e484adb57bf8 "$pacotes/nsis-common_3.10-2ubuntu2_all.deb" "$origem/nsis-common_3.10-2ubuntu2_all.deb"
+  if [ ! -f "$pasta/.completo" ]; then
+    rm -rf "$pasta"
+    mkdir -p "$pasta"
+    for deb in "$pacotes"/nsis*_3.10-2ubuntu2_*.deb; do dpkg-deb -x "$deb" "$pasta"; done
+    touch "$pasta/.completo"
+  fi
+  NSISDIR="$pasta/usr/share/nsis" "$pasta/usr/bin/makensis" -VERSION
+}
+
 main() {
   if [ "$EUID" -eq 0 ]; then
     erro "rode sem sudo; o script pede a senha só quando precisa."
   fi
   case "${1:-tudo}" in
-    tudo) instalar_sistema; instalar_ia ;;
+    tudo) instalar_sistema; instalar_ia; instalar_nsis ;;
     sistema) instalar_sistema ;;
     ia) instalar_ia ;;
-    *) erro "opção desconhecida: $1 (use sistema, ia ou nada)" ;;
+    nsis) instalar_nsis ;;
+    *) erro "opção desconhecida: $1 (use sistema, ia, nsis ou nada)" ;;
   esac
   titulo "Concluído"
-  if [ "${1:-tudo}" != ia ]; then
+  if [ "${1:-tudo}" = tudo ] || [ "$1" = sistema ]; then
     echo "Falta, na interface do Unity Hub: entrar na conta, ativar a licença Personal e"
     echo "instalar o Unity 6.7 LTS com o módulo Windows Build Support (Mono)."
   fi

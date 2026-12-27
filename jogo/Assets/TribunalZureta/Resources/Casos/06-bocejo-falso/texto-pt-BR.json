@@ -215,5 +215,23 @@
     "recurso": "O plenário inteiro bocejou no intervalo. A perícia pediu para ouvir todos.",
     "vitoria-recurso": "Troféu Mandíbula de Ouro. O agradecimento foi longo, e a plateia bocejou de verdade.",
     "derrota-recurso": "O sono do réu foi suspenso. Os despertadores se revezam, para descansar."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Bocejo se espalha pela empresa e o prejuízo é zero",
+      "linha": "O chefe quer saber quem trabalhava antes."
+    },
+    {
+      "titulo": "Reunião para marcar reunião é adiada por falta de reunião",
+      "linha": "Uma comissão vai se reunir para entender."
+    },
+    {
+      "titulo": "Financeiro parcela bocejo e ainda deve metade da boca aberta",
+      "linha": "Entrou uma mosca como garantia."
+    },
+    {
+      "titulo": "Travesseiro presta depoimento, e o tribunal inteiro baba",
+      "linha": "A baba foi anexada aos autos."
+    }
+  ]
 }

@@ -218,5 +218,23 @@
     "recurso": "El tribunal pidió silencio. La defensa pidió que constara como prueba.",
     "vitoria-recurso": "El silencio es legal. El acusado lo vende por metro, y la fila no dice ni pío.",
     "derrota-recurso": "La fiesta se mudó a la casa del acusado. El vaso trajo a otro vaso."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "El silencio invade la fiesta y obliga a los invitados a conocerse",
+      "linha": "Dos ya pidieron cambio de ciudad."
+    },
+    {
+      "titulo": "Revisan una tarta en la aduana y confiesa el relleno",
+      "linha": "El agente repitió la revisión. Con tenedor."
+    },
+    {
+      "titulo": "Vecino llama a la policía porque nadie lo está molestando",
+      "linha": "“¿Son horas de respetar?”, gritó en piyama."
+    },
+    {
+      "titulo": "Pareja pasa diez minutos sin música y descubre que está casada con otras personas",
+      "linha": "Las otras personas también estaban en la fiesta."
+    }
+  ]
 }

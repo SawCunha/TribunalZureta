@@ -236,3 +236,9 @@ O Bandido nem sabia da corrida: estava atrasado para o ônibus. Quem se inscreve
 - **Abertura do recurso:** A sombra treinou durante o intervalo. O réu só ficou parado, e ela também.
 - **Vitória no recurso:** A sombra carregou o réu na volta olímpica. Disse que já estava acostumada a ir junto.
 - **Derrota no recurso:** A sombra chamou as primas. Todas chegaram na frente.
+
+## Jornal
+- **Homem ganha corrida da própria sombra e leva um pisão dela:** Foi no pé, onde ela mora.
+- **Sombra perde corrida e passa a imitar o vencedor por deboche:** Faz tudo igual, só que deitada.
+- **Comentarista narra a sombra por dez minutos e era o poste:** O poste jogou bem, segundo ele.
+- **Patrocinador some junto com a sombra e deixa um boné no lugar:** O boné já deu três entrevistas.

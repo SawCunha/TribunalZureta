@@ -214,5 +214,23 @@
     "recurso": "O abacaxi estudou no intervalo. Trouxe um código. Postal.",
     "vitoria-recurso": "Réu e abacaxi abriram escritório na praia. Atendem ao natural ou com hortelã.",
     "derrota-recurso": "O abacaxi pediu reforço. Veio a feira inteira, e ninguém passou na prova."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Abacaxi defende cebola, e o júri chora até desidratar",
+      "linha": "O juiz pediu soro e uma salada."
+    },
+    {
+      "titulo": "Advogado espeta o cliente no abraço e cobra a acupuntura",
+      "linha": "O cliente saiu condenado, mas sem dor nas costas."
+    },
+    {
+      "titulo": "Abacaxi processa a si mesmo, ganha, perde e manda a conta aos dois",
+      "linha": "Os dois se recusam a pagar."
+    },
+    {
+      "titulo": "Carimbo falso era uma batata, e a prova foi servida com alecrim",
+      "linha": "A perícia repetiu o prato."
+    }
+  ]
 }

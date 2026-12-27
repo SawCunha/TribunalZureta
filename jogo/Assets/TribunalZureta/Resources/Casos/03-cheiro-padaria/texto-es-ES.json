@@ -215,5 +215,23 @@
     "recurso": "Durante el descanso salió una horneada. El juez anterior no volvió más.",
     "vitoria-recurso": "La nariz del acusado ahora es patrimonio de la panadería. El pan del día anterior durmió durante la coronación.",
     "derrota-recurso": "El pan está a un palmo. La pinza, a cero."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Roban el olor de la panadería y el pan se ve obligado a tener sabor",
+      "linha": "El pan no estaba preparado."
+    },
+    {
+      "titulo": "Hombre estornuda en plena olfateada maridada y pierde la reserva",
+      "linha": "Al sommelier de olores tuvieron que sostenerlo."
+    },
+    {
+      "titulo": "Cliente elogia el pan y descubre que se comió la servilleta",
+      "linha": "Pidió dos más para llevar."
+    },
+    {
+      "titulo": "Panadería vende la olfateada en diez plazos sin soltar el aire",
+      "linha": "Tres clientes ya están morados de tanto ahorrar."
+    }
+  ]
 }

@@ -216,5 +216,23 @@
     "recurso": "A collar sprouted during recess. The defense denies it.",
     "vitoria-recurso": "Garden Fashion Week. The scarecrow walked the runway standing still, to a standing ovation.",
     "derrota-recurso": "The defendant planted the receipt. Up came the carbon copies."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Shirt sprouts in a garden and is fined before opening a button",
+      "linha": "It cried its sleeves out."
+    },
+    {
+      "titulo": "Inspector searches a plant's pocket and finds a caterpillar with change",
+      "linha": "It asked for a receipt."
+    },
+    {
+      "titulo": "Farmer waters his underwear and harvests a whole clothesline",
+      "linha": "The neighbor swears the seeds were hers."
+    },
+    {
+      "titulo": "Organic fashion: shirt with roots won't leave after the second date",
+      "linha": "Or the third. It has taken to the sofa."
+    }
+  ]
 }

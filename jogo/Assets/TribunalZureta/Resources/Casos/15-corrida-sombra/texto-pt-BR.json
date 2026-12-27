@@ -215,5 +215,23 @@
     "recurso": "A sombra treinou durante o intervalo. O réu só ficou parado, e ela também.",
     "vitoria-recurso": "A sombra carregou o réu na volta olímpica. Disse que já estava acostumada a ir junto.",
     "derrota-recurso": "A sombra chamou as primas. Todas chegaram na frente."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Homem ganha corrida da própria sombra e leva um pisão dela",
+      "linha": "Foi no pé, onde ela mora."
+    },
+    {
+      "titulo": "Sombra perde corrida e passa a imitar o vencedor por deboche",
+      "linha": "Faz tudo igual, só que deitada."
+    },
+    {
+      "titulo": "Comentarista narra a sombra por dez minutos e era o poste",
+      "linha": "O poste jogou bem, segundo ele."
+    },
+    {
+      "titulo": "Patrocinador some junto com a sombra e deixa um boné no lugar",
+      "linha": "O boné já deu três entrevistas."
+    }
+  ]
 }

@@ -1,6 +1,14 @@
 # Motor de IA: LLM, voz e ouvido
 
-Criado e testado em 27/12/2026 com os modelos de verdade, nos três idiomas. Usa o que `scripts/instalar.sh` e `scripts/instalar-voz.sh` baixam.
+Criado e testado em 27/12/2026 com os modelos de verdade, nos três idiomas. Usa o que `scripts/instalar.sh` e `scripts/instalar-voz.sh` baixam ou, no pacote, a pasta `ia`.
+
+## Onde estão as IAs
+`ArquivosDeIA` procura nesta ordem e usa o primeiro lugar que existir, sem misturar:
+1. pasta `ia`, ao lado do executável do jogo (`docs/tecnico/compilar.md`);
+2. `TRIBUNAL_BASE`;
+3. `~/.local/share/tribunal-zureta`.
+
+No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O servidor de voz portátil (`voz/servidor/<sistema>/`), se existir, vale mais que o compilado só para este PC.
 
 ## Partes
 | Parte | Onde roda | Código |
@@ -13,7 +21,8 @@ Criado e testado em 27/12/2026 com os modelos de verdade, nos três idiomas. Usa
 
 ## Como usar numa cena
 1. Um objeto com `MotorDoJogo` (traz junto `SaidaDeVoz` e `AudioSource`). Ele não pode ter outro `AudioSource` nem o `AudioListener`.
-2. Na tela de carregamento: `await motor.LigarAsync(Idiomas.DoCodigo(Opcoes.Idioma))`. Leva de 7 a 11 s.
+2. O motor liga quando o jogo abre: `MenuInicial` chama `MotorDoJogo.Preparar()`, que carrega o idioma das opções sem travar o menu (de 7 a 11 s). Ao trocar de idioma, a LLM antiga fecha e a do novo idioma carrega, 1,5 s depois da última troca; entre os dois espanhóis, nada muda.
+   Na partida: `await MotorDoJogo.DoJogoTodo.LigarAsync(Idiomas.DoCodigo(idioma))`. Volta na hora se já está ligado, espera se está carregando e religa se um servidor caiu. O motor atravessa as cenas e só fecha com o jogo.
 3. Narração: `motor.Locutor.NarrarAsync(texto, voz, mostrarFrase, cancelar)`.
    - Para o timbre não mudar de uma frase para outra, a voz do narrador leva `alturaFixa` (em `atores.json`, `altura`, em Hz): o `Locutor` refaz a frase que foge mais de 0,8 semitom e iguala o volume. Medido em 18 frases: a altura variava 6,2 semitons e passou a 1,8; o volume, 11,3 dB e passou a 0,5. Cada frase leva mais tempo para ficar pronta, então só serve para textos prontos. Trocou a voz? Meça a altura nova com `MedidorDeVoz.Altura`.
    - Personagens: `Ator.CriarVoz` monta a voz a partir de `atores.json`. Sob pressão, `pressao` entra por cima de `tom` e a altura é `alturaSobPressao`; na partida, `SessaoDoTribunal.Tom` troca a voz do juiz irritado.
@@ -29,21 +38,22 @@ Criado e testado em 27/12/2026 com os modelos de verdade, nos três idiomas. Usa
 - Cancelar interrompe LLM, voz e áudio juntos; o histórico guarda só o que foi dito.
 - Se a LLM ou a voz cair, religa no pedido seguinte. Sem voz ou ouvido, o jogo segue por texto; ver `ErroDaVoz` e `ErroDoOuvido`.
 - Os servidores só atendem este PC, com chave sorteada, e fecham com o jogo. Se o jogo travar, os que sobrarem são encerrados na próxima vez.
+- Fala longa por voz (até 5 minutos, umas 4.300 letras): a LLM a lê inteira uma vez; no histórico, nas histórias aceitas e no resumo do recurso ficam as primeiras 500 letras, e só as 6 últimas histórias são citadas. Os dois espaços da LLM dividem 8.192 tokens (`--kv-unified`), então `Conversa` reserva lugar para a mesma fala nas perguntas avulsas. Medido em partidas inteiras só com falas assim: 9 falas, sem falha, pedido de até 13,8 mil letras (`testes-ia.md`).
 - O jogador não consegue se passar pela `[DIREÇÃO: ...]`: os colchetes são trocados.
 
 ## Medido (Ryzen 5 5500, RTX 5060)
 - A voz começa 1,0 a 1,5 s depois da fala do jogador, com instruções curtas.
 - Classificar uma jogada: 0,2 a 0,3 s. Texto pronto 0,1 s depois de soltar o botão.
-- VRAM: 4,8 GB com a Maritaca e 5,4 GB com o Qwen.
+- VRAM: 4,8 GB com a Maritaca. Qwen: até 5,4 GB (5561 MiB) na conversa de uma partida em inglês, com o contexto de 8192. Com mais 1 GB da área de trabalho, sobraram 1,5 GB dos 8 para o jogo. Falta medir com a partida até o fim e com o jogo aberto.
 - RAM: LLM 1,8 a 2,1 GB (parte é memória do driver), voz 1,5 GB, ouvido 1 GB.
 - Pior quadro durante uma resposta: 16 a 20 ms, no Editor em modo batch, sem gráficos.
 - Com pouca VRAM livre, parte da LLM vai para a CPU: numa simulação, caiu de 70 para 8 tokens por segundo. O jogo abre, mas fica lento.
 
 ## Falta
 - **Microfone e voz real:** este PC não tem microfone; o ouvido só foi testado com arquivos de áudio.
-- **Windows:** o caminho está previsto, mas nada foi testado. Falta compilar o `zonos3-server` no Windows e extrair o `llama.cpp` em `llama.cpp/windows/`.
-- **Frase de uma palavra** ("Prossiga."): a voz às vezes solta sílabas a mais (2 de 4 no último teste). Em frases maiores, o `Locutor` corta a sobra. Peça à LLM frases com 3 palavras ou mais.
-- **Vozes:** Leonor e Thiago vêm com o ZONOS3-Mini (Apache-2.0) e são as do jogo em português. A Leonor sai embolada em inglês: por isso o narrador usa Savannah em inglês e Ximena em espanhol, também do modelo (`nativos`, em `atores.json`; `Ator.Em`). Faltam as vozes nativas dos juízes.
+- **Windows:** o caminho está previsto, mas nada foi testado. Falta compilar o `zonos3-server` (`docs/tecnico/voz-windows.md`).
+- **Frase de uma ou duas palavras** ("Prossiga."): sozinha, a voz engole o fim ou solta sílabas a mais. O `Locutor` manda a frase com um enchimento depois ("Prossiga. — Vários pássaros...") e corta na pausa do travessão, ou num tempo máximo. Números em `testes-ia.md`. Acerta 104 de 120, contra 56 sem isso.
+- **Vozes:** Leonor e Thiago vêm com o ZONOS3-Mini (Apache-2.0) e são as do jogo em português. A Leonor sai embolada em inglês: por isso o narrador usa Savannah em inglês e Ximena em espanhol, também do modelo (`nativos`, em `atores.json`; `Ator.Em`). Faltam as vozes nativas dos juízes: com as de hoje, o ouvido errou 14% das palavras deles em inglês, contra 4% da Savannah.
 - Uma classificação levou 6 s no primeiro teste e não se repetiu. Suspeita: o driver da GPU compilando shaders, o que agora acontece no carregamento.
 - Tudo junto num PC com 8 GB de RAM.
 
@@ -51,6 +61,8 @@ Criado e testado em 27/12/2026 com os modelos de verdade, nos três idiomas. Usa
 ```bash
 dotnet run --project scripts/motor                         # modelos de verdade, cerca de 1 minuto; aceita --idioma en ou es
 dotnet run --project scripts/motor -- conversar            # conversa por texto e salva a voz em .wav
+dotnet run --project scripts/motor -- --jogo <pasta>       # as IAs de um pacote do jogo já extraído
+dotnet run --project scripts/motor -- julgar en jogadas artigos reacoes   # os juízes, sem voz; também "partida"; ver Juizes.cs
 unity test jogo --mode EditMode --filter ConversaTestes --output /tmp/edit.xml          # sem modelos
 unity test jogo --mode PlayMode --filter Motor_ConversaOuveEFechaTudo --output /tmp/play.xml  # modelos de verdade, na Unity
 ```

@@ -219,7 +219,7 @@ namespace TribunalZureta
             Tela.Q("retrato-cenario").style.backgroundImage = Boneco.Imagem($"Casos/{foto.Caso.Id}/cenario");
             _objeto.VestirCaso(foto.Caso.Id, "objeto");
             _objeto.Movimento = cena.Objeto;
-            _testemunha.VestirCaso(foto.Caso.Id, "testemunha");
+            _testemunha.VestirTestemunha(foto.Caso.Id);
             _testemunha.Movimento = cena.Testemunha;
             _vida.Vestir(foto.Caso.Id, cena.Vida);
         }

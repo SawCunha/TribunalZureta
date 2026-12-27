@@ -241,3 +241,9 @@ The reflection used the scare to become the boss. In exchange for not posting th
 - **Appeal opening:** The reflection went back into the mirror for the appeal. It asked to be filmed from its good side.
 - **Victory on appeal:** The reflection stepped out to dance with the defendant. The mirror is holding its place.
 - **Defeat on appeal:** The reflection rehearsed all week. It said boo.
+
+## Newspaper
+- **Reflection gets a scare and runs off deeper into the mirror:** It was spotted in a bus's rearview.
+- **Cream works too well, and man leaves the bathroom in a diaper:** He went back to exchange the cream and the diaper.
+- **Phone doesn't recognize its owner without a filter and calls the police:** The police asked for the filter too.
+- **Reflection demands a day off, and residents brush their teeth by guesswork:** One of them combed the neighbor.

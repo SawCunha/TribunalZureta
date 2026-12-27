@@ -215,5 +215,23 @@
     "recurso": "The shadow trained during recess. The defendant just stood there, and so did it.",
     "vitoria-recurso": "The shadow carried the defendant on the victory lap. It said it was used to tagging along.",
     "derrota-recurso": "The shadow called its cousins. They all finished first."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Man beats his own shadow in a race, and it steps on him",
+      "linha": "On the foot, where it lives."
+    },
+    {
+      "titulo": "Shadow loses race and starts copying the winner out of spite",
+      "linha": "It does everything he does, but lying down."
+    },
+    {
+      "titulo": "Commentator calls the shadow's race for ten minutes, but it was the lamppost",
+      "linha": "The post played well, he says."
+    },
+    {
+      "titulo": "Sponsor vanishes with the shadow and leaves a cap behind",
+      "linha": "The cap has already given three interviews."
+    }
+  ]
 }

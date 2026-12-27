@@ -218,5 +218,23 @@
     "recurso": "A estátua tentou ficar séria para o recurso. Durou o que se viu.",
     "vitoria-recurso": "O réu ganhou uma estátua. Ela também tem cócegas.",
     "derrota-recurso": "Pena por pena. O pombo doou as dele, com autógrafo."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Estátua de bronze gargalha, solta a espada e quase cai do cavalo",
+      "linha": "O cavalo riu por dentro, que é oco."
+    },
+    {
+      "titulo": "Cidade restaura estátua por seis anos e troca a placa",
+      "linha": "A placa antiga dizia “volto já”."
+    },
+    {
+      "titulo": "Alunos descobrem que História tem graça e são mandados para a Geografia",
+      "linha": "Lá, o relevo também não ajuda."
+    },
+    {
+      "titulo": "Pombo empresta pena para o crime e cobra aluguel do sovaco",
+      "linha": "A estátua pediu recibo entre uma risada e outra."
+    }
+  ]
 }

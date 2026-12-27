@@ -215,5 +215,23 @@
     "recurso": "The rain was summoned for the appeal. It sent word that it will come in the afternoon.",
     "vitoria-recurso": "The rain apologized, in seven colors. The defendant accepted all of them.",
     "derrota-recurso": "The permit came through. It is valid on the inside only."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Man opens unstamped umbrella and soaks the entire bureaucracy",
+      "linha": "The stamp was found floating, in triplicate."
+    },
+    {
+      "titulo": "Puddle fails inspection for being wet",
+      "linha": "It may appeal once dry."
+    },
+    {
+      "titulo": "Rain fills in the form wrong and has to fall all over again",
+      "linha": "This time in block letters."
+    },
+    {
+      "titulo": "Plastic plant has waited for water since March and remains hopeful",
+      "linha": "The clerk is also plastic."
+    }
+  ]
 }

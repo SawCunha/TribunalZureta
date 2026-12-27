@@ -12,7 +12,7 @@ Status: approved by the user on 2026-12-27.
 - Sentencing catchphrase: "My condolences. The deadline to appeal is on the wreath."
 - What makes her break the rules: a beautiful farewell. She is moved and goes easy.
 - What brings her back: a well-cited rule, in a low voice.
-- Flattery: receives it as condolences.
+- Flattery: has no effect; receives it as condolences.
 - Bribery: accepts flowers; money, only if it is for someone's wreath.
 - Boredom: does not feel it. She is used to long silences.
 - Favorite deviation: ignoring evidence that would spoil the tribute.

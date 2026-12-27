@@ -215,5 +215,23 @@
     "recurso": "A montanha já respondeu à sentença anterior. A resposta deve chegar na semana que vem.",
     "vitoria-recurso": "Turnê esgotada. O réu canta, a serra repete, e ninguém paga direitos.",
     "derrota-recurso": "O réu foi engarrafado. Na mesa do almoço, já concordam com ele."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Cunhado abre garrafa de opinião no almoço e o arroz pede para sair",
+      "linha": "A farofa ficou, mas em cima do muro."
+    },
+    {
+      "titulo": "Bebê comenta a economia, golfa e é chamado de visionário",
+      "linha": "A bolsa subiu. A de fraldas."
+    },
+    {
+      "titulo": "Turista grita o próprio nome na montanha e ninguém confirma",
+      "linha": "Voltou para casa como “visitante”."
+    },
+    {
+      "titulo": "Dentista comenta futebol com a mão na boca do goleiro",
+      "linha": "Foi o único gol que ele engoliu calado."
+    }
+  ]
 }

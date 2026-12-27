@@ -77,6 +77,25 @@
     font-size: 22px;
 }
 
+.painel-nota {
+    display: none;
+    margin: 6px 0 0 0;
+    padding: 6px 0 0 0;
+    border-top-width: 3px;
+    border-color: var(--creme-escuro);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    font-size: 21px;
+    white-space: normal;
+}
+
+.painel-nota--fase {
+    padding: 6px 10px;
+    border-top-width: 0;
+    border-radius: 12px;
+    background-color: var(--ouro);
+}
+
 .legenda {
     position: absolute;
     left: 460px;

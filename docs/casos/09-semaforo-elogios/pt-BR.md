@@ -240,3 +240,9 @@ O primeiro elogio foi sincero e saiu sem querer. O semáforo gostou e passou a f
 - **Abertura do recurso:** O semáforo passou o intervalo se olhando na poça. Está vermelho até agora.
 - **Vitória no recurso:** Onda verde na cidade inteira. Ninguém sabe para onde ir, mas vai rápido.
 - **Derrota no recurso:** O réu elogiou um semáforo só. Os outros souberam.
+
+## Jornal
+- **Semáforo ouve elogio, fica todo vermelho e para a cidade:** Ninguém percebeu que era vergonha.
+- **Criança sai para festa de sete anos e chega de barba:** O bolo já tinha virado patrimônio histórico.
+- **Placa de “Pare” pede que não parem de elogiar:** O trânsito continua confuso, e ela, maravilhosa.
+- **Luz amarela é promovida e trabalha três segundos por dia:** O sindicato achou puxado.

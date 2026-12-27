@@ -213,5 +213,23 @@
     "recurso": "O recurso entrou na fila. Atrás da última letra, naturalmente.",
     "vitoria-recurso": "A última letra carregou o réu em triunfo. Foi a primeira vez que ela abriu um desfile.",
     "derrota-recurso": "Depois da última letra, abriram mais uma vaga. É a do réu."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Última letra some, e uma ebra é barrada no emprego",
+      "linha": "O crachá não bate com as listras."
+    },
+    {
+      "titulo": "Refeitório serve arro, e cliente acha um dicionário no prato",
+      "linha": "Estava aberto em “socorro”."
+    },
+    {
+      "titulo": "Letra ene deita para cobrir a colega e pega no sono",
+      "linha": "Recebe meio salário e o colchão inteiro."
+    },
+    {
+      "titulo": "Letra A jura que não viu nada, porque só olha para si mesma",
+      "linha": "Assinou o depoimento com letra maiúscula."
+    }
+  ]
 }

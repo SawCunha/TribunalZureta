@@ -19,22 +19,28 @@ namespace TribunalZureta.Testes
         /// <summary>IA de mentira: responde na hora, sem voz nem ouvido.</summary>
         private sealed class MotorFalso : IMotorDaPartida, ILinguagem
         {
-            public string Jogada = "J", Reacao = "C", Frase = "Prossiga, réu.";
+            public string Jogada = "J", Reacao = "C", Frase = "Prossiga, réu.", Regra = "O réu deve rimar com guarda-chuva.", Conferida = "C", Instrucoes;
             public int FalhasAoLigar;
             public bool FalhaAoReconhecer;
 
             public Task LigarAsync(Idioma idioma, CancellationToken cancelar) =>
-                FalhasAoLigar-- > 0 ? Task.FromException(new FalhaDeMotorException("sem placa")) : Task.CompletedTask;
+                FalhasAoLigar-- > 0 ? Task.FromException(new FalhaDeMotorException("sem placa")) : Demora?.Task ?? Task.CompletedTask;
+
+            public TaskCompletionSource<bool> Demora;
 
             public ILinguagem Llm => this;
             public Locutor Locutor => null;
             public IReconhecimentoDeVoz Ouvido => null;
             public float Nivel => 0f;
+            public void Calar() { }
 
             public Task GerarAsync(IReadOnlyList<Mensagem> mensagens, OpcoesDeGeracao opcoes, Func<string, bool> aoReceber, CancellationToken cancelar)
             {
                 if (opcoes.Gramatica != null && FalhaAoReconhecer) return Task.FromException(new FalhaDeMotorException("caiu"));
-                aoReceber(opcoes.Gramatica == null ? Frase : opcoes.Gramatica.Contains("[A-C]") ? Reacao : Jogada);
+                if (opcoes.Gramatica == null && !opcoes.Avulsa) Instrucoes = mensagens[0].Texto;
+                // A pergunta sobre a regra inventada tem as mesmas letras da reação.
+                var sobreRegra = opcoes.Gramatica != null && mensagens[mensagens.Count - 1].Texto.StartsWith("Regra: ", StringComparison.Ordinal);
+                aoReceber(opcoes.Gramatica == null ? (opcoes.Avulsa ? Regra : Frase) : sobreRegra ? Conferida : opcoes.Gramatica.Contains("[A-C]") ? Reacao : Jogada);
                 return Task.CompletedTask;
             }
         }
@@ -77,6 +83,36 @@ namespace TribunalZureta.Testes
             Partida.CasoId = Partida.OponenteId = null;
             Partida.Depoimento = null;
             System.IO.Directory.Delete(_pasta, true);
+        }
+
+        /// <summary>Guarda um julgamento na primeira vez do réu, com o sorteio escolhido, e o abre como quem continua.</summary>
+        private IEnumerator Continuar(Func<Julgamento, bool> serve)
+        {
+            var regras = RegrasDoTribunal.Ler(Resources.Load<TextAsset>("Dados/regras-do-tribunal").text);
+            for (var semente = 0; semente < 5000; semente++)
+            {
+                var diario = new DiarioDoJulgamento { CasoId = _caso.Id, JuizId = _caso.Juiz, Papel = Papel.Bandido, Depoimento = Partida.Depoimento.Id, Semente = semente, Desvios = true };
+                if (!serve(Julgamento.Abrir(regras, diario))) continue;
+                ServicoPerfil.Atual.GuardarAndamento(new PartidaSalva { Diario = Julgamento.Abrir(regras, diario).Diario(), Sessao = new EstadoDaSessao(), Idioma = "pt-BR" });
+                yield return Abrir();
+                yield return Ate(() => PlacaAberta, "perguntar se continua");
+                yield return Confirmar(Peca("escolha-0"));
+                yield return Ate(() => MinhaVez, "continuar");
+                yield break;
+            }
+            Assert.Fail("Nenhum sorteio serviu.");
+        }
+
+        /// <summary>Joga como o teste vai jogar, só com conversa que o juiz ignora, até a primeira troca, regra ou sentença.</summary>
+        private static bool Tem(Julgamento j, Func<Julgamento, bool> esperado, bool semRegra = true)
+        {
+            while (true)
+            {
+                if (esperado(j)) return true;
+                if (j.Fase != Fase.Interrogatorio && j.Fase != Fase.DefesaFinal || semRegra && j.PodeInventarRegra) return false;
+                j.Jogar("Sou inocente", Jogada.Improvisar);
+                j.Reagir(ReacaoDoJuiz.Indiferente);
+            }
         }
 
         private IEnumerator Abrir()
@@ -209,11 +245,57 @@ namespace TribunalZureta.Testes
         }
 
         [UnityTest]
+        public IEnumerator Pombo_MandaCartaNoLugarDele_ERecadoCabe()
+        {
+            Partida.CasoId = "02-pombo-aluguel";
+            Partida.Depoimento = null;
+            foreach (var idioma in Textos.Idiomas)
+            {
+                Opcoes.Idioma = idioma;
+                yield return Abrir();
+                yield return null;
+                var recado = _cena.Tela.Q("testemunha").Q<Label>(className: "carta-da-testemunha");
+                Assert.AreEqual(Textos.De("carta.02-pombo-aluguel"), recado.text);
+                var tamanho = recado.MeasureTextSize(recado.text, recado.contentRect.width, VisualElement.MeasureMode.Exactly, 0f, VisualElement.MeasureMode.Undefined);
+                Assert.LessOrEqual(tamanho.y, recado.contentRect.height, idioma);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator Jornal_CobreATela_CabeEmTodoCaso_EDaLugarAAbertura()
+        {
+            JulgamentoEmCena.Leitura = 1f;
+            _motor.Demora = new TaskCompletionSource<bool>();
+            yield return Abrir();
+            yield return Ate(() => Visivel("jornal") && Texto("jornal-titulo").Length > 0, "o jornal sair");
+            Assert.AreEqual(Textos.De("partida.ligando"), Texto("jornal-espera"));
+            Assert.IsFalse(Visivel("abertura"));
+            Assert.IsTrue(Peca("comandos").enabledSelf, "Dá para desistir enquanto carrega.");
+            yield return new WaitForSecondsRealtime(1f);
+            var titulo = (Label)Peca("jornal-titulo");
+            var linha = (Label)Peca("jornal-linha");
+            var regras = RegrasDoTribunal.Ler(Resources.Load<TextAsset>("Dados/regras-do-tribunal").text);
+            foreach (var idioma in Textos.Idiomas)
+            foreach (var caso in ServicoPerfil.LerCatalogo().Casos)
+                foreach (var noticia in TextosDoCaso.Ler(Resources.Load<TextAsset>(TextosDoCaso.Caminho(caso.Id, idioma)).text, regras).Jornal
+                    // As maiores que a LLM pode escrever.
+                    .Append(new Manchete { Titulo = string.Concat(Enumerable.Repeat("Pombo cobra ", 8)).Substring(0, 90), Linha = string.Concat(Enumerable.Repeat("Estátua deve ", 9)).Substring(0, 110) }))
+                {
+                    float Altura(Label l, string texto) => l.MeasureTextSize(texto, Peca("jornal-noticia").contentRect.width, VisualElement.MeasureMode.Exactly, 0f, VisualElement.MeasureMode.Undefined).y;
+                    Assert.LessOrEqual(Altura(titulo, noticia.Titulo) + Altura(linha, noticia.Linha) + 18f, Peca("jornal-noticia").contentRect.height, noticia.Titulo);
+                }
+            _motor.Demora.SetResult(true);
+            yield return Ate(() => Visivel("abertura"), "o jornal dar lugar à abertura", 12f);
+            yield return Ate(() => !Visivel("jornal"), "o jornal sumir", 2f);
+            JulgamentoEmCena.Leitura = 0f;
+        }
+
+        [UnityTest]
         public IEnumerator Abertura_MostraOCaso_EPulaSemMouse()
         {
             JulgamentoEmCena.Leitura = 1f;
             yield return Abrir();
-            yield return Ate(() => Visivel("abertura"), "a abertura começar");
+            yield return Ate(() => Visivel("abertura"), "o jornal passar e a abertura começar", 20f);
             Assert.AreEqual(Textos.De($"caso.{_caso.Id}.nome"), Texto("cartaz-nome"));
             StringAssert.Contains("nuvem", Texto("cartaz-linha"));
             Assert.AreSame(Peca("pular"), Foco);
@@ -315,6 +397,7 @@ namespace TribunalZureta.Testes
                 ServicoPerfil.Atual.EsquecerAndamento(_caso.Id);
                 yield return Abrir();
                 yield return Ate(() => MinhaVez, "chegar a vez do réu");
+                StringAssert.Contains(FichaDoJuiz.Ler(Resources.Load<TextAsset>(FichaDoJuiz.Caminho(_caso.Juiz, idioma)).text).Ficha, _motor.Instrucoes, $"A IA não julga em {idioma}.");
                 yield return Cancelar();
                 yield return null;
                 yield return null;
@@ -409,6 +492,102 @@ namespace TribunalZureta.Testes
             yield return Abrir();
             yield return Ate(() => MinhaVez, "começar do zero");
             Assert.IsFalse(PlacaAberta);
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator DefesaAntesDasPerguntas_ApareceNaTela_ESeguePorTudo()
+        {
+            yield return Continuar(j => j.Fase == Fase.DefesaFinal && Tem(j, x => x.Pena != null));
+            Assert.IsTrue(Visivel("painel-fase"));
+            StringAssert.Contains("Ordem trocada", Texto("painel-fase"));
+            Assert.IsFalse(Visivel("painel-fala"), "Na defesa final não há contagem de falas.");
+            yield return Falar("Sou inocente");
+            yield return Ate(() => MinhaVez, "começarem as perguntas");
+            Assert.AreEqual("Fala 1 de 34", Texto("painel-fala"));
+
+            yield return SairEVoltar();
+            yield return Confirmar(Peca("escolha-0"));
+            yield return Ate(() => MinhaVez, "continuar nas perguntas");
+            Assert.AreEqual("Fala 1 de 34", Texto("painel-fala"));
+            Assert.IsTrue(Visivel("painel-fase"));
+            for (var n = 1; n <= 34; n++) yield return Falar("Sou inocente");
+            yield return Ate(() => PlacaAberta, "sair a sentença sem outra defesa final");
+            Assert.AreEqual("Aceitar ou recorrer?", Texto("papel-titulo"));
+            yield return Confirmar(Peca("escolha-2"));
+            yield return Ate(() => MinhaVez, "o novo juiz assumir");
+            Assert.IsFalse(Visivel("painel-fase"), "No recurso, a troca do outro juiz não conta mais.");
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator PerguntasCortadas_VaoParaADefesaFinal()
+        {
+            yield return Continuar(j => Tem(j, x => x.Troca == TrocaDeFase.CortarPerguntas));
+            Assert.IsFalse(Visivel("painel-fase"));
+            for (var n = 0; !Visivel("painel-fase"); n++)
+            {
+                Assert.Less(n, 31, "As perguntas não foram cortadas.");
+                yield return Falar("Sou inocente");
+                yield return Ate(() => MinhaVez, "o julgamento andar");
+            }
+            StringAssert.Contains("pulou o resto das perguntas", Texto("painel-fase"));
+            Assert.IsFalse(Visivel("painel-fala"));
+            yield return Falar("Sou inocente");
+            yield return Ate(() => PlacaAberta, "sair a sentença");
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator DefesaPulada_VaiDiretoParaASentenca()
+        {
+            yield return Continuar(j => Tem(j, x => x.Troca == TrocaDeFase.PularDefesa));
+            for (var n = 0; n < 34; n++) yield return Falar("Sou inocente");
+            yield return Ate(() => PlacaAberta, "sair a sentença");
+            Assert.AreEqual("Aceitar ou recorrer?", Texto("papel-titulo"));
+            StringAssert.Contains("dispensou a defesa final", Texto("painel-fase"));
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator RegraInventada_FicaNoPainel_ESobreviveAoSave()
+        {
+            yield return Continuar(j => j.Fase == Fase.Interrogatorio && Tem(j, x => x.PodeInventarRegra, semRegra: false));
+            Assert.IsFalse(Visivel("painel-inventadas"));
+            for (var n = 0; !Visivel("painel-inventadas"); n++)
+            {
+                Assert.Less(n, 34, "O juiz não inventou nada.");
+                yield return Falar("Sou inocente");
+                yield return Ate(() => MinhaVez, "o julgamento andar");
+            }
+            StringAssert.Contains(_motor.Regra, Texto("painel-inventadas"));
+
+            yield return SairEVoltar();
+            yield return Confirmar(Peca("escolha-0"));
+            yield return Ate(() => MinhaVez, "continuar");
+            StringAssert.Contains(_motor.Regra, Texto("painel-inventadas"));
+
+            _motor.Conferida = "B"; // quebra a regra
+            var paciencia = Peca("paciencia").style.scale.value.value.x;
+            yield return Falar("Foi o vento");
+            yield return Ate(() => MinhaVez, "o juiz responder");
+            yield return Falar("Foi o vento de novo");
+            yield return Ate(() => MinhaVez, "o juiz responder de novo");
+            Assert.AreEqual(paciencia, Peca("paciencia").style.scale.value.value.x, 0.001f, "A cobrança está desligada nas regras: a LLM ainda acusa quem não quebrou nada.");
+        }
+
+        [UnityTest]
+        public IEnumerator PainelCheio_NaoEncostaNaLegenda()
+        {
+            _motor.Regra = "O réu deve cumprimentar cada cadeira da sala pelo nome completo dela antes de responder a qualquer pergunta do juiz.";
+            yield return Abrir();
+            yield return Ate(() => MinhaVez, "chegar a vez do réu");
+            foreach (var idioma in Textos.Idiomas)
+            {
+                foreach (var nome in new[] { "painel-fase", "painel-inventadas" }) Peca(nome).style.display = DisplayStyle.Flex;
+                _cena.Tela.Q<Label>("painel-fase").text = Textos.De("partida.fase.DefesaPrimeiro", idioma);
+                _cena.Tela.Q<Label>("painel-inventadas").text = $"<b>{Textos.De("partida.inventadas", idioma)}</b>\n1. {_motor.Regra}\n2. {_motor.Regra}";
+                yield return null;
+                yield return null;
+                Assert.Less(Peca("painel").worldBound.yMax, Peca("acoes").worldBound.yMin, idioma);
+                Assert.IsFalse(Peca("painel").worldBound.Overlaps(Peca("legenda").worldBound), idioma);
+            }
         }
     }
 }

@@ -12,7 +12,7 @@ Situación: aprobado por el usuario el 27/12/2026.
 - Frase de sentencia: "Le acompaño en el sentimiento. El plazo de recurso va en la corona."
 - Qué la hace saltarse las normas: una despedida bonita. Se emociona y afloja.
 - Qué la trae de vuelta: una norma bien citada, en voz baja.
-- Adulación: la recibe como un pésame.
+- Adulación: no surte efecto; la recibe como un pésame.
 - Soborno: acepta flores; dinero, solo si es para la corona de alguien.
 - Aburrimiento: no lo conoce. Está hecha a los silencios largos.
 - Desvío favorito: ignorar las pruebas que deslucen el homenaje.

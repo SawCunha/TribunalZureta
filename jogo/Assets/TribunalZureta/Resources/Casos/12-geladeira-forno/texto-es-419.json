@@ -218,5 +218,23 @@
     "recurso": "El refrigerador se mantuvo a doscientos grados durante el receso. El yogur pide sombra.",
     "vitoria-recurso": "El restaurante abrió con cinco estrellas. El crítico está vencido, pero es exigente.",
     "derrota-recurso": "El acusado miró la cuchara sin querer. Ahora es tostadora."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Refrigerador descubre que es horno y asa al pingüino de porcelana",
+      "linha": "Él elogió su bronceado."
+    },
+    {
+      "titulo": "Lasaña pasa la noche en un refrigerador motivado y sale con diploma",
+      "linha": "Sigue cruda, pero muy segura de sí."
+    },
+    {
+      "titulo": "Huevo en crisis no sabe si irse al nido o a la tortilla",
+      "linha": "El coach le cobró por yema."
+    },
+    {
+      "titulo": "Yogur vencido hace siete meses se postula a presidente del estante",
+      "linha": "Ya tiene cultivo, bigote y opinión propia."
+    }
+  ]
 }

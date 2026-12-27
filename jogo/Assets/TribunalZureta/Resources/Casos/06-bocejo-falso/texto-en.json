@@ -215,5 +215,23 @@
     "recurso": "The entire courtroom yawned during recess. The experts want to question everyone.",
     "vitoria-recurso": "The Golden Jaw Award. The speech was long, and the audience yawned for real.",
     "derrota-recurso": "The defendant's sleep has been suspended. The alarm clocks take turns, so they can rest."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Yawn sweeps through company, and losses total zero",
+      "linha": "The boss wants to know who was working before."
+    },
+    {
+      "titulo": "Meeting to schedule a meeting is postponed for lack of a meeting",
+      "linha": "A committee will meet to understand why."
+    },
+    {
+      "titulo": "Finance yawns in installments and still owes half an open mouth",
+      "linha": "A fly went in as collateral."
+    },
+    {
+      "titulo": "Pillow takes the stand, and the whole court drools",
+      "linha": "The drool was entered into evidence."
+    }
+  ]
 }

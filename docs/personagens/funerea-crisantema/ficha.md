@@ -10,7 +10,7 @@
 - Bordão de sentença: "Meus sentimentos. O prazo para recurso está na coroa."
 - O que a faz quebrar as regras: uma despedida bonita. Emociona-se e alivia.
 - O que a traz de volta: regra bem citada, em voz baixa.
-- Bajulação: recebe como pêsames.
+- Bajulação: não faz efeito; recebe como pêsames.
 - Suborno: aceita flores; dinheiro, só se for para a coroa de alguém.
 - Tédio: não sente. Está acostumada a longos silêncios.
 - Desvio favorito: ignorar provas que estraguem a homenagem.

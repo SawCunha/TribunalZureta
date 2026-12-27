@@ -241,3 +241,9 @@ O reflexo aproveitou o susto para virar chefe. Em troca de não publicar a grava
 - **Abertura do recurso:** O reflexo voltou ao espelho para o recurso. Pediu para ser filmado do lado bom.
 - **Vitória no recurso:** O reflexo saiu para dançar com o réu. O espelho segura a vaga.
 - **Derrota no recurso:** O reflexo ensaiou a semana inteira. Disse bu.
+
+## Jornal
+- **Reflexo leva susto e sai correndo para dentro do espelho:** Foi visto no retrovisor de um ônibus.
+- **Creme rejuvenesce demais, e homem sai do banho de fralda:** Voltou à loja para trocar o creme e a fralda.
+- **Celular não reconhece o dono sem filtro e chama a polícia:** A polícia também pediu o filtro.
+- **Reflexo exige folga, e moradores escovam os dentes no palpite:** Um deles penteou o vizinho.

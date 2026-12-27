@@ -157,6 +157,8 @@ def gerar():
         objeto, tons = caso.objeto(), Tons(*caso.CORES)
         for nome, desenho, palpebra in (("testemunha", caso.testemunha, "PALPEBRA_DA_TESTEMUNHA"), ("objeto", caso.objeto, "PALPEBRA_DO_OBJETO")):
             if corpo := piscando(desenho, getattr(caso, palpebra, CREME)): svg(f"{id_}/{nome}-piscando.svg", 400, 400, corpo, JOGO / "Resources/Casos" / id_ / f"{nome}-piscando.svg")
+        # Testemunha que faltou: a carta fica no lugar dela no tribunal, com o recado de textos.json ("carta.<id>").
+        if hasattr(caso, "carta"): svg(f"{id_}/carta.svg", 400, 400, caso.carta(), JOGO / "Resources/Casos" / id_ / "carta.svg")
         for nome, (desenho, w, h) in proprias(caso).items(): svg(f"{id_}/{nome}.svg", w, h, desenho(), JOGO / "Resources/Casos" / id_ / f"{nome}.svg")
         svg(f"{id_}/vida.svg", 96, 96, caso.vida(tons), JOGO / "Resources/Casos" / id_ / "vida.svg")
         for nome, w, h, corpo in (("cenario", 1920, 1080, caso.cenario(tons)), ("testemunha", 400, 400, caso.testemunha()), ("objeto", 400, 400, objeto), ("capa", 360, 280, capa(objeto, tons))):
@@ -182,6 +184,7 @@ def tela_tribunal(id_):
         if nome in ("juiz", "vida"): continue
         if nome in ("cortina-esq", "cortina-dir", "balcao", "martelo"): arq = MENU / f"{'martelo-zureta' if nome == 'martelo' else nome}.svg"
         else: arq = origem(f"{id_ if nome in ('cenario', 'testemunha', 'objeto', *proprias(CASOS[id_])) else 'tribunal'}/{nome}.svg")
+        if nome == "testemunha" and hasattr(CASOS[id_], "carta"): arq = origem(f"{id_}/carta.svg")
         s += peca(arq, p)
     return s
 

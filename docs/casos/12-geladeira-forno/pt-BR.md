@@ -243,3 +243,9 @@ Quem foi hipnotizado foi o Bandido. Uma semana antes, ele abriu a geladeira de m
 - **Abertura do recurso:** A geladeira se manteve a duzentos graus durante o intervalo. O iogurte pede uma sombra.
 - **Vitória no recurso:** O restaurante abriu com cinco estrelas. O crítico está vencido, mas é exigente.
 - **Derrota no recurso:** O réu olhou para a colher sem querer. Agora é torradeira.
+
+## Jornal
+- **Geladeira se descobre forno e assa o pinguim de porcelana:** Ele elogiou o bronzeado.
+- **Lasanha passa a noite na geladeira motivada e sai com um diploma:** Continua crua, mas muito confiante.
+- **Ovo entra em crise e não sabe se vai para o ninho ou para a omelete:** O coach cobrou pela gema.
+- **Iogurte vencido há sete meses se candidata a síndico da prateleira:** Já tem base, bigode e opinião própria.

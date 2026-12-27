@@ -214,5 +214,23 @@
     "recurso": "La apelación quedó para un lunes. Nadie quiso firmar.",
     "vitoria-recurso": "El acusado se subió a la ola de la semana y bajó el viernes. El miércoles quedó mojado.",
     "derrota-recurso": "Le encadenaron el lunes al pie. El lunes tampoco está contento."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Hombre compra un viernes, lo abre en casa y sale una reunión",
+      "linha": "Venía con acta y una galleta revenida."
+    },
+    {
+      "titulo": "Empleado va a trabajar en chanclas por error y lo hacen director",
+      "linha": "La empresa ahora exige pedicura."
+    },
+    {
+      "titulo": "Estafador vende un puente y la víctima recibe un martes estirado",
+      "linha": "Se le rompió a media jornada."
+    },
+    {
+      "titulo": "Cliente marca uno para reclamar, dos para desistir y tres para llorar",
+      "linha": "El tres fue el mejor calificado."
+    }
+  ]
 }

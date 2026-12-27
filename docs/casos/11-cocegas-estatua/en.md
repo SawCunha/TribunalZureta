@@ -242,3 +242,9 @@ The Defendant wrote the speech for the ceremony. It was supposed to be serious. 
 - **Appeal opening:** The statue tried to look serious for the appeal. We all saw how long that lasted.
 - **Victory on appeal:** The defendant got a statue of their own. It is ticklish too.
 - **Defeat on appeal:** A feather for a feather. The pigeon donated his, autographed.
+
+## Newspaper
+- **Bronze statue bursts out laughing, drops its sword and nearly falls off the horse:** The horse laughed inside, where it's hollow.
+- **City restores statue for six years and replaces the plaque:** The old one said “back in five.”
+- **Students find out History is funny and are sent to Geography:** The terrain there doesn't help either.
+- **Pigeon lends a feather for the crime and charges rent on the armpit:** The statue asked for a receipt between giggles.

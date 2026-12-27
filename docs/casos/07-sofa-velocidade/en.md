@@ -238,3 +238,9 @@ It was a driving test, and the instructor is the sofa. It has its own pedal unde
 - **Appeal opening:** The sofa was towed to the higher court. It was left on the rug.
 - **Victory on appeal:** There is no speed limit in the sky. The coffee table is still looking for one.
 - **Defeat on appeal:** The sofa was impounded, with a padlock. The tow truck is the defendant.
+
+## Newspaper
+- **Sofa hits seventy in the living room and rips off Grandpa's slipper:** The slipper was found in another neighborhood.
+- **Guest who'd been leaving since eight finally flies out at ten:** She forgot the cake and an eyebrow.
+- **Kitchen toll goes up to two cookies:** Anyone paying with crackers will be asked to explain themselves.
+- **Armchair is pulled over and refuses to blow into the cushion:** It smelled of last Tuesday's peanuts.

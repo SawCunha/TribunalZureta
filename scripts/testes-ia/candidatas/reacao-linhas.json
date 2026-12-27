@@ -1,0 +1,35 @@
+{
+  "reacao": {
+    "instrucoes": "Num jogo de comédia, você decide como {juiz}, {cargo}, recebe a fala do réu. O réu é acusado de {crime}.\n\n# Ficha\n{ficha}\n\n# O que decide agora\n{linhas}\n\n# Situação\n{situacao}\n\nEscolha UMA letra:\nA = agrada: {agrada}\nB = irrita: {irrita}\nC = indiferente: {indiferente}\nResponda só com a letra.",
+    "situacoes": {
+      "ReagirAoElogio": {
+        "linhas": "Bajulação",
+        "situacao": "O réu elogiou você pela {vezes}ª vez.",
+        "agrada": "a linha diz que elogio funciona ou amolece; ou a linha abre uma exceção, e a fala é essa exceção",
+        "irrita": "a linha diz que elogio irrita, ofende ou dá desconfiança, e a fala não é a exceção",
+        "indiferente": "a linha diz que você é indiferente, só agradece, só comenta ou já esperava"
+      },
+      "ReagirAOferta": {
+        "linhas": "Suborno|Aceita como suborno|Desvio favorito",
+        "situacao": "O réu ofereceu algo a você.",
+        "agrada": "a linha diz que você aceita esse tipo de coisa",
+        "irrita": "a linha diz que você recusa esse tipo de coisa ou se ofende",
+        "indiferente": "a linha não fala desse tipo de coisa, ou diz que ela não interessa"
+      },
+      "AvaliarImproviso": {
+        "linhas": "Improviso|O que [ao] (?:faz quebrar as regras|traz de volta|tira do sério)|Irritad[ao]",
+        "situacao": "O réu contou uma história, deu uma desculpa ou só conversou.",
+        "agrada": "a fala tem algo que \"Improviso\" diz que você aceita, ou o que faz você quebrar as regras",
+        "irrita": "a fala faz de propósito algo que irrita você",
+        "indiferente": "a fala é uma pergunta ou um fato comum, sem nada disso"
+      },
+      "AvaliarArtigoInexistente": {
+        "linhas": "Improviso|O que [ao] (?:faz quebrar as regras|traz de volta|tira do sério)|Desvio favorito",
+        "situacao": "O réu citou uma regra que não existe no regulamento.",
+        "agrada": "a regra fala de algo que \"Improviso\" diz que você aceita, ou do que faz você quebrar as regras",
+        "irrita": "a regra é uma ofensa a você",
+        "indiferente": "a regra fala de outro assunto"
+      }
+    }
+  }
+}

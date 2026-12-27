@@ -218,5 +218,23 @@
     "recurso": "A geladeira se manteve a duzentos graus durante o intervalo. O iogurte pede uma sombra.",
     "vitoria-recurso": "O restaurante abriu com cinco estrelas. O crítico está vencido, mas é exigente.",
     "derrota-recurso": "O réu olhou para a colher sem querer. Agora é torradeira."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Geladeira se descobre forno e assa o pinguim de porcelana",
+      "linha": "Ele elogiou o bronzeado."
+    },
+    {
+      "titulo": "Lasanha passa a noite na geladeira motivada e sai com um diploma",
+      "linha": "Continua crua, mas muito confiante."
+    },
+    {
+      "titulo": "Ovo entra em crise e não sabe se vai para o ninho ou para a omelete",
+      "linha": "O coach cobrou pela gema."
+    },
+    {
+      "titulo": "Iogurte vencido há sete meses se candidata a síndico da prateleira",
+      "linha": "Já tem base, bigode e opinião própria."
+    }
+  ]
 }

@@ -233,3 +233,9 @@ A letra pediu para sumir: queria férias. No alfabeto, elas saem em ordem alfab�
 - **Abertura do recurso:** O recurso entrou na fila. Atrás da última letra, naturalmente.
 - **Vitória no recurso:** A última letra carregou o réu em triunfo. Foi a primeira vez que ela abriu um desfile.
 - **Derrota no recurso:** Depois da última letra, abriram mais uma vaga. É a do réu.
+
+## Jornal
+- **Última letra some, e uma ebra é barrada no emprego:** O crachá não bate com as listras.
+- **Refeitório serve arro, e cliente acha um dicionário no prato:** Estava aberto em “socorro”.
+- **Letra ene deita para cobrir a colega e pega no sono:** Recebe meio salário e o colchão inteiro.
+- **Letra A jura que não viu nada, porque só olha para si mesma:** Assinou o depoimento com letra maiúscula.

@@ -241,3 +241,9 @@ El reflejo aprovechó el susto para hacerse jefe. A cambio de no publicar la gra
 - **Apertura de la apelación:** El reflejo volvió al espejo para la apelación. Pidió que lo grabaran de su lado bueno.
 - **Victoria en la apelación:** El reflejo salió a bailar con el acusado. El espejo le guarda el lugar.
 - **Derrota en la apelación:** El reflejo ensayó toda la semana. Dijo bu.
+
+## Periódico
+- **Reflejo se asusta y sale corriendo hacia el fondo del espejo:** Lo vieron en el retrovisor de un autobús.
+- **Crema rejuvenece de más y un hombre sale del baño en pañales:** Volvió a la tienda a cambiar la crema y el pañal.
+- **Móvil no reconoce a su dueño sin filtro y llama a la policía:** La policía también pidió el filtro.
+- **Reflejo exige un día libre y los vecinos se cepillan los dientes a tientas:** Uno terminó peinando al de al lado.

@@ -86,3 +86,44 @@
     -unity-font-definition: var(--fonte-titulo);
     font-size: 68px;
 }
+
+/* A IA carregando: por cima do menu, com o mesmo desenho dos quadros. */
+.carregamento {
+    visibility: hidden;
+    opacity: 0;
+    transition-property: opacity, visibility;
+    transition-duration: 250ms;
+}
+
+.carregamento--aberto {
+    visibility: visible;
+    opacity: 1;
+}
+
+.carregamento-trilho {
+    width: 100%;
+    height: 40px;
+    margin-top: 36px;
+    border-width: 7px;
+    border-radius: 20px;
+    border-color: var(--tinta);
+    background-color: var(--vinho);
+    overflow: hidden;
+}
+
+.carregamento-barra {
+    width: 33.4%;
+    height: 100%;
+    border-radius: 12px;
+    background-color: var(--ouro);
+}
+
+.carregamento-selo {
+    right: auto;
+    left: 40px;
+    display: none;
+}
+
+.carregamento-selo--visivel {
+    display: flex;
+}

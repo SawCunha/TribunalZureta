@@ -135,3 +135,9 @@ Situação: rascunho, aguardando aprovação do usuário.
 - **Abertura do recurso:** (como está o problema quando o novo juiz chega)
 - **Vitória no recurso:** (uma vitória maior que a primeira)
 - **Derrota no recurso:** (uma derrota pior que a primeira)
+
+## Jornal
+- **(manchete):** (frase curta com outra piada)
+- **(manchete):** (frase curta com outra piada)
+- **(manchete):** (frase curta com outra piada)
+- **(manchete):** (frase curta com outra piada)

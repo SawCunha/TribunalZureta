@@ -234,3 +234,9 @@ O abacaxi é advogado de verdade: formou-se em primeiro lugar. Na festa de forma
 - **Abertura do recurso:** O abacaxi estudou no intervalo. Trouxe um código. Postal.
 - **Vitória no recurso:** Réu e abacaxi abriram escritório na praia. Atendem ao natural ou com hortelã.
 - **Derrota no recurso:** O abacaxi pediu reforço. Veio a feira inteira, e ninguém passou na prova.
+
+## Jornal
+- **Abacaxi defende cebola, e o júri chora até desidratar:** O juiz pediu soro e uma salada.
+- **Advogado espeta o cliente no abraço e cobra a acupuntura:** O cliente saiu condenado, mas sem dor nas costas.
+- **Abacaxi processa a si mesmo, ganha, perde e manda a conta aos dois:** Os dois se recusam a pagar.
+- **Carimbo falso era uma batata, e a prova foi servida com alecrim:** A perícia repetiu o prato.

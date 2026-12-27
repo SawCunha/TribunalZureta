@@ -235,3 +235,9 @@ El lunes era del propio comprador. Lo tiró a la basura la semana anterior, desp
 - **Apertura de la apelación:** La apelación quedó para un lunes. Nadie quiso firmar.
 - **Victoria en la apelación:** El acusado se subió a la ola de la semana y bajó el viernes. El miércoles quedó mojado.
 - **Derrota en la apelación:** Le encadenaron el lunes al pie. El lunes tampoco está contento.
+
+## Periódico
+- **Hombre compra un viernes, lo abre en casa y sale una reunión:** Venía con acta y una galleta revenida.
+- **Empleado va a trabajar en chanclas por error y lo hacen director:** La empresa ahora exige pedicura.
+- **Estafador vende un puente y la víctima recibe un martes estirado:** Se le rompió a media jornada.
+- **Cliente marca uno para reclamar, dos para desistir y tres para llorar:** El tres fue el mejor calificado.

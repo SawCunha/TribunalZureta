@@ -240,3 +240,9 @@ El primer piropo fue sincero y se le escapó. Al semáforo le gustó y empezó a
 - **Apertura de la apelación:** El semáforo pasó el descanso mirándose en un charco. Sigue rojo.
 - **Victoria en la apelación:** Ola verde en toda la ciudad. Nadie sabe adónde ir, pero va rápido.
 - **Derrota en la apelación:** El acusado piropeó a un solo semáforo. Los demás se enteraron.
+
+## Periódico
+- **Semáforo recibe un piropo, se pone todo rojo y para la ciudad:** Nadie notó que era vergüenza.
+- **Niño sale a una fiesta de siete años y llega con barba:** La tarta ya era patrimonio histórico.
+- **Señal de “Stop” pide que no paren de elogiarla:** El tráfico sigue confundido, y ella, divina.
+- **Ascienden a la luz amarilla y trabaja tres segundos al día:** Al sindicato le pareció agotador.

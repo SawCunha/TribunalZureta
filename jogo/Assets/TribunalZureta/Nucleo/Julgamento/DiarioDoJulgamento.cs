@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 namespace TribunalZureta
 {
     /// <summary>Um acontecimento do julgamento. Os nomes vão para o save: não mude.</summary>
-    public enum TipoDePasso { Jogar, Reagir, Consultar, Silenciar, OuvirJuiz, RecusarDefesa, AceitarPena, Recorrer, PedirDesculpa }
+    public enum TipoDePasso { Jogar, Reagir, Consultar, Silenciar, OuvirJuiz, RecusarDefesa, AceitarPena, Recorrer, PedirDesculpa, InventarRegra }
 
     [JsonObject(ItemNullValueHandling = NullValueHandling.Ignore)]
     public sealed class Passo
@@ -16,6 +16,9 @@ namespace TribunalZureta
         public Citacao Citacao { get; set; }
         public ReacaoDoJuiz? Reacao { get; set; }
         public Recurso? Recurso { get; set; }
+
+        /// <summary>Número da regra inventada que a fala quebrou.</summary>
+        public int? RegraQuebrada { get; set; }
     }
 
     /// <summary>
@@ -35,6 +38,9 @@ namespace TribunalZureta
         /// <summary>Id do <see cref="DepoimentoOculto"/>, ou null se o caso não tem.</summary>
         public string Depoimento { get; set; }
         public int Semente { get; set; }
+
+        /// <summary>O juiz pode trocar fases e inventar regras. Falso nos julgamentos guardados antes disso, que sorteavam menos coisas.</summary>
+        public bool Desvios { get; set; }
         public List<Passo> Passos { get; set; } = new List<Passo>();
 
         /// <summary>Onde o julgamento estava, para notar se as regras do jogo mudaram desde então.</summary>

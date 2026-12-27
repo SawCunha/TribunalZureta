@@ -236,3 +236,9 @@ Quien no tenía autorización era la lluvia. Su licencia caducó hace siete año
 - **Apertura de la apelación:** La lluvia fue citada para la apelación. Mandó decir que viene por la tarde.
 - **Victoria en la apelación:** La lluvia pidió disculpas, en siete colores. El acusado las aceptó todas.
 - **Derrota en la apelación:** La autorización salió. Vale solo por la parte de dentro.
+
+## Periódico
+- **Hombre abre un paraguas sin sello y moja a toda la burocracia:** El sello apareció flotando, por triplicado.
+- **Suspenden a un charco en la inspección por estar mojado:** Puede apelar cuando se seque.
+- **La lluvia llena mal el formulario y tiene que caer toda otra vez:** Ahora, en mayúsculas.
+- **Planta de plástico espera agua desde marzo y mantiene la esperanza:** El empleado también es de plástico.

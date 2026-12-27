@@ -242,3 +242,9 @@ Quem encomendou o silêncio foi o dono da festa. Queria dormir desde as dez e n�
 - **Abertura do recurso:** O tribunal pediu silêncio. A defesa pediu que constasse como prova.
 - **Vitória no recurso:** O silêncio foi legalizado. O réu vende a metro, e a fila não dá um pio.
 - **Derrota no recurso:** A festa se mudou para a casa do réu. O copo levou outro copo.
+
+## Jornal
+- **Silêncio invade a festa, e convidados são obrigados a se conhecer:** Dois já pediram transferência de cidade.
+- **Torta é revistada na alfândega e confessa o recheio:** O fiscal repetiu a revista. Com garfo.
+- **Vizinho chama a polícia porque ninguém está incomodando:** “Isso é hora de respeito?”, berrou, de pijama.
+- **Casal passa dez minutos sem música e descobre que é casado com outra pessoa:** A outra pessoa também estava na festa.

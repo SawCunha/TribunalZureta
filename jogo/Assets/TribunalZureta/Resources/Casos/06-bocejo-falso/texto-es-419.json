@@ -215,5 +215,23 @@
     "recurso": "La sala entera bostezó en el receso. Los peritos pidieron interrogar a todos.",
     "vitoria-recurso": "Trofeo Mandíbula de Oro. El discurso fue largo, y el público bostezó de verdad.",
     "derrota-recurso": "El sueño del acusado quedó suspendido. Los despertadores se turnan, para descansar."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Un bostezo recorre la empresa y las pérdidas son cero",
+      "linha": "El jefe quiere saber quién trabajaba antes."
+    },
+    {
+      "titulo": "Aplazan reunión para agendar una reunión por falta de reunión",
+      "linha": "Un comité se reunirá para entenderlo."
+    },
+    {
+      "titulo": "Finanzas bosteza en cuotas y todavía debe media boca abierta",
+      "linha": "Una mosca entró como garantía."
+    },
+    {
+      "titulo": "Almohada declara y el tribunal entero babea",
+      "linha": "La baba quedó anexada al expediente."
+    }
+  ]
 }

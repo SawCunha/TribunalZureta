@@ -18,7 +18,9 @@ Voz e texto são duas entradas para a mesma conversa: a LLM sempre recebe texto.
 
 ## Estado atual
 
-O projeto Unity (6000.7.1f1) fica em `jogo/`. Já existem a base de save, progressão e conquistas (`docs/jogo/progressao.md`) e a cena `Assets/Scenes/Menu.unity`, com a abertura, o menu inicial, os saves, as conquistas e as opções. O save leva a `Selecao.unity` (mural de casos, escolha do juiz e livro do regulamento) e ela a `Tribunal.unity`, onde a partida acontece (`Jogo/Tribunal/JulgamentoEmCena.cs`), por enquanto só em português.
+O projeto Unity (6000.7.1f1) fica em `jogo/`. Já existem a base de save, progressão e conquistas (`docs/jogo/progressao.md`) e a cena `Assets/Scenes/Menu.unity`, com a abertura, o menu inicial, os saves, as conquistas e as opções. O save leva a `Selecao.unity` (mural de casos, escolha do juiz e livro do regulamento) e ela a `Tribunal.unity`, onde a partida acontece (`Jogo/Tribunal/JulgamentoEmCena.cs`), nos quatro idiomas.
+
+A LLM, a voz e o ouvido carregam quando o jogo abre e recarregam na troca de idioma (`MotorDoJogo.Preparar`); enquanto isso, o menu mostra `Jogo/Menu/TelaDeCarregamento.cs`. Todo caso começa pelo jornal da tela de carregamento (`JornalDoCarregamento.cs`), com notícias escritas na hora pela LLM.
 
 Cenas depois do menu herdam de `Jogo/Cenas/TelaDeCena.cs` (som, seleção, cortina e relógio) e passam dados por `Partida`. Animação: contas em `Animacao.cs`, personagens com `Boneco`, sempre com `translate`, `scale` e `rotate`.
 
@@ -43,20 +45,24 @@ Cada caso e cada personagem tem a sua pasta, com o id dele, em `docs/`, `arte/` 
 
 Os textos dos casos vêm de `docs/casos/<id>/pt-BR.md`: e das traduções ao lado (`en.md`, `es-419.md`, `es-ES.md`; guia em `docs/casos/traducao.md`): edite lá e rode `python3 scripts/gerar-casos.py`, nunca o `texto-<idioma>.json` de `Resources/Casos/<id>/`. No código, `TextosDoCaso`.
 
+O que o jogo pede à LLM fica em `Resources/Dados/direcao-<idioma>.json`: chave nova entra nos quatro. As fichas que ela lê saem de `scripts/gerar-juizes.py`.
+
 As regras do julgamento ficam em `Nucleo/Julgamento/` e os números de equilíbrio, em `Resources/Dados/regras-do-tribunal.json`; como usar, em "No código" de `docs/jogo/tribunal.md`.
 
 O motor de IA (LLM, voz e ouvido) está pronto e testado no Linux; leia `docs/tecnico/motor.md` antes de usá-lo ou mudá-lo. `Motor/` também é C# puro: abre os servidores locais e o sherpa-onnx de `Plugins/`; a conversa fica em `Nucleo/Conversa/` e a ligação com a cena, em `Jogo/Voz/`. `dotnet run --project scripts/motor` testa tudo com os modelos de verdade, mesmo com o editor aberto.
 
-Build de Linux e Windows: `bash scripts/compilar.sh`, em `dist/`, mesmo com o editor aberto; no GitHub, `.github/workflows/compilar.yml`. Ver `docs/tecnico/compilar.md`.
+Build de Linux e Windows: `python3 scripts/build.py`, em `dist/`, mesmo com o editor aberto; faz tudo, do download das IAs ao pacote, sem rodar testes (`--sem-ias` gera só o jogo; o do Windows sai com instalador, e completo só num Windows); no GitHub, `.github/workflows/compilar.yml`. Ver `docs/tecnico/compilar.md`.
 
 Testes, a partir da raiz do repositório e com o editor fechado neste projeto (cerca de 1 minuto):
 
 ```bash
-unity test jogo --mode EditMode --output /tmp/edit.xml
-unity test jogo --mode EditMode --filter Andamento_ParaNaMeta --output /tmp/edit.xml  # um único teste
+unity test "$PWD/jogo" --mode EditMode --output /tmp/edit.xml
+unity test "$PWD/jogo" --mode EditMode --filter Andamento_ParaNaMeta --output /tmp/edit.xml  # um único teste
 ```
 
-Os testes PlayMode rodam mudos, por causa de `TestesPlay/Comum/SemSom.cs`; não ligue o som neles.
+Use sempre o caminho absoluto: com o relativo, numa cópia do repositório, a Unity pode abrir o projeto da outra.
+
+Os testes PlayMode rodam mudos e sem carregar as IAs no menu, por causa de `TestesPlay/Comum/SemSom.cs`; não ligue o som neles.
 
 Antes de escrever código, leia `docs/tecnico/padroes-codigo.md` (padrões de C#/Unity e desempenho).
 

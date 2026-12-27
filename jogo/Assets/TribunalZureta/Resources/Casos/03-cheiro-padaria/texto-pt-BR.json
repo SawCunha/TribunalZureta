@@ -215,5 +215,23 @@
     "recurso": "Durante o intervalo, assaram uma fornada. O juiz anterior não voltou mais.",
     "vitoria-recurso": "O nariz do réu virou patrimônio da padaria. O pão dormido não acordou para a coroação.",
     "derrota-recurso": "O pão está a um palmo. O prendedor, a zero."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Ladrão leva o cheiro da padaria, e o pão é obrigado a ter gosto",
+      "linha": "O pão não estava preparado."
+    },
+    {
+      "titulo": "Homem espirra durante a fungada harmonizada e perde a reserva",
+      "linha": "O sommelier de cheiro precisou ser amparado."
+    },
+    {
+      "titulo": "Cliente elogia o pão e descobre que comeu o guardanapo",
+      "linha": "Pediu mais dois para viagem."
+    },
+    {
+      "titulo": "Padaria parcela a fungada em dez vezes sem soltar o ar",
+      "linha": "Três clientes já ficaram roxos de economia."
+    }
+  ]
 }

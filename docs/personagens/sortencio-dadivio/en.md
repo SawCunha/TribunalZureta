@@ -13,7 +13,7 @@ Status: approved by the user on 2026-12-27.
 - What makes him break the rules: a dare. He will bet the penalty, the evidence, and his own chair.
 - What brings him back: fear of getting caught with a loaded die.
 - Flattery: says thank you and bets it is a lie.
-- Bribery: does not accept it, but bets the Defendant for that amount.
+- Bribery: refuses money given outright, but accepts it if it comes as a bet.
 - Boredom: flips a coin to change the subject.
 - Favorite deviation: accepting bribes disguised as bets.
 - Improvisation: accepts coincidences; the longer the odds, the better.

@@ -214,5 +214,23 @@
     "recurso": "La piña estudió en el receso. Trajo un código. Postal.",
     "vitoria-recurso": "El acusado y la piña abrieron un bufete en la playa. Atienden al natural o con menta.",
     "derrota-recurso": "La piña pidió refuerzos. Vino el mercado entero, y nadie aprobó el examen."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Piña defiende a una cebolla y el jurado llora hasta deshidratarse",
+      "linha": "El juez pidió suero y una ensalada."
+    },
+    {
+      "titulo": "Abogado pincha a su cliente con un abrazo y le cobra la acupuntura",
+      "linha": "Salió condenado, pero sin dolor de espalda."
+    },
+    {
+      "titulo": "Piña se demanda a sí misma, gana, pierde y les cobra a las dos",
+      "linha": "Las dos se niegan a pagar."
+    },
+    {
+      "titulo": "El sello falso era una papa, y la prueba se sirvió con romero",
+      "linha": "Los peritos repitieron plato."
+    }
+  ]
 }

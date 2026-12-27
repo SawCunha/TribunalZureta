@@ -14,7 +14,10 @@ using TribunalZureta;
 ///   dotnet run --project scripts/motor              testa e mede tudo, com os modelos de verdade
 ///   dotnet run --project scripts/motor -- conversar conversa por texto e salva a voz em arquivos .wav
 ///   dotnet run --project scripts/motor -- falar lista.json pasta   grava uma lista de falas, sem LLM; ver scripts/testes-ia/testar-vozes-juizes.py
-/// Opções: --idioma pt|en|es
+///   dotnet run --project scripts/motor -- julgar IDIOMA partes   os juízes, sem voz; ver Juizes.cs
+///   dotnet run --project scripts/motor -- reacoes|partida ...      mede os juízes; ver Medicao.cs
+///   dotnet run --project scripts/motor -- jornal IDIOMA [NN ...]   as manchetes da tela de carregamento; ver Jornal.cs
+/// Opções: --idioma pt|en|es; --jogo pasta usa as IAs de um pacote do jogo, em pasta/ia
 /// </summary>
 internal static class Program
 {
@@ -28,12 +31,33 @@ internal static class Program
         var codigo = i >= 0 && i + 1 < args.Length ? args[i + 1] : "pt";
         var idioma = codigo == "en" ? Idioma.Ingles : codigo == "es" ? Idioma.Espanhol : Idioma.Portugues;
 
-        var arquivos = new ArquivosDeIA();
+        var j = Array.IndexOf(args, "--jogo");
+        var arquivos = new ArquivosDeIA(pastaDoJogo: j >= 0 && j + 1 < args.Length ? args[j + 1] : null);
+        if (j >= 0 && !arquivos.DoPacote) { Console.Error.WriteLine("Não há pasta \"ia\" no pacote informado em --jogo."); return 2; }
+        Console.WriteLine("IAs em " + arquivos.Pasta);
         var f = Array.IndexOf(args, "falar");
         if (f >= 0)
         {
             if (args.Length < f + 3) { Console.Error.WriteLine("Uso: falar lista.json pasta"); return 2; }
             await Falar(arquivos, idioma, args[f + 1], args[f + 2]);
+            return 0;
+        }
+        var m = Array.IndexOf(args, "jornal");
+        if (m >= 0)
+        {
+            await Jornal.Escrever(arquivos, Directory.GetCurrentDirectory(), args.ElementAtOrDefault(m + 1) ?? "pt-BR", args.Skip(m + 2).ToArray(), Path.Combine(Controle, "jornal"));
+            return 0;
+        }
+        var k = Array.IndexOf(args, "julgar");
+        if (k >= 0)
+        {
+            if (args.Length < k + 3) { Console.Error.WriteLine("Uso: julgar IDIOMA jogadas|artigos|reacoes|partida [juiz]"); return 2; }
+            await Juizes.Testar(Directory.GetCurrentDirectory(), args[k + 1], args.Skip(k + 2).ToArray(), Path.Combine(Controle, "julgar-" + Environment.ProcessId));
+            return 0;
+        }
+        if (args.Contains("reacoes") || args.Contains("partida"))
+        {
+            await Medicao.Rodar(arquivos, idioma, Controle, args);
             return 0;
         }
         using (var motor = new MotorDeIA(arquivos, idioma, Controle))

@@ -74,7 +74,7 @@ namespace TribunalZureta
 
             _lugarDaTestemunha = Tela.Q("testemunha");
             _testemunha = new Boneco(_lugarDaTestemunha) { Movimento = cena.Testemunha };
-            _testemunha.VestirCaso(Partida.CasoId, "testemunha");
+            _testemunha.VestirTestemunha(Partida.CasoId);
             _lugarDoObjeto = Tela.Q("objeto");
             _objeto = new Boneco(_lugarDoObjeto) { Movimento = cena.Objeto };
             _objeto.VestirCaso(Partida.CasoId, "objeto");
@@ -103,6 +103,19 @@ namespace TribunalZureta
             AbaixarMusica(0.25f);
             _julgamento = new GameObject("julgamento").AddComponent<JulgamentoEmCena>();
             _julgamento.Comecar(this, depoimento, LigarFoco);
+        }
+
+        /// <summary>Ninguém entra nem bate o martelo enquanto o jornal cobre a sala.</summary>
+        internal void Esperar() => _entrouATestemunha = _entrouOObjeto = _entrouOJuiz = _primeiraMartelada = float.PositiveInfinity;
+
+        /// <summary>Todos entram, como ao abrir a cena.</summary>
+        internal void Entrar()
+        {
+            _marteladas = 0;
+            _entrouATestemunha = Relogio + EntradaDaTestemunha;
+            _entrouOObjeto = Relogio + EntradaDoObjeto;
+            _entrouOJuiz = Relogio + EntradaDoJuiz;
+            _primeiraMartelada = Relogio + PrimeiraMartelada;
         }
 
         /// <summary>Mostra o tribunal do caso de perto, antes de a sessão começar.</summary>

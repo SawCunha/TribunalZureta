@@ -36,9 +36,15 @@ namespace TribunalZureta
             {
                 if (c == '(' || c == '[') { _aberturas++; continue; }
                 if (c == ')' || c == ']') { if (_aberturas > 0) _aberturas--; continue; }
-                if (_aberturas > 0 || c == '*' || c == '"' || c == '“' || c == '”') continue;
+                if (_aberturas > 0 || c == '*' || c == '"' || c == '“' || c == '”' || c == '«' || c == '»') continue;
 
-                if (!char.IsWhiteSpace(c)) { _frase.Append(c); continue; }
+                if (!char.IsWhiteSpace(c))
+                {
+                    // "A comissão (não é suborno)!" deixaria um espaço antes da exclamação.
+                    if (".,;:!?".IndexOf(c) >= 0 && _frase.Length > 0 && _frase[_frase.Length - 1] == ' ') _frase.Length--;
+                    _frase.Append(c);
+                    continue;
+                }
 
                 // O fim só é certo quando vem um espaço: "3.5" e "..." ainda podiam continuar.
                 if (TerminaFrase()) prontas.Add(Retirar());

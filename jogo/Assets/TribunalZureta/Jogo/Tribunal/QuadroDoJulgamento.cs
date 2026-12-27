@@ -20,7 +20,7 @@ namespace TribunalZureta
         private readonly TribunalEmCena _cena;
         private readonly Action<VisualElement, bool> _ligarFoco;
         private readonly VisualElement _painel, _paciencia, _regras, _irritacao, _legenda, _escrever, _papel, _escolhas;
-        private readonly Label _aviso, _nome, _fala, _quem, _texto, _contador, _titulo, _corpo;
+        private readonly Label _aviso, _nome, _fala, _fase, _inventadas, _quem, _texto, _contador, _titulo, _corpo;
         private readonly Button _pular;
         private readonly TextField _campo;
         private readonly ScrollView _rolo;
@@ -40,6 +40,8 @@ namespace TribunalZureta
             _painel = tela.Q("painel");
             _nome = tela.Q<Label>("painel-nome");
             _fala = tela.Q<Label>("painel-fala");
+            _fase = tela.Q<Label>("painel-fase");
+            _inventadas = tela.Q<Label>("painel-inventadas");
             _paciencia = tela.Q("paciencia");
             _regras = tela.Q("regras");
             _irritacao = tela.Q("irritacao");
@@ -92,7 +94,8 @@ namespace TribunalZureta
         {
             _legenda.style.display = string.IsNullOrEmpty(texto) ? DisplayStyle.None : DisplayStyle.Flex;
             _quem.text = quem;
-            _texto.text = texto;
+            // Uma fala de 5 minutos cobriria a tela: mostra só o fim, que é o que o jogador acabou de dizer.
+            _texto.text = texto != null && texto.Length > _letras ? "..." + texto.Substring(texto.Length - _letras) : texto;
         }
 
         public void Atualizar(Julgamento j, string nome)
@@ -105,6 +108,15 @@ namespace TribunalZureta
             var contam = j.Fase == Fase.Interrogatorio || j.Fase == Fase.SegundaInstancia;
             _fala.style.display = contam ? DisplayStyle.Flex : DisplayStyle.None;
             if (contam) _fala.text = string.Format(Textos.De("partida.fala"), Math.Min(j.Fala, j.TotalDeFalas), j.TotalDeFalas);
+
+            // No recurso, a ordem e as regras do juiz anterior não contam mais.
+            var trocou = j.Troca != null && j.JuizAnterior == null;
+            _fase.style.display = trocou ? DisplayStyle.Flex : DisplayStyle.None;
+            if (trocou) _fase.text = Textos.De("partida.fase." + j.Troca);
+            _inventadas.style.display = j.RegrasInventadas.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            var texto = $"<b>{Textos.De("partida.inventadas")}</b>";
+            foreach (var regra in j.RegrasInventadas) texto += $"\n{regra.Numero}. {regra.Texto}";
+            _inventadas.text = texto;
         }
 
         /// <param name="aoPular">Null esconde o botão.</param>

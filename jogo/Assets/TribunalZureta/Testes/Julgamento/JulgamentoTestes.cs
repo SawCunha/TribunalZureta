@@ -444,6 +444,15 @@ namespace TribunalZureta.Testes
         [TestCase("artigo cinquenta e poucos", 50)]
         [TestCase("artigo 99999999999999", null)]
         [TestCase("eu tenho 12 patos", null)]
+        [TestCase("Rule twenty-six says so", 26)]
+        [TestCase("Article one hundred", 100)]
+        [TestCase("Article the Twelfth, or article twelfth", 12)]
+        [TestCase("I read that article once", null)]
+        [TestCase("el artículo once", 11)]
+        [TestCase("la regla número doce", 12)]
+        [TestCase("el artículo duodécimo", 12)]
+        [TestCase("una regla de tres", null)]
+        [TestCase("Art. 5", 5)]
         public void NumeroDeArtigo_EmAlgarismoOuPorExtenso(string fala, int? numero) => Assert.AreEqual(numero, LeituraDaFala.NumeroDeArtigo(fala));
 
         [TestCase(Idioma.Portugues, "Não fui eu. Mas vi quem foi.", 1)]
@@ -457,6 +466,12 @@ namespace TribunalZureta.Testes
         [TestCase(Idioma.Espanhol, "¿Puedo hacer una pregunta?", 9)]
         [TestCase(Idioma.Espanhol, "Con todo el respeto, no", 2)]
         public void Infracao_NosTresIdiomas(Idioma idioma, string fala, int? artigo) => Assert.AreEqual(artigo, LeituraDaFala.Infracao(fala, idioma));
+
+        [TestCase("Someone is taking notes behind that curtain", true)]
+        [TestCase("Alguien está apuntando todo detrás de la cortina", true)]
+        [TestCase("Alguien toma nota de todo", true)]
+        [TestCase("Someone ate my corn", false)]
+        public void SugereEscuta_EmInglesEEspanhol(string fala, bool esperado) => Assert.AreEqual(esperado, LeituraDaFala.SugereEscuta(fala));
 
         private static string Retrato(Julgamento j) =>
             $"{j.Fase} {j.Fala} {j.Juiz.Id} {j.JuizAnterior?.Id} n{j.Nivel} p{j.Paciencia} i{j.Irritacao} v{j.Provas} h{j.Humor} {j.Pena} {j.PenaAntesDoRecurso} {j.OcultaDepos} {j.JuizEncerrou} "

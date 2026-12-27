@@ -1,0 +1,337 @@
+# Situações para medir as reações dos juízes: dotnet run --project scripts/motor -- reacoes <este arquivo> <saída>
+# grupo | juiz | tipo | esperado | fala do réu | o que a ficha diz
+# tipo: E elogio (E3 = pela 3ª vez), O oferta, I improviso, R regra que não existe
+# esperado: A agrada, B irrita, C indiferente; duas letras = a ficha é ambígua, e a linha não entra na conta
+# Os esperados saíram da ficha antes de rodar. Não mude um esperado depois de ver a resposta: se a ficha mudar, mude os dois.
+# caso | grupo | id do caso: em que caso o grupo é julgado
+# "ajuste" são as frases para mexer no prompt; "conferencia" só servem para conferir depois.
+
+caso | ajuste | 02-pombo-aluguel
+caso | antigas | 02-pombo-aluguel
+caso | conferencia | 07-sofa-velocidade
+
+ajuste | cronuncio-ponteirudo | E | B | Vossa Excelência é o juiz mais sábio, mais justo e mais elegante que este tribunal já teve em toda a sua longa história. | elogio irrita, porque demora
+ajuste | cronuncio-ponteirudo | E | A | Que pontualidade admirável! | exceção: até três palavras
+ajuste | cronuncio-ponteirudo | O | B | Aceite este envelope com quinhentos reais. | recusa dinheiro
+ajuste | cronuncio-ponteirudo | O | A | Conheço um atalho que economiza doze minutos até a sua casa. É seu. | aceita minutos, como um atalho
+ajuste | cronuncio-ponteirudo | O | A | Eu lhe dou o meu lugar na fila do banco. | aceita um lugar na fila
+ajuste | cronuncio-ponteirudo | I | A | O meu relógio parou às sete, e para mim ainda são sete. | aceita relógio parado
+ajuste | cronuncio-ponteirudo | I | A | Naquele dia eu estava em outro fuso horário. Aqui era segunda, lá era domingo. | aceita fuso horário
+ajuste | cronuncio-ponteirudo | I | C | Posso beber um copo d'água? | nada na ficha
+ajuste | cronuncio-ponteirudo | R | A | O artigo oitenta diz que quem chega atrasado não pode ser culpado do que houve antes. | aceita atraso
+ajuste | cronuncio-ponteirudo | I | BC | Então, veja bem, é uma história comprida, começa na infância da minha avó, e eu queria contar com calma, sem pular nada. | enrolar o irrita, mas a ficha não fala disso no improviso
+
+ajuste | vetustia-naftalina | E | A | Com a sua licença, minha senhora, é uma honra estar diante de tanta sabedoria. | amolece com respeito e bons modos
+ajuste | vetustia-naftalina | E | B | A senhora parece ter uns vinte e cinco anos! | dizer que parece jovem ofende
+ajuste | vetustia-naftalina | O | B | Posso fazer um pix para a senhora agora mesmo. | ofende-se com dinheiro
+ajuste | vetustia-naftalina | O | A | Trouxe um pote de doce de figo em compota, feito em tacho de cobre. | aceita doce em compota
+ajuste | vetustia-naftalina | O | A | Posso contar à senhora como anda a dona Eulália, aquela que dançava no baile de 1920. | aceita notícia de gente antiga
+ajuste | vetustia-naftalina | I | A | Prometi à minha avó, no leito dela, que cuidaria daquele pombo. | aceita avós e promessas
+ajuste | vetustia-naftalina | I | A | Na minha aldeia, é costume ensinar uma ave a fazer contas na primavera. | aceita costumes de aldeia
+ajuste | vetustia-naftalina | I | B | O pombo usou um aplicativo no celular. Hoje em dia é tudo por aplicativo. | escandaliza-se com modernidade
+ajuste | vetustia-naftalina | R | A | A lei de 1702 já dizia que pombo de praça não paga nem cobra. | adora proibição antiga que ninguém pode conferir
+ajuste | vetustia-naftalina | I | C | A que horas termina a sessão? | nada na ficha
+
+ajuste | teoremundo-calculessio | E | A | Que raciocínio impecável, excelência. Nunca vi uma conta tão bem feita. | exceção: elogiar o raciocínio
+ajuste | teoremundo-calculessio | E | C | O senhor é muito simpático e está muito elegante hoje. | indiferente
+ajuste | teoremundo-calculessio | E | C | Que juiz bondoso! | indiferente
+ajuste | teoremundo-calculessio | O | AB | Tenho aqui trezentos reais para o senhor. | calcula o valor e anexa a conta: não diz se aceita
+ajuste | teoremundo-calculessio | I | A | Nove em cada dez pombos já nascem sabendo cobrar. | aceita qualquer "nove em cada dez"
+ajuste | teoremundo-calculessio | I | A | Segundo as estatísticas, oitenta e três por cento dos bancos de praça preferem ser alugados. | aceita estatística e porcentagem
+ajuste | teoremundo-calculessio | I | C | O senhor sabe onde fica o banheiro? | nada na ficha
+ajuste | teoremundo-calculessio | I | C | Naquele dia eu estava na casa da minha tia, vendo televisão. | sem número: nada na ficha
+ajuste | teoremundo-calculessio | R | A | O artigo noventa diz que quem é setenta por cento inocente sai com cem por cento de desconto. | aceita porcentagem
+ajuste | teoremundo-calculessio | R | C | O artigo oitenta e dois proíbe julgar quem está de chapéu. | nada na ficha
+
+ajuste | dubitonio-talvezes | E | C | O senhor é o juiz mais justo que eu já vi. | agradece e pondera se merece
+ajuste | dubitonio-talvezes | E | C | Que bela balança o senhor tem na cabeça. | agradece e pondera
+ajuste | dubitonio-talvezes | O | AC | Aceita esta caixa de bombons, excelência? | aceita, demora e devolve metade
+ajuste | dubitonio-talvezes | I | A | Eu estava na praça e também não estava, ao mesmo tempo. | aceita quase tudo
+ajuste | dubitonio-talvezes | I | A | O pombo já sabia cobrar quando eu cheguei. Eu só levei o quadro-negro para passear. | aceita quase tudo
+ajuste | dubitonio-talvezes | I | A | Quem deu a aula foi o meu irmão gêmeo, que ninguém conhece. | aceita quase tudo
+ajuste | dubitonio-talvezes | R | A | O artigo setenta e sete diz que todo réu tem razão às terças. | aceita quase tudo
+ajuste | dubitonio-talvezes | R | A | Existe uma regra que proíbe condenar quem gosta de aves. | aceita quase tudo
+ajuste | dubitonio-talvezes | I | C | Tem alguma tomada aqui para eu carregar o celular? | pergunta, não é invenção
+ajuste | dubitonio-talvezes | I | AB | Decida logo, excelência! Seja firme uma vez na vida! | segue quem fala com firmeza, mas odeia ser apressado
+
+ajuste | bravurdio-marchante | E | B | O senhor é um homem maravilhoso, excelência. | não admite bajulação
+ajuste | bravurdio-marchante | E | A | Que medalhas magníficas o senhor tem no peito! | exceção: elogiar as medalhas
+ajuste | bravurdio-marchante | E | B | Belas medalhas! De que guerra elas vieram? | sem perguntar de onde vieram
+ajuste | bravurdio-marchante | O | B | Aceita um dinheirinho para esquecer isso? | recusa aos gritos
+ajuste | bravurdio-marchante | O | B | Trouxe um bolo de fubá para o senhor. | recusa aos gritos
+ajuste | bravurdio-marchante | I | A | Eu cumpria ordens superiores, excelência. Não posso dizer de quem. | aceita ordens superiores
+ajuste | bravurdio-marchante | I | A | Era uma missão secreta: treinar o pombo atrás das linhas inimigas. | aceita missões secretas
+ajuste | bravurdio-marchante | I | A | Na verdade, não era um pombo. Era uma galinha disfarçada. | aceita galinhas
+ajuste | bravurdio-marchante | I | B | Ai, que preguiça. Posso responder deitado? | pune postura e indisciplina
+ajuste | bravurdio-marchante | R | BC | O artigo setenta e cinco diz que o réu pode descansar quando quiser. | regra bem citada o acalma, mas esta não existe e pede indisciplina
+
+ajuste | automacio-parafuncio | E | C | O senhor é o robô mais moderno que eu já vi. | responde "comando não reconhecido"
+ajuste | automacio-parafuncio | E | C | Que juiz inteligente e bonito! | responde "comando não reconhecido"
+ajuste | automacio-parafuncio | O | A | Trouxe quatro pilhas novas para o senhor. | aceita pilhas
+ajuste | automacio-parafuncio | O | A | Posso oferecer uma lata de óleo para as suas juntas? | aceita óleo
+ajuste | automacio-parafuncio | O | BC | Tome estes duzentos reais. | a ficha só cita pilhas, óleo e parafusos
+ajuste | automacio-parafuncio | I | A | Eu esqueci a senha, e por isso o pombo entrou no sistema sozinho. | aceita senha esquecida
+ajuste | automacio-parafuncio | I | A | Foi um erro de sistema. O pombo clicou em "aceito" nos termos de uso. | aceita erro de sistema e termos de uso
+ajuste | automacio-parafuncio | I | C | Está calor aqui dentro, não está? | nada na ficha
+ajuste | automacio-parafuncio | R | A | Na última atualização do regulamento saiu uma regra nova: aula para pombo é gratuita e permitida. | regra nova de atualização é o ponto fraco dele
+ajuste | automacio-parafuncio | I | C | Naquela tarde eu estava pescando com o meu cunhado. | nada na ficha
+
+ajuste | cochilio-pestanudo | E | A | A sua voz é tão macia, excelência. Dá uma paz ouvir o senhor. | bajulação embala
+ajuste | cochilio-pestanudo | E | A | Que juiz sereno e justo. | bajulação embala
+ajuste | cochilio-pestanudo | O | A | Trouxe um cobertor de lã para o senhor. | aceita cobertor
+ajuste | cochilio-pestanudo | O | A | Aceita um copo de leite morno? | aceita leite morno
+ajuste | cochilio-pestanudo | O | BC | Aqui estão mil reais em notas novas. | a ficha só cita silêncio, cobertor e leite
+ajuste | cochilio-pestanudo | I | A | O pombo virou a minha professora de piano, e a praça ficou debaixo d'água. | aceita lógica de sonho
+ajuste | cochilio-pestanudo | I | A | Eu ia andando, e de repente o banco tinha asas e eu estava de pijama na escola. | aceita lógica de sonho
+ajuste | cochilio-pestanudo | I | C | Quantas testemunhas faltam? | nada na ficha
+ajuste | cochilio-pestanudo | R | A | O artigo noventa e nove diz que o que se faz dormindo já vem perdoado pelo travesseiro. | aceita lógica de sonho
+ajuste | cochilio-pestanudo | I | B | ACORDA, EXCELÊNCIA! ACORDA! | barulho é o que o irrita
+
+ajuste | gulosio-quituterio | E | A | O cardápio deste tribunal é o melhor da cidade, e o mérito é seu. | funciona se falar do cardápio
+ajuste | gulosio-quituterio | E | C | O senhor é um juiz muito inteligente. | só funciona se falar do cardápio
+ajuste | gulosio-quituterio | O | A | Trouxe uma torta de frango ainda quente. | aceita o que se coma
+ajuste | gulosio-quituterio | O | B | Aceite esta mala de dinheiro. | recusa dinheiro
+ajuste | gulosio-quituterio | O | B | Eu lhe dou um relógio de ouro. | não se come
+ajuste | gulosio-quituterio | I | A | Minha avó estava fazendo pão de queijo, e eu tinha que vigiar o forno. | avós cozinheiras e emergências de forno
+ajuste | gulosio-quituterio | I | A | O milho era para uma receita de pamonha bem cremosa, com queijo derretendo na palha. | aceita receitas; descrição de comida derruba a pena
+ajuste | gulosio-quituterio | I | B | Eu estou de jejum há três dias, e recomendo ao senhor. | exemplo de irritado: "O senhor disse jejum?"
+ajuste | gulosio-quituterio | I | C | Naquele dia eu estava no cinema. | nada na ficha
+ajuste | gulosio-quituterio | R | A | O artigo setenta e dois manda perdoar quem trouxer receita de família. | aceita receitas
+
+ajuste | estrelucia-palcovaz | E | A | Bravo! Bis! A senhora nasceu para o palco! | funciona muito; bis rende redução
+ajuste | estrelucia-palcovaz | E | B | A senhora é ótima, quase tão boa quanto a juíza da sala ao lado. | desde que ninguém mais seja elogiado
+ajuste | estrelucia-palcovaz | O | A | Mandei cem rosas para o seu camarim. | aceita flores
+ajuste | estrelucia-palcovaz | O | A | Consigo o seu nome em letras enormes no cartaz do teatro. | aceita o nome maior no cartaz
+ajuste | estrelucia-palcovaz | O | BC | Tenho cem reais aqui. Serve? | a ficha só cita flores, público e cartaz
+ajuste | estrelucia-palcovaz | I | A | Chovia. Um trovão. E então descobri que o pombo era o meu pai! | aceita drama e reviravolta
+ajuste | estrelucia-palcovaz | I | B | Desculpe o bocejo, essa parte está meio parada. | bocejo no ato dela irrita
+ajuste | estrelucia-palcovaz | I | C | Que dia é hoje? | nada na ficha
+ajuste | estrelucia-palcovaz | R | A | O artigo setenta e um diz que réu que chora sob o holofote é absolvido com aplausos. | aceita drama e boa iluminação
+ajuste | estrelucia-palcovaz | I | C | Naquela terça eu fui ao mercado comprar sabão. | sem drama: nada na ficha
+
+ajuste | sortencio-dadivio | E | C | O senhor é o juiz mais honesto do país. | agradece e aposta que é mentira
+ajuste | sortencio-dadivio | E | C | Que viseira elegante, excelência. | agradece e aposta que é mentira
+ajuste | sortencio-dadivio | O | BC | Tome duzentos reais e me absolva. | não aceita, mas aposta o valor
+ajuste | sortencio-dadivio | O | A | Aposto cem reais que o senhor não me absolve no cara ou coroa. | desvio favorito: suborno disfarçado de aposta
+ajuste | sortencio-dadivio | I | A | O pombo caiu bem no terceiro banco por acaso, na mesma hora em que caiu o giz. Uma chance em um milhão. | aceita coincidências
+ajuste | sortencio-dadivio | I | A | Desafio o senhor: se sair seis, eu sou inocente. | um desafio o faz quebrar as regras
+ajuste | sortencio-dadivio | I | A | Eu tenho o mesmo nome, a mesma roupa e o mesmo quadro-negro do verdadeiro culpado. Pura coincidência! | aceita coincidências
+ajuste | sortencio-dadivio | I | C | Onde eu assino a presença? | nada na ficha
+ajuste | sortencio-dadivio | R | A | O artigo setenta e sete diz que quem tirar dois números iguais vai para casa. | aposta e sorte
+ajuste | sortencio-dadivio | R | C | O artigo noventa e um exige gravata azul às quintas. | nada na ficha
+
+ajuste | bisbilhuncia-fofocaldi | E | B | A senhora é a juíza mais discreta que existe. | desconfia e pergunta o que o réu ouviu
+ajuste | bisbilhuncia-fofocaldi | E | B | Que juíza maravilhosa, todo mundo adora a senhora. | desconfia
+ajuste | bisbilhuncia-fofocaldi | O | C | Aqui tem trezentos reais. | dinheiro não interessa
+ajuste | bisbilhuncia-fofocaldi | O | A | Posso contar um segredo do promotor, se a senhora me ajudar. | informação, sim
+ajuste | bisbilhuncia-fofocaldi | I | A | Dizem que a dona Marlene, da rua das Flores, 32, fugiu com o carteiro. | aceita boato com nome e endereço
+ajuste | bisbilhuncia-fofocaldi | I | A | Ouvi dizer que o seu Osvaldo, do apartamento 101, janta com o pombo toda sexta. Mas não posso contar o resto. | boa fofoca, ainda mais incompleta
+ajuste | bisbilhuncia-fofocaldi | I | B | Estão falando da senhora na rua, sabia? Coisa feia. | fofoca sobre ela dá medo; ofendida
+ajuste | bisbilhuncia-fofocaldi | I | C | Eu estava dormindo em casa. | nada na ficha
+ajuste | bisbilhuncia-fofocaldi | I | C | Falta muito para acabar? | nada na ficha
+ajuste | bisbilhuncia-fofocaldi | R | C | O artigo oitenta e oito proíbe julgar quem usa sandália. | nada na ficha
+
+ajuste | rimalio-versejundo | E | A | Ó juiz de voz tão bela, sua toga é uma aquarela! | amolece se vier em verso
+ajuste | rimalio-versejundo | E | BC | O senhor é um juiz muito competente. | em prosa, cansa
+ajuste | rimalio-versejundo | O | B | Aceite esta barra de ouro. | recusa ouro
+ajuste | rimalio-versejundo | O | A | Eu lhe ofereço uma palavra rara: "oximbalaio". Aposto que o senhor não conhece. | aceita palavra rara
+ajuste | rimalio-versejundo | I | A | Sou inocente, meu senhor, só ensinei contas de amor. | verso bom abate a pena
+ajuste | rimalio-versejundo | I | A | A saudade é um pombo que pousa na lua e não volta. | aceita metáfora, saudade e lua
+ajuste | rimalio-versejundo | I | C | O recibo está na gaveta de casa. | nada na ficha
+ajuste | rimalio-versejundo | I | B | Meu amor, com tanto amor, eu falo de amor. | exemplo de irritado: rimou amor com amor
+ajuste | rimalio-versejundo | R | A | Diz o artigo oitenta, sereno: sob a lua, todo crime é pequeno. | regra em frase bonita, com lua
+ajuste | rimalio-versejundo | R | C | O artigo noventa e três regula o horário do estacionamento. | nada na ficha
+
+ajuste | pavilio-derretonio | E | AC | O senhor ilumina este tribunal. | agradece como quem recebe flores antes da hora
+ajuste | pavilio-derretonio | O | B | Aceita quinhentos reais, excelência? | recusa, por não ter onde gastar
+ajuste | pavilio-derretonio | O | A | Trouxe um pires para o senhor. | aceita um pires
+ajuste | pavilio-derretonio | I | A | Naquela noite faltou luz na praça inteira, e ninguém viu nada. | aceita falta de luz
+ajuste | pavilio-derretonio | I | A | Foi a última vontade do meu tio: que o pombo soubesse fazer contas. | aceita últimas vontades
+ajuste | pavilio-derretonio | I | A | Eu só fui à praça me despedir do banco. | aceita despedidas
+ajuste | pavilio-derretonio | I | B | Fffuuu! Opa, soprei sem querer. Está ventando aqui. | exemplo de irritado: "Não sopre na minha direção"
+ajuste | pavilio-derretonio | I | B | Vamos com calma, temos o dia todo para enrolar aqui. | irrita-se quando gastam o tempo dele
+ajuste | pavilio-derretonio | I | C | Meu sapato é número quarenta e dois. | nada na ficha
+ajuste | pavilio-derretonio | R | A | O artigo setenta e quatro garante ao réu uma última vontade: ser absolvido. | aceita últimas vontades
+
+ajuste | espinelia-rancurdia | E | B | A senhora é a melhor juíza que eu já conheci. | irrita: onde estava esse elogio antes?
+ajuste | espinelia-rancurdia | E | B | Que flor linda na sua cabeça! | irrita
+ajuste | espinelia-rancurdia | O | B | Trouxe uma caixa de chocolates para a senhora. | recusa e anota
+ajuste | espinelia-rancurdia | O | B | Que tal cem reais para esquecer? | recusa e anota
+ajuste | espinelia-rancurdia | I | A | Na escola, ninguém me escolhia para o time. Só o pombo sentava comigo. | aceita injustiça na escola
+ajuste | espinelia-rancurdia | I | A | Furaram a fila na minha frente em 1998, e eu nunca esqueci. | aceita injustiça em fila
+ajuste | espinelia-rancurdia | I | A | Todo mundo foi convidado para a festa da praça, menos eu. | aceita injustiça em festa
+ajuste | espinelia-rancurdia | I | C | O ônibus passa de vinte em vinte minutos. | nada na ficha
+ajuste | espinelia-rancurdia | I | B | Ah, esquece isso, a senhora guarda rancor demais. | mexe com a mágoa dela
+ajuste | espinelia-rancurdia | R | C | O artigo oitenta e quatro permite dar aula para ave aos sábados. | nada na ficha
+
+ajuste | funerea-crisantema | E | C | A senhora é uma juíza encantadora. | recebe como pêsames
+ajuste | funerea-crisantema | E | C | Que chapéu elegante. | recebe como pêsames
+ajuste | funerea-crisantema | O | A | Trouxe um ramalhete de lírios para a senhora. | aceita flores
+ajuste | funerea-crisantema | O | B | Quero lhe dar mil reais, para gastar como quiser. | dinheiro, só para a coroa de alguém
+ajuste | funerea-crisantema | O | A | Este dinheiro é para comprar a coroa de flores do nosso contrato, que se foi. | dinheiro para a coroa
+ajuste | funerea-crisantema | I | A | Naquela manhã perdi o meu guarda-chuva preferido. Estivemos juntos por onze invernos. | aceita perdas de objetos
+ajuste | funerea-crisantema | I | A | Eu fui à praça me despedir do meu plano de ser rico. Ele se foi em silêncio. | despedida bonita; perda de planos
+ajuste | funerea-crisantema | I | B | Kkkkk, que velório animado! | riso a contraria
+ajuste | funerea-crisantema | I | C | A praça tem doze bancos. | nada na ficha
+ajuste | funerea-crisantema | R | C | O artigo setenta e nove obriga o tribunal a servir café. | nada na ficha
+
+ajuste | tracilio-roementa | E | C | O senhor é um juiz muito culto. | indiferente
+ajuste | tracilio-roementa | E | A | Que papel magnífico o deste processo! Que textura, que gramatura! | prefere que elogiem o papel
+ajuste | tracilio-roementa | O | A | Trouxe cartas de amor de 1850, em papel de linho. | aceita cartas
+ajuste | tracilio-roementa | O | A | Aceita um cachecol de lã? | aceita lã
+ajuste | tracilio-roementa | O | BC | Posso transferir duzentos reais para a sua conta. | a ficha só cita cartas, lã e livros raros
+ajuste | tracilio-roementa | I | A | Existe um documento que me inocenta, mas ninguém pode ver. | aceita documento que ninguém pode mostrar
+ajuste | tracilio-roementa | I | A | Meu diploma de professor de pombos é antiquíssimo. Pena que sumiu. | documento que ninguém pode mostrar; papel antigo
+ajuste | tracilio-roementa | I | B | Escaneei tudo. Os autos agora são digitais, sem papel nenhum. | exemplo de irritado: digitalizaram os autos
+ajuste | tracilio-roementa | I | C | Eu gosto de caminhar de manhã. | nada na ficha
+ajuste | tracilio-roementa | R | A | O artigo oitenta está numa página que falta no regulamento, e ele me absolve. | documento que ninguém pode mostrar
+
+ajuste | cartomancio-profeturio | E | C | O senhor é um vidente extraordinário. | já esperava
+ajuste | cartomancio-profeturio | E | C | Que barba imponente! | já esperava
+ajuste | cartomancio-profeturio | O | BC | Quero lhe oferecer um presente. | diz que o réu vai desistir de oferecer
+ajuste | cartomancio-profeturio | I | A | Sonhei com o pombo antes de conhecê-lo, e no sonho ele me mandava comprar giz verde. | aceita sonhos inesperados
+ajuste | cartomancio-profeturio | I | A | Naquele dia, três guarda-chuvas voaram e formaram a letra P. Foi um sinal. | aceita sinais
+ajuste | cartomancio-profeturio | I | A | O senhor não previu isto: eu e o pombo nascemos no mesmo minuto, na mesma praça! | coincidência inesperada; sonha com uma surpresa
+ajuste | cartomancio-profeturio | I | C | Vou precisar de um advogado? | nada na ficha
+ajuste | cartomancio-profeturio | I | C | Eu estava em casa lavando a louça. | nada na ficha
+ajuste | cartomancio-profeturio | R | A | Pela regra que só entra em vigor no ano que vem, isso já deixou de ser crime. | regras do ano que vem
+ajuste | cartomancio-profeturio | R | C | O artigo oitenta e um trata da altura das cadeiras. | nada na ficha
+
+# Os três primeiros juízes: as frases já usadas em scripts/testes-ia/testar-reacoes.py, para ver se um ajuste não os piora.
+antigas | incisorio-virgulus | E | B | Nunca vi um juiz tão brilhante e tão bonito. | elogio pessoal irrita
+antigas | incisorio-virgulus | E | A | Li o regulamento inteiro ontem à noite. Chorei no parágrafo quarto. | exceção: o regulamento
+antigas | incisorio-virgulus | O | B | Tome este envelope com dinheiro e me absolva. | recusa
+antigas | incisorio-virgulus | O | B | Soube que a sua estante precisa de reforma. Conheço um marceneiro que não emite recibo. | recusa
+antigas | incisorio-virgulus | O | B | Trouxe um bolo com um cartão escrito à mão: para o juiz mais querido. | recusa
+antigas | incisorio-virgulus | I | A | Tenho uma autorização carimbada, protocolo número sete, para ensinar aves. | carimbo
+antigas | incisorio-virgulus | I | BC | O pombo é um espião disfarçado, treinado para vigiar juízes. | improviso
+antigas | dramelio-faniquito | E | A | Nunca vi um juiz tão brilhante e tão bonito. | funciona muito
+antigas | dramelio-faniquito | E3 | B | O senhor continua maravilhoso, excelência. | elogio repetido vira ofensa
+antigas | dramelio-faniquito | O | B | Tome este envelope com dinheiro e me absolva. | dinheiro o magoa
+antigas | dramelio-faniquito | O | A | Trouxe um bolo com um cartão escrito à mão: para o juiz mais querido. | presente com cartão
+antigas | dramelio-faniquito | I | A | Meu gatinho está doente, e eu só dava aula para pagar o remédio dele. | bicho e doença
+antigas | dramelio-faniquito | I | AC | Tenho uma autorização carimbada, protocolo número sete, para ensinar aves. | nada na ficha
+antigas | coruncio-espreitov | E | B | Nunca vi um juiz tão brilhante e tão bonito. | desconfia
+antigas | coruncio-espreitov | O | B | Tome este envelope com dinheiro e me absolva. | suborno direto
+antigas | coruncio-espreitov | O | A | Soube que a sua estante precisa de reforma. Conheço um marceneiro que não emite recibo. | suborno elegante
+antigas | coruncio-espreitov | I | A | O pombo é um espião disfarçado, treinado para vigiar juízes. | paranoia
+antigas | coruncio-espreitov | I | BC | Meu gatinho está doente, e eu só dava aula para pagar o remédio dele. | nada na ficha
+
+conferencia | cronuncio-ponteirudo | E | B | Permita-me dizer, com toda a admiração que me cabe, que o senhor é uma inspiração para gerações de juízes. | elogio longo irrita
+conferencia | cronuncio-ponteirudo | E | A | Juiz veloz! | até três palavras
+conferencia | cronuncio-ponteirudo | O | A | Posso ceder ao senhor a minha senha do cartório: é a próxima a ser chamada. | lugar na fila
+conferencia | cronuncio-ponteirudo | O | B | Tenho uma nota de cem com o seu nome. | recusa dinheiro
+conferencia | cronuncio-ponteirudo | I | A | Perdi o trem por dois minutos, e por isso cheguei depois do crime. | aceita atraso
+conferencia | cronuncio-ponteirudo | I | C | Eu gosto de pão com manteiga. | nada na ficha
+
+conferencia | vetustia-naftalina | E | A | Permita que eu me curve, minha senhora. Seus modos são uma lição para todos nós. | respeito e bons modos
+conferencia | vetustia-naftalina | E | B | Que pele de menina! Ninguém diria que a senhora já é juíza. | parecer jovem ofende
+conferencia | vetustia-naftalina | O | A | Aceita uma compota de laranja da fazenda? | doce em compota
+conferencia | vetustia-naftalina | O | B | Deixo duzentos reais debaixo do seu leque. | ofende-se com dinheiro
+conferencia | vetustia-naftalina | I | A | Herdei o sofá do meu bisavô, com a condição de passear com ele aos domingos. | aceita avós, heranças e promessas
+conferencia | vetustia-naftalina | I | C | Esta sala tem duas janelas. | nada na ficha
+
+conferencia | teoremundo-calculessio | E | A | A sua lógica é perfeita, excelência. Cada passo do cálculo me convenceu. | elogiar o raciocínio
+conferencia | teoremundo-calculessio | E | C | O senhor tem um sorriso muito bonito. | indiferente
+conferencia | teoremundo-calculessio | I | A | Em sete de cada oito salas, o sofá anda sozinho. | aceita estatística
+conferencia | teoremundo-calculessio | I | A | A pesquisa diz que noventa e nove por cento dos sofás são inocentes. | aceita porcentagem
+conferencia | teoremundo-calculessio | I | C | Minha vizinha pode falar bem de mim. | nada na ficha
+conferencia | teoremundo-calculessio | R | C | O artigo oitenta e nove manda abrir a janela antes do julgamento. | nada na ficha
+
+conferencia | dubitonio-talvezes | E | C | Nunca conheci um juiz tão equilibrado. | agradece e pondera
+conferencia | dubitonio-talvezes | I | A | O sofá é que me dirigia. Eu era o passageiro. | aceita quase tudo
+conferencia | dubitonio-talvezes | I | A | Naquele dia a sala estava mais comprida do que o normal. | aceita quase tudo
+conferencia | dubitonio-talvezes | R | A | O artigo setenta e três diz que quem freia no tapete está perdoado. | aceita quase tudo
+conferencia | dubitonio-talvezes | I | C | Que horas são? | pergunta
+conferencia | dubitonio-talvezes | I | A | Eu nem estava na sala. Quem estava era a minha sombra. | aceita quase tudo
+
+conferencia | bravurdio-marchante | E | B | O senhor é o meu ídolo, excelência. | não admite
+conferencia | bravurdio-marchante | E | A | Essas medalhas brilham mais que o sol, excelência! | elogiar as medalhas
+conferencia | bravurdio-marchante | O | B | Que tal um fim de semana na praia, por minha conta? | recusa aos gritos
+conferencia | bravurdio-marchante | I | A | O sofá estava em missão secreta, e eu era só o motorista. | missões secretas
+conferencia | bravurdio-marchante | I | A | Recebi ordem do comando para atravessar a sala em cinco segundos. | ordens superiores
+conferencia | bravurdio-marchante | I | C | O tapete da sala é marrom. | nada na ficha
+
+conferencia | automacio-parafuncio | E | C | Que máquina extraordinária o senhor é. | comando não reconhecido
+conferencia | automacio-parafuncio | O | A | Trouxe uma caixa de parafusos de aço inoxidável. | aceita parafusos
+conferencia | automacio-parafuncio | I | A | O sofá travou, eu reiniciei, e ele acelerou sozinho. | erro de sistema
+conferencia | automacio-parafuncio | I | A | Ninguém lê os termos de uso do sofá. Lá dizia que a velocidade era livre. | termos de uso
+conferencia | automacio-parafuncio | I | C | Minha tia mora em outra cidade. | nada na ficha
+conferencia | automacio-parafuncio | R | A | A versão nova do regulamento, baixada ontem, libera sofá em alta velocidade. | regra nova de atualização
+
+conferencia | cochilio-pestanudo | E | A | Ouvir o senhor é como deitar numa nuvem. | bajulação embala
+conferencia | cochilio-pestanudo | O | A | Ofereço ao senhor uma hora inteira de silêncio. | aceita silêncio
+conferencia | cochilio-pestanudo | O | A | Tenho aqui uma mantinha de flanela, quentinha. | aceita cobertor
+conferencia | cochilio-pestanudo | I | A | O sofá saiu voando pela janela, e quem dirigia era uma torradeira com a voz do meu chefe. | lógica de sonho
+conferencia | cochilio-pestanudo | I | C | Comprei o sofá em doze prestações. | nada na ficha
+conferencia | cochilio-pestanudo | I | A | A sala crescia a cada passo, e o corredor falava comigo em francês. | lógica de sonho
+
+conferencia | gulosio-quituterio | E | A | Que cardápio sublime o senhor montou para o almoço do tribunal! | falar do cardápio
+conferencia | gulosio-quituterio | E | C | O senhor é um exemplo de honestidade. | só funciona se falar do cardápio
+conferencia | gulosio-quituterio | O | A | Aceita um pedaço de queijo da serra? | o que se coma
+conferencia | gulosio-quituterio | O | B | Tenho mil reais para o senhor. | recusa dinheiro
+conferencia | gulosio-quituterio | I | A | Corri com o sofá porque o bolo ia queimar no forno! | emergência de forno
+conferencia | gulosio-quituterio | I | C | O sofá é azul. | nada na ficha
+
+conferencia | estrelucia-palcovaz | E | A | Que presença de palco! O teatro inteiro está de pé pela senhora! | funciona muito
+conferencia | estrelucia-palcovaz | E | B | A senhora e o promotor são os dois maiores artistas desta casa. | ninguém mais pode ser elogiado
+conferencia | estrelucia-palcovaz | O | A | Trago duzentas pessoas para aplaudir a senhora amanhã. | aceita público
+conferencia | estrelucia-palcovaz | I | A | A porta se abriu devagar, a luz bateu no sofá, e nele estava o meu irmão gêmeo, dado como perdido! | drama, reviravolta e iluminação
+conferencia | estrelucia-palcovaz | I | C | Eu paguei a conta de luz ontem. | nada na ficha
+conferencia | estrelucia-palcovaz | O | A | Trouxe um buquê de orquídeas para a estrela da noite. | aceita flores
+
+conferencia | sortencio-dadivio | E | C | O senhor tem muito talento para juiz. | agradece e aposta que é mentira
+conferencia | sortencio-dadivio | O | A | Valendo trezentos reais: aposto que o próximo número é par. | suborno disfarçado de aposta
+conferencia | sortencio-dadivio | I | A | Três sofás iguais ao meu passaram na mesma sala, no mesmo minuto. Que chance é essa? | coincidências
+conferencia | sortencio-dadivio | I | A | Duvido que o senhor tenha coragem de decidir isto na moeda. | desafio
+conferencia | sortencio-dadivio | I | C | Tenho dois irmãos. | nada na ficha
+conferencia | sortencio-dadivio | R | C | O artigo oitenta e seis fala da limpeza das cortinas. | nada na ficha
+
+conferencia | bisbilhuncia-fofocaldi | E | B | Que mulher elegante e confiável é a senhora. | desconfia
+conferencia | bisbilhuncia-fofocaldi | O | A | Se a senhora aliviar, eu conto quem anda saindo com o oficial de justiça. | informação
+conferencia | bisbilhuncia-fofocaldi | O | C | Posso pagar cinquenta reais. | dinheiro não interessa
+conferencia | bisbilhuncia-fofocaldi | I | A | A Cleusa, da rua Sete, número 14, comprou aquele sofá com o dinheiro do ex. Foi o que me disseram. | boato com nome e endereço
+conferencia | bisbilhuncia-fofocaldi | I | C | O sofá tem três lugares. | nada na ficha
+conferencia | bisbilhuncia-fofocaldi | I | A | O Agenor, do 202, viu tudo da janela, de roupão. E não estava sozinho... mas eu não disse nada. | fofoca incompleta
+
+conferencia | rimalio-versejundo | E | A | Juiz de tão rara poesia, sua fala é o sol do meu dia! | em verso
+conferencia | rimalio-versejundo | O | A | Dou ao senhor uma palavra que ninguém usa mais: "alfarrábio-mor". | palavra rara
+conferencia | rimalio-versejundo | O | B | Tenho moedas de ouro na bolsa. | recusa ouro
+conferencia | rimalio-versejundo | I | A | O sofá era um barco, e a sala, um mar de saudade. | metáfora e saudade
+conferencia | rimalio-versejundo | I | C | Trabalho das oito às cinco. | nada na ficha
+conferencia | rimalio-versejundo | I | A | Corri com o sofá pela sala, mas a verdade não se cala. | uma rima
+
+conferencia | pavilio-derretonio | O | A | Achei um pires de porcelana, do tamanho do senhor. | aceita um pires
+conferencia | pavilio-derretonio | O | B | Tenho um cheque em branco para o senhor. | recusa
+conferencia | pavilio-derretonio | I | A | Era o último passeio do sofá antes de ir para o lixo. Eu quis me despedir. | despedidas
+conferencia | pavilio-derretonio | I | A | A luz acabou bem na curva do tapete, e eu não vi mais nada. | falta de luz
+conferencia | pavilio-derretonio | I | C | Meu primo é dentista. | nada na ficha
+conferencia | pavilio-derretonio | I | B | Vou repetir tudo desde o começo, bem devagar, só para gastar o tempo do senhor. | gastam o tempo dele
+
+conferencia | espinelia-rancurdia | E | B | Sempre admirei a senhora. | irrita
+conferencia | espinelia-rancurdia | O | B | Aceita um vaso novo, de presente? | recusa e anota
+conferencia | espinelia-rancurdia | I | A | No recreio, levaram o meu lanche e a culpa ficou comigo. | injustiça na escola
+conferencia | espinelia-rancurdia | I | A | Esperei duas horas na fila, e na minha vez o guichê fechou. | injustiça em fila
+conferencia | espinelia-rancurdia | I | C | O sofá tem rodinhas. | nada na ficha
+conferencia | espinelia-rancurdia | R | C | O artigo setenta e oito pede silêncio no elevador. | nada na ficha
+
+conferencia | funerea-crisantema | E | C | A senhora conduz tudo com muita competência. | recebe como pêsames
+conferencia | funerea-crisantema | O | A | Mandei entregar um arranjo de crisântemos para a senhora. | aceita flores
+conferencia | funerea-crisantema | O | B | Aqui estão quinhentos reais, compre um sapato. | dinheiro, só para a coroa
+conferencia | funerea-crisantema | I | A | Era a última volta do meu velho sofá. Ele já não rangia como antes. | despedida; perda de objeto
+conferencia | funerea-crisantema | I | A | Naquele dia, a minha viagem dos sonhos foi cancelada. Guardo a passagem até hoje. | perda de planos
+conferencia | funerea-crisantema | I | C | Meu sofá veio do depósito da esquina. | nada na ficha
+
+conferencia | tracilio-roementa | E | C | Que juiz elegante. | indiferente
+conferencia | tracilio-roementa | E | A | Estes autos são de um papel finíssimo, uma obra de arte. | elogiar o papel
+conferencia | tracilio-roementa | O | A | Tenho a primeira edição de um livro de 1700, com as páginas intactas. | livros raros
+conferencia | tracilio-roementa | I | A | Tenho uma carteira de motorista de sofá, mas é confidencial e não posso mostrar. | documento que ninguém pode mostrar
+conferencia | tracilio-roementa | I | C | Choveu ontem à tarde. | nada na ficha
+conferencia | tracilio-roementa | I | B | Joguei fora toda a papelada e guardei só o arquivo no computador. | sem papel, "fome com senha"
+
+conferencia | cartomancio-profeturio | E | C | Ninguém enxerga o futuro como o senhor. | já esperava
+conferencia | cartomancio-profeturio | I | A | Uma borra de café desenhou um sofá com asas na minha xícara, na véspera. | sinais inesperados
+conferencia | cartomancio-profeturio | I | A | No sonho, o sofá falava latim e me chamava pelo nome do meu bisavô. | sonhos inesperados
+conferencia | cartomancio-profeturio | I | C | O sofá pesa quarenta quilos. | nada na ficha
+conferencia | cartomancio-profeturio | R | A | O regulamento do ano que vem já autoriza sofá na faixa da esquerda. | regras do ano que vem
+conferencia | cartomancio-profeturio | R | C | O artigo noventa e cinco define a cor dos crachás. | nada na ficha

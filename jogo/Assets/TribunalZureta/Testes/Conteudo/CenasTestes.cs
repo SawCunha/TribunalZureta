@@ -24,6 +24,15 @@ namespace TribunalZureta.Testes
         }
 
         [Test]
+        public void QuemFaltou_TemCartaERecado()
+        {
+            Assert.IsNotNull(Resources.Load<VectorImage>("Casos/02-pombo-aluguel/carta"), "O pombo não vem ao julgamento.");
+            var textos = TabelaDeTextos.Ler(Resources.Load<TextAsset>("Dados/textos").text);
+            foreach (var caso in ServicoPerfil.LerCatalogo().Casos)
+                Assert.AreEqual(Resources.Load<VectorImage>($"Casos/{caso.Id}/carta") != null, textos.Tem("carta." + caso.Id, "pt-BR"), caso.Id);
+        }
+
+        [Test]
         public void TodoCaso_TemAberturasEDesfechosProprios()
         {
             var cenas = CenaDoCaso.LerTodas(Resources.Load<TextAsset>("Dados/cenas").text);

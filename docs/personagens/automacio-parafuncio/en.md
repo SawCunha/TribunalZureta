@@ -12,7 +12,7 @@ Status: approved by the user on 2026-12-27.
 - Sentencing catchphrase: "Sentence issued. Please rate your experience."
 - What makes him break the rules: an update. He comes back with a new rule nobody has heard of.
 - What brings him back: a well-cited rule, which he recognizes as an original file.
-- Flattery: answers "command not recognized."
+- Flattery: has no effect; answers "command not recognized."
 - Bribery: accepts batteries, oil, and screws, and logs it all as maintenance.
 - Boredom: goes into sleep mode.
 - Favorite deviation: inventing rules.

@@ -138,6 +138,53 @@ namespace TribunalZureta.Testes
         }
 
         [UnityTest]
+        public IEnumerator Carregamento_AvisaNaAbertura_ECobreOMenuAteAIaFicarPronta()
+        {
+            var leitura = MenuInicial.LerCarga;
+            var carga = CargaDaIA.Abrindo;
+            MenuInicial.LerCarga = () => carga;
+            try
+            {
+                yield return null;
+                yield return null;
+                var tela = _menu.Tela.Q("carregamento");
+                var texto = tela.Q<Label>("carregamento-texto");
+                Assert.AreEqual(DisplayStyle.Flex, _menu.Tela.Q("carregamento-selo").resolvedStyle.display, "A abertura não avisou.");
+                Assert.IsFalse(tela.ClassListContains("carregamento--aberto"), "A tela cobriu a abertura.");
+
+                _menu.TerminarAbertura();
+                yield return new WaitForSecondsRealtime(0.8f);
+                Assert.AreEqual(Visibility.Visible, tela.resolvedStyle.visibility);
+                Assert.AreEqual(Textos.De("carregamento.abrindo"), texto.text);
+                Confirmar(Botao("jogar"));
+                Cancelar(Botao("jogar"));
+                yield return null;
+                Assert.IsFalse(_menu.Tela.Q("tela-perfis").ClassListContains("aviso--aberto"), "O menu respondeu por trás da tela.");
+
+                carga = CargaDaIA.Parada;
+                yield return new WaitForSecondsRealtime(1.2f);
+                Assert.AreEqual(Visibility.Hidden, tela.resolvedStyle.visibility, "A tela não saiu.");
+                Assert.AreSame(Botao("jogar"), Foco);
+
+                foreach (var idioma in new[] { "pt-BR", "en", "es", "es-ES" })
+                {
+                    Opcoes.Idioma = idioma;
+                    Textos.Traduzir(_menu.Tela);
+                    carga = CargaDaIA.TrocandoDeIdioma;
+                    yield return new WaitForSecondsRealtime(0.4f);
+                    Assert.AreEqual(Textos.De("carregamento.idioma"), texto.text);
+                    var placa = tela.Q(className: "quadro-placa").worldBound;
+                    Assert.IsTrue(placa.yMin >= 0 && placa.yMax <= _menu.Tela.worldBound.yMax, $"{idioma}: a placa saiu da tela.");
+                    carga = CargaDaIA.Parada;
+                    yield return new WaitForSecondsRealtime(1f);
+                }
+                yield return Apertar("jogar");
+                Assert.IsTrue(_menu.Tela.Q("tela-perfis").ClassListContains("aviso--aberto"), "O menu não voltou a responder.");
+            }
+            finally { MenuInicial.LerCarga = leitura; }
+        }
+
+        [UnityTest]
         public IEnumerator UmToque_PulaUmAvisoSo()
         {
             while (QuadroVisivel() != "quadro-zueira") yield return null;

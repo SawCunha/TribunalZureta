@@ -78,5 +78,64 @@ namespace TribunalZureta.Testes
             new Locutor(sintese, new Saida()).NarrarAsync("Uma frase qualquer.", new Voz("x", Idioma.Portugues), null, CancellationToken.None).GetAwaiter().GetResult();
             Assert.AreEqual(1, sintese.Sementes.Count);
         }
+
+        /// <summary>Fala a palavra, faz a pausa do travessão e segue com o enchimento, em pedaços, até alguém cancelar.</summary>
+        private sealed class SinteseComEnchimento : ISinteseDeVoz
+        {
+            public readonly List<string> Textos = new List<string>();
+            public int Entregues;
+            public int TaxaDeAmostragem => Taxa;
+
+            public async Task SintetizarAsync(string texto, Voz voz, Func<float[], int, Task> aoReceber, CancellationToken cancelar)
+            {
+                Textos.Add(texto);
+                var fala = new[] { Tom(228f, 0.1f).Take(Taxa / 2).ToArray(), new float[Taxa / 2], Tom(228f, 0.1f), Tom(228f, 0.1f) }.SelectMany(p => p).ToArray();
+                const int bloco = 4410;
+                for (var i = 0; i < fala.Length; i += bloco)
+                {
+                    cancelar.ThrowIfCancellationRequested();
+                    var pedaco = fala.Skip(i).Take(bloco).ToArray();
+                    Entregues += pedaco.Length;
+                    await aoReceber(pedaco, pedaco.Length);
+                }
+            }
+        }
+
+        [Test]
+        public void FraseCurta_GanhaEnchimento_QueNaoSeOuve([Values(true, false)] bool aoVivo, [Values("Prossiga.", "Muito bem.")] string frase)
+        {
+            var sintese = new SinteseComEnchimento();
+            var saida = new Saida();
+            var ditas = new List<string>();
+            new Locutor(sintese, saida).NarrarAsync(frase, new Voz("x", Idioma.Portugues, alturaFixa: 228f, aoVivo: aoVivo), ditas.Add, CancellationToken.None).GetAwaiter().GetResult();
+            Assert.That(sintese.Textos.Single(), Does.StartWith(frase + " — "));
+            Assert.AreEqual(new[] { frase }, ditas, "A legenda não mostra o enchimento.");
+            Assert.AreEqual(0.5f, saida.Som.Count / (float)Taxa, 0.1f);
+            Assert.Less(sintese.Entregues, Taxa, "Parou de gerar na pausa.");
+        }
+
+        [Test]
+        public void FraseCurta_CanceladaPeloJogador_AvisaQuemChamou()
+        {
+            using var parar = new CancellationTokenSource();
+            var locutor = new Locutor(new SinteseComEnchimento(), new Saida());
+            Assert.Throws<OperationCanceledException>(() => locutor.NarrarAsync("Prossiga.", new Voz("x", Idioma.Portugues), _ => parar.Cancel(), parar.Token).GetAwaiter().GetResult());
+        }
+
+        [Test]
+        public void FraseCurta_NaoERefeita_MesmoForaDaAltura()
+        {
+            var sintese = new SinteseComEnchimento();
+            new Locutor(sintese, new Saida()).NarrarAsync("Basta!", new Voz("x", Idioma.Portugues, alturaFixa: 120f), null, CancellationToken.None).GetAwaiter().GetResult();
+            Assert.AreEqual(1, sintese.Textos.Count);
+        }
+
+        [Test]
+        public void FraseMaior_VaiSemEnchimento()
+        {
+            var sintese = new SinteseComEnchimento();
+            new Locutor(sintese, new Saida()).NarrarAsync("Sente-se já, réu.", new Voz("x", Idioma.Portugues), null, CancellationToken.None).GetAwaiter().GetResult();
+            Assert.AreEqual("Sente-se já, réu.", sintese.Textos.Single());
+        }
     }
 }

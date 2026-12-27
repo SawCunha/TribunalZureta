@@ -215,5 +215,23 @@
     "recurso": "A fresh batch came out of the oven during recess. The previous judge never came back.",
     "vitoria-recurso": "The defendant's nose is now bakery heritage. The day-old bread slept through the coronation.",
     "derrota-recurso": "The bread is one inch away. The clothespin is closer."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Thief steals the bakery's smell, and the bread is forced to have a taste",
+      "linha": "The bread wasn't ready."
+    },
+    {
+      "titulo": "Man sneezes during the paired sniff and loses his reservation",
+      "linha": "The smell sommelier had to be helped to a chair."
+    },
+    {
+      "titulo": "Customer praises the bread, finds out he ate the napkin",
+      "linha": "He ordered two more to go."
+    },
+    {
+      "titulo": "Bakery offers sniffs in ten installments, no exhaling",
+      "linha": "Three customers have already turned purple from saving."
+    }
+  ]
 }

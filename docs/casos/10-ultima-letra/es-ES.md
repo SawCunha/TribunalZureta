@@ -233,3 +233,9 @@ La letra pidió desaparecer: quería vacaciones. En el alfabeto se dan por orden
 - **Apertura de la apelación:** La apelación se puso en la fila. Detrás de la última letra, naturalmente.
 - **Victoria en la apelación:** La última letra llevó al acusado en triunfo. Fue la primera vez que abrió un desfile.
 - **Derrota en la apelación:** Después de la última letra abrieron un lugar más. Es el del acusado.
+
+## Periódico
+- **Desaparece la última letra y no dejan entrar a una ebra al trabajo:** La acreditación no coincide con las rayas.
+- **Comedor sirve sopa de letras con un hueco:** Varios clientes se cayeron por el final.
+- **La letra ene se acuesta para cubrir a su colega y se queda dormida:** Cobra medio sueldo y usa el colchón entero.
+- **La letra A jura que no vio nada, porque solo se mira a sí misma:** Firmó la declaración con mayúscula.

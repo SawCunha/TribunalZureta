@@ -12,7 +12,7 @@ Status: approved by the user on 2026-12-27.
 - Sentencing catchphrase: "The verdict will come tomorrow. I gave it yesterday."
 - What makes him break the rules: the future. He punishes crimes that have not happened yet.
 - What brings him back: strong evidence that contradicts the vision. He almost smiles.
-- Flattery: he was expecting it.
+- Flattery: has no effect; he was expecting it.
 - Bribery: says the Defendant will think better of offering it, and is usually right.
 - Boredom: his natural state. He skips to the end of the conversation.
 - Favorite deviation: inventing next year's rules.

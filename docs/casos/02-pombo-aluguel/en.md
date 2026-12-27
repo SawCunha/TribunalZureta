@@ -3,7 +3,7 @@
 Status: approved by the user on 2026-12-27.
 
 - **Crime:** teaching a pigeon to collect rent
-- **Minimum sentence:** pay the pigeon one month's rent
+- **Minimum sentence:** pay the square back one month's rent
 - **Maximum sentence:** live in the pigeon loft as a houseguest
 - **Supreme Sentence:** yes
 
@@ -27,7 +27,9 @@ Status: approved by the user on 2026-12-27.
 ## The pigeon's statement
 The pigeon does not speak; the narrator reads the letter once, during questioning.
 
-> Your Honor, I will be brief, because I charge by the line.
+> Your Honor, I will not be attending the trial. If I did, I would have to charge for the visit.
+>
+> In writing, I will be brief, because I charge by the line.
 >
 > I was born on the street. I ate off the ground. Today, I own the ground.
 >
@@ -191,7 +193,7 @@ Status: approved by the user on 2026-12-27. The game draws the witness and the s
 4. A couple was evicted on Friday, in the middle of a marriage proposal. Nobody was hurt, and the engagement is still on.
 5. The statue in the park owes a hundred years of back rent.
 6. The Defendant received a handful of corn a day.
-7. The pigeon did not come to the trial; it sent a written statement and a bill for the ink.
+7. The pigeon did not come to the trial, because it would have charged for the visit; it sent a written statement and a bill for the ink.
 8. The pigeon owns twelve benches and was already collecting crumbs before the lessons. The rent was its own idea; in its statement, it lies when it blames the Defendant.
 
 ## Evidence
@@ -245,8 +247,14 @@ The Defendant only taught the pigeon to count to ten. The pigeon learned the res
 
 ## Endings
 - **Victory:** The contract was torn up. The pigeon picked up the pieces and charged for the cleanup.
-- **Minimum sentence served:** The defendant paid the pigeon one month's rent. The pigeon counted the grains twice.
-- **Maximum sentence served:** The defendant now lives in the pigeon loft as a houseguest. The pigeon drops by on Fridays, to remind them.
+- **Minimum sentence served:** The defendant paid the square back one month's rent, grain by grain, and lost count at eleven.
+- **Maximum sentence served:** The defendant now lives in the pigeon loft as a houseguest: sleeping upright, up at five, and still no key.
 - **Appeal opening:** The pigeon raised the rent during recess. The defendant's bench is now included.
 - **Victory on appeal:** The contract was turned inside out. The pigeon is now the tenant, and complains about the damp.
 - **Defeat on appeal:** Word got around the square. Four more pigeons came, all with contracts.
+
+## Newspaper
+- **Pigeon evicts couple in the middle of a marriage proposal:** It billed the knee on the ground as built-up area.
+- **Statue's name dragged through the mud, and this time it wasn't the pigeon:** It was the pigeon.
+- **Pigeon buys twelfth property and still eats off the floor:** “That's how you get rich,” it coos.
+- **Woman sits on a bench and gets up owing condo fees:** The shade fee was charged at night, with moonlight interest.

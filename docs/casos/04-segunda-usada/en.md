@@ -235,3 +235,9 @@ The Monday belonged to the buyer himself. He threw it out the week before, right
 - **Appeal opening:** The appeal was set for a Monday. Nobody would sign for it.
 - **Victory on appeal:** The defendant caught the wave of the week and got off on Friday. Wednesday got wet.
 - **Defeat on appeal:** Monday was chained to the defendant's foot. Monday isn't happy either.
+
+## Newspaper
+- **Man buys a Friday, opens it at home and a meeting comes out:** It came with minutes and a stale cookie.
+- **Employee wears flip-flops to work by mistake and makes director:** The company now requires a pedicure.
+- **Con man sells a long weekend, and victim gets a stretched Tuesday:** It tore in the middle of the shift.
+- **Caller presses one to complain, two to give up and three to cry:** Three got the best reviews.

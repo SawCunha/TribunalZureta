@@ -213,5 +213,23 @@
     "recurso": "The appeal got in line. Behind the last letter, naturally.",
     "vitoria-recurso": "The last letter carried the defendant in triumph. It was its first time leading a parade.",
     "derrota-recurso": "They opened one more spot after the last letter. It is the defendant's."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Last letter vanishes, and an ebra is turned away at work",
+      "linha": "The badge doesn't match the stripes."
+    },
+    {
+      "titulo": "Cafeteria serves alphabet soup with a hole in it",
+      "linha": "Customers fell in around the end."
+    },
+    {
+      "titulo": "Letter N lies down to cover for its colleague and falls asleep",
+      "linha": "It gets half the pay and the whole mattress."
+    },
+    {
+      "titulo": "Letter A swears it saw nothing, since it only looks at itself",
+      "linha": "It signed the statement in capitals."
+    }
+  ]
 }

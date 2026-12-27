@@ -238,3 +238,9 @@ Aquello era el examen práctico de la autoescuela, y el profesor es el sofá. Ti
 - **Apertura de la apelación:** La grúa llevó el sofá a la segunda instancia. Lo dejó sobre la alfombra.
 - **Victoria en la apelación:** En el cielo no hay límite de velocidad. La mesa de centro aún lo está buscando.
 - **Derrota en la apelación:** El sofá quedó confiscado, con candado. La grúa es el acusado.
+
+## Periódico
+- **Sofá pasa a setenta por el salón y le arranca la zapatilla al abuelo:** Apareció en otro barrio.
+- **Visita que se iba desde las ocho sale volando a las diez:** Olvidó la tarta y una ceja.
+- **El peaje de la cocina sube a dos galletas:** Quien pague con galleta salada tendrá que dar explicaciones.
+- **Detienen a un sillón y se niega a soplar en el cojín:** Olía a cacahuete del martes.

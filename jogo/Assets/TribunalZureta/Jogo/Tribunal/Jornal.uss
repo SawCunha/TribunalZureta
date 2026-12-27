@@ -1,0 +1,107 @@
+/* Tela de carregamento do caso. Embaixo sobra a faixa da barra de ações e do Voltar. */
+.jornal {
+    display: none;
+    overflow: hidden;
+    background-color: var(--vinho);
+}
+
+.jornal-folha {
+    position: absolute;
+    left: 240px;
+    top: 40px;
+    width: 1440px;
+    height: 850px;
+    padding: 26px 48px 24px 48px;
+    border-width: 6px;
+    border-radius: 10px;
+    border-color: var(--tinta);
+    background-color: var(--creme);
+}
+
+.jornal-nome {
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 84px;
+}
+
+.jornal-edicao {
+    margin: 0 0 24px 0;
+    padding: 6px 0;
+    border-top-width: 4px;
+    border-bottom-width: 4px;
+    border-color: var(--tinta);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-center;
+    font-size: 26px;
+}
+
+.jornal-corpo {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.jornal-foto {
+    width: 560px;
+    height: 510px;
+    margin-right: 44px;
+    border-width: 6px;
+    border-color: var(--tinta);
+    background-color: var(--creme-escuro);
+    overflow: hidden;
+}
+
+.jornal-foto-cena {
+    position: absolute;
+    left: -180px;
+    top: 0;
+    width: 920px;
+    height: 518px;
+    opacity: 0.45;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.jornal-foto-objeto {
+    position: absolute;
+    left: 60px;
+    top: 30px;
+    right: 60px;
+    bottom: 20px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.jornal-noticia {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.jornal-titulo {
+    margin: 0 0 18px 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 62px;
+    white-space: normal;
+}
+
+.jornal-linha {
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    font-size: 40px;
+    white-space: normal;
+}
+
+.jornal-espera {
+    margin: 12px 0 0 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-center;
+    font-size: 26px;
+}

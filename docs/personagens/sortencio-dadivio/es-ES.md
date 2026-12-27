@@ -13,7 +13,7 @@ Situación: aprobado por el usuario el 27/12/2026.
 - Qué lo hace saltarse las normas: un reto. Se juega la pena, la prueba y hasta su silla.
 - Qué lo trae de vuelta: el miedo a que lo pillen con un dado trucado.
 - Adulación: da las gracias y apuesta a que es mentira.
-- Soborno: no lo acepta, pero se juega esa cantidad con el Bandido.
+- Soborno: rechaza el dinero regalado, pero lo acepta si llega como apuesta.
 - Aburrimiento: echa a cara o cruz el cambio de tema.
 - Desvío favorito: aceptar sobornos disfrazados de apuesta.
 - Improvisación: acepta casualidades; cuanto más improbables, mejor.

@@ -13,7 +13,7 @@ Criados pelo Claude a pedido do usuário (27/12/2026); a lista ainda pode mudar.
 | # | Crime | Pena mínima | Pena máxima | Pena Suprema |
 |---|---|---|---|---|
 | 1 | Estacionar uma nuvem em vaga de idoso | Pedir desculpas ao céu | Soprar a nuvem até outra cidade | |
-| 2 | Ensinar um pombo a cobrar aluguel | Pagar um mês ao pombo | Morar de favor no pombal | Sim |
+| 2 | Ensinar um pombo a cobrar aluguel | Devolver um mês de aluguel à praça | Morar de favor no pombal | Sim |
 | 3 | Roubar o cheiro de uma padaria | Devolver o cheiro num pote | Cheirar só pão imaginário por 100 anos | |
 | 4 | Vender segunda-feira usada como se fosse sexta | Reembolsar um domingo | Viver sete segundas seguidas | Sim |
 | 5 | Casar duas meias de pares diferentes | Pagar a terapia das meias | Ser padrinho de toda a gaveta | |

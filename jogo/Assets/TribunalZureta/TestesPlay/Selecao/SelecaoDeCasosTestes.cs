@@ -14,6 +14,7 @@ namespace TribunalZureta.Testes
         /// <summary>Fica acordando para sempre: aqui só interessa chegar ao tribunal, sem abrir os modelos.</summary>
         private sealed class MotorQueNaoLiga : IMotorDaPartida
         {
+            public void Calar() { }
             public System.Threading.Tasks.Task LigarAsync(Idioma idioma, System.Threading.CancellationToken cancelar) => System.Threading.Tasks.Task.Delay(-1, cancelar);
             public ILinguagem Llm => null;
             public Locutor Locutor => null;
@@ -143,6 +144,25 @@ namespace TribunalZureta.Testes
             Assert.IsTrue(Foto(3).ClassListContains("foto--lacrada"));
             Assert.AreEqual("Julgamentos: 1  ·  Absolvições: 0", Texto("situacao"));
             Assert.IsTrue(Botao("jogar").enabledSelf, "Caso terminado pode ser revisitado.");
+        }
+
+        [UnityTest]
+        public IEnumerator Pombo_MandaCartaNoRetrato_ESoNoCasoDele()
+        {
+            Julgar(1, Veredito.Absolvido);
+            foreach (var idioma in Textos.Idiomas)
+            {
+                Opcoes.Idioma = idioma;
+                Partida.CasoId = _casos[1].Id;
+                yield return Abrir();
+                var recado = _cena.Tela.Q<Label>(className: "carta-da-testemunha");
+                Assert.AreEqual(Textos.De("carta.02-pombo-aluguel"), recado.text);
+                var tamanho = recado.MeasureTextSize(recado.text, recado.contentRect.width, VisualElement.MeasureMode.Exactly, 0f, VisualElement.MeasureMode.Undefined);
+                Assert.LessOrEqual(tamanho.y, recado.contentRect.height, idioma);
+            }
+            yield return Mover(NavigationMoveEvent.Direction.Left);
+            Assert.AreSame(Foto(1), Foco);
+            Assert.IsNull(_cena.Tela.Q(className: "carta-da-testemunha"));
         }
 
         [UnityTest]

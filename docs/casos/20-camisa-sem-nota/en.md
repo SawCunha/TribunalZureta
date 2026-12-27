@@ -237,3 +237,9 @@ While digging the garden bed, the Defendant found the scarecrow's order book. La
 - **Appeal opening:** A collar sprouted during recess. The defense denies it.
 - **Victory on appeal:** Garden Fashion Week. The scarecrow walked the runway standing still, to a standing ovation.
 - **Defeat on appeal:** The defendant planted the receipt. Up came the carbon copies.
+
+## Newspaper
+- **Shirt sprouts in a garden and is fined before opening a button:** It cried its sleeves out.
+- **Inspector searches a plant's pocket and finds a caterpillar with change:** It asked for a receipt.
+- **Farmer waters his underwear and harvests a whole clothesline:** The neighbor swears the seeds were hers.
+- **Organic fashion: shirt with roots won't leave after the second date:** Or the third. It has taken to the sofa.

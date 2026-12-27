@@ -217,5 +217,23 @@
     "recurso": "El semáforo pasó el receso mirándose en un charco. Sigue rojo.",
     "vitoria-recurso": "Ola verde en toda la ciudad. Nadie sabe adónde ir, pero va rápido.",
     "derrota-recurso": "El acusado elogió a un solo semáforo. Los demás se enteraron."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Semáforo recibe un piropo, se pone todo rojo y para la ciudad",
+      "linha": "Nadie notó que era vergüenza."
+    },
+    {
+      "titulo": "Niño sale a una fiesta de siete años y llega con barba",
+      "linha": "El pastel ya era patrimonio histórico."
+    },
+    {
+      "titulo": "Señal de “Alto” pide que no paren de elogiarla",
+      "linha": "El tránsito sigue confundido, y ella, divina."
+    },
+    {
+      "titulo": "Ascienden a la luz amarilla y trabaja tres segundos al día",
+      "linha": "Al sindicato le pareció agotador."
+    }
+  ]
 }

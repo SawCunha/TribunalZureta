@@ -14,7 +14,7 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 conquistas e a
 - Arquivo estragado é guardado com final `.corrompido-*`, nunca apagado.
 - Save de uma versão mais nova do jogo não é aberto nem sobrescrito.
 - O save guarda também os artigos descobertos e, por caso, os depoimentos ocultos já ouvidos (versão 3), se foi vencido (versão 4) e cada julgamento terminado, com data, caso, juiz, recurso e veredito (versão 5, `Perfil.Historico`). Os julgamentos de saves antigos continuam só nos totais.
-- Também guarda um julgamento pela metade por caso (versão 6; ver abaixo).
+- Também guarda um julgamento pela metade por caso (versão 6; ver abaixo). Na versão 7, ele pode ter fases trocadas e regras inventadas; os da versão 6 continuam sem.
 - Mudou o formato? Suba `DadosPerfil.VersaoAtual`, crie a migração em `Migracoes` e guarde um save da versão antiga em `Testes/Fixtures/`.
 - Trocar `companyName` ou `productName` na Unity muda a pasta e "some" com os saves. Decidir antes de lançar.
 

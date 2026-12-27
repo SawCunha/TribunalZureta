@@ -242,3 +242,9 @@ The one who ordered the silence was the host. He had wanted to go to bed since t
 - **Appeal opening:** The court asked for silence. The defense asked to have it entered as evidence.
 - **Victory on appeal:** Silence is now legal. The defendant sells it by the yard, and the line doesn't make a peep.
 - **Defeat on appeal:** The party moved to the defendant's place. The glass brought another glass.
+
+## Newspaper
+- **Silence crashes the party, and guests are forced to meet each other:** Two have already asked to change cities.
+- **Pie is searched at customs and confesses its filling:** The officer repeated the search. With a fork.
+- **Neighbor calls the police because no one is bothering him:** “Is this any time to be respectful?” he yelled, in pajamas.
+- **Couple goes ten minutes without music and learns they married other people:** The other people were also at the party.

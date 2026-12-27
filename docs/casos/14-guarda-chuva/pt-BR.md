@@ -236,3 +236,9 @@ Quem não tinha autorização era a chuva. O alvará dela venceu há sete anos, 
 - **Abertura do recurso:** A chuva foi convocada para o recurso. Mandou dizer que vem à tarde.
 - **Vitória no recurso:** A chuva pediu desculpas, em sete cores. O réu aceitou todas.
 - **Derrota no recurso:** A autorização saiu. Vale só do lado de dentro.
+
+## Jornal
+- **Homem abre guarda-chuva sem carimbo e molha a burocracia inteira:** O carimbo foi achado boiando, em três vias.
+- **Poça é reprovada na vistoria por estar molhada:** Pode recorrer depois de seca.
+- **Chuva erra o formulário e precisa cair tudo de novo:** Desta vez, com letra de forma.
+- **Bromélia de plástico espera água desde março e se diz esperançosa:** O atendente também é de plástico.

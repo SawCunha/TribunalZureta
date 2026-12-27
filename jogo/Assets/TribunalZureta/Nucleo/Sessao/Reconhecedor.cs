@@ -64,7 +64,7 @@ namespace TribunalZureta
             var textos = _causa.Textos.Reacao;
             var s = textos.Situacoes[lance.Direcao];
             var instrucoes = _causa.Preencher(textos.Instrucoes,
-                ("juiz", juiz.Nome), ("cargo", juiz.Cargo), ("ficha", juiz.Ficha), ("situacao", s["situacao"].Replace("{vezes}", lance.Vezes.ToString())),
+                ("juiz", juiz.Nome), ("cargo", juiz.Cargo), ("ficha", juiz.Ficha), ("linhas", s.TryGetValue("linhas", out var rotulos) ? juiz.Linhas(rotulos) : ""), ("situacao", s["situacao"].Replace("{vezes}", lance.Vezes.ToString())),
                 ("agrada", s["agrada"]), ("irrita", s["irrita"]), ("indiferente", s["indiferente"]));
             var letra = await PerguntarAsync(instrucoes, $"\"{Limpa(lance.Fala)}\" ->", "root ::= [A-C]", cancelar).ConfigureAwait(false);
             switch (letra)
@@ -74,6 +74,26 @@ namespace TribunalZureta
                 case "C": return ReacaoDoJuiz.Indiferente;
                 default: throw new FalhaDeMotorException($"Reação inválida: \"{letra}\".");
             }
+        }
+
+        /// <summary>Se a fala usa a favor do réu, ou quebra, uma das regras que o juiz inventou. No máximo uma das duas coisas.</summary>
+        public async Task<(int? usada, int? quebrada)> RegraAsync(string fala, IReadOnlyList<RegraInventada> regras, CancellationToken cancelar)
+        {
+            var t = _causa.Textos.Regra;
+            // Uma pergunta por regra: com todas na mesma lista, a LLM errou quase metade.
+            foreach (var regra in regras)
+            {
+                var pedido = _causa.Preencher(t.Fala, ("regra", regra.Texto), ("fala", Limpa(fala)));
+                var letra = await PerguntarAsync(t.Conferir, pedido, "root ::= [A-C]", cancelar).ConfigureAwait(false);
+                switch (letra)
+                {
+                    case "A": return (regra.Numero, null);
+                    case "B": return (null, regra.Numero);
+                    case "C": break;
+                    default: throw new FalhaDeMotorException($"Regra inválida: \"{letra}\".");
+                }
+            }
+            return (null, null);
         }
 
         private async Task<string> PerguntarAsync(string sistema, string pergunta, string gramatica, CancellationToken cancelar)

@@ -216,5 +216,23 @@
     "recurso": "A cortina continua fechada. O navio perguntou se falta muito.",
     "vitoria-recurso": "O réu navegou até o horizonte para conferir. O horizonte recuou, por educação.",
     "derrota-recurso": "Faltava uma cortina no mirante. O réu tinha a altura certa."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Horizonte some, e turistas aplaudem uma cortina bege de pé",
+      "linha": "Pediram bis. Ela fechou de novo."
+    },
+    {
+      "titulo": "Agência vende meia-entrada para quem olhar com um olho só",
+      "linha": "Pirata entra de graça e exige lugar na janela."
+    },
+    {
+      "titulo": "Navio não acha o fim do mar e já buzinou para três peixes",
+      "linha": "Um deles buzinou de volta."
+    },
+    {
+      "titulo": "Homem sobe ao mirante com varão de quatro quilômetros e diz que é bagagem de mão",
+      "linha": "Era. A mão é que ficou no outro município."
+    }
+  ]
 }

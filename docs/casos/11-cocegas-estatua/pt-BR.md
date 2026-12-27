@@ -242,3 +242,9 @@ O Bandido escreveu o discurso da cerimônia. Era para ser sério. A estátua, qu
 - **Abertura do recurso:** A estátua tentou ficar séria para o recurso. Durou o que se viu.
 - **Vitória no recurso:** O réu ganhou uma estátua. Ela também tem cócegas.
 - **Derrota no recurso:** Pena por pena. O pombo doou as dele, com autógrafo.
+
+## Jornal
+- **Estátua de bronze gargalha, solta a espada e quase cai do cavalo:** O cavalo riu por dentro, que é oco.
+- **Cidade restaura estátua por seis anos e troca a placa:** A placa antiga dizia “volto já”.
+- **Alunos descobrem que História tem graça e são mandados para a Geografia:** Lá, o relevo também não ajuda.
+- **Pombo empresta pena para o crime e cobra aluguel do sovaco:** A estátua pediu recibo entre uma risada e outra.

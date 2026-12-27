@@ -216,5 +216,23 @@
     "recurso": "The sofa was towed to the higher court. It was left on the rug.",
     "vitoria-recurso": "There is no speed limit in the sky. The coffee table is still looking for one.",
     "derrota-recurso": "The sofa was impounded, with a padlock. The tow truck is the defendant."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Sofa hits seventy in the living room and rips off Grandpa's slipper",
+      "linha": "The slipper was found in another neighborhood."
+    },
+    {
+      "titulo": "Guest who'd been leaving since eight finally flies out at ten",
+      "linha": "She forgot the cake and an eyebrow."
+    },
+    {
+      "titulo": "Kitchen toll goes up to two cookies",
+      "linha": "Anyone paying with crackers will be asked to explain themselves."
+    },
+    {
+      "titulo": "Armchair is pulled over and refuses to blow into the cushion",
+      "linha": "It smelled of last Tuesday's peanuts."
+    }
+  ]
 }

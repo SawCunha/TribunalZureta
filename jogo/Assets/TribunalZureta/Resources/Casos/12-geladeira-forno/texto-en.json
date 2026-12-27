@@ -218,5 +218,23 @@
     "recurso": "The refrigerator held steady at four hundred degrees during recess. The yogurt is asking for shade.",
     "vitoria-recurso": "The restaurant opened with five stars. The critic is past his date, but demanding.",
     "derrota-recurso": "The defendant looked at the spoon by accident. They are now a toaster."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Fridge discovers it's an oven and bakes the porcelain penguin",
+      "linha": "He complimented his tan."
+    },
+    {
+      "titulo": "Lasagna spends the night in a motivated fridge and leaves with a diploma",
+      "linha": "Still raw, but very confident."
+    },
+    {
+      "titulo": "Egg in crisis can't choose between the nest and the omelet",
+      "linha": "The coach charged by the yolk."
+    },
+    {
+      "titulo": "Yogurt seven months past its date runs for shelf president",
+      "linha": "It already has culture, a mustache and opinions."
+    }
+  ]
 }

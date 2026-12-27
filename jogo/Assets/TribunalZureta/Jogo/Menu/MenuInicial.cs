@@ -31,6 +31,7 @@ namespace TribunalZureta
         private float _espera; // pelo vídeo
         private bool _videoFalhou;
         private AvisosDaAbertura _avisos;
+        private TelaDeCarregamento _carregamento;
         private float _ultimoPulo = -1f;
 
         private VisualElement _botoes, _aviso, _opcoes, _botoesDaPartida, _conquistas, _status, _perfis, _apagar, _abertura, _raios, _martelo;
@@ -49,6 +50,9 @@ namespace TribunalZureta
         private TelaDeBotoes _escolhaDeBotoes;
         private TelaDeConquistas _listaDeConquistas;
 
+        /// <summary>De onde vem o andamento da IA. Os testes trocam, para não carregar os modelos.</summary>
+        public static System.Func<CargaDaIA> LerCarga { get; set; } = () => MotorDoJogo.Carga;
+
         /// <summary>Raiz da tela atual, para testes.</summary>
         public VisualElement Tela { get; private set; }
 
@@ -59,6 +63,7 @@ namespace TribunalZureta
 
         private void Awake()
         {
+            MotorDoJogo.Preparar();
             _video = GetComponent<VideoPlayer>();
             _quadroDoVideo = new RenderTexture(1920, 1080, 0);
             _video.playOnAwake = false;
@@ -165,6 +170,8 @@ namespace TribunalZureta
             _livro = new LivroDoRegulamento(Tela.Q("regulamento"), LigarFocoDoLivro, () => FecharLivro("artigos"));
             _juizes = new LivroDosJuizes(Tela.Q("livro-dos-juizes"), LigarFocoDoLivro, () => FecharLivro("juizes"));
 
+            // Antes dos comandos do menu, para poder segurar todos eles.
+            _carregamento = new TelaDeCarregamento(Tela, () => LerCarga());
             Tela.RegisterCallback<KeyDownEvent>(_ => Pular(), TrickleDown.TrickleDown);
             Tela.RegisterCallback<PointerDownEvent>(e =>
             {
@@ -194,6 +201,7 @@ namespace TribunalZureta
         private void Update()
         {
             if (Tela == null) return;
+            _carregamento.Atualizar(Mathf.Min(Time.unscaledDeltaTime, 0.05f), !AberturaTerminou);
             if (!AberturaTerminou)
             {
                 if (!_avisos.Terminou)
@@ -376,6 +384,7 @@ namespace TribunalZureta
 
         private void AoMudarIdioma()
         {
+            MotorDoJogo.Preparar();
             Traduzir();
             _controlesDeOpcoes.Traduzir();
             _efeitos.PlayOneShot(somDeFoco);

@@ -83,6 +83,61 @@ namespace TribunalZureta.Testes
             Assert.That(relogio.Elapsed.TotalSeconds, Is.LessThan(0.5));
         }
 
+        [UnityTest, Explicit("Usa a GPU e os modelos de verdade; leva cerca de 40 s."), Timeout(180000)]
+        public IEnumerator Motor_LigaNoMenu_AtravessaACena_ETrocaDeIdioma()
+        {
+            var idiomaDoJogador = PlayerPrefs.HasKey("idioma") ? Opcoes.Idioma : null;
+            MotorDoJogo.LigaComOJogo = true;
+            try
+            {
+                Opcoes.Idioma = "pt-BR";
+                var relogio = Stopwatch.StartNew();
+                MotorDoJogo.Preparar();
+                var motor = MotorDoJogo.DoJogoTodo;
+                yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(Partida.CenaSelecao);
+                Assert.IsTrue(motor != null, "Trocar de cena derrubou o motor.");
+                Assert.AreEqual(CargaDaIA.Abrindo, MotorDoJogo.Carga);
+                yield return Esperar(motor.LigarAsync(Idioma.Portugues));
+                UnityEngine.Debug.Log($"MEDIDA ligou em {relogio.Elapsed.TotalSeconds:0.0} s");
+                var pid = motor.Motor.PidDaLlm;
+                relogio.Restart();
+                yield return Esperar(motor.LigarAsync(Idioma.Portugues));
+                Assert.Less(relogio.Elapsed.TotalSeconds, 0.5, "Já estava ligado.");
+                Assert.AreEqual(pid, motor.Motor.PidDaLlm);
+                Assert.AreEqual(CargaDaIA.Parada, MotorDoJogo.Carga);
+
+                Opcoes.Idioma = "en";
+                MotorDoJogo.Preparar();
+                Opcoes.Idioma = "es";
+                MotorDoJogo.Preparar();
+                Assert.AreEqual(CargaDaIA.Parada, MotorDoJogo.Carga, "A tela não pode abrir enquanto o jogador escolhe o idioma.");
+                yield return new WaitForSecondsRealtime(2.5f);
+                Assert.AreEqual(CargaDaIA.TrocandoDeIdioma, MotorDoJogo.Carga);
+                yield return Esperar(motor.LigarAsync(Idioma.Espanhol));
+                Assert.AreEqual(CargaDaIA.Parada, MotorDoJogo.Carga);
+                Assert.AreEqual(Idioma.Espanhol, motor.Motor.Idioma);
+                UnityEngine.Debug.Log($"MEDIDA trocou em {relogio.Elapsed.TotalSeconds:0.0} s");
+                var novo = motor.Motor.PidDaLlm;
+                Assert.AreNotEqual(pid, novo);
+                Assert.IsFalse(Vivo(pid), "A LLM do idioma anterior continuou aberta.");
+                UnityEngine.Object.Destroy(motor.gameObject);
+                for (var limite = Time.realtimeSinceStartup + 5f; Vivo(novo) && Time.realtimeSinceStartup < limite;) yield return null;
+                Assert.IsFalse(Vivo(novo), "A LLM ficou aberta depois do jogo.");
+            }
+            finally
+            {
+                MotorDoJogo.LigaComOJogo = false;
+                if (idiomaDoJogador == null) PlayerPrefs.DeleteKey("idioma");
+                else Opcoes.Idioma = idiomaDoJogador;
+            }
+        }
+
+        private static bool Vivo(int pid)
+        {
+            try { return !System.Diagnostics.Process.GetProcessById(pid).HasExited; }
+            catch (System.ArgumentException) { return false; }
+        }
+
         [UnityTest, Explicit("Usa a GPU e os modelos de verdade; leva cerca de 40 s."), Timeout(120000)]
         public IEnumerator Motor_ConversaOuveEFechaTudo()
         {

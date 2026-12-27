@@ -15,6 +15,12 @@ namespace TribunalZureta
         // Em frase curta, a voz às vezes para e depois solta sílabas sem sentido. A fala normal gasta uns 0,07 s por letra.
         private const float PausaDeFim = 0.4f;
         private const float MinimoPorLetra = 0.045f;
+        // Com uma ou duas palavras, o modelo engole o fim ou solta sílabas a mais: foi treinado com frases. Ele recebe uma
+        // frase inteira, com um travessão que o faz pausar uns 0,5 s, e só a primeira parte é aproveitada.
+        private const int PalavrasDeFraseCurta = 2;
+        private const float PausaDoEnchimento = 0.25f, FolgaDoEnchimento = 0.1f, SilencioDoEnchimento = 0.02f;
+        // Se a pausa não vier, corta depois disto. Medido: a palavra gasta até 0,11 s por letra.
+        private const float MaximoPorLetra = 0.12f, MaximoDaFrase = 0.4f;
         // Voz de altura fixa: refaz a frase que fugiu mais que isto, em semitons, e iguala o volume de todas.
         private const float DesvioAceito = 0.8f;
         private const int Tomadas = 3;
@@ -101,16 +107,18 @@ namespace TribunalZureta
         {
             if (voz.AlturaFixa == null || voz.AoVivo)
             {
-                await _sintese.SintetizarAsync(frase, voz, aoReceber, cancelar).ConfigureAwait(false);
+                await SintetizarAsync(frase, voz, aoReceber, cancelar).ConfigureAwait(false);
                 return;
             }
 
             var melhor = new float[0];
             var desvio = float.MaxValue;
-            for (var tomada = 0; tomada < Tomadas && desvio > DesvioAceito; tomada++)
+            // Refazer a frase curta custa caro: o servidor só atende depois de gerar o enchimento todo (medido: 0,9 s vira 3,6 s).
+            var tomadas = EhCurta(frase) ? 1 : Tomadas;
+            for (var tomada = 0; tomada < tomadas && desvio > DesvioAceito; tomada++)
             {
                 var som = new List<float>();
-                await _sintese.SintetizarAsync(frase, voz.ComSemente(voz.Semente + tomada), (amostras, quantidade) =>
+                await SintetizarAsync(frase, voz.ComSemente(voz.Semente + tomada), (amostras, quantidade) =>
                 {
                     for (var i = 0; i < quantidade; i++) som.Add(amostras[i]);
                     return Task.CompletedTask;
@@ -124,6 +132,50 @@ namespace TribunalZureta
             Igualar(melhor);
             await aoReceber(melhor, melhor.Length).ConfigureAwait(false);
         }
+
+        private async Task SintetizarAsync(string frase, Voz voz, Func<float[], int, Task> aoReceber, CancellationToken cancelar)
+        {
+            if (!EhCurta(frase))
+            {
+                await _sintese.SintetizarAsync(frase, voz, aoReceber, cancelar).ConfigureAwait(false);
+                return;
+            }
+
+            var taxa = _sintese.TaxaDeAmostragem;
+            var corte = new AparadorDeSilencio(Amostras(FolgaDoEnchimento, taxa), SilencioDoEnchimento);
+            corte.EncerrarNaPausa(Amostras(PausaDoEnchimento, taxa), Amostras(MinimoPorLetra * frase.Length, taxa), Amostras(MaximoDaFrase + MaximoPorLetra * frase.Length, taxa));
+            using (var basta = CancellationTokenSource.CreateLinkedTokenSource(cancelar))
+            {
+                try
+                {
+                    await _sintese.SintetizarAsync(frase + Enchimento(voz.Idioma), voz, async (amostras, quantidade) =>
+                    {
+                        if (corte.Encerrado) return;
+                        corte.Juntar(amostras, quantidade);
+                        if (corte.Prontas > 0) await aoReceber(Prontas(corte), corte.Prontas).ConfigureAwait(false);
+                        // O enchimento não precisa ser gerado até o fim.
+                        if (corte.Encerrado) basta.Cancel();
+                    }, basta.Token).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException) when (corte.Encerrado && !cancelar.IsCancellationRequested) { }
+            }
+            corte.Terminar();
+            if (corte.Prontas > 0) await aoReceber(Prontas(corte), corte.Prontas).ConfigureAwait(false);
+        }
+
+        private static bool EhCurta(string frase) => frase.Split(' ').Length <= PalavrasDeFraseCurta;
+
+        private static float[] Prontas(AparadorDeSilencio corte)
+        {
+            var prontas = new float[corte.Prontas];
+            Array.Copy(corte.Amostras, corte.Inicio, prontas, 0, prontas.Length);
+            return prontas;
+        }
+
+        private static string Enchimento(Idioma idioma) =>
+            idioma == Idioma.Ingles ? " — Seven birds flew over the quiet river."
+            : idioma == Idioma.Espanhol ? " — Varios pájaros volaban sobre el río tranquilo."
+            : " — Vários pássaros voavam sobre o rio tranquilo.";
 
         private static void Igualar(float[] som)
         {

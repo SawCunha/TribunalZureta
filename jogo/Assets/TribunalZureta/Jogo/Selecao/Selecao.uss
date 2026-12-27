@@ -119,6 +119,23 @@
     height: 172px;
 }
 
+/* Em cima do papel de carta.svg, com o mesmo giro. */
+.carta-da-testemunha {
+    position: absolute;
+    left: 21px;
+    top: 10px;
+    width: 130px;
+    height: 80px;
+    margin: 0;
+    padding: 0;
+    rotate: -3deg;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 16px;
+    white-space: normal;
+}
+
 .retrato-lacrado {
     left: 74px;
     top: 12px;

@@ -1,7 +1,7 @@
 {
   "name": "TribunalZureta.Testes",
   "rootNamespace": "TribunalZureta.Testes",
-  "references": ["TribunalZureta.Nucleo", "TribunalZureta.Jogo", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "references": ["TribunalZureta.Nucleo", "TribunalZureta.Motor", "TribunalZureta.Jogo", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
   "includePlatforms": ["Editor"],
   "overrideReferences": true,
   "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],

@@ -246,3 +246,9 @@ La nube tiene noventa y un años: la plaza le correspondía por derecho. La tarj
 - **Apertura de la apelación:** La nube sigue en la plaza. El señor de ochenta años sigue dando la vuelta.
 - **Victoria en la apelación:** La plaza ahora es de la nube, con credencial y corona. La foto ya no coincide.
 - **Derrota en la apelación:** La nube aceptó irse. Con el acusado. Solo llueve sobre él.
+
+## Periódico
+- **Nube aparca en una plaza para mayores y dice que es un ratito:** Lleva tres días ahí, lloviendo de burla.
+- **La grúa va por la nube y se lleva un coche que nada tenía que ver:** Al dueño lo multaron por estar debajo.
+- **Señor de ochenta años busca plaza y cumple ochenta y uno al volante:** La tarta se la entregaron en el semáforo.
+- **Pronóstico del tiempo: parcialmente aparcado:** Por la tarde, posibilidad de grúas aisladas.

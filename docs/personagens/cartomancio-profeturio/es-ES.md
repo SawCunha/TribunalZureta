@@ -12,7 +12,7 @@ Situación: aprobado por el usuario el 27/12/2026.
 - Frase de sentencia: "La sentencia saldrá mañana. La dicté ayer, por quitármela de encima."
 - Qué lo hace saltarse las normas: el futuro. Castiga delitos que aún no se han cometido.
 - Qué lo trae de vuelta: una prueba sólida que contradiga la visión. Casi sonríe.
-- Adulación: ya se la esperaba.
+- Adulación: no surte efecto; ya se la esperaba.
 - Soborno: dice que el Bandido va a pensárselo mejor antes de ofrecerlo, y suele acertar.
 - Aburrimiento: es su estado natural. Se salta la conversación hasta el final.
 - Desvío favorito: inventar normas del año que viene.

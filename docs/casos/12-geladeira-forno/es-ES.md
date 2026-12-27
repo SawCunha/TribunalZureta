@@ -243,3 +243,9 @@ El hipnotizado fue el Bandido. Una semana antes, abrió la nevera de madrugada p
 - **Apertura de la apelación:** La nevera se mantuvo a doscientos grados durante el descanso. El yogur pide sombra.
 - **Victoria en la apelación:** El restaurante abrió con cinco estrellas. El crítico está caducado, pero es exigente.
 - **Derrota en la apelación:** El acusado miró la cuchara sin querer. Ahora es tostadora.
+
+## Periódico
+- **Nevera descubre que es horno y asa al pingüino de porcelana:** Él elogió su bronceado.
+- **Lasaña pasa la noche en una nevera motivada y sale con diploma:** Sigue cruda, pero muy segura de sí.
+- **Huevo en crisis no sabe si irse al nido o a la tortilla:** El coach le cobró por yema.
+- **Yogur caducado hace siete meses se postula a presidente del estante:** Ya tiene cultivo, bigote y opinión propia.

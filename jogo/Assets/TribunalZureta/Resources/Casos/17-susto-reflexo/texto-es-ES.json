@@ -218,5 +218,23 @@
     "recurso": "El reflejo volvió al espejo para la apelación. Pidió que lo grabaran de su lado bueno.",
     "vitoria-recurso": "El reflejo salió a bailar con el acusado. El espejo le guarda el lugar.",
     "derrota-recurso": "El reflejo ensayó toda la semana. Dijo bu."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Reflejo se asusta y sale corriendo hacia el fondo del espejo",
+      "linha": "Lo vieron en el retrovisor de un autobús."
+    },
+    {
+      "titulo": "Crema rejuvenece de más y un hombre sale del baño en pañales",
+      "linha": "Volvió a la tienda a cambiar la crema y el pañal."
+    },
+    {
+      "titulo": "Móvil no reconoce a su dueño sin filtro y llama a la policía",
+      "linha": "La policía también pidió el filtro."
+    },
+    {
+      "titulo": "Reflejo exige un día libre y los vecinos se cepillan los dientes a tientas",
+      "linha": "Uno terminó peinando al de al lado."
+    }
+  ]
 }

@@ -215,5 +215,23 @@
     "recurso": "La lluvia fue citada para la apelación. Mandó decir que viene por la tarde.",
     "vitoria-recurso": "La lluvia pidió disculpas, en siete colores. El acusado las aceptó todas.",
     "derrota-recurso": "La autorización salió. Vale solo por la parte de dentro."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Hombre abre un paraguas sin sello y moja a toda la burocracia",
+      "linha": "El sello apareció flotando, por triplicado."
+    },
+    {
+      "titulo": "Suspenden a un charco en la inspección por estar mojado",
+      "linha": "Puede apelar cuando se seque."
+    },
+    {
+      "titulo": "La lluvia llena mal el formulario y tiene que caer toda otra vez",
+      "linha": "Ahora, en mayúsculas."
+    },
+    {
+      "titulo": "Planta de plástico espera agua desde marzo y mantiene la esperanza",
+      "linha": "El empleado también es de plástico."
+    }
+  ]
 }

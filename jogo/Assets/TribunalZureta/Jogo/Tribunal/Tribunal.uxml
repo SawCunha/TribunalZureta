@@ -5,6 +5,7 @@
     <ui:Style src="Tribunal.uss" />
     <ui:Style src="Julgamento.uss" />
     <ui:Style src="Cenas.uss" />
+    <ui:Style src="Jornal.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
     <ui:Template name="Historia" src="../Historia/Historia.uxml" />
     <ui:VisualElement name="tela" class="tela">
@@ -42,6 +43,8 @@
                     <ui:VisualElement class="medidor"><ui:VisualElement name="irritacao" class="medidor-cheio medidor-cheio--irritacao" /></ui:VisualElement>
                 </ui:VisualElement>
                 <ui:Label name="painel-fala" class="painel-fala" />
+                <ui:Label name="painel-fase" class="painel-nota painel-nota--fase" />
+                <ui:Label name="painel-inventadas" class="painel-nota" />
             </ui:VisualElement>
             <ui:VisualElement name="desfecho" class="camada cena" picking-mode="Ignore">
                 <ui:VisualElement name="desfecho-cenario" class="camada" picking-mode="Ignore" />
@@ -55,6 +58,23 @@
                     <ui:Label name="cartaz-numero" class="cartaz-numero" picking-mode="Ignore" />
                     <ui:Label name="cartaz-nome" class="cartaz-nome" picking-mode="Ignore" />
                     <ui:Label name="cartaz-linha" class="cartaz-linha" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="jornal" class="camada jornal">
+                <ui:VisualElement name="jornal-folha" class="jornal-folha">
+                    <ui:Label text="#jornal.nome" class="jornal-nome" />
+                    <ui:Label name="jornal-edicao" class="jornal-edicao" />
+                    <ui:VisualElement class="jornal-corpo">
+                        <ui:VisualElement class="jornal-foto">
+                            <ui:VisualElement name="jornal-foto-cena" class="jornal-foto-cena" />
+                            <ui:VisualElement name="jornal-foto-objeto" class="jornal-foto-objeto" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="jornal-noticia" class="jornal-noticia">
+                            <ui:Label name="jornal-titulo" class="jornal-titulo" />
+                            <ui:Label name="jornal-linha" class="jornal-linha" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="jornal-espera" class="jornal-espera" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="legenda" class="legenda" picking-mode="Ignore">

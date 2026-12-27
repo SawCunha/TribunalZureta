@@ -236,3 +236,9 @@ O bocejo era verdadeiro. Falso era o interesse, que o Bandido mantém há seis a
 - **Abertura do recurso:** O plenário inteiro bocejou no intervalo. A perícia pediu para ouvir todos.
 - **Vitória no recurso:** Troféu Mandíbula de Ouro. O agradecimento foi longo, e a plateia bocejou de verdade.
 - **Derrota no recurso:** O sono do réu foi suspenso. Os despertadores se revezam, para descansar.
+
+## Jornal
+- **Bocejo se espalha pela empresa e o prejuízo é zero:** O chefe quer saber quem trabalhava antes.
+- **Reunião para marcar reunião é adiada por falta de reunião:** Uma comissão vai se reunir para entender.
+- **Financeiro parcela bocejo e ainda deve metade da boca aberta:** Entrou uma mosca como garantia.
+- **Travesseiro presta depoimento, e o tribunal inteiro baba:** A baba foi anexada aos autos.

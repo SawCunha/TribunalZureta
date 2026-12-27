@@ -238,3 +238,9 @@ Aquilo era a prova prática da autoescola, e o instrutor é o sofá. Ele tem ped
 - **Abertura do recurso:** O sofá foi guinchado para a segunda instância. Parou em cima do tapete.
 - **Vitória no recurso:** No céu não há limite de velocidade. A mesa de centro procura um até hoje.
 - **Derrota no recurso:** O sofá foi apreendido, com cadeado. O guincho é o réu.
+
+## Jornal
+- **Sofá passa a setenta na sala e arranca o chinelo do avô:** O chinelo foi achado em outro bairro.
+- **Visita que ia embora desde as oito sai voando às dez:** Esqueceu o bolo e a sobrancelha.
+- **Pedágio da cozinha aumenta para dois biscoitos:** Quem pagar com bolacha discute o nome por conta própria.
+- **Poltrona é parada na blitz e se recusa a soprar a almofada:** Cheirava a amendoim de terça-feira.

@@ -215,5 +215,23 @@
     "recurso": "The socks await the ruling hand in hand. The clerk has flagged the missing hands again.",
     "vitoria-recurso": "They had three. None of them match, and the family has never looked better.",
     "derrota-recurso": "The defendant was put inside a sock with no pair. The left foot declined to visit."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Plaid sock leaves its pair and elopes with a gym sock",
+      "linha": "The family could smell it coming."
+    },
+    {
+      "titulo": "Wool grandmother cries at the wedding and shrinks two sizes",
+      "linha": "She is now the groom's beanie."
+    },
+    {
+      "titulo": "Registry demands a certified copy of the foot odor",
+      "linha": "The original must be submitted in a sealed jar."
+    },
+    {
+      "titulo": "Single sock becomes a dust rag and posts that it's never been better",
+      "linha": "It was writing from the bucket."
+    }
+  ]
 }

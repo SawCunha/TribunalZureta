@@ -103,6 +103,13 @@ Cada caso termina com seis frases do narrador, na seção "Desfechos". Cada uma 
 - Na pena, mostrar o réu já cumprindo o que `docs/jogo/crimes.md` manda.
 - No recurso, a piada anda um passo: não repetir a da primeira instância.
 
+## Jornal
+Quatro notícias da tela de carregamento, na seção "Jornal", uma por linha: `- **Manchete:** frase.` Aparecem enquanto a LLM ainda está acordando; depois, ela escreve as dela.
+
+- Zoeira total, contada com cara séria: coisas do caso passam vergonha como gente. A manchete tem até 12 palavras, e a frase piora tudo.
+- Não entrega o segredo, as brechas nem se o réu é culpado.
+- Nas traduções, a seção pode faltar até o português ser aprovado: aparecem o nome do caso e a acusação.
+
 ## Conferir antes de aprovar
 - [ ] A narração, lida em voz alta, dura no máximo cerca de 80 segundos
 - [ ] Nenhuma prova contradiz os fatos, a não ser a falsa

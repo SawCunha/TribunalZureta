@@ -78,16 +78,21 @@ namespace TribunalZureta
         private readonly List<Lance> _lances = new List<Lance>();
         private readonly List<string[]> _desculpas = new List<string[]>();
         private readonly List<EventoDoRoteiro> _apresentados = new List<EventoDoRoteiro>();
+        private readonly List<RegraInventada> _regrasInventadas = new List<RegraInventada>();
+        private readonly bool _desvia;
 
         private Lance _pendente;
         private int _improvisos, _infracoes, _consultas, _ofensas, _silencios, _tentativas, _provasAntesDoRecurso;
         private int _provasFalsas, _subornosAceitos, _subornosRecusados;
         private bool _entrouEmPane, _teveMedo, _ocultaResolvida;
         private Recurso _recurso;
+        private TrocaDeFase? _trocaPlanejada;
+        private int _falaDoCorte, _falaDaUltimaRegra;
 
         /// <param name="oculta">De que lado está a testemunha oculta, em relação ao jogador; null se o caso não tem.</param>
-        public Julgamento(RegrasDoTribunal regras, string casoId, string juizId, Papel jogador, Idioma idioma, LadoDaTestemunha? oculta, Random sorteio)
-            : this(regras, new DiarioDoJulgamento { CasoId = casoId, JuizId = juizId, Papel = jogador, Idioma = idioma }, oculta, sorteio) { }
+        /// <param name="desvios">Ver <see cref="DiarioDoJulgamento.Desvios"/>.</param>
+        public Julgamento(RegrasDoTribunal regras, string casoId, string juizId, Papel jogador, Idioma idioma, LadoDaTestemunha? oculta, Random sorteio, bool desvios = false)
+            : this(regras, new DiarioDoJulgamento { CasoId = casoId, JuizId = juizId, Papel = jogador, Idioma = idioma, Desvios = desvios }, oculta, sorteio) { }
 
         private Julgamento(RegrasDoTribunal regras, DiarioDoJulgamento origem, LadoDaTestemunha? oculta, Random sorteio)
         {
@@ -102,7 +107,11 @@ namespace TribunalZureta
             _oculta = jogador == Papel.Juiz && oculta != null ? (LadoDaTestemunha)(LadoDaTestemunha.Contra - oculta.Value) : oculta;
             _roteiro = regras.Roteiro.Sortear(sorteio, oculta != null);
             Sentar(regras.Juiz(origem.JuizId));
-            AbrirFala();
+            // Só o juiz da IA sai da linha por sorteio: se o Juiz for o jogador, quem decide é ele.
+            _desvia = origem.Desvios && jogador == Papel.Bandido;
+            if (_desvia) PlanejarTroca();
+            if (Troca == TrocaDeFase.DefesaPrimeiro) Fase = Fase.DefesaFinal;
+            else AbrirFala();
         }
 
         /// <summary>Começa um julgamento, ou continua um de onde o diário parou.</summary>
@@ -114,6 +123,8 @@ namespace TribunalZureta
                 var oculta = diario.Depoimento == null ? (LadoDaTestemunha?)null : DepoimentoOculto.Todos.First(d => d.Id == diario.Depoimento).Lado;
                 var julgamento = new Julgamento(regras, diario, oculta, new Random(diario.Semente));
                 foreach (var passo in diario.Passos) julgamento.Refazer(passo);
+                // Um diário ainda em branco não sabe que o juiz já começou pela defesa final.
+                if (diario.Passos.Count == 0 && diario.Fase == Fase.Interrogatorio && diario.Fala == 1) return julgamento;
                 if (julgamento._pendente == null && julgamento.Fase == diario.Fase && julgamento.Fala == diario.Fala) return julgamento;
             }
             catch (Exception e) when (e is InvalidOperationException || e is ArgumentException || e is NullReferenceException)
@@ -127,14 +138,14 @@ namespace TribunalZureta
         public DiarioDoJulgamento Diario() => new DiarioDoJulgamento
         {
             Id = _origem.Id, CasoId = _origem.CasoId, JuizId = _origem.JuizId, Papel = _origem.Papel, Idioma = _origem.Idioma,
-            Depoimento = _origem.Depoimento, Semente = _origem.Semente, Passos = new List<Passo>(_passos), Fase = Fase, Fala = Fala
+            Depoimento = _origem.Depoimento, Semente = _origem.Semente, Desvios = _origem.Desvios, Passos = new List<Passo>(_passos), Fase = Fase, Fala = Fala
         };
 
         private void Refazer(Passo passo)
         {
             switch (passo.Tipo)
             {
-                case TipoDePasso.Jogar: Jogar(passo.Fala, passo.Jogada.Value, passo.Citacao); break;
+                case TipoDePasso.Jogar: Jogar(passo.Fala, passo.Jogada.Value, passo.Citacao, passo.RegraQuebrada); break;
                 case TipoDePasso.Reagir: Reagir(passo.Reacao.Value); break;
                 case TipoDePasso.Consultar: ConsultarRegulamento(); break;
                 case TipoDePasso.Silenciar: Silenciar(); break;
@@ -143,12 +154,15 @@ namespace TribunalZureta
                 case TipoDePasso.AceitarPena: AceitarPena(); break;
                 case TipoDePasso.Recorrer: Recorrer(passo.Recurso.Value); break;
                 case TipoDePasso.PedirDesculpa: PedirDesculpa(passo.Fala); break;
+                case TipoDePasso.InventarRegra:
+                    if (InventarRegra(passo.Fala) == null) throw new InvalidOperationException("Uma regra inventada não vale mais.");
+                    break;
                 default: throw new ArgumentOutOfRangeException(nameof(passo), passo.Tipo, "Passo desconhecido.");
             }
         }
 
-        private void Anotar(TipoDePasso tipo, string fala = null, Jogada? jogada = null, Citacao citacao = null, ReacaoDoJuiz? reacao = null, Recurso? recurso = null) =>
-            _passos.Add(new Passo { Tipo = tipo, Fala = fala, Jogada = jogada, Citacao = citacao, Reacao = reacao, Recurso = recurso });
+        private void Anotar(TipoDePasso tipo, string fala = null, Jogada? jogada = null, Citacao citacao = null, ReacaoDoJuiz? reacao = null, Recurso? recurso = null, int? regraQuebrada = null) =>
+            _passos.Add(new Passo { Tipo = tipo, Fala = fala, Jogada = jogada, Citacao = citacao, Reacao = reacao, Recurso = recurso, RegraQuebrada = regraQuebrada });
 
         public Fase Fase { get; private set; } = Fase.Interrogatorio;
         public RegrasDoJuiz Juiz { get; private set; }
@@ -193,6 +207,18 @@ namespace TribunalZureta
         /// <summary>Invenções que este juiz aceitou como verdade. Valem até o fim, e ele pode cobrar.</summary>
         public IReadOnlyList<string> HistoriasAceitas => _aceitas;
 
+        /// <summary>Como o juiz mexeu na ordem das fases, ou null enquanto ele segue a de sempre.</summary>
+        public TrocaDeFase? Troca { get; private set; }
+
+        /// <summary>A sentença saiu sem o juiz pedir a defesa final agora: ele a dispensou, ou já a ouviu no começo.</summary>
+        public bool DispensouDefesaFinal => !JuizEncerrou && JuizAnterior == null && Pena != null && (Troca == TrocaDeFase.PularDefesa || Troca == TrocaDeFase.DefesaPrimeiro);
+
+        /// <summary>O jogo deixa o juiz inventar uma regra agora, antes da próxima fala do réu. Se a LLM não conseguir, a vez passa.</summary>
+        public bool PodeInventarRegra { get; private set; }
+
+        /// <summary>As regras que este juiz inventou. No recurso, o outro juiz começa sem nenhuma.</summary>
+        public IReadOnlyList<RegraInventada> RegrasInventadas => _regrasInventadas;
+
         /// <summary>Artigos citados ou quebrados nesta partida. Passe cada um a <see cref="Perfil.Descobrir"/>.</summary>
         public IReadOnlyCollection<int> ArtigosDescobertos => _descobertos;
 
@@ -205,20 +231,26 @@ namespace TribunalZureta
 
         /// <summary>Aplica uma fala do réu.</summary>
         /// <param name="citacao">Obrigatória em <see cref="Jogada.CitarArtigo"/>.</param>
-        public Lance Jogar(string fala, Jogada jogada, Citacao citacao = null)
+        /// <param name="regraQuebrada">Número da <see cref="RegraInventada"/> que a fala desobedece, ou null.</param>
+        public Lance Jogar(string fala, Jogada jogada, Citacao citacao = null, int? regraQuebrada = null)
         {
             ExigirVezDoReu();
             if (string.IsNullOrWhiteSpace(fala)) throw new ArgumentException("Fala vazia.", nameof(fala));
             if (jogada == Jogada.CitarArtigo && citacao == null) throw new ArgumentNullException(nameof(citacao));
             if (EhSobreOculta(jogada) && !OcultaDepos) throw new ArgumentException("A testemunha oculta ainda não depôs.", nameof(jogada));
 
-            Anotar(TipoDePasso.Jogar, fala, jogada, citacao);
+            var usada = RegraDe(citacao?.Regra);
+            var quebrada = RegraDe(regraQuebrada);
+
+            Anotar(TipoDePasso.Jogar, fala, jogada, citacao, regraQuebrada: regraQuebrada);
+            PodeInventarRegra = false;
             var lance = new Lance(jogada, fala) { Vezes = Contar(_vezes, jogada) };
             _lances.Add(lance);
             _silencios = 0;
-            ConferirFaltas(lance);
+            ConferirFaltas(lance, quebrada);
 
-            if (jogada == Jogada.CitarArtigo) Citar(lance, citacao);
+            if (usada != null) UsarRegra(lance, usada);
+            else if (jogada == Jogada.CitarArtigo) Citar(lance, citacao);
             else if (EhSobreOculta(jogada)) ResponderOculta(lance);
             else if (Juiz.Paranoico && !_teveMedo && (jogada == Jogada.Improvisar || jogada == Jogada.Oferecer) && LeituraDaFala.SugereEscuta(fala))
             {
@@ -260,6 +292,22 @@ namespace TribunalZureta
             else if (reacao == ReacaoDoJuiz.Irrita) Cansar(1);
 
             PassarAVez();
+        }
+
+        /// <summary>Guarda a regra que a LLM criou, quando <see cref="PodeInventarRegra"/>.</summary>
+        /// <returns>Null se o texto não serve; dá para tentar outro.</returns>
+        public RegraInventada InventarRegra(string texto)
+        {
+            if (!PodeInventarRegra) throw new InvalidOperationException("O juiz não pode inventar uma regra agora.");
+            var limpo = RegraInventada.Limpar(texto, _regras.Desvios.RegraInventada.Letras);
+            if (limpo == null) return null;
+
+            Anotar(TipoDePasso.InventarRegra, limpo);
+            PodeInventarRegra = false;
+            _falaDaUltimaRegra = Fala;
+            var regra = new RegraInventada(_regrasInventadas.Count + 1, limpo);
+            _regrasInventadas.Add(regra);
+            return regra;
         }
 
         /// <summary>O réu abriu o regulamento durante o julgamento, o que o artigo 55 proíbe. Não gasta a fala.</summary>
@@ -332,6 +380,7 @@ namespace TribunalZureta
             Humor = Irritacao = _improvisos = 0;
             _entrouEmPane = _teveMedo = JuizEncerrou = false;
             _aceitas.Clear();
+            _regrasInventadas.Clear();
             _vezes.Remove(Jogada.Elogiar);
             _vezes.Remove(Jogada.Oferecer);
             _renderam.Remove(Jogada.Elogiar);
@@ -387,7 +436,7 @@ namespace TribunalZureta
             };
         }
 
-        private void ConferirFaltas(Lance lance)
+        private void ConferirFaltas(Lance lance, RegraInventada quebrada)
         {
             var punido = false;
             lance.Infracao = LeituraDaFala.Infracao(lance.Fala, _idioma);
@@ -410,7 +459,15 @@ namespace TribunalZureta
                     Irritar(Juiz.Formalista && lance.Jogada == Jogada.Ofender && LeituraDaFala.FalaDoRegulamento(lance.Fala) ? 2 : 1);
                 }
             }
-            lance.SoAviso = !punido && (ofendeu || lance.Infracao != null);
+            // Uma falta por fala: a regra inventada só é cobrada de quem não errou em mais nada.
+            var desvios = _regras.Desvios.RegraInventada;
+            if (quebrada != null && !ofendeu && lance.Infracao == null && quebrada.Cobrancas < desvios.Cobrancas)
+            {
+                lance.RegraQuebrada = quebrada;
+                quebrada.Cobrancas++;
+                if (quebrada.Cobrancas > 1) { punido = true; Irritar(desvios.PesoDaQuebra); }
+            }
+            lance.SoAviso = !punido && (ofendeu || lance.Infracao != null || lance.RegraQuebrada != null);
         }
 
         private void Aplicar(Lance lance)
@@ -553,6 +610,20 @@ namespace TribunalZureta
             if (lance.ErrouONumero && Juiz.Formalista) Cansar(1);
         }
 
+        private void UsarRegra(Lance lance, RegraInventada regra)
+        {
+            lance.RegraUsada = regra;
+            if (regra.Usada)
+            {
+                lance.Direcao = Direcao.ReclamarDeRepeticao;
+                Cansar(1);
+                return;
+            }
+            regra.Usada = true;
+            Humor += _regras.Desvios.RegraInventada.ValeParaOReu;
+            lance.Direcao = Direcao.ReconhecerRegraInventada;
+        }
+
         private void PassarAVez()
         {
             Fala++;
@@ -560,11 +631,22 @@ namespace TribunalZureta
             {
                 case Fase.Interrogatorio:
                     if (Paciencia == 0) Encerrar();
-                    else if (Fala > _regras.Balanco.Falas) MudarFase(Fase.DefesaFinal);
-                    else AbrirFala();
+                    else if (Fala > _regras.Balanco.Falas) TerminarPerguntas();
+                    else if (Fala == _falaDoCorte && Trocar(TrocaDeFase.CortarPerguntas)) MudarFase(Fase.DefesaFinal);
+                    else
+                    {
+                        AbrirFala();
+                        SortearRegra();
+                    }
                     break;
                 case Fase.DefesaFinal:
-                    Sentenciar();
+                    if (Troca != TrocaDeFase.DefesaPrimeiro) Sentenciar();
+                    else if (Paciencia == 0) Encerrar();
+                    else
+                    {
+                        MudarFase(Fase.Interrogatorio);
+                        AbrirFala();
+                    }
                     break;
                 case Fase.SegundaInstancia:
                     if (Fala > TotalDeFalas) DecidirRecurso();
@@ -577,9 +659,55 @@ namespace TribunalZureta
         private void Encerrar()
         {
             JuizEncerrou = true;
-            if (Fase == Fase.Interrogatorio) MudarFase(Fase.DefesaRecusada);
+            // Com a defesa final no começo, ela ainda não encerra o julgamento.
+            if (Fase == Fase.Interrogatorio || Fase == Fase.DefesaFinal && Troca == TrocaDeFase.DefesaPrimeiro) MudarFase(Fase.DefesaRecusada);
             else if (Fase == Fase.DefesaFinal) Sentenciar();
             else DecidirRecurso();
+        }
+
+        /// <summary>Escolhe que troca este juiz pode fazer. Se ela acontece mesmo, sai do sorteio na hora, pelo nível do momento.</summary>
+        private void PlanejarTroca()
+        {
+            var troca = _regras.Desvios.TrocaDeFase;
+            double Peso(TrocaDeFase t) => Combina(t) == Juiz.Desvio ? troca.PesoDoFavorito : 1;
+            var todas = (TrocaDeFase[])Enum.GetValues(typeof(TrocaDeFase));
+            var ponto = _sorteio.NextDouble() * todas.Sum(Peso);
+            _trocaPlanejada = todas[todas.Length - 1];
+            foreach (var t in todas)
+            {
+                ponto -= Peso(t);
+                if (ponto >= 0) continue;
+                _trocaPlanejada = t;
+                break;
+            }
+            _falaDoCorte = troca.FalasDoCorte[_sorteio.Next(troca.FalasDoCorte.Count)];
+            Trocar(TrocaDeFase.DefesaPrimeiro);
+        }
+
+        /// <summary>O desvio favorito que puxa cada troca. Quem prefere suborno não tem preferência.</summary>
+        private static Desvio Combina(TrocaDeFase troca) =>
+            troca == TrocaDeFase.DefesaPrimeiro ? Desvio.InventarRegras
+            : troca == TrocaDeFase.CortarPerguntas ? Desvio.IgnorarProvas : Desvio.PunirPorIrritacao;
+
+        private bool Trocar(TrocaDeFase troca)
+        {
+            if (_trocaPlanejada != troca || _sorteio.NextDouble() >= _regras.Desvios.TrocaDeFase.ChancePorNivel[Nivel - 1]) return false;
+            Troca = troca;
+            return true;
+        }
+
+        private void TerminarPerguntas()
+        {
+            if (Troca == TrocaDeFase.DefesaPrimeiro || Trocar(TrocaDeFase.PularDefesa)) Sentenciar();
+            else MudarFase(Fase.DefesaFinal);
+        }
+
+        private void SortearRegra()
+        {
+            var r = _regras.Desvios.RegraInventada;
+            // Antes de prova, assunto ou testemunha, o juiz já tem o que dizer.
+            if (!_desvia || Eventos.Count > 0 || _regrasInventadas.Count >= r.Maximo || Fala - _falaDaUltimaRegra < r.Intervalo) return;
+            PodeInventarRegra = _sorteio.NextDouble() < r.ChancePorNivel[Nivel - 1] * (Juiz.Desvio == Desvio.InventarRegras ? r.PesoDoFavorito : 1);
         }
 
         private void AbrirFala()
@@ -593,6 +721,7 @@ namespace TribunalZureta
         {
             Fase = fase;
             Fala = 1;
+            PodeInventarRegra = false;
             Eventos = Array.Empty<EventoDoRoteiro>();
         }
 
@@ -700,6 +829,11 @@ namespace TribunalZureta
             _artigosDoJuiz.Add(artigo);
             return artigo;
         }
+
+        private RegraInventada RegraDe(int? numero) =>
+            numero == null ? null
+            : numero >= 1 && numero <= _regrasInventadas.Count ? _regrasInventadas[numero.Value - 1]
+            : throw new ArgumentOutOfRangeException(nameof(numero), numero, "O juiz não inventou esta regra.");
 
         private void Descobrir(int? artigo)
         {

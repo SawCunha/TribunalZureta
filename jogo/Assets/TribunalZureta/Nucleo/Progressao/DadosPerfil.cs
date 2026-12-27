@@ -11,7 +11,7 @@ namespace TribunalZureta
     /// </summary>
     public sealed class DadosPerfil
     {
-        public const int VersaoAtual = 6;
+        public const int VersaoAtual = 7;
 
         public int Versao { get; set; } = VersaoAtual;
         public string UltimoJulgamentoId { get; set; } = "";

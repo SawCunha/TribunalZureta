@@ -237,3 +237,9 @@ Ao cavar o canteiro, o Bandido achou o caderno de encomendas do espantalho. Na s
 - **Abertura do recurso:** Durante o intervalo, brotou uma gola. A defesa nega.
 - **Vitória no recurso:** Semana de moda da horta. O espantalho desfilou parado e foi aplaudido de pé.
 - **Derrota no recurso:** O réu plantou a nota fiscal. Nasceram as outras vias.
+
+## Jornal
+- **Camisa nasce na horta e é multada antes de abrir o botão:** Chorou pela manga.
+- **Fiscal revista bolso de planta e acha uma lagarta com troco:** Ela pediu nota.
+- **Agricultor rega cueca e colhe um varal inteiro:** A vizinha jura que as sementes eram dela.
+- **Moda orgânica: camisa com raiz não sai no segundo encontro:** Nem no terceiro. Ela pegou no sofá.

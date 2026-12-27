@@ -236,3 +236,9 @@ O cheiro era dele. O Bandido mora em cima da padaria e queima uma torrada toda m
 - **Abertura do recurso:** Durante o intervalo, assaram uma fornada. O juiz anterior não voltou mais.
 - **Vitória no recurso:** O nariz do réu virou patrimônio da padaria. O pão dormido não acordou para a coroação.
 - **Derrota no recurso:** O pão está a um palmo. O prendedor, a zero.
+
+## Jornal
+- **Ladrão leva o cheiro da padaria, e o pão é obrigado a ter gosto:** O pão não estava preparado.
+- **Homem espirra durante a fungada harmonizada e perde a reserva:** O sommelier de cheiro precisou ser amparado.
+- **Cliente elogia o pão e descobre que comeu o guardanapo:** Pediu mais dois para viagem.
+- **Padaria parcela a fungada em dez vezes sem soltar o ar:** Três clientes já ficaram roxos de economia.

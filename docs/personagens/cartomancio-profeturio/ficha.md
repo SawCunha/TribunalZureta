@@ -10,7 +10,7 @@
 - Bordão de sentença: "A sentença sairá amanhã. Eu a dei ontem."
 - O que o faz quebrar as regras: o futuro. Pune crimes que ainda não aconteceram.
 - O que o traz de volta: prova forte que contrarie a visão. Ele quase sorri.
-- Bajulação: já esperava.
+- Bajulação: não faz efeito; já esperava.
 - Suborno: diz que o réu vai desistir de oferecer, e costuma acertar.
 - Tédio: é o estado natural dele. Pula para o fim da conversa.
 - Desvio favorito: inventar regras do ano que vem.

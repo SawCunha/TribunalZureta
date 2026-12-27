@@ -242,3 +242,9 @@ El Bandido escribió el discurso de la ceremonia. Iba a ser serio. La estatua, q
 - **Apertura de la apelación:** La estatua intentó ponerse seria para la apelación. Duró lo que vimos.
 - **Victoria en la apelación:** El acusado tiene su propia estatua. Ella también tiene cosquillas.
 - **Derrota en la apelación:** Pluma por pluma. La paloma donó las suyas, con autógrafo.
+
+## Periódico
+- **Estatua de bronce suelta una carcajada, tira la espada y casi se cae del caballo:** El caballo se rio por dentro, que es hueco.
+- **Restauran una estatua durante seis años y le cambian la placa:** La anterior decía “ya vuelvo”.
+- **Alumnos descubren que la Historia da risa y los mandan a Geografía:** Allá el relieve tampoco ayuda.
+- **Paloma presta una pluma para el delito y cobra alquiler por la axila:** La estatua pidió recibo entre risa y risa.

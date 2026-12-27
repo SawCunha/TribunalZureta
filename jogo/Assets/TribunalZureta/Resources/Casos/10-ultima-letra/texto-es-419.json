@@ -213,5 +213,23 @@
     "recurso": "La apelación se puso en la fila. Detrás de la última letra, naturalmente.",
     "vitoria-recurso": "La última letra llevó al acusado en triunfo. Fue la primera vez que abrió un desfile.",
     "derrota-recurso": "Después de la última letra abrieron un lugar más. Es el del acusado."
-  }
+  },
+  "jornal": [
+    {
+      "titulo": "Desaparece la última letra y no dejan entrar a una ebra al trabajo",
+      "linha": "La credencial no coincide con las rayas."
+    },
+    {
+      "titulo": "Comedor sirve sopa de letras con un hueco",
+      "linha": "Varios clientes se cayeron por el final."
+    },
+    {
+      "titulo": "La letra ene se acuesta para cubrir a su colega y se queda dormida",
+      "linha": "Cobra medio sueldo y usa el colchón entero."
+    },
+    {
+      "titulo": "La letra A jura que no vio nada, porque solo se mira a sí misma",
+      "linha": "Firmó la declaración con mayúscula."
+    }
+  ]
 }
