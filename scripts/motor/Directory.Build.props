@@ -1,0 +1,7 @@
+<Project>
+  <!-- O que é compilado fica fora do repositório. -->
+  <PropertyGroup>
+    <BaseOutputPath>$(HOME)/.cache/tribunal-zureta/motor/bin/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(HOME)/.cache/tribunal-zureta/motor/obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

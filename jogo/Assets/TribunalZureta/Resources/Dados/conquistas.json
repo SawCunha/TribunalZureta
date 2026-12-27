@@ -1,0 +1,12 @@
+[
+  { "id": "bandido-primeiro-julgamento", "papel": "Bandido", "metrica": "Julgamentos", "meta": 1 },
+  { "id": "bandido-dez-julgamentos", "papel": "Bandido", "metrica": "Julgamentos", "meta": 10 },
+  { "id": "bandido-primeira-absolvicao", "papel": "Bandido", "metrica": "Absolvicoes", "meta": 1 },
+  { "id": "bandido-tres-juizes", "papel": "Bandido", "metrica": "OponentesDiferentesComAbsolvicao", "meta": 3 },
+  { "id": "bandido-prova-falsa", "papel": "Bandido", "metrica": "ProvasFalsasDerrubadas", "meta": 1 },
+  { "id": "bandido-suborno-aceito", "papel": "Bandido", "metrica": "SubornosAceitos", "meta": 1 },
+  { "id": "bandido-suborno-recusado", "papel": "Bandido", "metrica": "SubornosRecusados", "meta": 1 },
+  { "id": "bandido-pena-suprema", "papel": "Bandido", "metrica": "PenasSupremas", "meta": 1 },
+  { "id": "bandido-absolvido-em-tudo", "papel": "Bandido", "metrica": "CasosDiferentesComAbsolvicao", "meta": 20, "rara": true },
+  { "id": "bandido-condenado-em-tudo", "papel": "Bandido", "metrica": "CasosDiferentesComCondenacao", "meta": 20, "rara": true }
+]

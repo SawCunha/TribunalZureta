@@ -1,0 +1,473 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+using UnityEngine.Video;
+
+namespace TribunalZureta
+{
+    /// <summary>Toca o vídeo de abertura e passa para o menu, que começa no mesmo quadro em que o vídeo termina.</summary>
+    [RequireComponent(typeof(PanelRenderer), typeof(VideoPlayer))]
+    public sealed class MenuInicial : MonoBehaviour
+    {
+        private const float LimiteParaCarregarVideo = 5f;
+        private const long DuracaoDoSumico = 260; // ms; um pouco mais que a transição em Menu.uss
+        private const float GiroDoMartelo = 16f;  // igual a Posicoes.uss
+
+        private const float BatidasPorMinuto = 112f; // da música, igual a arte/som/gerar_som.py
+
+        [SerializeField] private AudioClip somDaAbertura, musicaDoMenu, somDeFoco, somDeConfirmar, somDeVoltar;
+
+        private AudioSource _somDaAbertura, _musica, _efeitos;
+        private Focusable _focoSemSom;
+        private float _relogio; // segundos desde o começo da música
+
+        private PanelRenderer _painel;
+        private VideoPlayer _video;
+        private RenderTexture _quadroDoVideo;
+        private int _versaoDaTela;
+        private int _recomecos;
+        private float _espera; // pelo vídeo
+
+        private VisualElement _botoes, _aviso, _opcoes, _conquistas, _perfis, _apagar, _abertura, _raios, _martelo;
+        private readonly VisualElement[] _letras = new VisualElement[6];
+        private readonly VisualElement[] _vultos = new VisualElement[3];
+        private readonly Stack<(VisualElement placa, Focusable origem)> _placas = new Stack<(VisualElement, Focusable)>();
+        private int _slotParaApagar;
+        private TelaDePerfis _listaDePerfis;
+        private LivroDoRegulamento _livro;
+        private Cortina _cortina;
+        private bool _saindo;
+        private TelaDeOpcoes _controlesDeOpcoes;
+        private TelaDeConquistas _listaDeConquistas;
+
+        /// <summary>Raiz da tela atual, para testes.</summary>
+        public VisualElement Tela { get; private set; }
+
+        public bool AberturaTerminou { get; private set; }
+
+        private void Awake()
+        {
+            _video = GetComponent<VideoPlayer>();
+            _quadroDoVideo = new RenderTexture(1920, 1080, 0);
+            _video.playOnAwake = false;
+            _video.isLooping = false;
+            _video.renderMode = VideoRenderMode.RenderTexture;
+            _video.targetTexture = _quadroDoVideo;
+            _video.audioOutputMode = VideoAudioOutputMode.None;
+            _video.prepareCompleted += AoCarregarVideo;
+            _video.loopPointReached += AoTerminarVideo;
+            _video.errorReceived += AoFalharVideo;
+            _video.started += AoComecarVideo;
+
+            _somDaAbertura = CriarFonte(somDaAbertura);
+            _musica = CriarFonte(musicaDoMenu);
+            _musica.loop = true;
+            _efeitos = CriarFonte(null);
+            AplicarVolumes();
+            if (Partida.JaViuAbertura)
+            {
+                AberturaTerminou = true;
+                _musica.Play();
+                SoltarVideo();
+            }
+
+            _painel = GetComponent<PanelRenderer>();
+            _painel.RegisterUIReloadCallback(AoCriarTela);
+        }
+
+        private AudioSource CriarFonte(AudioClip som)
+        {
+            var fonte = gameObject.AddComponent<AudioSource>();
+            fonte.playOnAwake = false;
+            fonte.spatialBlend = 0f;
+            fonte.clip = som;
+            return fonte;
+        }
+
+        private void Start()
+        {
+            if (!AberturaTerminou) _video.Prepare();
+        }
+
+        private void OnDestroy()
+        {
+            _painel.UnregisterUIReloadCallback(AoCriarTela);
+            _video.prepareCompleted -= AoCarregarVideo;
+            _video.loopPointReached -= AoTerminarVideo;
+            _video.errorReceived -= AoFalharVideo;
+            _video.started -= AoComecarVideo;
+            SoltarVideo();
+        }
+
+        private void AoCriarTela(PanelRenderer painel, VisualElement raiz, int versao)
+        {
+            if (versao == _versaoDaTela) return;
+            _versaoDaTela = versao;
+
+            Tela = raiz.Q("tela");
+            _botoes = Tela.Q("botoes");
+            _aviso = Tela.Q("aviso");
+            _opcoes = Tela.Q("tela-opcoes");
+            _conquistas = Tela.Q("tela-conquistas");
+            _perfis = Tela.Q("tela-perfis");
+            _apagar = Tela.Q("tela-apagar");
+            _placas.Clear();
+            _abertura = Tela.Q("abertura");
+            _raios = Tela.Q("raios");
+            _martelo = Tela.Q("martelo");
+            for (var i = 0; i < _letras.Length; i++) _letras[i] = Tela.Q("zureta-" + i);
+            for (var i = 0; i < _vultos.Length; i++) _vultos[i] = Tela.Q("vulto-" + i);
+            _raios.usageHints = _martelo.usageHints = UsageHints.DynamicTransform;
+            foreach (var letra in _letras) letra.usageHints = UsageHints.DynamicTransform;
+            foreach (var vulto in _vultos) vulto.usageHints = UsageHints.DynamicTransform;
+
+            Tela.Q<Button>("jogar").clicked += AbrirPerfis;
+            Tela.Q<Button>("perfis-voltar").clicked += FecharPlaca;
+            Tela.Q<Button>("apagar-nao").clicked += FecharPlaca;
+            Tela.Q<Button>("apagar-sim").clicked += ApagarPerfil;
+            _listaDePerfis = new TelaDePerfis(_perfis, AbrirPerfil, PedirParaApagar);
+            Tela.Q<Button>("conquistas").clicked += AbrirConquistas;
+            Tela.Q<Button>("opcoes").clicked += AbrirOpcoes;
+            Tela.Q<Button>("artigos").clicked += AbrirLivro;
+            Tela.Q<Button>("sair").clicked += Sair;
+            Tela.Q<Button>("voltar").clicked += FecharPlaca;
+            Tela.Q<Button>("opcoes-voltar").clicked += FecharPlaca;
+            Tela.Q<Button>("conquistas-voltar").clicked += FecharPlaca;
+            Traduzir();
+            _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma);
+            _listaDeConquistas = new TelaDeConquistas(_conquistas, LigarFoco);
+
+            // O mouse move a seleção: há sempre um único botão destacado, para mouse, teclado e controle.
+            Tela.Query<Button>().ForEach(LigarFoco);
+            Tela.Query<SliderInt>().ForEach(LigarFoco);
+            Tela.Query<Seletor>().ForEach(LigarFoco);
+            _livro = new LivroDoRegulamento(Tela.Q("regulamento"), LigarFocoDoLivro, FecharLivro);
+
+            Tela.RegisterCallback<KeyDownEvent>(_ => TerminarAbertura(), TrickleDown.TrickleDown);
+            Tela.RegisterCallback<PointerDownEvent>(e =>
+            {
+                if (AberturaTerminou) ManterFoco(e);
+                TerminarAbertura();
+            }, TrickleDown.TrickleDown);
+            Tela.RegisterCallback<NavigationSubmitEvent>(_ => TerminarAbertura(), TrickleDown.TrickleDown);
+            Tela.RegisterCallback<NavigationCancelEvent>(_ => AoCancelar(), TrickleDown.TrickleDown);
+
+            _cortina = new Cortina(Tela.Q("palco"), AberturaTerminou);
+            _cortina.Abrir();
+            if (AberturaTerminou)
+            {
+                _abertura.style.display = DisplayStyle.None;
+                LiberarBotoes();
+                return;
+            }
+            _abertura.style.backgroundImage = Background.FromRenderTexture(_quadroDoVideo);
+            _botoes.SetEnabled(false);
+            Tela.Focus();
+        }
+
+        private void Update()
+        {
+            if (Tela == null) return;
+            if (!AberturaTerminou)
+            {
+                // Uma travada no carregamento conta como um quadro só: ela não pode pular a abertura.
+                if (!_video.isPrepared) _espera += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+                if (_espera > LimiteParaCarregarVideo) TerminarAbertura();
+                else AcertarSomDaAbertura();
+                return;
+            }
+            var segundos = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            _cortina.Atualizar(segundos);
+            _livro.Animar(segundos);
+            _relogio += Time.unscaledDeltaTime;
+            AcertarRelogio();
+            AnimarFundo(_relogio);
+        }
+
+        // A posição do áudio só anda a cada bloco mixado: o relógio segue os quadros e corrige só o desvio.
+        private void AcertarRelogio()
+        {
+            if (!_musica.isPlaying) return;
+            var volta = musicaDoMenu.length;
+            var desvio = Mathf.Repeat(_musica.time - _relogio + volta / 2, volta) - volta / 2;
+            if (Mathf.Abs(desvio) > 0.06f) _relogio += desvio;
+        }
+
+        // Tudo parte do repouso (t = 0), a pose do último quadro do vídeo.
+        private void AnimarFundo(float t)
+        {
+            var forca = Mathf.Clamp01(t);
+            _raios.style.rotate = new Rotate(t * 2f);
+            for (var i = 0; i < _letras.Length; i++)
+            {
+                _letras[i].style.rotate = new Rotate(forca * 1.6f * Mathf.Sin(t * 1.3f + i));
+                _letras[i].style.translate = new Translate(0, forca * 5f * Mathf.Sin(t * 1.8f + i * 0.9f));
+            }
+
+            // A cada quatro compassos, duas marteladas junto com as da música, nas batidas 14 e 15.
+            var batida = t * BatidasPorMinuto / 60f % 16f - 14f;
+            var golpe = batida > -0.5f && batida < 1.5f ? -22f * Mathf.Abs(Mathf.Cos(batida * Mathf.PI)) : 0f;
+            _martelo.style.rotate = new Rotate(GiroDoMartelo + forca * 3f * Mathf.Sin(t * 1.5f) + golpe);
+
+            // De vez em quando, cada um do público se abaixa e volta.
+            for (var i = 0; i < _vultos.Length; i++)
+            {
+                var ciclo = Mathf.Repeat(t - 3f - i * 2.3f, 7f + i);
+                var abaixado = t > 3f + i * 2.3f && ciclo < 1.2f ? Mathf.Sin(ciclo / 1.2f * Mathf.PI) : 0f;
+                _vultos[i].style.translate = new Translate(0, 150f * abaixado);
+            }
+        }
+
+        private void AoCarregarVideo(VideoPlayer video)
+        {
+            if (!AberturaTerminou) video.Play();
+        }
+
+        private void AoComecarVideo(VideoPlayer video)
+        {
+            if (!AberturaTerminou) _somDaAbertura.Play();
+        }
+
+        // A Unity às vezes avisa o fim com só alguns décimos tocados (visto na 6000.7.1f1, logo após importar arquivos).
+        private void AoTerminarVideo(VideoPlayer video)
+        {
+            if (AberturaTerminou) return;
+            if (video.time < video.length - 0.5 && _recomecos < 2)
+            {
+                _recomecos++;
+                _somDaAbertura.Stop();
+                video.Stop();
+                video.Prepare(); // AoCarregarVideo toca de novo, do começo
+                return;
+            }
+            TerminarAbertura(false); // o acorde final termina por cima da música
+        }
+
+        // Depois de uma travada o vídeo pula para a hora certa, mas o som continuaria de onde parou.
+        private void AcertarSomDaAbertura()
+        {
+            if (!_video.isPlaying || !_somDaAbertura.isPlaying) return;
+            var hora = (float)_video.time;
+            if (Mathf.Abs(_somDaAbertura.time - hora) > 0.1f && hora < somDaAbertura.length) _somDaAbertura.time = hora;
+        }
+
+        private void AoFalharVideo(VideoPlayer video, string erro)
+        {
+            Debug.LogWarning("Abertura não tocou: " + erro);
+            TerminarAbertura();
+        }
+
+        /// <summary>Mostra o menu, no fim do vídeo ou quando o jogador pula.</summary>
+        public void TerminarAbertura() => TerminarAbertura(true);
+
+        private void TerminarAbertura(bool calarAbertura)
+        {
+            if (AberturaTerminou || Tela == null) return;
+            AberturaTerminou = Partida.JaViuAbertura = true;
+            if (calarAbertura) _somDaAbertura.Stop();
+            _musica.Play();
+            _abertura.AddToClassList("abertura--fora");
+            // Espera a abertura sumir: o mesmo toque que pulou não pode apertar "Jogar".
+            _abertura.schedule.Execute(() =>
+            {
+                _abertura.style.display = DisplayStyle.None;
+                _abertura.style.backgroundImage = StyleKeyword.None;
+                SoltarVideo();
+                LiberarBotoes();
+            }).StartingIn(DuracaoDoSumico);
+        }
+
+        private void LiberarBotoes()
+        {
+            _botoes.RemoveFromClassList("botoes--fora");
+            _botoes.SetEnabled(true);
+            FocarSemSom(Tela.Q<Button>("jogar"));
+            Tela.focusable = false; // senão as setas do teclado podem escolher o fundo
+        }
+
+        private void SoltarVideo()
+        {
+            if (_quadroDoVideo == null) return;
+            _video.Stop();
+            _video.targetTexture = null;
+            _quadroDoVideo.Release();
+            Destroy(_quadroDoVideo);
+            _quadroDoVideo = null;
+        }
+
+        private void LigarFoco(VisualElement alvo)
+        {
+            alvo.RegisterCallback<PointerEnterEvent>(_ => alvo.Focus());
+            alvo.RegisterCallback<FocusEvent>(_ => AoFocar(alvo));
+        }
+
+        // O botão do livro já foi ligado junto com os outros da tela.
+        private void LigarFocoDoLivro(VisualElement alvo, bool mouseEscolhe)
+        {
+            if (alvo is Button) return;
+            if (mouseEscolhe) LigarFoco(alvo);
+            else alvo.RegisterCallback<FocusEvent>(_ => AoFocar(alvo));
+        }
+
+        private void AoMudarSom()
+        {
+            AplicarVolumes();
+            _efeitos.PlayOneShot(somDeFoco);
+        }
+
+        private void AoMudarIdioma()
+        {
+            Traduzir();
+            _controlesDeOpcoes.Traduzir();
+            _efeitos.PlayOneShot(somDeFoco);
+        }
+
+        private void Traduzir()
+        {
+            Textos.Traduzir(Tela);
+            Tela.Q<Label>("versao").text = string.Format(Textos.De("menu.versao"), Application.version);
+        }
+
+        // Clicar no vazio não tira a seleção: sem ela, teclado e controle ficariam sem ponto de partida.
+        private void ManterFoco(PointerDownEvent e)
+        {
+            for (var alvo = e.target as VisualElement; alvo != null; alvo = alvo.parent)
+                if (alvo.canGrabFocus) return;
+            Tela.focusController.IgnoreEvent(e);
+        }
+
+        private void AplicarVolumes()
+        {
+            _musica.volume = Opcoes.Ganho(Opcoes.VolumeMusica);
+            _efeitos.volume = _somDaAbertura.volume = Opcoes.Ganho(Opcoes.VolumeEfeitos);
+        }
+
+        // Só faz som quando é o jogador que muda a seleção.
+        private void AoFocar(Focusable alvo)
+        {
+            if (alvo != _focoSemSom) _efeitos.PlayOneShot(somDeFoco);
+            _focoSemSom = null;
+        }
+
+        private void FocarSemSom(Focusable alvo)
+        {
+            _focoSemSom = alvo;
+            alvo.Focus();
+        }
+
+        private void AbrirAviso(string titulo, string texto, Focusable origem)
+        {
+            Tela.Q<Label>("aviso-titulo").text = titulo;
+            Tela.Q<Label>("aviso-texto").text = texto;
+            AbrirPlaca(_aviso, origem, Tela.Q<Button>("voltar"));
+        }
+
+        private void AbrirPerfis() => AbrirPlaca(_perfis, Tela.Q<Button>("jogar"), _listaDePerfis.Mostrar());
+
+        private void AbrirPerfil(int slot)
+        {
+            if (_saindo) return;
+            var botao = _listaDePerfis.BotaoAbrir(slot);
+            var gravou = true;
+            var estado = ServicoPerfil.Resumir(slot).Estado;
+            if (estado == EstadoCarga.Novo || estado == EstadoCarga.Corrompido) gravou = ServicoPerfil.Criar(slot, out _);
+            else ServicoPerfil.Abrir(slot);
+            Opcoes.UltimoPerfil = slot;
+            Opcoes.Salvar();
+            _listaDePerfis.Mostrar();
+            if (!gravou)
+            {
+                AbrirAviso(string.Format(Textos.De("perfis.nome"), slot), Textos.De("perfis.erro-gravar"), botao);
+                return;
+            }
+            _saindo = true;
+            _efeitos.PlayOneShot(somDeConfirmar);
+            Partida.CasoId = null; // cada save começa a olhar o mural do seu ponto
+            _cortina.Fechar(() => SceneManager.LoadSceneAsync(Partida.CenaSelecao));
+        }
+
+        private void PedirParaApagar(int slot)
+        {
+            _slotParaApagar = slot;
+            Tela.Q<Label>("apagar-pergunta").text = string.Format(Textos.De("perfis.apagar.pergunta"), slot);
+            // A seleção começa em "Manter": apertar duas vezes sem querer não apaga nada.
+            AbrirPlaca(_apagar, _listaDePerfis.BotaoApagar(slot), Tela.Q<Button>("apagar-nao"));
+        }
+
+        private void ApagarPerfil()
+        {
+            var apagou = ServicoPerfil.Apagar(_slotParaApagar, out _);
+            FecharPlaca();
+            _listaDePerfis.Mostrar();
+            if (apagou) FocarSemSom(_listaDePerfis.BotaoAbrir(_slotParaApagar));
+            else AbrirAviso(string.Format(Textos.De("perfis.nome"), _slotParaApagar), Textos.De("perfis.erro-apagar"), _listaDePerfis.BotaoApagar(_slotParaApagar));
+        }
+
+        private void AbrirOpcoes()
+        {
+            _controlesDeOpcoes.ProcurarAparelhos();
+            AbrirPlaca(_opcoes, Tela.Q<Button>("opcoes"), Tela.Q<SliderInt>("volume-musica"));
+        }
+
+        private void AbrirConquistas()
+        {
+            var primeira = _listaDeConquistas.Mostrar(ServicoPerfil.Atual ?? ServicoPerfil.Abrir(Opcoes.UltimoPerfil));
+            AbrirPlaca(_conquistas, Tela.Q<Button>("conquistas"), primeira);
+        }
+
+        private void AbrirLivro()
+        {
+            _efeitos.PlayOneShot(somDeConfirmar);
+            FocarSemSom(_livro.Abrir(ServicoPerfil.Atual ?? ServicoPerfil.Abrir(Opcoes.UltimoPerfil)));
+            _botoes.SetEnabled(false);
+        }
+
+        private void FecharLivro()
+        {
+            _efeitos.PlayOneShot(somDeVoltar);
+            _botoes.SetEnabled(true);
+            FocarSemSom(Tela.Q<Button>("artigos"));
+        }
+
+        // Só a placa de cima recebe comandos; fechar devolve a seleção para onde ela estava.
+        private void AbrirPlaca(VisualElement placa, Focusable origem, Focusable primeiroFoco)
+        {
+            _efeitos.PlayOneShot(somDeConfirmar);
+            Topo.SetEnabled(false);
+            _placas.Push((placa, origem));
+            placa.SetEnabled(true);
+            placa.AddToClassList("aviso--aberto");
+            FocarSemSom(primeiroFoco);
+        }
+
+        private void FecharPlaca()
+        {
+            if (_placas.Count == 0) return;
+            var (placa, origem) = _placas.Pop();
+            if (placa == _opcoes) Opcoes.Salvar();
+            _efeitos.PlayOneShot(somDeVoltar);
+            placa.RemoveFromClassList("aviso--aberto");
+            Topo.SetEnabled(true);
+            FocarSemSom(origem);
+        }
+
+        private VisualElement Topo => _placas.Count > 0 ? _placas.Peek().placa : _botoes;
+
+        private void AoCancelar()
+        {
+            if (!AberturaTerminou) TerminarAbertura();
+            else if (_livro.Aberto) _livro.Fechar();
+            else if (!_saindo) FecharPlaca();
+        }
+
+        private static void Sair()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+    }
+}

@@ -1,0 +1,139 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace TribunalZureta.Testes
+{
+    public class VozTestes
+    {
+        private GameObject _objeto;
+        private GameObject _ouvinte;
+
+        [SetUp]
+        public void Preparar()
+        {
+            _ouvinte = new GameObject("ouvinte", typeof(AudioListener));
+            _objeto = new GameObject("voz", typeof(SaidaDeVoz));
+        }
+
+        [TearDown]
+        public void Limpar()
+        {
+            UnityEngine.Object.Destroy(_objeto);
+            UnityEngine.Object.Destroy(_ouvinte);
+        }
+
+        [UnityTest]
+        public IEnumerator Saida_TocaNaDuracaoCerta_EMarcaNaThreadPrincipal()
+        {
+            var saida = _objeto.GetComponent<SaidaDeVoz>();
+            var som = Enumerable.Range(0, 44100).Select(i => 0.5f * Mathf.Sin(2 * Mathf.PI * 440 * i / 44100f)).ToArray();
+            var principal = Thread.CurrentThread.ManagedThreadId;
+            var marcaEm = -1;
+            var nivel = 0f;
+            var ouvido = new float[256];
+            var saiuSom = false;
+
+            var relogio = Stopwatch.StartNew();
+            yield return Esperar(saida.EscreverAsync(som, 0, som.Length, CancellationToken.None));
+            saida.Marcar(() => marcaEm = Thread.CurrentThread.ManagedThreadId);
+            var fim = saida.EsperarFimAsync(CancellationToken.None);
+            while (!fim.IsCompleted)
+            {
+                nivel = Mathf.Max(nivel, saida.Nivel);
+                AudioListener.GetOutputData(ouvido, 0);
+                saiuSom |= ouvido.Any(a => Mathf.Abs(a) > 0.1f);
+                Assert.That(relogio.Elapsed.TotalSeconds, Is.LessThan(5), "o som não terminou");
+                yield return null;
+            }
+            Assert.That(relogio.Elapsed.TotalSeconds, Is.EqualTo(1).Within(0.3));
+            Assert.That(marcaEm, Is.EqualTo(principal));
+            Assert.That(nivel, Is.EqualTo(0.35f).Within(0.05f));
+            Assert.That(saiuSom, "nada chegou ao AudioListener");
+        }
+
+        [UnityTest]
+        public IEnumerator Saida_Limpar_CalaNaHora_EEsqueceAsMarcas()
+        {
+            var saida = _objeto.GetComponent<SaidaDeVoz>();
+            var som = new float[44100 * 5];
+            yield return Esperar(saida.EscreverAsync(som, 0, som.Length, CancellationToken.None));
+            saida.Marcar(() => Assert.Fail("a marca devia ter sido descartada"));
+            saida.Limpar();
+            var relogio = Stopwatch.StartNew();
+            yield return Esperar(saida.EsperarFimAsync(CancellationToken.None));
+            Assert.That(relogio.Elapsed.TotalSeconds, Is.LessThan(0.5));
+        }
+
+        [UnityTest, Explicit("Usa a GPU e os modelos de verdade; leva cerca de 40 s."), Timeout(120000)]
+        public IEnumerator Motor_ConversaOuveEFechaTudo()
+        {
+            var jogo = _objeto.AddComponent<MotorDoJogo>();
+            yield return Esperar(jogo.LigarAsync(Idioma.Portugues));
+            Assert.That(jogo.Motor.ErroDaVoz, Is.Null);
+            Assert.That(jogo.Motor.ErroDoOuvido, Is.Null);
+            var processos = new[] { jogo.Motor.PidDaLlm, jogo.Motor.PidDaVoz };
+
+            var conversa = jogo.NovaConversa(new Interprete
+            {
+                Papel = Papel.Juiz, Idioma = Idioma.Portugues, Voz = new Voz(new ArquivosDeIA().VozDeTeste("Leonor"), Idioma.Portugues),
+                Instrucoes = "Você é o juiz de um tribunal absurdo. Responda em uma frase curta."
+            });
+            var principal = Thread.CurrentThread.ManagedThreadId;
+            var ouvidas = new List<string>();
+            var relogio = Stopwatch.StartNew();
+            var resposta = conversa.ResponderAsync("Excelência, o pombo já sabia contar.", null, null, frase =>
+            {
+                Assert.That(Thread.CurrentThread.ManagedThreadId, Is.EqualTo(principal));
+                if (ouvidas.Count == 0) UnityEngine.Debug.Log($"MEDIDA começou a falar em {relogio.Elapsed.TotalSeconds:0.00} s");
+                ouvidas.Add(frase);
+            }, CancellationToken.None);
+            var piorQuadro = 0f;
+            var saida = _objeto.GetComponent<SaidaDeVoz>();
+            var nivel = 0f;
+            while (!resposta.IsCompleted)
+            {
+                yield return null;
+                piorQuadro = Mathf.Max(piorQuadro, Time.unscaledDeltaTime);
+                nivel = Mathf.Max(nivel, saida.Nivel);
+            }
+            yield return Esperar(resposta);
+            UnityEngine.Debug.Log($"MEDIDA \"{resposta.Result.Texto}\" pior quadro {piorQuadro * 1000:0} ms");
+            Assert.That(resposta.Result.ErroDeVoz, Is.Null);
+            Assert.That(string.Join(" ", ouvidas), Is.EqualTo(resposta.Result.Texto).And.Not.Empty);
+            Assert.That(nivel, Is.GreaterThan(0.02f));
+
+            // O ouvido, com um arquivo de voz gerado pelo próprio motor.
+            var fala = new List<float>();
+            yield return Esperar(jogo.Motor.Voz.SintetizarAsync("O pombo assinou o contrato com a própria pata.", new Voz(new ArquivosDeIA().VozDeTeste("Leonor"), Idioma.Portugues),
+                (amostras, n) => { fala.AddRange(amostras.Take(n)); return Task.CompletedTask; }, CancellationToken.None));
+            using (var escuta = jogo.Motor.Ouvido.Escutar(Idioma.Portugues))
+            {
+                escuta.Receber(new Reamostrador(44100, ReconhecimentoSherpa.Taxa).Converter(fala.ToArray()));
+                var texto = escuta.TerminarAsync(CancellationToken.None);
+                yield return Esperar(texto);
+                UnityEngine.Debug.Log($"MEDIDA entendeu: {texto.Result}");
+                Assert.That(texto.Result.ToLowerInvariant(), Does.Contain("pombo").And.Contain("contrato"));
+            }
+
+            UnityEngine.Object.Destroy(jogo);
+            yield return null;
+            foreach (var pid in processos)
+                Assert.That(Directory.Exists("/proc/" + pid), Is.False, "sobrou o servidor " + pid);
+        }
+
+        private static IEnumerator Esperar(Task tarefa)
+        {
+            while (!tarefa.IsCompleted) yield return null;
+            tarefa.GetAwaiter().GetResult();
+        }
+    }
+}

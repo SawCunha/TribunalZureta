@@ -1,0 +1,102 @@
+{
+  "01-nuvem-vaga-idoso": {
+    "testemunha": "respira",
+    "objeto": "flutua",
+    "vida": "atravessa"
+  },
+  "02-pombo-aluguel": {
+    "testemunha": "respira",
+    "objeto": "treme",
+    "vida": "atravessa"
+  },
+  "03-cheiro-padaria": {
+    "testemunha": "respira",
+    "objeto": "treme",
+    "vida": "sobe"
+  },
+  "04-segunda-usada": {
+    "testemunha": "danca",
+    "objeto": "pendula",
+    "vida": "cai"
+  },
+  "05-meias-diferentes": {
+    "testemunha": "respira",
+    "objeto": "danca",
+    "vida": "cai"
+  },
+  "06-bocejo-falso": {
+    "testemunha": "respira",
+    "objeto": "pulsa",
+    "vida": "atravessa"
+  },
+  "07-sofa-velocidade": {
+    "testemunha": "treme",
+    "objeto": "pula",
+    "vida": "atravessa"
+  },
+  "08-silencio-contrabandeado": {
+    "testemunha": "danca",
+    "objeto": "treme",
+    "vida": "sobe"
+  },
+  "09-semaforo-elogios": {
+    "testemunha": "respira",
+    "objeto": "pulsa",
+    "vida": "sobe"
+  },
+  "10-ultima-letra": {
+    "testemunha": "danca",
+    "objeto": "pula",
+    "vida": "cai"
+  },
+  "11-cocegas-estatua": {
+    "testemunha": "danca",
+    "objeto": "treme",
+    "vida": "cai"
+  },
+  "12-geladeira-forno": {
+    "testemunha": "pula",
+    "objeto": "danca",
+    "vida": "sobe"
+  },
+  "13-horizonte-cortina": {
+    "testemunha": "pulsa",
+    "objeto": "pendula",
+    "vida": "atravessa"
+  },
+  "14-guarda-chuva": {
+    "testemunha": "treme",
+    "objeto": "flutua",
+    "vida": "cai"
+  },
+  "15-corrida-sombra": {
+    "testemunha": "danca",
+    "objeto": "pula",
+    "vida": "cai"
+  },
+  "16-abacaxi-advogado": {
+    "testemunha": "respira",
+    "objeto": "danca",
+    "vida": "cai"
+  },
+  "17-susto-reflexo": {
+    "testemunha": "danca",
+    "objeto": "treme",
+    "vida": "sobe"
+  },
+  "18-eco-opiniao": {
+    "testemunha": "respira",
+    "objeto": "pulsa",
+    "vida": "atravessa"
+  },
+  "19-folga-ferro": {
+    "testemunha": "pula",
+    "objeto": "danca",
+    "vida": "sobe"
+  },
+  "20-camisa-sem-nota": {
+    "testemunha": "pendula",
+    "objeto": "respira",
+    "vida": "atravessa"
+  }
+}

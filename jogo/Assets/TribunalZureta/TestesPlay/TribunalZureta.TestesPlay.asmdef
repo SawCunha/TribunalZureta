@@ -1,0 +1,10 @@
+{
+  "name": "TribunalZureta.TestesPlay",
+  "rootNamespace": "TribunalZureta.Testes",
+  "references": ["TribunalZureta.Nucleo", "TribunalZureta.Motor", "TribunalZureta.Jogo", "Unity.InputSystem", "UnityEngine.TestRunner"],
+  "includePlatforms": [],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

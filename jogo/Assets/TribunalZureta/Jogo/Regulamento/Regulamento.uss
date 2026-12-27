@@ -1,0 +1,251 @@
+/* Medidas sobre livro.svg (1500 x 920); a lombada fica no meio. */
+.livro-fundo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(31, 10, 28, 0.78);
+    display: none;
+}
+
+.livro {
+    position: absolute;
+    left: 210px;
+    top: 80px;
+    width: 1500px;
+    height: 920px;
+}
+
+.livro-metade {
+    position: absolute;
+    top: 0;
+    width: 750px;
+    height: 920px;
+    overflow: hidden;
+}
+
+.livro-metade--esquerda {
+    left: 0;
+    transform-origin: 100% 50%;
+}
+
+.livro-metade--direita {
+    left: 750px;
+}
+
+.livro-aberto {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1500px;
+    height: 920px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Regulamento/Arte/livro.svg");
+}
+
+.livro-aberto--direita {
+    left: -750px;
+}
+
+.livro-capa {
+    position: absolute;
+    left: 750px;
+    top: 0;
+    width: 740px;
+    height: 920px;
+    transform-origin: 0 50%;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Regulamento/Arte/capa.svg");
+}
+
+.folha {
+    position: absolute;
+    left: 750px;
+    top: 50px;
+    width: 688px;
+    height: 800px;
+    transform-origin: 0 50%;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Regulamento/Arte/folha.svg");
+}
+
+.capitulos {
+    position: absolute;
+    left: 92px;
+    top: 76px;
+    width: 560px;
+    height: 112px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.capitulo {
+    width: 122px;
+    height: 108px;
+    border-width: 6px;
+    border-radius: 24px;
+    border-color: var(--tinta);
+    background-color: var(--creme-escuro);
+    align-items: center;
+    justify-content: center;
+    transition-property: scale, background-color;
+    transition-duration: 120ms;
+}
+
+.capitulo--aberto {
+    background-color: var(--ouro);
+}
+
+.capitulo:hover,
+.capitulo:focus {
+    background-color: var(--menta);
+    scale: 1.07;
+}
+
+.capitulo-simbolo {
+    width: 78px;
+    height: 78px;
+}
+
+.capitulo-nome {
+    position: absolute;
+    left: 92px;
+    top: 204px;
+    width: 560px;
+    height: 58px;
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 40px;
+}
+
+.numeros {
+    position: absolute;
+    left: 93px;
+    top: 282px;
+    width: 558px;
+    height: 458px;
+}
+
+/* O lugar de cada um vem do código: em telas pequenas, o arredondamento mudaria a quebra de linha. */
+.numero {
+    position: absolute;
+    width: 102px;
+    height: 102px;
+    margin: 0;
+    border-width: 6px;
+    border-radius: 22px;
+    border-color: var(--tinta);
+    background-color: var(--creme);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 40px;
+    transition-property: scale, background-color;
+    transition-duration: 100ms;
+}
+
+.numero--lacrado {
+    padding: 0 0 42px 0;
+    border-color: rgba(31, 10, 28, 0.55);
+    background-color: var(--creme-escuro);
+    font-size: 26px;
+}
+
+.numero--lido {
+    background-color: var(--ouro);
+}
+
+.numero:hover,
+.numero:focus {
+    border-color: var(--tinta);
+    background-color: var(--menta);
+    scale: 1.1;
+}
+
+.numero-lacre {
+    position: absolute;
+    left: 23px;
+    bottom: 4px;
+    width: 44px;
+    height: 44px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Regulamento/Arte/lacre.svg");
+}
+
+.livro-total {
+    position: absolute;
+    left: 92px;
+    top: 758px;
+    width: 560px;
+    height: 50px;
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-center;
+    font-size: 29px;
+}
+
+.artigo {
+    position: absolute;
+    left: 84px;
+    top: 84px;
+    width: 560px;
+    height: 610px;
+}
+
+.artigo-numero {
+    height: 90px;
+    margin: 0;
+    padding: 0;
+    color: var(--vinho);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 64px;
+}
+
+.artigo-meio {
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+}
+
+.artigo-lacre {
+    width: 190px;
+    height: 190px;
+    margin-bottom: 34px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Regulamento/Arte/lacre.svg");
+}
+
+.artigo-texto {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-center;
+    font-size: 48px;
+}
+
+.artigo--lacrado .artigo-texto {
+    font-size: 32px;
+}
+
+.livro-voltar {
+    position: absolute;
+    left: 234px;
+    top: 716px;
+    width: 260px;
+    height: 92px;
+    margin: 0;
+}
+
+.artigo--como-obter .artigo-numero {
+    font-size: 40px;
+}
+
+.artigo--como-obter .artigo-texto {
+    -unity-text-align: middle-left;
+    font-size: 32px;
+}

@@ -1,0 +1,102 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Posicoes.uss" />
+    <ui:Style src="Menu.uss" />
+    <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
+    <ui:VisualElement name="tela" class="tela" focusable="true">
+        <ui:VisualElement name="palco" class="palco">
+            <ui:VisualElement name="raios" picking-mode="Ignore" />
+            <ui:VisualElement name="vulto-0" picking-mode="Ignore" />
+            <ui:VisualElement name="vulto-1" picking-mode="Ignore" />
+            <ui:VisualElement name="vulto-2" picking-mode="Ignore" />
+            <ui:VisualElement name="cortina-esq" picking-mode="Ignore" />
+            <ui:VisualElement name="cortina-dir" picking-mode="Ignore" />
+            <ui:VisualElement name="balcao" picking-mode="Ignore" />
+            <ui:VisualElement name="tribunal" picking-mode="Ignore" />
+            <ui:VisualElement name="zureta-0" picking-mode="Ignore" />
+            <ui:VisualElement name="zureta-1" picking-mode="Ignore" />
+            <ui:VisualElement name="zureta-2" picking-mode="Ignore" />
+            <ui:VisualElement name="zureta-3" picking-mode="Ignore" />
+            <ui:VisualElement name="zureta-4" picking-mode="Ignore" />
+            <ui:VisualElement name="zureta-5" picking-mode="Ignore" />
+            <ui:VisualElement name="martelo" picking-mode="Ignore" />
+            <ui:VisualElement name="botoes" class="botoes botoes--fora" picking-mode="Ignore">
+                <ui:Button name="jogar" text="#menu.jogar" class="botao" />
+                <ui:Button name="conquistas" text="#menu.conquistas" class="botao" />
+                <ui:Button name="opcoes" text="#menu.opcoes" class="botao" />
+                <ui:Button name="sair" text="#menu.sair" class="botao" />
+                <ui:Button name="artigos" class="botao-artigos" />
+            </ui:VisualElement>
+            <ui:Label name="versao" class="versao" picking-mode="Ignore" />
+            <ui:VisualElement name="tela-perfis" class="aviso">
+                <ui:VisualElement class="placa placa--perfis">
+                    <ui:Label text="#perfis.titulo" class="placa-titulo" />
+                    <ui:VisualElement name="perfis" class="perfis" />
+                    <ui:Button name="perfis-voltar" text="#menu.voltar" class="botao botao--menor" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="tela-apagar" class="aviso">
+                <ui:VisualElement class="placa">
+                    <ui:Label name="apagar-pergunta" class="placa-titulo" />
+                    <ui:Label text="#perfis.apagar.alerta" class="placa-texto" />
+                    <ui:VisualElement class="placa-escolhas">
+                        <ui:Button name="apagar-nao" text="#perfis.apagar.nao" class="botao botao--menor" />
+                        <ui:Button name="apagar-sim" text="#perfis.apagar.sim" class="botao botao--menor botao--perigo" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="aviso" class="aviso">
+                <ui:VisualElement class="placa">
+                    <ui:Label name="aviso-titulo" class="placa-titulo" />
+                    <ui:Label name="aviso-texto" class="placa-texto" />
+                    <ui:Button name="voltar" text="#menu.voltar" class="botao botao--menor" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="tela-opcoes" class="aviso">
+                <ui:VisualElement class="placa placa--opcoes">
+                    <ui:Label text="#menu.opcoes" class="placa-titulo" />
+                    <ui:VisualElement class="linha">
+                        <ui:SliderInt name="volume-musica" label="#opcoes.musica" low-value="0" high-value="10" fill="true" class="volume" />
+                        <ui:Label name="volume-musica-valor" class="volume-valor" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="linha">
+                        <ui:SliderInt name="volume-efeitos" label="#opcoes.efeitos" low-value="0" high-value="10" fill="true" class="volume" />
+                        <ui:Label name="volume-efeitos-valor" class="volume-valor" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="linha">
+                        <ui:SliderInt name="volume-voz" label="#opcoes.voz" low-value="0" high-value="10" fill="true" class="volume" />
+                        <ui:Label name="volume-voz-valor" class="volume-valor" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <TribunalZureta.Seletor name="saida" rotulo="#opcoes.saida" class="seletor--longo" />
+                    <TribunalZureta.Seletor name="microfone" rotulo="#opcoes.microfone" class="seletor--longo" />
+                    <TribunalZureta.Seletor name="idioma" rotulo="#opcoes.idioma" />
+                    <TribunalZureta.Seletor name="resposta" rotulo="#opcoes.resposta" />
+                    <ui:Button name="opcoes-voltar" text="#menu.voltar" class="botao botao--menor opcoes-voltar" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="tela-conquistas" class="aviso">
+                <ui:VisualElement class="placa placa--conquistas">
+                    <ui:Label text="#menu.conquistas" class="placa-titulo" />
+                    <ui:Label name="conquistas-total" class="conquistas-total" />
+                    <ui:VisualElement name="medalhas" class="medalhas" />
+                    <ui:VisualElement class="detalhe">
+                        <ui:VisualElement class="detalhe-textos">
+                            <ui:Label name="detalhe-nome" class="detalhe-nome" />
+                            <ui:Label name="detalhe-descricao" class="detalhe-descricao" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="detalhe-situacao">
+                            <ui:Label name="detalhe-situacao" class="detalhe-descricao" />
+                            <ui:VisualElement name="detalhe-barra" class="barra">
+                                <ui:VisualElement name="detalhe-andamento" class="barra-cheia" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Button name="conquistas-voltar" text="#menu.voltar" class="botao botao--menor" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Instance template="Regulamento" name="regulamento" class="camada" picking-mode="Ignore" />
+            <ui:VisualElement name="abertura" class="abertura" picking-mode="Ignore">
+                <ui:Label name="pular" text="#menu.pular" class="pular" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

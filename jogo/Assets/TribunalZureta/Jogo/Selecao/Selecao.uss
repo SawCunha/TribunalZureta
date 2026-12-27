@@ -1,0 +1,306 @@
+/* As medidas de dentro da foto são as de foto.svg (218 x 236) na escala do mural (200 x 217). */
+.foto {
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 2%;
+}
+
+.foto-foco {
+    position: absolute;
+    left: -14.7px;
+    top: -14.7px;
+    width: 229.4px;
+    height: 246.4px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Selecao/Arte/foco.svg");
+    display: none;
+}
+
+.foto--escolhida .foto-foco,
+.foto:focus .foto-foco {
+    display: flex;
+}
+
+.foto-papel {
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Selecao/Arte/foto.svg");
+}
+
+.foto--lacrada .foto-papel {
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Selecao/Arte/foto-lacrada.svg");
+}
+
+.foto-capa {
+    position: absolute;
+    left: 17.4px;
+    top: 17.4px;
+    width: 165.2px;
+    height: 128.5px;
+}
+
+.foto-numero {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    height: 50px;
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 38px;
+}
+
+.foto-carimbo {
+    position: absolute;
+    right: -10px;
+    bottom: -8px;
+    width: 78px;
+    height: 78px;
+}
+
+.carimbo--absolvido {
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Selecao/Arte/carimbo-absolvido.svg");
+}
+
+.carimbo--condenado {
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Selecao/Arte/carimbo-condenado.svg");
+}
+
+.fio-linha {
+    transform-origin: 0% 50%;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Selecao/Arte/fio.svg");
+}
+
+.alfinete {
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Selecao/Arte/alfinete.svg");
+}
+
+/* A pasta: medidas na tela inteira, sobre dossie.svg. */
+.pasta-numero {
+    position: absolute;
+    left: 1384px;
+    top: 76px;
+    width: 190px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 32px;
+}
+
+.retrato {
+    overflow: hidden;
+    background-color: var(--vinho);
+}
+
+.retrato-cenario {
+    position: absolute;
+    left: -71px;
+    top: -22px;
+    width: 640px;
+    height: 360px;
+}
+
+.retrato-objeto {
+    position: absolute;
+    left: 118px;
+    top: 34px;
+    width: 246px;
+    height: 246px;
+}
+
+.retrato-testemunha {
+    position: absolute;
+    left: -8px;
+    top: 132px;
+    width: 172px;
+    height: 172px;
+}
+
+.retrato-lacrado {
+    left: 74px;
+    top: 12px;
+    right: 74px;
+    bottom: 12px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Selecao/Arte/foto-lacrada.svg");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.pasta-resultado {
+    position: absolute;
+    left: 1716px;
+    top: 404px;
+    width: 120px;
+    height: 120px;
+}
+
+.pasta-nome {
+    position: absolute;
+    left: 1388px;
+    top: 516px;
+    width: 440px;
+    height: 104px;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 38px;
+}
+
+.pasta-situacao {
+    position: absolute;
+    left: 1380px;
+    top: 624px;
+    width: 456px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-center;
+    font-size: 27px;
+}
+
+.oponentes {
+    position: absolute;
+    left: 1380px;
+    top: 694px;
+    width: 456px;
+    height: 144px;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.oponente {
+    width: 138px;
+    height: 138px;
+    overflow: hidden;
+    border-width: 7px;
+    border-radius: 26px;
+    border-color: var(--tinta);
+    background-color: var(--creme-escuro);
+    opacity: 0.6;
+    transition-property: scale, background-color, opacity;
+    transition-duration: 120ms;
+}
+
+.oponente:hover,
+.oponente:focus {
+    background-color: var(--menta);
+    opacity: 1;
+    scale: 1.06;
+}
+
+.oponente--escolhido {
+    background-color: var(--ouro);
+    opacity: 1;
+}
+
+/* O rosto ocupa a metade de cima do desenho de corpo (1000 x 1100). */
+.oponente-rosto {
+    position: absolute;
+    left: -15px;
+    top: -4px;
+    width: 154px;
+    height: 169px;
+}
+
+.oponente-nome {
+    position: absolute;
+    left: 1380px;
+    top: 838px;
+    width: 456px;
+    height: 46px;
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 30px;
+}
+
+.botao--pasta {
+    position: absolute;
+    top: 894px;
+    height: 84px;
+    margin: 0;
+    font-size: 36px;
+}
+
+.botao--pasta:disabled {
+    background-color: var(--creme-escuro);
+    color: rgba(31, 10, 28, 0.5);
+}
+
+.pasta-voltar {
+    left: 1388px;
+    width: 196px;
+}
+
+.pasta-jogar {
+    left: 1598px;
+    width: 230px;
+}
+
+.livrinho {
+    position: absolute;
+    left: 1560px;
+    top: 4px;
+    width: 330px;
+    height: 96px;
+    margin: 0;
+    padding: 0 116px 0 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--creme);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-right;
+    font-size: 28px;
+}
+
+.livrinho:hover,
+.livrinho:focus {
+    color: var(--menta);
+}
+
+.livrinho-desenho {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 108px;
+    height: 96px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Regulamento/Arte/livrinho.svg");
+    transition-property: scale;
+    transition-duration: 120ms;
+}
+
+.livrinho:hover .livrinho-desenho,
+.livrinho:focus .livrinho-desenho {
+    scale: 1.15;
+}
+
+.oponente--travado .oponente-rosto {
+    opacity: 0.35;
+}
+
+.oponente-lacre {
+    position: absolute;
+    left: 30px;
+    top: 30px;
+    width: 64px;
+    height: 64px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Regulamento/Arte/lacre.svg");
+}
+
+.oponente-nome--travado {
+    top: 834px;
+    height: 56px;
+    -unity-font-definition: var(--fonte-texto);
+    white-space: normal;
+    padding: 0 40px;
+    font-size: 22px;
+}

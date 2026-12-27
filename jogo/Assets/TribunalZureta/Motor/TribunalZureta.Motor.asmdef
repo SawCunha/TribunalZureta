@@ -1,0 +1,10 @@
+{
+  "name": "TribunalZureta.Motor",
+  "rootNamespace": "TribunalZureta",
+  "references": ["TribunalZureta.Nucleo"],
+  "includePlatforms": ["Editor", "LinuxStandalone64", "WindowsStandalone64"],
+  "overrideReferences": true,
+  "precompiledReferences": ["Newtonsoft.Json.dll", "sherpa-onnx.dll"],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

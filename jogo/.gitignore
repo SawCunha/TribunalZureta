@@ -1,0 +1,12 @@
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/Build/
+/Builds/
+/UserSettings/
+/.vscode/
+/*.csproj
+/*.slnx
+/*.sln
+/test-results*.xml

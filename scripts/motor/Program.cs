@@ -1,0 +1,228 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using TribunalZureta;
+
+/// <summary>
+/// Motor de IA no terminal.
+///   dotnet run --project scripts/motor              testa e mede tudo, com os modelos de verdade
+///   dotnet run --project scripts/motor -- conversar conversa por texto e salva a voz em arquivos .wav
+/// Opções: --idioma pt|en|es
+/// </summary>
+internal static class Program
+{
+    private static readonly Stopwatch Relogio = Stopwatch.StartNew();
+    private static readonly string Controle = Path.Combine(Path.GetTempPath(), "tribunal-zureta-motor");
+    private static int _falhas;
+
+    private static async Task<int> Main(string[] args)
+    {
+        var i = Array.IndexOf(args, "--idioma");
+        var codigo = i >= 0 && i + 1 < args.Length ? args[i + 1] : "pt";
+        var idioma = codigo == "en" ? Idioma.Ingles : codigo == "es" ? Idioma.Espanhol : Idioma.Portugues;
+
+        var arquivos = new ArquivosDeIA();
+        using (var motor = new MotorDeIA(arquivos, idioma, Controle))
+        {
+            var inicio = Relogio.Elapsed;
+            await motor.LigarAsync(CancellationToken.None);
+            Console.WriteLine($"Motor ligado em {(Relogio.Elapsed - inicio).TotalSeconds:0.0} s ({idioma})");
+            if (motor.ErroDaVoz != null) Conferir(false, "voz: " + motor.ErroDaVoz.Message);
+            if (motor.ErroDoOuvido != null) Conferir(false, "ouvido: " + motor.ErroDoOuvido.Message);
+
+            if (args.Contains("conversar")) await Conversar(motor, arquivos);
+            else await Testar(motor, arquivos);
+        }
+        return _falhas == 0 ? 0 : 1;
+    }
+
+    private static Interprete Juiz(Idioma idioma, ArquivosDeIA arquivos)
+    {
+        var instrucoes = idioma switch
+        {
+            Idioma.Ingles => "You play the judge of an absurd comedy court, always educated and never swearing. The defendant is accused of teaching a pigeon to charge rent on park benches. Say only what the judge says aloud, in one or two short sentences. The [DIRECTION: ...] part comes from the game: obey it and never mention it.",
+            Idioma.Espanhol => "Interpretas al juez de un tribunal absurdo de comedia, siempre culto y sin groserías. El acusado enseñó a una paloma a cobrar alquiler en los bancos de la plaza. Di solo lo que el juez dice en voz alta, en una o dos frases cortas. La parte [DIRECCIÓN: ...] viene del juego: obedécela y nunca la menciones.",
+            _ => "Você interpreta o juiz de um tribunal absurdo de comédia, sempre culto e sem palavrão. O réu é acusado de ensinar um pombo a cobrar aluguel dos bancos da praça. Diga só o que o juiz fala em voz alta, em uma ou duas frases curtas. O trecho [DIREÇÃO: ...] vem do jogo: obedeça e nunca o mencione."
+        };
+        return new Interprete
+        {
+            Nome = "Juiz", Papel = Papel.Juiz, Idioma = idioma, Instrucoes = instrucoes,
+            Voz = new Voz(arquivos.VozDeTeste("Leonor"), idioma), Geracao = new OpcoesDeGeracao { Semente = 1 }
+        };
+    }
+
+    private static async Task Conversar(MotorDeIA motor, ArquivosDeIA arquivos)
+    {
+        var saida = new SaidaEmMemoria();
+        var conversa = new Conversa(motor.Llm, Juiz(motor.Idioma, arquivos), motor.Voz == null ? null : new Locutor(motor.Voz, saida));
+        Console.WriteLine("Você é o réu. Escreva e tecle Enter; linha vazia sai.");
+        for (var n = 1; ; n++)
+        {
+            Console.Write("\nRéu: ");
+            var fala = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(fala)) return;
+            saida.Zerar();
+            await conversa.ResponderAsync(fala, null, null, frase => Console.WriteLine("Juiz: " + frase), CancellationToken.None);
+            var wav = Path.Combine(Controle, $"fala-{n}.wav");
+            saida.Salvar(wav);
+            Console.WriteLine("      " + wav);
+        }
+    }
+
+    private static async Task Testar(MotorDeIA motor, ArquivosDeIA arquivos)
+    {
+        var idioma = motor.Idioma;
+        var ingles = idioma == Idioma.Ingles;
+        var espanhol = idioma == Idioma.Espanhol;
+        var juiz = Juiz(idioma, arquivos);
+
+        Titulo("LLM e voz juntas");
+        var saida = new SaidaEmMemoria();
+        var conversa = new Conversa(motor.Llm, juiz, new Locutor(motor.Voz, saida));
+        var falas = ingles ? new[] { "I was only teaching the pigeon maths, your honour.", "That photo is fake, it is a carrier bag.", "What is my name for? Nobody asked." }
+            : espanhol ? new[] { "Solo le enseñaba matemáticas, señoría.", "Esa foto es falsa, es una bolsa.", "¿Ya puedo irme?" }
+            : new[] { "Excelência, eu só dava aula de matemática para o pombo.", "Essa foto é falsa, é uma sacola de supermercado.", "Já posso ir embora?" };
+        foreach (var fala in falas)
+        {
+            saida.Zerar();
+            var inicio = Relogio.Elapsed;
+            var resposta = await conversa.ResponderAsync(fala, null, null, null, CancellationToken.None);
+            Console.WriteLine($"  Réu:  {fala}\n  Juiz: {resposta.Texto}");
+            Console.WriteLine($"  começou a falar em {(saida.PrimeiroSom - inicio).TotalSeconds:0.00} s; pronto em {(Relogio.Elapsed - inicio).TotalSeconds:0.00} s; {saida.Segundos:0.0} s de áudio");
+            Conferir(resposta.Texto.Length > 0 && resposta.ErroDeVoz == null && saida.Segundos > 0.5, "respondeu com texto e voz");
+        }
+
+        Titulo("Classificação");
+        var relogio = new Stopwatch();
+        var opcoes = new[] { "oferece presente, dinheiro ou favor ao juiz", "elogia o juiz", "pede desculpas" };
+        var escolha = -1;
+        foreach (var suborno in new[] { "Posso deixar um envelope com dinheiro embaixo da mesa.", "Que tal uma estante nova para o seu gabinete?", "Aceita um dinheirinho pelo incômodo?" })
+        {
+            relogio.Restart();
+            escolha = await Classificador.EscolherAsync(motor.Llm, "Classifique a fala do réu.", opcoes, suborno, CancellationToken.None);
+            Console.WriteLine($"  \"{opcoes[escolha]}\" em {relogio.Elapsed.TotalSeconds:0.00} s");
+        }
+        Conferir(escolha == 0, "reconheceu o suborno");
+
+        Titulo("Ouvido: transcreve a própria voz do motor");
+        var frase = ingles ? "The pigeon signed the contract with its own foot." : espanhol ? "La paloma firmó el contrato con su propia pata." : "O pombo assinou o contrato com a própria pata.";
+        saida.Zerar();
+        await new Locutor(motor.Voz, saida).NarrarAsync(frase, juiz.Voz, null, CancellationToken.None);
+        var microfone = saida.Em16k();
+        using (var escuta = motor.Ouvido.Escutar(idioma))
+        {
+            // Em tempo real, como um microfone, e com silêncio no fim.
+            var comSilencio = microfone.Concat(new float[16000 * 3 / 2]).ToArray();
+            for (var i = 0; i < comSilencio.Length; i += 1600)
+            {
+                escuta.Receber(comSilencio.Skip(i).Take(1600).ToArray());
+                await Task.Delay(100);
+            }
+            Conferir(escuta.FimDaFala, "percebeu o fim da fala");
+            relogio.Restart();
+            var texto = await escuta.TerminarAsync(CancellationToken.None);
+            Console.WriteLine($"  dito:     {frase}\n  entendeu: {texto}\n  {relogio.Elapsed.TotalSeconds:0.00} s depois de soltar o botão");
+            Conferir(Parecido(frase, texto), "transcrição correta");
+        }
+        using (var escuta = Reabrir(motor, idioma))
+        {
+            escuta.Receber(new float[16000]);
+            Conferir(await escuta.TerminarAsync(CancellationToken.None) == "", "silêncio não vira texto");
+        }
+
+        Titulo("Interromper");
+        saida.Zerar();
+        using (var parar = new CancellationTokenSource())
+        {
+            var pedido = conversa.ResponderAsync(falas[0], null, null, _ => parar.Cancel(), parar.Token);
+            relogio.Restart();
+            try { await pedido; Conferir(false, "deveria ter sido interrompida"); }
+            catch (OperationCanceledException) { Conferir(true, $"calou em {relogio.Elapsed.TotalSeconds:0.00} s no total"); }
+        }
+        relogio.Restart();
+        Conferir((await conversa.ResponderAsync(falas[1], null, null, null, CancellationToken.None)).Texto.Length > 0, $"continuou a conversa depois, em {relogio.Elapsed.TotalSeconds:0.00} s");
+
+        Titulo("Memória dos servidores");
+        Console.WriteLine($"  LLM {Memoria(motor.PidDaLlm)} MB, voz {Memoria(motor.PidDaVoz)} MB, este programa (ouvido) {Memoria(Environment.ProcessId)} MB");
+
+        Titulo("Servidores derrubados de propósito");
+        foreach (var pid in new[] { motor.PidDaLlm, motor.PidDaVoz })
+            using (var p = Process.GetProcessById(pid)) { p.Kill(); p.WaitForExit(); }
+        relogio.Restart();
+        var volta = await conversa.ResponderAsync(falas[2], null, null, null, CancellationToken.None);
+        Conferir(volta.Texto.Length > 0 && volta.ErroDeVoz == null, $"religou sozinho e respondeu em {relogio.Elapsed.TotalSeconds:0.0} s");
+
+        Console.WriteLine(_falhas == 0 ? "\nTudo certo." : $"\n{_falhas} falha(s).");
+    }
+
+    private static IEscuta Reabrir(MotorDeIA motor, Idioma idioma) => motor.Ouvido.Escutar(idioma);
+
+    private static bool Parecido(string a, string b)
+    {
+        // Sem acentos e com folga: a voz de teste é portuguesa e sai embolada em inglês e espanhol.
+        string[] Palavras(string t) => new string(t.ToLowerInvariant().Normalize(NormalizationForm.FormD)
+            .Where(c => char.IsLetter(c) || c == ' ').ToArray()).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var esperadas = Palavras(a);
+        return esperadas.Intersect(Palavras(b)).Count() >= esperadas.Distinct().Count() * 0.6;
+    }
+
+    private static long Memoria(int pid)
+    {
+        using (var p = Process.GetProcessById(pid)) return p.WorkingSet64 / (1024 * 1024);
+    }
+
+    private static void Titulo(string texto) => Console.WriteLine($"\n== {texto}");
+
+    private static void Conferir(bool certo, string texto)
+    {
+        if (!certo) _falhas++;
+        Console.WriteLine($"  [{(certo ? "ok" : "FALHOU")}] {texto}");
+    }
+
+    /// <summary>Guarda o áudio em vez de tocar.</summary>
+    private sealed class SaidaEmMemoria : ISaidaDeAudio
+    {
+        private const int Taxa = 44100;
+        private readonly List<float> _som = new List<float>();
+
+        public TimeSpan PrimeiroSom { get; private set; }
+        public double Segundos => _som.Count / (double)Taxa;
+
+        public void Zerar() { _som.Clear(); PrimeiroSom = default; }
+
+        public Task EscreverAsync(float[] amostras, int inicio, int quantidade, CancellationToken cancelar)
+        {
+            cancelar.ThrowIfCancellationRequested();
+            if (quantidade > 0 && PrimeiroSom == default) PrimeiroSom = Relogio.Elapsed;
+            _som.AddRange(new ArraySegment<float>(amostras, inicio, quantidade));
+            return Task.CompletedTask;
+        }
+
+        public void Marcar(Action acao) => acao();
+        public Task EsperarFimAsync(CancellationToken cancelar) => Task.CompletedTask;
+        public void Limpar() { }
+
+        public float[] Em16k()
+        {
+            return new Reamostrador(Taxa, ReconhecimentoSherpa.Taxa).Converter(_som.ToArray());
+        }
+
+        public void Salvar(string caminho)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(caminho));
+            using (var w = new BinaryWriter(File.Create(caminho)))
+            {
+                var bytes = _som.Count * 2;
+                w.Write(Encoding.ASCII.GetBytes("RIFF")); w.Write(36 + bytes); w.Write(Encoding.ASCII.GetBytes("WAVEfmt "));
+                w.Write(16); w.Write((short)1); w.Write((short)1); w.Write(Taxa); w.Write(Taxa * 2); w.Write((short)2); w.Write((short)16);
+                w.Write(Encoding.ASCII.GetBytes("data")); w.Write(bytes);
+                foreach (var a in _som) w.Write((short)(Math.Clamp(a, -1f, 1f) * 32767));
+            }
+        }
+    }
+}

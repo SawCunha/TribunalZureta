@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Regulamento.uss" />
+    <ui:VisualElement name="livro-fundo" class="livro-fundo">
+        <ui:VisualElement name="livro" class="livro" picking-mode="Ignore">
+            <ui:VisualElement name="livro-direita" class="livro-metade livro-metade--direita">
+                <ui:VisualElement class="livro-aberto livro-aberto--direita" picking-mode="Ignore" />
+                <ui:VisualElement name="artigo" class="artigo" picking-mode="Ignore">
+                    <ui:Label name="artigo-numero" class="artigo-numero" />
+                    <ui:VisualElement class="artigo-meio">
+                        <ui:VisualElement name="artigo-lacre" class="artigo-lacre" />
+                        <ui:Label name="artigo-texto" class="artigo-texto" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button name="livro-voltar" text="#menu.voltar" class="botao livro-voltar" />
+            </ui:VisualElement>
+            <ui:VisualElement name="livro-esquerda" class="livro-metade livro-metade--esquerda">
+                <ui:VisualElement class="livro-aberto" picking-mode="Ignore" />
+                <ui:VisualElement name="capitulos" class="capitulos" picking-mode="Ignore" />
+                <ui:Label name="capitulo-nome" class="capitulo-nome" picking-mode="Ignore" />
+                <ui:VisualElement name="numeros" class="numeros" picking-mode="Ignore" />
+                <ui:Label name="livro-total" class="livro-total" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="folha" class="folha" picking-mode="Ignore" />
+            <ui:VisualElement name="livro-capa" class="livro-capa" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

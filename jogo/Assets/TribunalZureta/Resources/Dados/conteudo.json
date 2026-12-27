@@ -1,0 +1,29 @@
+{
+  "casos": [
+    { "id": "01-nuvem-vaga-idoso" },
+    { "id": "02-pombo-aluguel" },
+    { "id": "03-cheiro-padaria" },
+    { "id": "04-segunda-usada" },
+    { "id": "05-meias-diferentes" },
+    { "id": "06-bocejo-falso" },
+    { "id": "07-sofa-velocidade" },
+    { "id": "08-silencio-contrabandeado" },
+    { "id": "09-semaforo-elogios" },
+    { "id": "10-ultima-letra" },
+    { "id": "11-cocegas-estatua" },
+    { "id": "12-geladeira-forno" },
+    { "id": "13-horizonte-cortina" },
+    { "id": "14-guarda-chuva" },
+    { "id": "15-corrida-sombra" },
+    { "id": "16-abacaxi-advogado" },
+    { "id": "17-susto-reflexo" },
+    { "id": "18-eco-opiniao" },
+    { "id": "19-folga-ferro" },
+    { "id": "20-camisa-sem-nota" }
+  ],
+  "personagens": [
+    { "id": "incisorio-virgulus", "nome": "Incisório Vírgulus", "papel": "Juiz" },
+    { "id": "dramelio-faniquito", "nome": "Dramélio Faniquito", "papel": "Juiz" },
+    { "id": "coruncio-espreitov", "nome": "Corúncio Espreitov", "papel": "Juiz" }
+  ]
+}

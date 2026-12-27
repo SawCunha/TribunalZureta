@@ -1,0 +1,20 @@
+{
+  "balanco": { "falas": 34, "falasDaRevisao": 4, "falasDaReducao": 3, "absolve": 6.0, "minima": 2.5, "maxima": -0.5 },
+  "limites": { "letras": 500, "segundosDeVoz": 300, "segundosDeSilencio": 60 },
+  "roteiro": {
+    "provas": 4,
+    "assuntos": 5,
+    "provasEAssuntos": [4, 7, 10, 15, 19, 22, 25, 28, 31],
+    "depoimento": [11, 12, 13],
+    "testemunhaOculta": [14, 16, 17, 18, 20]
+  },
+  "juizes": [
+    { "id": "incisorio-virgulus", "nivel": 5, "paciencia": 12, "chanceDeCitar": 0.7, "formalista": true },
+    { "id": "dramelio-faniquito", "nivel": 3, "paciencia": 10, "chanceDeCitar": 0.25 },
+    { "id": "coruncio-espreitov", "nivel": 2, "paciencia": 9, "chanceDeCitar": 0.25, "paranoico": true }
+  ],
+  "casosComPenaSuprema": [
+    "02-pombo-aluguel", "04-segunda-usada", "07-sofa-velocidade", "10-ultima-letra",
+    "12-geladeira-forno", "16-abacaxi-advogado", "18-eco-opiniao"
+  ]
+}

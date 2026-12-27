@@ -1,0 +1,23 @@
+# Unity: o que é da pasta jogo/ está em jogo/.gitignore
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# .NET (scripts/motor)
+/scripts/**/bin/
+/scripts/**/obj/
+
+# Prévias geradas por arte/casos/gerar_casos.py
+/arte/casos/previa/
+
+# Configuração local e segredos
+.env
+.env.*
+.claude/settings.local.json
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/

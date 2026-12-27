@@ -1,0 +1,16 @@
+/* Gerado a partir de arte/abertura/posicoes.json: o menu começa exatamente onde o vídeo termina. */
+#tribunal { position: absolute; left: 424.4px; top: 53.0px; width: 895.2px; height: 160.0px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/tribunal.svg"); }
+#zureta-0 { position: absolute; left: 298.3px; top: 181.0px; width: 264.8px; height: 300.8px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/zureta-0.svg"); }
+#zureta-1 { position: absolute; left: 465.5px; top: 165.4px; width: 282.4px; height: 303.2px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/zureta-1.svg"); }
+#zureta-2 { position: absolute; left: 650.0px; top: 183.0px; width: 288.0px; height: 303.2px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/zureta-2.svg"); }
+#zureta-3 { position: absolute; left: 840.5px; top: 169.8px; width: 251.2px; height: 300.8px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/zureta-3.svg"); }
+#zureta-4 { position: absolute; left: 994.2px; top: 182.6px; width: 272.0px; height: 300.8px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/zureta-4.svg"); }
+#zureta-5 { position: absolute; left: 1168.8px; top: 171.4px; width: 302.4px; height: 300.8px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/zureta-5.svg"); }
+#martelo { position: absolute; left: 1259.8px; top: 21.1px; width: 336.0px; height: 448.0px; transform-origin: 50% 95.54%; rotate: 16deg; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/martelo-zureta.svg"); }
+#vulto-0 { position: absolute; left: 405.0px; top: 787.0px; width: 190.0px; height: 190.0px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/vulto-0.svg"); }
+#vulto-1 { position: absolute; left: 1175.0px; top: 818.0px; width: 230.0px; height: 160.0px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/vulto-1.svg"); }
+#vulto-2 { position: absolute; left: 1395.0px; top: 762.0px; width: 170.0px; height: 220.0px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/vulto-2.svg"); }
+#raios { position: absolute; left: -390.0px; top: -1030.0px; width: 2700.0px; height: 2700.0px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/raios.svg"); }
+#cortina-esq { position: absolute; left: 0.0px; top: 0.0px; width: 350.0px; height: 1080.0px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/cortina-esq.svg"); }
+#cortina-dir { position: absolute; left: 1570.0px; top: 0.0px; width: 350.0px; height: 1080.0px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/cortina-dir.svg"); }
+#balcao { position: absolute; left: 0.0px; top: 915.0px; width: 1920.0px; height: 170.0px; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/balcao.svg"); }

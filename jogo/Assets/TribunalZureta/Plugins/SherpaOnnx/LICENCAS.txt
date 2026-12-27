@@ -1,0 +1,4 @@
+sherpa-onnx 2.0.4 (Apache-2.0): https://github.com/k2-fsa/sherpa-onnx
+ONNX Runtime, incluído nele (MIT): https://github.com/microsoft/onnxruntime
+Origem: pacotes NuGet org.k2fsa.sherpa.onnx, .runtime.linux-x64 e .runtime.win-x64, versão 2.0.4.
+Para atualizar, troque os cinco arquivos juntos: versões misturadas derrubam o jogo.

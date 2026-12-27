@@ -1,0 +1,474 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Newtonsoft.Json.Linq;
+using NUnit.Framework;
+
+namespace TribunalZureta.Testes
+{
+    public class PerfilTestes
+    {
+        private const string Caso = "01-nuvem-vaga-idoso";
+        private const string JuizA = "incisorio-virgulus";
+        private const string JuizB = "dramelio-faniquito";
+        private const string JuizC = "coruncio-espreitov";
+
+        private const string ConteudoDeTeste = @"{
+            ""casos"": [ {""id"":""c1""}, {""id"":""c2""}, {""id"":""c3""} ],
+            ""personagens"": [
+                {""id"":""j1"",""nome"":""J"",""papel"":""Juiz""},
+                {""id"":""j2"",""nome"":""K"",""papel"":""Juiz""},
+                {""id"":""b1"",""nome"":""B"",""papel"":""Bandido""} ] }";
+
+        private string _pasta;
+        private RepositorioPerfil _repo;
+
+        [SetUp]
+        public void Preparar()
+        {
+            _pasta = Path.Combine(Path.GetTempPath(), "tribunal-zureta-teste-" + Guid.NewGuid().ToString("N"));
+            _repo = new RepositorioPerfil(_pasta);
+        }
+
+        [TearDown]
+        public void Limpar()
+        {
+            ServicoPerfil.Pasta = null;
+            if (Directory.Exists(_pasta)) Directory.Delete(_pasta, true);
+        }
+
+        private Perfil Abrir() => Perfil.Abrir(_repo, ServicoPerfil.LerCatalogo(), 1);
+
+        private static ResultadoJulgamento Resultado(Veredito v, string juiz = JuizA) =>
+            new ResultadoJulgamento { Papel = Papel.Bandido, CasoId = Caso, OponenteId = juiz, Veredito = v };
+
+        private static string[] Ids(IEnumerable<Conquista> c) => c.Select(x => x.Id).ToArray();
+
+        private void Escrever(string final, string texto)
+        {
+            Directory.CreateDirectory(_pasta);
+            File.WriteAllText(_repo.Caminho(1) + final, texto);
+        }
+
+        // ---- Save ----
+
+        [Test]
+        public void SlotVazio_AbrePerfilNovo_SemCriarArquivo()
+        {
+            Assert.AreEqual(EstadoCarga.Novo, Abrir().EstadoCarga);
+            Assert.IsFalse(File.Exists(_repo.Caminho(1)));
+        }
+
+        [Test]
+        public void SalvaEReabre_ComOsMesmosDados()
+        {
+            var r = Resultado(Veredito.PenaSuprema, JuizC);
+            r.ProvasFalsasDerrubadas = 2;
+            r.SubornosAceitos = 1;
+            r.SubornosRecusados = 3;
+            Assert.IsTrue(Abrir().RegistrarJulgamento(r).Salvo);
+
+            var p = Abrir();
+            var e = p.Estatisticas(Papel.Bandido);
+            Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
+            Assert.AreEqual(1, e.Julgamentos);
+            Assert.AreEqual(0, e.Absolvicoes);
+            Assert.AreEqual(1, e.Condenacoes);
+            Assert.AreEqual(1, e.PenasSupremas);
+            Assert.AreEqual(2, e.ProvasFalsasDerrubadas);
+            Assert.AreEqual(1, e.SubornosAceitos);
+            Assert.AreEqual(3, e.SubornosRecusados);
+            Assert.AreEqual(1, e.Casos[Caso].Julgamentos);
+            Assert.AreEqual(1, e.Oponentes[JuizC].Julgamentos);
+            Assert.AreEqual(0, p.Estatisticas(Papel.Juiz).Julgamentos);
+            Assert.IsTrue(p.Conquistou("bandido-pena-suprema"));
+            Assert.IsFalse(File.Exists(_repo.Caminho(1) + ".tmp"));
+        }
+
+        [Test]
+        public void SlotsSaoIndependentes()
+        {
+            Abrir().RegistrarJulgamento(Resultado(Veredito.Absolvido));
+            Assert.AreEqual(EstadoCarga.Novo, Perfil.Abrir(_repo, ServicoPerfil.LerCatalogo(), 2).EstadoCarga);
+            Assert.Throws<ArgumentOutOfRangeException>(() => _repo.Caminho(0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => _repo.Caminho(4));
+        }
+
+        [TestCase("{\"versao\": 1, \"band")]
+        [TestCase("")]
+        [TestCase("null")]
+        [TestCase("[]")]
+        [TestCase("{}")]
+        [TestCase("{\"versao\": 1, \"bandido\": 7}")]
+        [TestCase("{\"versao\": 1, \"bandido\": {\"julgamentos\": 99999999999999}}")]
+        public void PrincipalCorrompido_RecuperaDoBackup_ENaoPerdeOBackupNoSaveSeguinte(string lixo)
+        {
+            var p = Abrir();
+            p.RegistrarJulgamento(Resultado(Veredito.Absolvido));
+            p.RegistrarJulgamento(Resultado(Veredito.Absolvido));
+            Escrever("", lixo);
+
+            p = Abrir();
+            Assert.AreEqual(EstadoCarga.RecuperadoDoBackup, p.EstadoCarga);
+            Assert.AreEqual(1, p.TotalJulgamentos);
+            Assert.AreEqual(1, Directory.GetFiles(_pasta, "*.corrompido-*").Length);
+
+            Assert.IsTrue(p.RegistrarJulgamento(Resultado(Veredito.Condenado)).Salvo);
+            StringAssert.Contains("\"julgamentos\": 1", File.ReadAllText(_repo.Caminho(1) + ".bak"));
+            Assert.AreEqual(2, Abrir().TotalJulgamentos);
+        }
+
+        [Test]
+        public void QuedaEntreAsDuasTrocas_UsaOBackup()
+        {
+            var p = Abrir();
+            p.RegistrarJulgamento(Resultado(Veredito.Absolvido));
+            File.Move(_repo.Caminho(1), _repo.Caminho(1) + ".bak");
+            p = Abrir();
+            Assert.AreEqual(EstadoCarga.RecuperadoDoBackup, p.EstadoCarga);
+            Assert.AreEqual(1, p.TotalJulgamentos);
+        }
+
+        [Test]
+        public void TudoCorrompido_GuardaOsArquivosEComecaDoZero()
+        {
+            Escrever("", "lixo");
+            Escrever(".bak", "lixo");
+            Assert.AreEqual(EstadoCarga.Corrompido, Abrir().EstadoCarga);
+            Assert.AreEqual(2, Directory.GetFiles(_pasta, "*.corrompido-*").Length);
+        }
+
+        [TestCase("")]
+        [TestCase(".bak")]
+        public void SaveDeVersaoMaisNova_NuncaESobrescrito(string final)
+        {
+            const string futuro = "{\"versao\": 999}";
+            Escrever(final, futuro);
+            var p = Abrir();
+            Assert.AreEqual(EstadoCarga.VersaoMaisNova, p.EstadoCarga);
+
+            var resumo = p.RegistrarJulgamento(Resultado(Veredito.Absolvido));
+            Assert.IsFalse(resumo.Salvo);
+            Assert.IsNotEmpty(resumo.ErroAoSalvar);
+            Assert.AreEqual(futuro, File.ReadAllText(_repo.Caminho(1) + final));
+            Assert.AreEqual(1, Directory.GetFiles(_pasta).Length);
+        }
+
+        [Test]
+        public void FalhaAoGravar_AvisaEMantemOProgressoNaMemoria()
+        {
+            var p = Abrir();
+            Directory.CreateDirectory(_repo.Caminho(1) + ".tmp"); // impede criar o temporário
+            var resumo = p.RegistrarJulgamento(Resultado(Veredito.Absolvido));
+            Assert.IsFalse(resumo.Salvo);
+            Assert.IsNotEmpty(resumo.ErroAoSalvar);
+            Assert.AreEqual(1, p.TotalJulgamentos);
+
+            Directory.Delete(_repo.Caminho(1) + ".tmp");
+            Assert.IsTrue(p.Salvar(out _));
+            Assert.AreEqual(1, Abrir().TotalJulgamentos);
+        }
+
+        [Test]
+        public void SaveRealDaVersao1_ContinuaAbrindo()
+        {
+            Directory.CreateDirectory(_pasta);
+            File.Copy("Assets/TribunalZureta/Testes/Fixtures/perfil_v1.json", _repo.Caminho(1));
+            var p = Abrir();
+            Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
+            Assert.AreEqual(2, p.TotalJulgamentos);
+            Assert.AreEqual(1, p.Estatisticas(Papel.Bandido).Oponentes[JuizA].Absolvicoes);
+            Assert.AreEqual(0, p.ArtigosDescobertos);
+        }
+
+        [Test]
+        public void CamposNulosOuNegativos_SaoConsertados()
+        {
+            Escrever("", "{\"versao\":1,\"juiz\":null,\"conquistas\":null,\"bandido\":{\"julgamentos\":-5,\"casos\":{\"x\":null}}}");
+            var p = Abrir();
+            Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
+            Assert.AreEqual(0, p.TotalJulgamentos);
+            Assert.IsEmpty(p.Estatisticas(Papel.Bandido).Casos);
+            Assert.IsTrue(p.RegistrarJulgamento(Resultado(Veredito.Absolvido)).Salvo);
+        }
+
+        [Test]
+        public void Migracoes_RodamEmOrdemAteAVersaoAtual()
+        {
+            var passos = new Dictionary<int, Func<JObject, JObject>>
+            {
+                [1] = o => { o["trilha"] = "1"; return o; },
+                [2] = o => { o["trilha"] = (string)o["trilha"] + "2"; return o; }
+            };
+            var save = Migracoes.Atualizar(JObject.Parse("{\"versao\":1}"), 3, passos);
+            Assert.AreEqual(3, (int)save["versao"]);
+            Assert.AreEqual("12", (string)save["trilha"]);
+        }
+
+        [Test]
+        public void Artigos_DescobertosUmaVez_FicamNoSave()
+        {
+            var p = Abrir();
+            Assert.IsTrue(p.Descobrir(55));
+            Assert.IsFalse(p.Descobrir(55), "O mesmo artigo foi descoberto duas vezes.");
+            Assert.Throws<ArgumentOutOfRangeException>(() => p.Descobrir(70));
+            Assert.IsTrue(p.Salvar(out _));
+            p = Abrir();
+            Assert.AreEqual(1, p.ArtigosDescobertos);
+            Assert.IsTrue(p.Descobriu(55));
+            Assert.IsFalse(p.Descobriu(54));
+        }
+
+        [Test]
+        public void ArtigosImpossiveis_SaemDoSave()
+        {
+            Escrever("", "{\"versao\":2,\"artigos\":[0,3,3,70]}");
+            var p = Abrir();
+            Assert.AreEqual(1, p.ArtigosDescobertos);
+            Assert.IsTrue(p.Descobriu(3));
+        }
+
+        [Test]
+        public void SaveDaVersao2_GuardaOsArtigos_EComecaSemDepoimentos()
+        {
+            Directory.CreateDirectory(_pasta);
+            File.Copy("Assets/TribunalZureta/Testes/Fixtures/perfil_v2.json", _repo.Caminho(1));
+            var p = Abrir();
+            Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
+            Assert.AreEqual(2, p.ArtigosDescobertos);
+            Assert.IsNotNull(p.SortearDepoimento(Caso, new Random(1)));
+        }
+
+        [Test]
+        public void Depoimentos_SoRepetemDepoisDeOuvirTodos()
+        {
+            var sorteio = new Random(1);
+            for (var rodada = 0; rodada < 2; rodada++)
+            {
+                var ouvidos = new HashSet<string>();
+                for (var i = 0; i < 9; i++)
+                {
+                    var p = Abrir(); // de novo a cada vez: tem de vir do save
+                    var d = p.SortearDepoimento(Caso, sorteio);
+                    Assert.IsTrue(ouvidos.Add(d.Id), $"Repetiu {d.Id}.");
+                    p.OuvirDepoimento(Caso, d);
+                    Assert.IsTrue(p.Salvar(out _));
+                }
+            }
+        }
+
+        [Test]
+        public void DepoimentosImpossiveis_SaemDoSave()
+        {
+            Escrever("", "{\"versao\":3,\"depoimentosOuvidos\":{\"x\":null,\"" + Caso + "\":[\"Contra 9\",\"Contra 1\"]}}");
+            var p = Abrir();
+            Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
+            for (var i = 0; i < 100; i++) Assert.AreNotEqual("Contra 1", p.SortearDepoimento(Caso, new Random(i)).Id);
+        }
+
+        // ---- Progressão ----
+
+        [Test]
+        public void MesmoJulgamentoRegistradoDuasVezes_ContaUmaSo()
+        {
+            var r = Resultado(Veredito.Absolvido);
+            Abrir().RegistrarJulgamento(r);
+            var p = Abrir();
+            var repetido = p.RegistrarJulgamento(r);
+            Assert.AreEqual(1, p.TotalJulgamentos);
+            Assert.IsEmpty(repetido.NovasConquistas);
+        }
+
+        [Test]
+        public void Casos_AbremEmSequencia_ETerminadosPodemSerRevisitados()
+        {
+            var catalogo = Catalogo.Ler(ConteudoDeTeste, "[]");
+            var p = Perfil.Abrir(_repo, catalogo, 1);
+            ResultadoJulgamento Caso(string id, Veredito v) => new ResultadoJulgamento
+                { Papel = Papel.Bandido, CasoId = id, OponenteId = "j1", Veredito = v };
+
+            CollectionAssert.AreEqual(new[] { true, false, false }, catalogo.Casos.Select(c => p.Liberado(c.Id)));
+            Assert.Throws<ArgumentException>(() => p.RegistrarJulgamento(Caso("c2", Veredito.Absolvido)));
+
+            Assert.AreEqual("c2", p.RegistrarJulgamento(Caso("c1", Veredito.Condenado)).CasoLiberado.Id); // perder também abre
+            Assert.IsNull(p.RegistrarJulgamento(Caso("c1", Veredito.Absolvido)).CasoLiberado); // revisitar não abre outro
+            Assert.IsFalse(p.Liberado("c3"));
+
+            p = Perfil.Abrir(_repo, catalogo, 1);
+            Assert.AreEqual("c3", p.RegistrarJulgamento(Caso("c2", Veredito.Absolvido)).CasoLiberado.Id);
+            Assert.IsNull(p.RegistrarJulgamento(Caso("c3", Veredito.Absolvido)).CasoLiberado);
+            Assert.IsTrue(catalogo.Casos.All(c => p.Liberado(c.Id)));
+            Assert.IsFalse(p.Liberado("nao-existe"));
+        }
+
+        [Test]
+        public void CasoNovoAntesDoJaJogado_NaoFechaOQueEstavaAberto()
+        {
+            Abrir().RegistrarJulgamento(Resultado(Veredito.Absolvido));
+            var novo = Catalogo.Ler("{\"casos\":[{\"id\":\"01-novo\"},{\"id\":\"" + Caso + "\"}],\"personagens\":[]}", "[]");
+            var p = Perfil.Abrir(_repo, novo, 1);
+            Assert.IsTrue(p.Liberado("01-novo"));
+            Assert.IsTrue(p.Liberado(Caso));
+        }
+
+        [Test]
+        public void EscolherOponente_SoDepoisDaPrimeiraAbsolvicao()
+        {
+            var p = Abrir();
+            Assert.IsFalse(p.PodeEscolherOponente(Papel.Bandido));
+            p.RegistrarJulgamento(Resultado(Veredito.Condenado));
+            Assert.IsFalse(p.PodeEscolherOponente(Papel.Bandido));
+            p.RegistrarJulgamento(Resultado(Veredito.Absolvido));
+            Assert.IsTrue(p.PodeEscolherOponente(Papel.Bandido));
+            Assert.IsFalse(p.PodeEscolherOponente(Papel.Juiz), "Cada papel destrava o seu.");
+        }
+
+        [Test]
+        public void PapeisTemEstatisticasSeparadas()
+        {
+            var p = Perfil.Abrir(_repo, Catalogo.Ler(ConteudoDeTeste, "[]"), 1);
+            p.RegistrarJulgamento(new ResultadoJulgamento { Papel = Papel.Bandido, CasoId = "c1", OponenteId = "j1" });
+            p.RegistrarJulgamento(new ResultadoJulgamento { Papel = Papel.Juiz, CasoId = "c1", OponenteId = "b1" });
+            Assert.AreEqual(1, p.Estatisticas(Papel.Juiz).Julgamentos);
+            Assert.AreEqual(1, p.Estatisticas(Papel.Bandido).Julgamentos);
+        }
+
+        [Test]
+        public void ResultadoInvalido_ERecusadoSemMudarNada()
+        {
+            var p = Abrir();
+            var casoErrado = Resultado(Veredito.Absolvido);
+            casoErrado.CasoId = "nao-existe";
+            var mesmoPapel = Resultado(Veredito.Absolvido);
+            mesmoPapel.Papel = Papel.Juiz;
+            var negativo = Resultado(Veredito.Absolvido);
+            negativo.SubornosAceitos = -1;
+
+            foreach (var r in new[] { casoErrado, mesmoPapel, negativo })
+                Assert.Throws<ArgumentException>(() => p.RegistrarJulgamento(r));
+            Assert.AreEqual(0, p.TotalJulgamentos);
+        }
+
+        // ---- Conquistas ----
+
+        [Test]
+        public void Conquistas_SaemNaHoraCertaEUmaVezSo()
+        {
+            var p = Abrir();
+            CollectionAssert.AreEquivalent(
+                new[] { "bandido-primeiro-julgamento", "bandido-primeira-absolvicao" },
+                Ids(p.RegistrarJulgamento(Resultado(Veredito.Absolvido, JuizA)).NovasConquistas));
+            Assert.IsEmpty(p.RegistrarJulgamento(Resultado(Veredito.Absolvido, JuizA)).NovasConquistas);
+            Assert.IsEmpty(p.RegistrarJulgamento(Resultado(Veredito.Absolvido, JuizB)).NovasConquistas);
+            Assert.IsEmpty(p.RegistrarJulgamento(Resultado(Veredito.Condenado, JuizC)).NovasConquistas);
+            CollectionAssert.AreEqual(new[] { "bandido-tres-juizes" },
+                Ids(p.RegistrarJulgamento(Resultado(Veredito.Absolvido, JuizC)).NovasConquistas));
+        }
+
+        [Test]
+        public void ConquistaNovaNoJogo_ERetroativa()
+        {
+            Perfil.Abrir(_repo, Catalogo.Ler(ConteudoDeTeste, "[]"), 1)
+                .RegistrarJulgamento(new ResultadoJulgamento { Papel = Papel.Bandido, CasoId = "c1", OponenteId = "j1" });
+
+            var p = Abrir();
+            CollectionAssert.Contains(Ids(p.ConquistasAoAbrir), "bandido-primeiro-julgamento");
+            Assert.IsEmpty(Abrir().ConquistasAoAbrir);
+        }
+
+        [Test]
+        public void Andamento_ParaNaMeta()
+        {
+            var p = Abrir();
+            var dez = ServicoPerfil.LerCatalogo().Conquistas.Single(c => c.Id == "bandido-dez-julgamentos");
+            for (var i = 1; i <= 12; i++)
+            {
+                p.RegistrarJulgamento(Resultado(Veredito.Condenado));
+                Assert.AreEqual(Math.Min(i, 10), p.Andamento(dez));
+                Assert.AreEqual(i >= 10, p.Conquistou(dez.Id));
+            }
+        }
+
+        [Test]
+        public void ConquistasRaras_ExigemOResultadoEmCadaUmDos20Crimes()
+        {
+            var casos = string.Join(",", Enumerable.Range(1, 20).Select(i => $"{{\"id\":\"c{i}\"}}"));
+            var conteudo = $"{{\"casos\":[{casos}],\"personagens\":[{{\"id\":\"j1\",\"nome\":\"J\",\"papel\":\"Juiz\"}}]}}";
+            var conquistas = File.ReadAllText("Assets/TribunalZureta/Resources/Dados/conquistas.json");
+            var p = Perfil.Abrir(_repo, Catalogo.Ler(conteudo, conquistas), 1);
+
+            void Julgar(int caso, Veredito v) => p.RegistrarJulgamento(new ResultadoJulgamento
+                { Papel = Papel.Bandido, CasoId = "c" + caso, OponenteId = "j1", Veredito = v });
+
+            for (var i = 0; i < 25; i++) Julgar(1, Veredito.Absolvido); // repetir o mesmo crime não vale
+            for (var i = 2; i <= 19; i++) Julgar(i, Veredito.Absolvido);
+            Assert.IsFalse(p.Conquistou("bandido-absolvido-em-tudo"));
+            Julgar(20, Veredito.Absolvido);
+            Assert.IsTrue(p.Conquistou("bandido-absolvido-em-tudo"));
+
+            Assert.IsFalse(p.Conquistou("bandido-condenado-em-tudo"));
+            for (var i = 1; i <= 19; i++) Julgar(i, Veredito.Condenado);
+            Assert.IsFalse(p.Conquistou("bandido-condenado-em-tudo"));
+            Julgar(20, Veredito.PenaSuprema); // Pena Suprema também é condenação
+            Assert.IsTrue(p.Conquistou("bandido-condenado-em-tudo"));
+        }
+
+        [Test]
+        public void TodaMetricaTemCalculo()
+        {
+            foreach (Metrica m in Enum.GetValues(typeof(Metrica)))
+            {
+                var json = $"[{{\"id\":\"x\",\"nome\":\"n\",\"descricao\":\"d\",\"papel\":\"Juiz\",\"metrica\":\"{m}\",\"meta\":1}}]";
+                Assert.DoesNotThrow(() => Perfil.Abrir(_repo, Catalogo.Ler(ConteudoDeTeste, json), 1), m.ToString());
+            }
+        }
+
+        [Test]
+        public void CatalogoComErro_ERecusado()
+        {
+            const string semMeta = "[{\"id\":\"x\",\"nome\":\"n\",\"descricao\":\"d\",\"papel\":\"Juiz\",\"metrica\":\"Julgamentos\"}]";
+            Assert.Throws<FormatException>(() => Catalogo.Ler(ConteudoDeTeste, semMeta));
+            Assert.Throws<FormatException>(() => Catalogo.Ler("{\"casos\":[{\"id\":\"a\"},{\"id\":\"a\"}],\"personagens\":[]}", "[]"));
+        }
+
+        [Test]
+        public void Apagar_TiraOSaveEACopia_SemTocarNosOutros()
+        {
+            foreach (var slot in new[] { 1, 2 })
+                for (var i = 0; i < 2; i++) Assert.IsTrue(_repo.Salvar(slot, new DadosPerfil(), out _)); // a segunda cria o .bak
+            Assert.IsTrue(_repo.Apagar(1, out _));
+            Assert.AreEqual(EstadoCarga.Novo, _repo.Carregar(1).Estado, "O save apagado voltou pela cópia.");
+            Assert.AreEqual(EstadoCarga.Carregado, _repo.Carregar(2).Estado);
+            Assert.IsTrue(_repo.Apagar(3, out _), "Apagar um slot vazio não é erro.");
+        }
+
+        [Test]
+        public void Resumir_ContaSemMexerNosArquivos()
+        {
+            Assert.IsTrue(Abrir().RegistrarJulgamento(Resultado(Veredito.Absolvido)).Salvo);
+            File.WriteAllText(_repo.Caminho(2), "{ lixo");
+            var antes = Directory.GetFiles(_pasta).OrderBy(a => a).ToArray();
+
+            var um = _repo.Resumir(1);
+            Assert.AreEqual((1, 1), (um.Julgamentos, um.CasosTerminados));
+            Assert.Greater(um.Conquistas, 0);
+            Assert.Less((DateTime.UtcNow - um.SalvoEm.Value).TotalMinutes, 1);
+            Assert.AreEqual(EstadoCarga.Corrompido, _repo.Resumir(2).Estado);
+            Assert.IsTrue(_repo.Resumir(2).PodeAbrir);
+            Assert.AreEqual(EstadoCarga.Novo, _repo.Resumir(3).Estado);
+            Assert.IsNull(_repo.Resumir(3).SalvoEm);
+
+            CollectionAssert.AreEqual(antes, Directory.GetFiles(_pasta).OrderBy(a => a).ToArray());
+        }
+
+        [Test]
+        public void ServicoPerfil_AbreComOsDadosDoJogo()
+        {
+            ServicoPerfil.Pasta = _pasta;
+            var p = ServicoPerfil.Abrir(1);
+            Assert.AreSame(p, ServicoPerfil.Atual);
+            Assert.IsTrue(p.RegistrarJulgamento(Resultado(Veredito.Absolvido)).Salvo);
+        }
+    }
+}

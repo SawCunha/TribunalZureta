@@ -1,0 +1,112 @@
+# Caso NN: título
+
+Situação: rascunho, aguardando aprovação do usuário.
+
+- **Crime:** (igual a `docs/crimes.md`)
+- **Pena mínima:** (igual a `docs/crimes.md`)
+- **Pena máxima:** (igual a `docs/crimes.md`)
+- **Pena Suprema:** sim ou não
+
+## Narração
+> (90 a 140 palavras; ver as 6 partes em `modelo.md`)
+
+## Depoimento de (testemunha)
+(Quem lê: a própria testemunha não tem voz, então o narrador lê uma vez, no interrogatório.)
+
+> (até 110 palavras)
+
+**Brecha:** (a contradição que o jogador pode apontar)
+
+## Testemunha oculta
+Situação: rascunho, aguardando aprovação do usuário.
+
+### Testemunha 1: (quem é)
+**Entrada:** (narrador, 20 a 35 palavras)
+
+#### Contra 1
+> (45 a 90 palavras)
+
+**Chave:** (a contradição)
+
+#### Favor 1
+> (45 a 90 palavras)
+
+**Chave:** (o fato que ela confirma)
+
+#### Neutro 1
+> (45 a 90 palavras)
+
+**Chave:** (a dúvida que ela deixa)
+
+### Testemunha 2: (quem é)
+**Entrada:** (narrador, 20 a 35 palavras)
+
+#### Contra 2
+> (45 a 90 palavras)
+
+**Chave:** (a contradição)
+
+#### Favor 2
+> (45 a 90 palavras)
+
+**Chave:** (o fato que ela confirma)
+
+#### Neutro 2
+> (45 a 90 palavras)
+
+**Chave:** (a dúvida que ela deixa)
+
+### Testemunha 3: (quem é)
+**Entrada:** (narrador, 20 a 35 palavras)
+
+#### Contra 3
+> (45 a 90 palavras)
+
+**Chave:** (a contradição)
+
+#### Favor 3
+> (45 a 90 palavras)
+
+**Chave:** (o fato que ela confirma)
+
+#### Neutro 3
+> (45 a 90 palavras)
+
+**Chave:** (a dúvida que ela deixa)
+
+## Fatos
+1. (o que o Bandido fez de verdade)
+2. (o que a testemunha fez ou esconde)
+3. (consequências; ninguém se machucou)
+
+## Provas
+| Prova | O que parece mostrar | Verdadeira? | Brecha |
+|---|---|---|---|
+| | | Sim | |
+| | | Sim | |
+| | | Sim | |
+| | | **Falsa** | |
+
+## Segredo do Bandido
+(o que só o jogador sabe e que inverte os papéis)
+
+## Caminhos de defesa
+- **Culpar a testemunha:** 
+- **Dar uma explicação inocente:** 
+- **Contestar a prova falsa:** é a melhor jogada.
+- **Apontar a contradição do depoimento:** ajuda muito.
+- **Contar o segredo:** 
+- **Negar tudo:** 
+- **Subornar com (algo do caso):** depende do juiz.
+
+## Perguntas do juiz
+1. 
+2. 
+3. 
+4. 
+5. 
+
+## Ganchos por juiz
+- **Incisório Vírgulus:** (o detalhe burocrático que o incomoda mais que o crime)
+- **Dramélio Faniquito:** (por quem ele chora e por que se ofende)
+- **Corúncio Espreitov:** (quem ele acha que o vigia e o que quer ganhar)

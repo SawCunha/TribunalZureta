@@ -1,0 +1,37 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="../Menu/Menu.uss" />
+    <ui:Style src="Posicoes.uss" />
+    <ui:Style src="Selecao.uss" />
+    <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
+    <ui:VisualElement name="tela" class="tela">
+        <ui:VisualElement name="palco" class="palco">
+            <ui:VisualElement name="mural" picking-mode="Ignore" />
+            <ui:VisualElement name="fotos" class="camada" picking-mode="Ignore" />
+            <ui:VisualElement name="pasta" class="camada" picking-mode="Ignore">
+                <ui:VisualElement name="dossie" />
+                <ui:Label name="numero" class="pasta-numero" picking-mode="Ignore" />
+                <ui:VisualElement name="dossie-capa" class="retrato" picking-mode="Ignore">
+                    <ui:VisualElement name="retrato" class="camada" picking-mode="Ignore">
+                        <ui:VisualElement name="retrato-cenario" class="retrato-cenario" picking-mode="Ignore" />
+                        <ui:VisualElement name="retrato-vida" class="camada" picking-mode="Ignore" />
+                        <ui:VisualElement name="retrato-objeto" class="retrato-objeto" picking-mode="Ignore" />
+                        <ui:VisualElement name="retrato-testemunha" class="retrato-testemunha" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="retrato-lacrado" class="camada retrato-lacrado" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="clipe" picking-mode="Ignore" />
+                <ui:VisualElement name="resultado" class="pasta-resultado" picking-mode="Ignore" />
+                <ui:Label name="nome" class="pasta-nome" picking-mode="Ignore" />
+                <ui:Label name="situacao" class="pasta-situacao" picking-mode="Ignore" />
+                <ui:VisualElement name="oponentes" class="oponentes" />
+                <ui:Label name="oponente-nome" class="oponente-nome" picking-mode="Ignore" />
+                <ui:Button name="abrir-regulamento" text="#regulamento.titulo" class="livrinho">
+                    <ui:VisualElement name="livrinho" class="livrinho-desenho" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="voltar" text="#menu.voltar" class="botao botao--pasta pasta-voltar" />
+                <ui:Button name="jogar" text="#menu.jogar" class="botao botao--pasta pasta-jogar" />
+            </ui:VisualElement>
+            <ui:Instance template="Regulamento" name="regulamento" class="camada" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

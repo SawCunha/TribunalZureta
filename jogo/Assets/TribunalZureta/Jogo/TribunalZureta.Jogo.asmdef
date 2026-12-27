@@ -1,0 +1,6 @@
+{
+  "name": "TribunalZureta.Jogo",
+  "rootNamespace": "TribunalZureta",
+  "references": ["TribunalZureta.Nucleo", "TribunalZureta.Motor"],
+  "autoReferenced": true
+}

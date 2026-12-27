@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="../Menu/Menu.uss" />
+    <ui:Style src="Posicoes.uss" />
+    <ui:Style src="Tribunal.uss" />
+    <ui:VisualElement name="tela" class="tela">
+        <ui:VisualElement name="palco" class="palco">
+            <ui:VisualElement name="sala" class="sala" picking-mode="Ignore">
+                <ui:VisualElement name="cenario" picking-mode="Ignore" />
+                <ui:VisualElement name="vida" picking-mode="Ignore" />
+                <ui:VisualElement name="tapete" picking-mode="Ignore" />
+                <ui:VisualElement name="cadeira" picking-mode="Ignore" />
+                <ui:VisualElement name="juiz" picking-mode="Ignore" />
+                <ui:VisualElement name="bancada" picking-mode="Ignore" />
+                <ui:VisualElement name="martelo" picking-mode="Ignore" />
+                <ui:VisualElement name="testemunha" picking-mode="Ignore" />
+                <ui:VisualElement name="palanque" picking-mode="Ignore" />
+                <ui:VisualElement name="mesa-provas" picking-mode="Ignore" />
+                <ui:VisualElement name="objeto" picking-mode="Ignore" />
+                <ui:VisualElement name="cortina-esq" picking-mode="Ignore" />
+                <ui:VisualElement name="cortina-dir" picking-mode="Ignore" />
+                <ui:VisualElement name="bambolina" picking-mode="Ignore" />
+                <ui:VisualElement name="balcao" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="aviso" text="#menu.em-obras" class="aviso-da-sala" picking-mode="Ignore" />
+            <ui:Button name="voltar" text="#menu.voltar" class="botao tribunal-voltar" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

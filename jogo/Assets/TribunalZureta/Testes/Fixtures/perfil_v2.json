@@ -1,0 +1,47 @@
+{
+  "versao": 2,
+  "ultimoJulgamentoId": "abc",
+  "bandido": {
+    "julgamentos": 2,
+    "absolvicoes": 1,
+    "condenacoes": 1,
+    "penasSupremas": 1,
+    "provasFalsasDerrubadas": 1,
+    "subornosAceitos": 0,
+    "subornosRecusados": 1,
+    "casos": {
+      "02-pombo-aluguel": {
+        "julgamentos": 2,
+        "absolvicoes": 1
+      }
+    },
+    "oponentes": {
+      "incisorio-virgulus": {
+        "julgamentos": 1,
+        "absolvicoes": 1
+      },
+      "coruncio-espreitov": {
+        "julgamentos": 1,
+        "absolvicoes": 0
+      }
+    }
+  },
+  "juiz": {
+    "julgamentos": 0,
+    "absolvicoes": 0,
+    "condenacoes": 0,
+    "penasSupremas": 0,
+    "provasFalsasDerrubadas": 0,
+    "subornosAceitos": 0,
+    "subornosRecusados": 0,
+    "casos": {},
+    "oponentes": {}
+  },
+  "conquistas": {
+    "bandido-primeiro-julgamento": "2026-12-27T14:00:00Z"
+  },
+  "artigos": [
+    12,
+    55
+  ]
+}

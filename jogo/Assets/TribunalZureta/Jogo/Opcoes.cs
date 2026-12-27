@@ -1,0 +1,105 @@
+using System;
+using UnityEngine;
+
+namespace TribunalZureta
+{
+    /// <summary>Como o jogador prefere responder. O texto continua disponível nos dois casos.</summary>
+    public enum FormaDeResposta
+    {
+        Voz,
+        Texto
+    }
+
+    /// <summary>Opções deste computador. Ficam fora do save: valem para todos os perfis.</summary>
+    public static class Opcoes
+    {
+        /// <summary>Volumes vão de 0 (mudo) até este valor.</summary>
+        public const int VolumeMaximo = 10;
+
+        private const string ChaveMusica = "volume.musica";
+        private const string ChaveEfeitos = "volume.efeitos";
+        private const string ChaveVoz = "volume.voz";
+        private const string ChaveIdioma = "idioma";
+        private const string ChaveMicrofone = "microfone";
+        private const string ChaveSaida = "saida";
+        private const string ChavePerfil = "ultimo-perfil";
+        private const string ChaveResposta = "resposta";
+
+        public static int VolumeMusica
+        {
+            get => LerVolume(ChaveMusica);
+            set => GravarVolume(ChaveMusica, value);
+        }
+
+        public static int VolumeEfeitos
+        {
+            get => LerVolume(ChaveEfeitos);
+            set => GravarVolume(ChaveEfeitos, value);
+        }
+
+        /// <summary>Volume da fala dos personagens e do narrador.</summary>
+        public static int VolumeVoz
+        {
+            get => LerVolume(ChaveVoz);
+            set => GravarVolume(ChaveVoz, value);
+        }
+
+        /// <summary>Um dos códigos de <see cref="Textos.Idiomas"/>. Sem escolha do jogador, segue o sistema.</summary>
+        public static string Idioma
+        {
+            get
+            {
+                var salvo = PlayerPrefs.GetString(ChaveIdioma, "");
+                return Array.IndexOf(Textos.Idiomas, salvo) >= 0 ? salvo : IdiomaDoSistema(Application.systemLanguage);
+            }
+            set => PlayerPrefs.SetString(ChaveIdioma, value);
+        }
+
+        public static FormaDeResposta Resposta
+        {
+            get => PlayerPrefs.GetInt(ChaveResposta, 0) == 1 ? FormaDeResposta.Texto : FormaDeResposta.Voz;
+            set => PlayerPrefs.SetInt(ChaveResposta, value == FormaDeResposta.Texto ? 1 : 0);
+        }
+
+        /// <summary>Nome do microfone, ou vazio para o padrão do sistema. Para gravar, use <see cref="Microfones.ParaGravar"/>.</summary>
+        public static string Microfone
+        {
+            get => PlayerPrefs.GetString(ChaveMicrofone, "");
+            set => PlayerPrefs.SetString(ChaveMicrofone, value);
+        }
+
+        /// <summary>Id da saída em <see cref="SaidaDeAudio"/>, ou vazio para a padrão do sistema.</summary>
+        public static string Saida
+        {
+            get => PlayerPrefs.GetString(ChaveSaida, "");
+            set => PlayerPrefs.SetString(ChaveSaida, value);
+        }
+
+        /// <summary>Slot do último save aberto; o primeiro, se nenhum foi.</summary>
+        public static int UltimoPerfil
+        {
+            get => Mathf.Clamp(PlayerPrefs.GetInt(ChavePerfil, 1), 1, RepositorioPerfil.QuantidadeSlots);
+            set => PlayerPrefs.SetInt(ChavePerfil, value);
+        }
+
+        public static string IdiomaDoSistema(SystemLanguage sistema) => sistema switch
+        {
+            SystemLanguage.Portuguese => "pt-BR",
+            SystemLanguage.Spanish => "es",
+            _ => "en"
+        };
+
+        /// <summary>Volume para um AudioSource. Ao quadrado, porque o ouvido não percebe amplitude de forma linear.</summary>
+        public static float Ganho(int volume)
+        {
+            var parte = Mathf.Clamp01((float)volume / VolumeMaximo);
+            return parte * parte;
+        }
+
+        /// <summary>Leva ao disco; sem isso, só seria gravado ao fechar o jogo.</summary>
+        public static void Salvar() => PlayerPrefs.Save();
+
+        private static int LerVolume(string chave) => Mathf.Clamp(PlayerPrefs.GetInt(chave, VolumeMaximo), 0, VolumeMaximo);
+        private static void GravarVolume(string chave, int valor) => PlayerPrefs.SetInt(chave, Mathf.Clamp(valor, 0, VolumeMaximo));
+    }
+}

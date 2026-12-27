@@ -1,0 +1,8 @@
+# Guarda os arquivos exatamente como estão, sem converter fim de linha
+# (o skills-lock.json confere o hash das skills)
+* -text
+
+# Unity: cenas e assets em YAML, com o merge próprio da Unity quando configurado
+*.unity merge=unityyamlmerge
+*.prefab merge=unityyamlmerge
+*.asset merge=unityyamlmerge
