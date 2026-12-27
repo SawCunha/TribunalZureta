@@ -2,6 +2,8 @@
 
 Base: pesquisa em documentação oficial e testes no PC de desenvolvimento (Ryzen 5 5500, RTX 5060 8 GB, 31 GB de RAM).
 
+**Próxima versão:** o que entra na 1.1.0, com tarefas e critérios, está em [plano-1.1.0.md](plano-1.1.0.md).
+
 ## Situação em 27/12/2026
 
 A partida inteira já roda na Unity, nos quatro idiomas, com voz e com os 20 juízes. Falta o usuário jogar uma do começo ao fim e dizer o que ajustar.
