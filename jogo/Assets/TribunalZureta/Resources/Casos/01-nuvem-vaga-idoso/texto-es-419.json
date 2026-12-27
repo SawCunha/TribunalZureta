@@ -1,0 +1,216 @@
+{
+  "crime": "estacionar una nube en un lugar para adultos mayores",
+  "penaMinima": "pedirle disculpas al cielo",
+  "penaMaxima": "soplar la nube hasta otra ciudad",
+  "penaSuprema": false,
+  "narracao": [
+    "Mediodía, centro de la ciudad. Después de cuarenta minutos dando vueltas, un señor de ochenta años encontró el lugar para adultos mayores. Adentro había una nube.",
+    "Gris, enorme, con una punta sobre la acera. Sin permiso en el tablero. Sin tablero.",
+    "La multaron. La nube mojó la multa. La multaron otra vez, por daños al papel.",
+    "Llamaron a la grúa. Bajó el gancho, atravesó la nube y se llevó el auto de atrás. El auto de atrás estaba en regla.",
+    "El señor sigue buscando lugar. Ya pasó tres veces por aquí enfrente desde que abrimos la sesión.",
+    "En el parquímetro encontraron un cordel con un nudo. En la punta del cordel, según la acusación, había alguien diciendo: \"Es rapidito.\"",
+    "Fueron tres días.",
+    "El lugar lo cuidaba un cono. Mandó su declaración por escrito y pide que nadie se le estacione encima."
+  ],
+  "testemunha": "el cono",
+  "depoimento": [
+    "Su Señoría, declaro de pie. Nunca me ofrecieron otra posición.",
+    "Empecé en una obra de tres meses. El mes que viene cumple veinte años.",
+    "Dicen que le guardaba el lugar para adultos mayores al jefe de tránsito. Bueno, él también va a ser mayor. Solo llegó temprano.",
+    "Dicen que estorbo en la calle. Yo organizo la calle. Los que estorban son los autos.",
+    "Sobre la parte acusada, lo vi todo. La vi llegar, la vi atar el cordel, la vi reírse. Un cono jamás abandona su puesto. Cuando volví del café, la nube ya estaba ahí.",
+    "Pido justicia y mi ascenso a barrera.",
+    "Quedo a su disposición, siempre en el mismo lugar. Vuelvo en cinco minutos."
+  ],
+  "brecha": "jura que lo vio todo y que nunca abandona su puesto, pero la nube ya estaba ahí cuando él volvió del café. El \"vuelvo en cinco minutos\" del final es la misma frase de la nota de las pruebas.",
+  "ocultas": [
+    {
+      "quem": "el parquímetro del lugar",
+      "entrada": "Un testigo quiere declarar sin que lo reconozcan. Está detrás de un biombo, con la voz distorsionada. No dijo una palabra hasta que el alguacil le puso una moneda. Tiene quince minutos.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Hablo quince minutos. Después de eso, es multa.",
+            "Aquella mañana, el cono se fue a tomar café. Prometió volver en cinco minutos.",
+            "Contar minutos es mi profesión. Fueron sesenta. Por seis, una vez hice que la grúa se llevara a una novia.",
+            "La nube llegó a la mitad de ese café. El cono no la vio llegar. Vio el fondo de la taza.",
+            "Cuando volvió, puso cara de no haberse movido. Es la única cara que tiene.",
+            "Fin del saldo. Nunca hablé tanto por tan poco."
+          ],
+          "chave": "confirma que el cono se fue a tomar café, tardó una hora en vez de cinco minutos y no vio llegar la nube."
+        },
+        "Neutro": {
+          "texto": [
+            "Discreción, por favor. Media ciudad me ha dado un manotazo.",
+            "Vi una mano haciendo el nudo. Para mí, todas las manos son iguales. Buscan una moneda, no la encuentran y me echan la culpa.",
+            "En una punta del cordel había una persona. En la otra, una nube.",
+            "Quién llevaba a quién, no se supo. Con los perros grandes pasa lo mismo.",
+            "No tomo partido. Tampoco tomo tarjetas. Estoy fuera de servicio."
+          ],
+          "chave": "vio a una persona en una punta del cordel y a la nube en la otra, pero no sabe quién llevaba a quién."
+        },
+        "Contra": {
+          "texto": [
+            "Mi nombre no lo doy. Yo no doy ni cambio.",
+            "La parte acusada llegó y me pasó un cordel por el cuello. Dijo que era rapidito. Viniendo de alguien que estaciona, eso ya es una confesión.",
+            "Eran las seis de la tarde en punto. Yo no me equivoco de hora. Vivo de eso.",
+            "Y estoy seguro de las seis, porque mi pantalla marcaba las seis. Marca las seis desde la inauguración.",
+            "Fueron tres días sin una sola moneda. Si eso no es delito, ¿yo qué soy? ¿Un adorno?",
+            "Se acabó el tiempo. Quien quiera la verdad completa, que renueve."
+          ],
+          "chave": "asegura que no se equivoca de hora y que eran las seis de la tarde en punto, pero su pantalla está detenida en las seis desde la inauguración."
+        }
+      }
+    },
+    {
+      "quem": "el auto de atrás, el que se llevó la grúa",
+      "entrada": "El siguiente testigo exige anonimato. Está detrás de un biombo, con la voz distorsionada. Llegó en grúa y pidió, casi llorando, un lugar donde sí se pueda estacionar.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Prefiero el silencio. Ya grité una noche entera, y solo se quejaron de la alarma.",
+            "Pasé la mañana con el parachoques junto a ese cono. Se abre con cualquiera. Por abajo.",
+            "Le guardaba el lugar para adultos mayores al jefe de tránsito. El jefe no es mayor. Envejece solo para estacionar.",
+            "A cambio, al cono lo iban a ascender a barrera. Fue la primera corrupción que vi con franja reflectante.",
+            "El señor de ochenta años ya no tenía lugar antes de la nube.",
+            "Yo estaba en regla y me llevó la grúa. Confíen en esos inspectores, si quieren."
+          ],
+          "chave": "confirma que el cono le guardaba el lugar al jefe de tránsito, que no es adulto mayor, a cambio de ascender a barrera; el señor ya no tenía lugar antes de la nube."
+        },
+        "Neutro": {
+          "texto": [
+            "Mi dueño todavía está intentando demostrar que no soy una nube. Pido que no me hagan preguntas difíciles.",
+            "Yo estaba estacionado. Es lo que mejor hago. Me compraron por la libertad, y paso veintitrés horas al día en eso.",
+            "Alguien dijo \"es rapidito\". Yo tenía los vidrios cerrados. La voz era de la parte acusada o del señor de la grúa. Los dos se tardaron.",
+            "Después me levantaron por delante y solo vi cielo. Había muchas nubes. Ninguna se presentó.",
+            "Del depósito no me quejo. Es el único sitio de la ciudad con lugar."
+          ],
+          "chave": "oyó \"es rapidito\" con los vidrios cerrados y no sabe si la voz era de la parte acusada o del señor de la grúa."
+        },
+        "Contra": {
+          "texto": [
+            "No voy a dar mi placa. Ya sufrió bastante.",
+            "Yo estaba en regla, con la llanta sobre la línea. Me llevó un gancho que le apuntaba a otro.",
+            "Pero reconocí a la parte acusada. Estaba del otro lado de la nube, riéndose. Le conté hasta las muelas.",
+            "Era una nube muy cerrada. Se me pegó, y ya no alcanzaba a ver ni mi propio capó.",
+            "Ahora vivo en el depósito, junto a un carrito de helados. Cobran la noche como hotel. El desayuno no está incluido.",
+            "Condenen a alguien. De preferencia, a alguien que pague la estadía."
+          ],
+          "chave": "dice que le contó hasta las muelas a la parte acusada del otro lado de la nube, pero la nube era tan cerrada que no veía ni su propio capó."
+        }
+      }
+    },
+    {
+      "quem": "un paraguas olvidado en la acera",
+      "entrada": "Otro testigo bajo reserva. Está detrás de un biombo, con la voz distorsionada. Viene de la oficina de objetos perdidos. Insistió en entrar cerrado, para no traer mala suerte.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Pido discreción. La gente solo se acuerda de mí cuando ya está mojada.",
+            "Pasé tres días debajo de esa nube, esperando mi oportunidad. Ni una gota. Solo llueve sobre papel oficial.",
+            "No se mojó ningún peatón. La multa, sí. Pude haber ayudado a la multa. No quise.",
+            "Y la nota de los cinco minutos no es de la parte acusada. Es del cono. La firmó sentándose encima.",
+            "Ahora, con permiso, tengo que ir a que me olviden en un dentista."
+          ],
+          "chave": "confirma que la nube solo llueve sobre papel oficial, que ningún peatón se mojó y que la nota de los cinco minutos es del cono, no de la parte acusada."
+        },
+        "Neutro": {
+          "texto": [
+            "De nubes sé bastante, pero solo por debajo.",
+            "El primer día parecía un sofá. El segundo, una tetera. El tercero, mi antiguo dueño, yéndose.",
+            "Si era la misma nube o si eran tres por turnos, no lo garantizo. La multa dice que era gris. Eso reduce la búsqueda a todas.",
+            "La parte acusada anduvo por ahí. Mucha gente anduvo por ahí. Es el defecto de las aceras.",
+            "Si llueve, llámenme. Me van a llamar tarde."
+          ],
+          "chave": "no garantiza si era la misma nube los tres días o si eran tres por turnos."
+        },
+        "Contra": {
+          "texto": [
+            "Mi nombre se perdió. Yo también, en once autobuses.",
+            "Acuso a la parte acusada de abandono de nube. Llovió tres días y tres noches en esa acera, y yo abierto, aguantando todo sin ayuda.",
+            "Fue un trabajo heroico. El viento me dio vuelta dos veces.",
+            "Pueden examinarme. Estoy nuevo. Nunca me han abierto en la vida. Todavía tengo el plástico de la tienda.",
+            "Me ha olvidado gente mucho mejor que esta. Por el celular, al menos, regresaban."
+          ],
+          "chave": "dice que pasó tres días abierto bajo la lluvia, pero después dice que nunca lo han abierto en la vida y que todavía tiene el plástico de la tienda."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "El Bandido llegó al lugar poco después de las once, sujetando un cordel con la nube en la otra punta. Hizo el nudo en el parquímetro y dijo \"es rapidito\".",
+    "La nube estuvo tres días en el lugar, sin permiso a la vista.",
+    "La nube no habla. Solo llueve, y únicamente sobre papel oficial. Ningún peatón se mojó.",
+    "El señor de ochenta años está bien y sigue dando vueltas. Para a la hora del almuerzo, en doble fila.",
+    "La grúa se llevó el auto de atrás, que estaba en regla. El dueño tiene que demostrar que el auto no es una nube.",
+    "El cono le guardaba el lugar al jefe de tránsito, que no es adulto mayor. A cambio, lo ascenderían a barrera.",
+    "El cono se había ido a tomar café y no vio llegar la nube. En la declaración, miente al decir que lo vio todo.",
+    "La nota \"vuelvo en cinco minutos\" es del cono. El café duró una hora."
+  ],
+  "provas": [
+    {
+      "nome": "Cordel con un nudo, encontrado en el parquímetro",
+      "acusacao": "Alguien amarró la nube ahí a propósito",
+      "falsa": false,
+      "brecha": "No dice quién llevaba a quién"
+    },
+    {
+      "nome": "Multa mojada: \"Color: gris. Placa: no tiene. Conductor: se evaporó\"",
+      "acusacao": "La nube estaba en infracción y el responsable huyó",
+      "falsa": false,
+      "brecha": "La que se evapora es la nube; la multa no menciona al Bandido"
+    },
+    {
+      "nome": "Nota en la acera: \"Vuelvo en cinco minutos\"",
+      "acusacao": "El Bandido dejó tirada la nube y se fue",
+      "falsa": false,
+      "brecha": "No tiene firma, pero sí la marca redonda de la base de un cono"
+    },
+    {
+      "nome": "Foto del Bandido al volante de la nube, con el brazo por fuera",
+      "acusacao": "El Bandido manejaba la nube",
+      "falsa": true,
+      "brecha": "La nube es un algodón de azúcar: se le ve el palito"
+    }
+  ],
+  "segredo": "La nube tiene noventa y un años: el lugar le correspondía por derecho. El permiso nunca salió porque la foto tiene que ser igual a la titular, y ella ya se presentó en la ventanilla como oveja, como barco y como \"conejo, posiblemente\". El Bandido no llevaba a nadie: era la nube la que lo sacaba a pasear con el cordel. Durante los tres días, ella descansó en el lugar mientras él hacía fila en la ventanilla de los permisos, donde le dijeron que volviera cuando ella tuviera la misma cara.",
+  "defesas": [
+    "Culpar al cono: ayuda si se recuerda al jefe de tránsito; empeora si el juez pregunta quién hizo el nudo.",
+    "Decir que la nube solo estaba de paso: ayuda, porque las nubes pasan; empeora porque esta pasó tres días quieta.",
+    "Impugnar la foto: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho, más aún junto con la nota.",
+    "Contar el secreto: el lugar pasa a ser legítimo, pero el Bandido admite el nudo, el \"rapidito\" y la falta de permiso.",
+    "Negarlo todo: débil, porque el cordel existe.",
+    "Sobornar con un boleto de estacionamiento ya pagado: depende del juez."
+  ],
+  "perguntas": [
+    "¿Cuántos días dura \"rapidito\"?",
+    "¿La nube pagó el parquímetro o solo le llovió encima?",
+    "¿De quién es la nota de los cinco minutos?",
+    "¿Por qué una punta de la nube estaba sobre la acera?",
+    "¿Qué debe hacer el señor de ochenta años en la próxima vuelta?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "el lugar ocupado lo perdona; la multa mojada, no. Por ser de papel, exige distancia de la nube.",
+    "dramelio-faniquito": "es de agua y trata a la nube como a un pariente. Llora por el señor que no deja de dar vueltas y se ofende porque la nube no avisó que venía de visita.",
+    "coruncio-espreitov": "cree que el cono lo vigila, porque hay uno en cada esquina. Quiere saber, sin compromiso, cuánto cuesta un lugar guardado.",
+    "cronuncio-ponteirudo": "el lugar le importa poco; quiere saber por qué \"es rapidito\" duró tres días.",
+    "vetustia-naftalina": "en sus tiempos, la nube se quedaba en el cielo y pedía permiso para llover.",
+    "teoremundo-calculessio": "mide el lugar, suma la nube y concluye que cabían dos. O ninguna.",
+    "dubitonio-talvezes": "no sabe si condenar a la nube, a la grúa o al viento. Los tres tienen su lado bueno.",
+    "bravurdio-marchante": "le ordena a la nube formar. Ella forma un conejo, y eso lo irrita.",
+    "automacio-parafuncio": "el sistema no acepta vehículos sin placa y clasifica la nube como archivo perdido.",
+    "cochilio-pestanudo": "cree que la nube es una almohada y pide que nadie la despierte.",
+    "gulosio-quituterio": "quiere saber si la nube es de algodón de azúcar, porque la de la foto se veía deliciosa.",
+    "estrelucia-palcovaz": "se ofende porque la nube hizo que toda la ciudad mirara hacia arriba, y no hacia ella.",
+    "sortencio-dadivio": "apuesta a que el señor encuentra lugar antes de que termine la sesión.",
+    "bisbilhuncia-fofocaldi": "quiere saber con quién pasó la nube los tres días y qué hacía el cono en el café.",
+    "rimalio-versejundo": "admira el verso \"es rapidito\", pero lamenta que \"nube\" solo rime con \"tuve\", que ya es pasado.",
+    "pavilio-derretonio": "le teme a la nube: una llovizna, y se apaga a media frase.",
+    "espinelia-rancurdia": "nunca olvidó a quien le quitó un asiento junto a la ventana, hace cuarenta años.",
+    "funerea-crisantema": "le da el pésame al auto de atrás, que partió temprano y estaba en regla.",
+    "tracilio-roementa": "la multa mojada está demasiado blanda para su gusto; pide una copia seca, para la merienda.",
+    "cartomancio-profeturio": "ya vio la próxima infracción de la nube: doble fila, en marzo."
+  }
+}

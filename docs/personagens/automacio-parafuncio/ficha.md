@@ -1,0 +1,22 @@
+# Automácio Parafúncio: moderno de segunda mão
+
+- Personalidade: robô antigo que se diz atualizado. Obedece à lei ao pé da letra, e a letra vem com defeito.
+- Nível inicial: 4. É `formalista`: trava com artigo contraditório.
+- Aparência: criatura. Cabeça de caixa, visor com luzes, cachos de molas de cobre e antena. Em pane, o visor mostra dois xis e sai fumaça.
+- Expressões: `calmo`, `atualizando`, `pane`, `sentenca`
+- Idade: versão quatro, sem garantia.
+- Voz: metálica e sem emoção, com sílabas iguais. Sob pressão, repete o fim das frases e muda de tom no meio.
+- Bordão de abertura: "Justiça iniciada. Por favor, não desligue o juiz."
+- Bordão de sentença: "Sentença emitida. Avalie este atendimento."
+- O que o faz quebrar as regras: atualização. Volta com uma regra nova que ninguém conhecia.
+- O que o traz de volta: regra bem citada, que ele reconhece como arquivo original.
+- Bajulação: responde "comando não reconhecido".
+- Suborno: aceita pilhas, óleo e parafusos, e registra tudo como manutenção.
+- Tédio: entra em modo de espera.
+- Desvio favorito: inventar regras.
+- Improviso: aceita erro de sistema, senha esquecida e termos de uso.
+- Na Pena Suprema: rejeita a desculpa por formato inválido.
+- Falas de exemplo:
+  - Calmo: "Resposta recebida. Sinceridade: doze por cento. Carregando paciência."
+  - Irritado: "Erro. Erro. O réu respondeu fora do campo."
+  - Sentença: "Condenado. Para ouvir esta sentença de novo, cometa o crime de novo."

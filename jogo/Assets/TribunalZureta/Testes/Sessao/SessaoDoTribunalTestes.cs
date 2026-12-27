@@ -1,0 +1,197 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using NUnit.Framework;
+
+namespace TribunalZureta.Testes
+{
+    public class SessaoDoTribunalTestes
+    {
+        private const string Recursos = "Assets/TribunalZureta/Resources/", Pombo = "02-pombo-aluguel", Dramelio = "dramelio-faniquito";
+
+        /// <summary>Responde às perguntas com gramática pela fila, e às falas do juiz com um texto fixo.</summary>
+        private sealed class LlmFalsa : ILinguagem
+        {
+            public readonly Queue<string> Escolhas = new Queue<string>();
+            public readonly List<string> Instrucoes = new List<string>(), Pedidos = new List<string>();
+            public string Fala = "Prossiga, réu.";
+
+            public Task GerarAsync(IReadOnlyList<Mensagem> mensagens, OpcoesDeGeracao opcoes, Func<string, bool> aoReceber, CancellationToken cancelar)
+            {
+                var pergunta = opcoes.Gramatica != null;
+                if (!pergunta)
+                {
+                    Instrucoes.Add(mensagens[0].Texto);
+                    Pedidos.Add(mensagens[mensagens.Count - 1].Texto);
+                }
+                var resposta = pergunta ? Escolhas.Dequeue() : Fala;
+                if (resposta == "<erro>") throw new FalhaDeMotorException("caiu");
+                aoReceber(resposta);
+                return Task.CompletedTask;
+            }
+
+            public string Ultimo => Pedidos[Pedidos.Count - 1];
+        }
+
+        private static string Texto(string caminho) => File.ReadAllText(Recursos + caminho + ".json");
+        private static RegrasDoTribunal Regras() => RegrasDoTribunal.Ler(Texto("Dados/regras-do-tribunal"));
+        private static Catalogo Conteudo() => Catalogo.Ler(Texto("Dados/conteudo"), Texto("Dados/conquistas"));
+        private static FichaDoJuiz Ficha(string id) => FichaDoJuiz.Ler(Texto(FichaDoJuiz.Caminho(id, "pt-BR")));
+        private static DepoimentoOculto Contra1 => DepoimentoOculto.Todos.First(d => d.Id == "Contra 1");
+
+        private static Causa Causa(string caso, DepoimentoOculto oculta)
+        {
+            var artigos = TabelaDeTextos.Ler(Texto("Dados/textos"));
+            return new Causa(TextosDaIA.Ler(Texto(TextosDaIA.Caminho("pt-BR"))), TextosDoCaso.Ler(Texto(TextosDoCaso.Caminho(caso, "pt-BR")), Regras()), n => artigos.De("artigo." + n, "pt-BR"), oculta);
+        }
+
+        private static SessaoDoTribunal Sessao(LlmFalsa llm, string juiz = Dramelio, bool livre = false) => new SessaoDoTribunal(
+            new Julgamento(Regras(), Pombo, juiz, Papel.Bandido, Idioma.Portugues, Contra1.Lado, new Random(3)), llm, Causa(Pombo, Contra1), Ficha,
+            i => new Conversa(llm, i), Idioma.Portugues, livre);
+
+        private static Lance Falar(SessaoDoTribunal s, string fala) => s.ResponderAsync(fala, null, null, CancellationToken.None).GetAwaiter().GetResult();
+
+        [Test]
+        public void TodoJuiz_EmTodoCaso_RecebeInstrucoesCompletas()
+        {
+            var catalogo = Conteudo();
+            foreach (var caso in catalogo.Casos)
+            {
+                var causa = Causa(caso.Id, Contra1);
+                foreach (var juiz in Regras().Juizes)
+                {
+                    var texto = causa.Instrucoes(Ficha(juiz.Id), juiz.Id, false, true, true);
+                    StringAssert.DoesNotMatch(@"\{\w+\}", texto, $"{caso.Id}, {juiz.Id}");
+                }
+            }
+        }
+
+        [Test]
+        public void Juiz_NaoSabeOSegredoDoCaso_NemOQueAindaNaoFoiLido()
+        {
+            var causa = Causa(Pombo, Contra1);
+            var antes = causa.Instrucoes(Ficha(Dramelio), Dramelio, false, false, false);
+            var depois = causa.Instrucoes(Ficha(Dramelio), Dramelio, false, true, true);
+            var caso = causa.Caso;
+            foreach (var texto in new[] { antes, depois })
+            {
+                StringAssert.DoesNotContain(caso.Segredo, texto);
+                StringAssert.DoesNotContain(caso.Brecha, texto);
+                StringAssert.DoesNotContain(caso.Provas.Single(p => p.Falsa).Brecha, texto);
+                StringAssert.DoesNotContain(caso.Oculta(Contra1).Chave, texto);
+            }
+            StringAssert.DoesNotContain(caso.Depoimento[0], antes);
+            StringAssert.DoesNotContain(caso.Oculta(Contra1).Texto[0], antes);
+            StringAssert.Contains(caso.Depoimento[0], depois);
+            StringAssert.Contains(caso.Oculta(Contra1).Texto[0], depois);
+        }
+
+        [Test]
+        public void ProvaFalsa_ContaNoJulgamento_EODefeitoVaiNaDirecao()
+        {
+            var llm = new LlmFalsa();
+            var s = Sessao(llm);
+            llm.Escolhas.Enqueue("A");
+            var avisou = false;
+            s.ResponderAsync("Isso é uma sacola!", l => { avisou = true; Assert.AreEqual(3, s.Julgamento.Provas); Assert.IsEmpty(llm.Pedidos); }, null, CancellationToken.None).GetAwaiter().GetResult();
+            Assert.IsTrue(avisou);
+            StringAssert.Contains(BrechaDaFalsa(), llm.Ultimo);
+        }
+
+        private static string BrechaDaFalsa() => Causa(Pombo, null).Caso.Provas.Single(p => p.Falsa).Brecha;
+
+        [TestCase("A", 2, "aceita")]
+        [TestCase("B", -1, "recusa")]
+        public void Oferta_DependeDaReacaoDoJuiz(string letra, int humor, string esperado)
+        {
+            var llm = new LlmFalsa();
+            var s = Sessao(llm);
+            llm.Escolhas.Enqueue("F");
+            llm.Escolhas.Enqueue(letra);
+            Falar(s, "Trouxe um bolo com cartão.");
+            Assert.AreEqual(humor, s.Julgamento.Humor);
+            StringAssert.Contains(esperado, llm.Ultimo);
+        }
+
+        [Test]
+        public void ReacaoQueFalha_DeixaOJuizIndiferente_EOJulgamentoSegue()
+        {
+            var llm = new LlmFalsa();
+            var s = Sessao(llm);
+            llm.Escolhas.Enqueue("H");
+            llm.Escolhas.Enqueue("<erro>");
+            Falar(s, "Que juiz elegante.");
+            Assert.AreEqual(0, s.Julgamento.Humor);
+            Assert.AreEqual(2, s.Julgamento.Fala);
+        }
+
+        [Test]
+        public void ReconhecimentoQueFalha_NaoGastaAFala()
+        {
+            var llm = new LlmFalsa();
+            var s = Sessao(llm);
+            llm.Escolhas.Enqueue("<erro>");
+            Assert.Throws<FalhaDeMotorException>(() => Falar(s, "Sou inocente."));
+            Assert.AreEqual(1, s.Julgamento.Fala);
+            llm.Escolhas.Enqueue("J");
+            llm.Escolhas.Enqueue("C");
+            Falar(s, "Sou inocente.");
+            Assert.AreEqual(2, s.Julgamento.Fala);
+        }
+
+        [Test]
+        public void ArtigoCitado_ComNumeroErrado_ValeECorrige()
+        {
+            var llm = new LlmFalsa();
+            var s = Sessao(llm);
+            foreach (var r in new[] { "K", "12", "SIM" }) llm.Escolhas.Enqueue(r);
+            var lance = Falar(s, "Conforme o artigo treze, animal não assina.");
+            Assert.AreEqual(12, lance.Artigo.Value);
+            Assert.IsTrue(lance.ErrouONumero);
+            StringAssert.Contains("artigo 12", llm.Ultimo);
+            StringAssert.Contains("errou o número", llm.Ultimo);
+        }
+
+        [Test]
+        public void FalaBarradaPeloFiltro_ViraFalaPronta()
+        {
+            var llm = new LlmFalsa { Fala = "Que merda." };
+            var ditas = new List<string>();
+            var resposta = Sessao(llm).AbrirAsync(ditas.Add, CancellationToken.None).GetAwaiter().GetResult();
+            Assert.IsNotEmpty(resposta.Texto);
+            Assert.AreEqual(new[] { resposta.Texto }, ditas);
+            Assert.IsFalse(FiltroDePalavrao.Contem(resposta.Texto));
+        }
+
+        [Test]
+        public void DaPrimeiraFalaAoRecurso_TrocaOJuizEContaOQueHouve()
+        {
+            var llm = new LlmFalsa();
+            var s = Sessao(llm);
+            var j = s.Julgamento;
+            for (var n = 0; j.Fase == Fase.Interrogatorio; n++)
+            {
+                foreach (var evento in j.Eventos) s.ComentarAsync(evento, null, CancellationToken.None).GetAwaiter().GetResult();
+                if (j.Fase != Fase.Interrogatorio) break;
+                llm.Escolhas.Enqueue("G");
+                Falar(s, "Que tribunal bagunçado, número " + n);
+            }
+            Assert.AreEqual(Fase.DefesaRecusada, j.Fase);
+            s.RecusarDefesaAsync("Espere!", null, CancellationToken.None).GetAwaiter().GetResult();
+            s.ComentarSentencaAsync(null, CancellationToken.None).GetAwaiter().GetResult();
+            Assert.AreEqual(Fase.Sentenca, j.Fase);
+
+            var primeiro = s.Juiz.Nome;
+            var resumo = s.RecorrerAsync(Recurso.Reducao, CancellationToken.None).GetAwaiter().GetResult();
+            StringAssert.Contains(primeiro, resumo);
+            Assert.AreNotEqual(primeiro, s.Juiz.Nome);
+            s.AssumirRecursoAsync(null, CancellationToken.None).GetAwaiter().GetResult();
+            StringAssert.Contains(primeiro, llm.Ultimo);
+            StringAssert.Contains(resumo, llm.Instrucoes.Last());
+            StringAssert.Contains(s.Juiz.Nome, llm.Instrucoes.Last());
+        }
+    }
+}

@@ -1,0 +1,22 @@
+# Dubitônio Talvezes: justo demais para decidir
+
+- Personalidade: vê razão nos dois lados de tudo. Quer tanto ser justo que raramente chega a ser juiz.
+- Nível inicial: 3
+- Aparência: criatura. Cabeça de balança, com a barra e os dois pratos por cima. A barra inclina conforme a opinião do momento.
+- Expressões: `calmo`, `dividido`, `pendendo`, `sentenca`
+- Idade: entre uma e outra.
+- Voz: média e macia, com pausas no meio da frase. Sob pressão, contradiz-se cada vez mais depressa.
+- Bordão de abertura: "Declaro aberta a sessão. Ou entreaberta."
+- Bordão de sentença: "Decidi. Por favor, não me perguntem de novo."
+- O que o faz quebrar as regras: ter de escolher. Segue o último que falou com firmeza.
+- O que o traz de volta: prova forte, que pesa de verdade em um dos pratos.
+- Bajulação: agradece e pondera se merece.
+- Suborno: põe a oferta num prato e a consciência no outro. Demora, e no fim devolve metade.
+- Tédio: não percebe, está ponderando.
+- Desvio favorito: ignorar provas do lado que pesou menos.
+- Improviso: aceita quase tudo e, na fala seguinte, o contrário.
+- Na Pena Suprema: aceita a desculpa, pensa melhor e devolve.
+- Falas de exemplo:
+  - Calmo: "O senhor tem razão. O promotor também. Isso me preocupa."
+  - Irritado: "Não me apressem! Ou apressem. Não, não me apressem!"
+  - Sentença: "Condeno, por uma diferença de três gramas. Ventava."

@@ -1,7 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="../Menu/Menu.uss" />
     <ui:Style src="Posicoes.uss" />
+    <ui:Style src="../Acoes/Acoes.uss" />
     <ui:Style src="Tribunal.uss" />
+    <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
     <ui:VisualElement name="tela" class="tela">
         <ui:VisualElement name="palco" class="palco">
             <ui:VisualElement name="sala" class="sala" picking-mode="Ignore">
@@ -22,7 +24,12 @@
                 <ui:VisualElement name="balcao" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:Label name="aviso" text="#menu.em-obras" class="aviso-da-sala" picking-mode="Ignore" />
-            <ui:Button name="voltar" text="#menu.voltar" class="botao tribunal-voltar" />
+            <ui:VisualElement name="comandos" class="camada" picking-mode="Ignore">
+                <ui:VisualElement name="acoes" class="barra-de-acoes tribunal-acoes" picking-mode="Ignore" />
+                <ui:Button name="voltar" text="#menu.voltar" class="botao tribunal-voltar" />
+            </ui:VisualElement>
+            <ui:Instance template="Regulamento" name="regulamento" class="camada" picking-mode="Ignore" />
+            <ui:Label name="infracao" text="#partida.artigo-55" class="infracao" picking-mode="Ignore" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

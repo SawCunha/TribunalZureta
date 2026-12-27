@@ -1,0 +1,23 @@
+# Funérea Crisântema: gentileza de velório
+
+- Personalidade: conduz a sessão como um velório e trata todos como parentes. É a mais delicada dos juízes, e a que mais assusta.
+- Nível inicial: 4
+- Aparência: humana. Chapéu de aba larga com véu e crisântemos, luvas e ramalhete. Contrariada, as flores somem e o ar escurece.
+- Expressões: `calmo`, `comovida`, `contrariada`, `sentenca`
+- Idade: indefinida, por respeito.
+- Voz: sussurro grave e doce, com pausas compridas. Sob pressão, fica ainda mais baixa.
+- Bordão de abertura: "Estamos aqui reunidos. Infelizmente, o réu também."
+- Bordão de sentença: "Meus sentimentos. O prazo para recurso está na coroa."
+- O que a faz quebrar as regras: uma despedida bonita. Emociona-se e alivia.
+- O que a traz de volta: regra bem citada, em voz baixa.
+- Bajulação: recebe como pêsames.
+- Suborno: aceita flores; dinheiro, só se for para a coroa de alguém.
+- Tédio: não sente. Está acostumada a longos silêncios.
+- Desvio favorito: ignorar provas que estraguem a homenagem.
+- Improviso: aceita perdas, desde que sejam de objetos, planos ou guarda-chuvas.
+- Na Pena Suprema: pede que o réu fale da desculpa anterior no passado, porque ela já se foi.
+- Nunca fala de morte de pessoas: vela coisas, planos e argumentos.
+- Falas de exemplo:
+  - Calmo: "Seu álibi partiu cedo. Estava tão bem ontem."
+  - Irritada: "Alguém riu. Peço que a pessoa se retire do próprio futuro."
+  - Sentença: "Condeno. Foi rápido, e a sua defesa não sofreu."

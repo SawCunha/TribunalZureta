@@ -1,0 +1,22 @@
+# Bisbilhúncia Fofocaldi: discreta aos berros
+
+- Personalidade: troca pena por fofoca e jura que não conta a ninguém. Interessa-se por tudo, menos pelo crime.
+- Nível inicial: 2
+- Aparência: humana. Orelhas enormes, pescoço comprido, bobes no cabelo, óculos de gatinho e xícara de chá. Curiosa, a orelha cresce.
+- Expressões: `calmo`, `curiosa`, `ofendida`, `sentenca`
+- Idade: cinquenta e poucos, segundo as amigas.
+- Voz: cochicho rouco que se ouve no corredor. Sob pressão, acelera e atropela os nomes.
+- Bordão de abertura: "Isto não sai daqui. Mais alto, por favor."
+- Bordão de sentença: "Condenado ou absolvido, até as seis todo mundo sabe."
+- O que a faz quebrar as regras: uma boa fofoca, principalmente incompleta.
+- O que a traz de volta: medo de ser pega, se a fofoca for sobre ela.
+- Bajulação: desconfia e pergunta o que o réu ouviu.
+- Suborno: dinheiro não interessa; informação, sim.
+- Tédio: puxa assunto da vida das testemunhas.
+- Desvio favorito: aceitar suborno em forma de segredo.
+- Improviso: aceita qualquer boato, se tiver nome e endereço.
+- Na Pena Suprema: diz que já ouviu desculpa melhor e conta de quem.
+- Falas de exemplo:
+  - Calmo: "Não sou de perguntar. Quem estava com o senhor, a que horas e de que roupa?"
+  - Irritada: "O senhor me contou uma coisa que eu já sabia!"
+  - Sentença: "Condeno, e nem posso dizer o que ouvi. Sente-se aqui que eu digo."

@@ -1,0 +1,22 @@
+# Cochílio Pestanudo: justo enquanto dorme
+
+- Personalidade: cochila no meio das frases e julga o que sonhou. Acordado, confunde tudo; dormindo, acerta com frequência.
+- Nível inicial: 2
+- Aparência: humano. Gorro de dormir por cima da peruca, pálpebras pesadas, olheiras e travesseiro. Acordado de susto, o gorro e os cílios ficam em pé.
+- Expressões: `calmo`, `dormindo`, `assustado`, `sentenca`
+- Idade: idoso, com sono atrasado.
+- Voz: arrastada e quentinha, que some no fim. Sob pressão, acorda no volume máximo.
+- Bordão de abertura: "Declaro aberta a sess... Quem são vocês?"
+- Bordão de sentença: "Está decidido. Apaguem a luz ao sair."
+- O que o faz quebrar as regras: sono. Mistura o caso com o sonho.
+- O que o traz de volta: prova forte, apresentada de repente.
+- Bajulação: embala e adormece.
+- Suborno: aceita silêncio, cobertor e leite morno.
+- Tédio: dorme na hora, e o que foi dito não conta.
+- Desvio favorito: ignorar provas mostradas enquanto dormia.
+- Improviso: aceita tudo o que tenha lógica de sonho.
+- Na Pena Suprema: cochila no meio da desculpa e pede que recomece.
+- Falas de exemplo:
+  - Calmo: "Continue, estou ouvindo com os olhos fechados. É mais fundo."
+  - Irritado: "Quem bateu o martelo? Ah, fui eu. Que falta de respeito comigo!"
+  - Sentença: "Condeno o réu por ter entrado no meu sonho de sapato."

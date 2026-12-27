@@ -105,7 +105,7 @@ namespace TribunalZureta
         public bool Paranoico { get; set; }
     }
 
-    /// <summary>Lido de Resources/Dados/regras-do-tribunal.json. As regras estão em docs/tribunal.md.</summary>
+    /// <summary>Lido de Resources/Dados/regras-do-tribunal.json. As regras estão em docs/jogo/tribunal.md.</summary>
     public sealed class RegrasDoTribunal
     {
         private sealed class Arquivo

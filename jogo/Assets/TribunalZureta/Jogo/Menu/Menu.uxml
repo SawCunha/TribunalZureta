@@ -70,7 +70,26 @@
                     <TribunalZureta.Seletor name="microfone" rotulo="#opcoes.microfone" class="seletor--longo" />
                     <TribunalZureta.Seletor name="idioma" rotulo="#opcoes.idioma" />
                     <TribunalZureta.Seletor name="resposta" rotulo="#opcoes.resposta" />
+                    <TribunalZureta.Seletor name="palavrao" rotulo="#opcoes.palavrao" />
+                    <ui:Button name="botoes-da-partida" text="#opcoes.botoes" class="linha-abrir">
+                        <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
+                    </ui:Button>
                     <ui:Button name="opcoes-voltar" text="#menu.voltar" class="botao botao--menor opcoes-voltar" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="tela-botoes" class="aviso">
+                <ui:VisualElement class="placa placa--botoes">
+                    <ui:Label text="#botoes.titulo" class="placa-titulo" />
+                    <ui:VisualElement class="botoes-colunas">
+                        <ui:Label text="#botoes.teclado" class="botoes-coluna" />
+                        <ui:Label name="botoes-coluna-controle" class="botoes-coluna" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="botoes-linhas" class="botoes-linhas" />
+                    <ui:Label name="botoes-dica" class="botoes-dica" />
+                    <ui:VisualElement class="placa-escolhas">
+                        <ui:Button name="botoes-restaurar" text="#botoes.restaurar" class="botao botao--menor botoes-restaurar" />
+                        <ui:Button name="botoes-voltar" text="#menu.voltar" class="botao botao--menor" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="tela-conquistas" class="aviso">

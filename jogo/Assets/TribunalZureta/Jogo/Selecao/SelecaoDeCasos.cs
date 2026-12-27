@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -20,28 +19,27 @@ namespace TribunalZureta
         }
 
         private readonly List<Foto> _fotos = new List<Foto>();
-        private readonly List<(Personagem quem, VisualElement moldura, Boneco rosto)> _oponentes = new List<(Personagem, VisualElement, Boneco)>();
         private Dictionary<string, CenaDoCaso> _cenas;
+        private Perfil _perfil;
         private EstatisticasPapel _estatisticas;
         private VisualElement _pasta, _retrato, _lacrado, _objetoNoRetrato, _testemunhaNoRetrato, _resultado;
         private Boneco _objeto, _testemunha;
         private PecinhasDoCenario _vida;
-        private Button _jogar, _voltar, _abrirLivro;
+        private Button _jogar, _voltar, _abrirLivro, _lerHistoria;
         private VisualElement _livrinho, _mural;
         private LivroDoRegulamento _livro;
-        private int _escolhida, _oponente;
-        private float _trocou, _trocouOponente;
-        private bool _entrou, _podeEscolher;
-        private int _recusado;
-        private float _recusou;
+        private QuadroDaHistoria _historia;
+        private FaixaDeJuizes _juizes;
+        private int _escolhida;
+        private float _trocou;
+        private bool _entrou;
 
         protected override void Montar()
         {
-            var perfil = ServicoPerfil.Atual ?? ServicoPerfil.Abrir(Opcoes.UltimoPerfil);
+            _perfil = ServicoPerfil.Atual ?? ServicoPerfil.Abrir(Opcoes.UltimoPerfil);
             var catalogo = ServicoPerfil.LerCatalogo();
             _cenas = CenaDoCaso.LerTodas(ServicoPerfil.LerTexto("Dados/cenas"));
-            _estatisticas = perfil.Estatisticas(Partida.Papel);
-            _podeEscolher = perfil.PodeEscolherOponente(Partida.Papel);
+            _estatisticas = _perfil.Estatisticas(Partida.Papel);
             _entrou = false;
 
             _pasta = Tela.Q("pasta");
@@ -65,16 +63,22 @@ namespace TribunalZureta
             _mural = Tela.Q("fotos");
             _livrinho = Tela.Q("livrinho");
             _livrinho.usageHints = UsageHints.DynamicTransform;
-            _livro = new LivroDoRegulamento(Tela.Q("regulamento"), LigarFoco, FecharLivro);
+            _livro = new LivroDoRegulamento(Tela.Q("regulamento"), LigarFoco, () => FecharPainel(_abrirLivro));
             _abrirLivro = Tela.Q<Button>("abrir-regulamento");
             _abrirLivro.clicked += AbrirLivro;
             LigarFoco(_abrirLivro);
+            _lerHistoria = Tela.Q<Button>("ler-historia");
+            _historia = new QuadroDaHistoria(Tela.Q("historia"), LigarFoco, () => FecharPainel(_lerHistoria));
+            _lerHistoria.clicked += AbrirHistoria;
+            LigarFoco(_lerHistoria);
 
-            CriarFotos(perfil, catalogo.Casos);
-            CriarOponentes(catalogo.Personagens.Where(p => p.Papel != Partida.Papel));
-            Navegacao.Guiar(_voltar, d => d == NavigationMoveEvent.Direction.Left ? _fotos[_escolhida].Corpo : d == NavigationMoveEvent.Direction.Up ? OponenteAtual ?? _abrirLivro : DaDireita(d));
-            Navegacao.Guiar(_jogar, d => d == NavigationMoveEvent.Direction.Left ? _voltar : d == NavigationMoveEvent.Direction.Up ? OponenteAtual : null);
-            Navegacao.Guiar(_abrirLivro, d => d == NavigationMoveEvent.Direction.Left ? _fotos[_escolhida].Corpo : d == NavigationMoveEvent.Direction.Down ? OponenteAtual ?? _voltar : null);
+            CriarFotos(catalogo.Casos);
+            _juizes = new FaixaDeJuizes(_pasta, _perfil, LigarFoco, SairDosJuizes);
+            _juizes.Escolheu += AoEscolherJuiz;
+            Navegacao.Guiar(_voltar, d => d == NavigationMoveEvent.Direction.Left ? _fotos[_escolhida].Corpo : d == NavigationMoveEvent.Direction.Up ? _juizes.Selecionavel ?? _abrirLivro : DaDireita(d));
+            Navegacao.Guiar(_jogar, d => d == NavigationMoveEvent.Direction.Left ? _voltar : d == NavigationMoveEvent.Direction.Up ? _juizes.TemHistoria ? _lerHistoria : _juizes.Selecionavel : null);
+            Navegacao.Guiar(_lerHistoria, d => d == NavigationMoveEvent.Direction.Down ? _jogar : d == NavigationMoveEvent.Direction.Up || d == NavigationMoveEvent.Direction.Left ? _juizes.Selecionavel : null);
+            Navegacao.Guiar(_abrirLivro, d => d == NavigationMoveEvent.Direction.Left ? _fotos[_escolhida].Corpo : d == NavigationMoveEvent.Direction.Down ? _juizes.Selecionavel ?? _voltar : null);
 
             var inicial = _fotos.FindIndex(f => f.Caso.Id == Partida.CasoId);
             if (inicial < 0) inicial = Mathf.Max(0, _fotos.FindLastIndex(f => f.Aberta)); // o caso mais novo que dá para jogar
@@ -85,16 +89,19 @@ namespace TribunalZureta
         private Focusable DaDireita(NavigationMoveEvent.Direction direcao) =>
             direcao == NavigationMoveEvent.Direction.Right && _jogar.enabledSelf ? _jogar : null;
 
-        private Focusable OponenteAtual => _oponentes[_oponente].moldura.enabledInHierarchy ? _oponentes[_oponente].moldura : null;
+        private Focusable SairDosJuizes(NavigationMoveEvent.Direction direcao) =>
+            direcao == NavigationMoveEvent.Direction.Down ? _juizes.TemHistoria ? _lerHistoria : _jogar
+            : direcao == NavigationMoveEvent.Direction.Up ? _abrirLivro
+            : direcao == NavigationMoveEvent.Direction.Left ? _fotos[_escolhida].Corpo : null;
 
         // ---- Mural ----
 
-        private void CriarFotos(Perfil perfil, IReadOnlyList<Caso> casos)
+        private void CriarFotos(IReadOnlyList<Caso> casos)
         {
             var mural = _mural;
             _fotos.Clear();
             var quantas = Mathf.Min(casos.Count, Lugares);
-            for (var i = 0; i < quantas; i++) _fotos.Add(new Foto { Caso = casos[i], Aberta = perfil.Liberado(casos[i].Id), Balanco = -10f });
+            for (var i = 0; i < quantas; i++) _fotos.Add(new Foto { Caso = casos[i], Aberta = _perfil.Liberado(casos[i].Id), Balanco = -10f });
 
             // Os fios que descem de fileira passam por trás das fotos; os outros, pela frente.
             for (var i = 0; i < quantas - 1; i++) if ((i + 1) % Colunas == 0) CriarFio(i, mural);
@@ -132,8 +139,8 @@ namespace TribunalZureta
             var numero = new Label((i + 1).ToString()) { pickingMode = PickingMode.Ignore };
             numero.AddToClassList("foto-numero");
             foto.Corpo.Add(numero);
-            if (_estatisticas.Casos.TryGetValue(foto.Caso.Id, out var placar))
-                Peca(null, foto.Corpo, "foto-carimbo").AddToClassList(Carimbo(placar));
+            var carimbo = Carimbo(foto.Caso.Id);
+            if (carimbo != null) Peca(null, foto.Corpo, "foto-carimbo").AddToClassList(carimbo);
 
             LigarFoco(foto.Corpo, false); // passar o mouse a caminho da pasta não pode trocar o caso
             foto.Corpo.RegisterCallback<FocusEvent>(_ => Escolher(i));
@@ -150,7 +157,10 @@ namespace TribunalZureta
             return peca;
         }
 
-        private static string Carimbo(Placar placar) => placar.Absolvicoes > 0 ? "carimbo--absolvido" : "carimbo--condenado";
+        // Absolvição de outro juiz não vence o caso, mas também não é condenação: fica sem carimbo.
+        private string Carimbo(string casoId) =>
+            _perfil.CasoVencido(Partida.Papel, casoId) ? "carimbo--absolvido"
+            : _estatisticas.Casos.TryGetValue(casoId, out var placar) && placar.Absolvicoes == 0 ? "carimbo--condenado" : null;
 
         // As fileiras ímpares andam da direita para a esquerda, como num jogo de tabuleiro.
         private Focusable Vizinho(int i, NavigationMoveEvent.Direction direcao)
@@ -195,18 +205,14 @@ namespace TribunalZureta
 
             Tela.Q<Label>("numero").text = string.Format(Textos.De("casos.numero"), i + 1);
             Tela.Q<Label>("nome").text = Textos.De(foto.Aberta ? $"caso.{foto.Caso.Id}.nome" : "casos.lacrado");
-            var jogado = _estatisticas.Casos.TryGetValue(foto.Caso.Id, out var placar);
-            Tela.Q<Label>("situacao").text =
-                !foto.Aberta ? string.Format(Textos.De("casos.lacrado.dica"), i)
-                : jogado ? string.Format(Textos.De("casos.placar"), placar.Julgamentos, placar.Absolvicoes)
-                : Textos.De("casos.novo");
-
-            _resultado.EnableInClassList("carimbo--absolvido", jogado && placar.Absolvicoes > 0);
-            _resultado.EnableInClassList("carimbo--condenado", jogado && placar.Absolvicoes == 0);
+            var carimbo = Carimbo(foto.Caso.Id);
+            _resultado.EnableInClassList("carimbo--absolvido", carimbo == "carimbo--absolvido");
+            _resultado.EnableInClassList("carimbo--condenado", carimbo == "carimbo--condenado");
             _retrato.style.display = foto.Aberta ? DisplayStyle.Flex : DisplayStyle.None;
             _lacrado.style.display = foto.Aberta ? DisplayStyle.None : DisplayStyle.Flex;
             _jogar.SetEnabled(foto.Aberta);
-            foreach (var (_, moldura, _) in _oponentes) moldura.SetEnabled(foto.Aberta);
+            _juizes.Mostrar(foto.Caso.Id, foto.Aberta, foto.Caso.Id == Partida.CasoId ? Partida.OponenteId : null);
+            MostrarSituacao();
             if (!foto.Aberta) return;
 
             var cena = _cenas[foto.Caso.Id];
@@ -218,75 +224,30 @@ namespace TribunalZureta
             _vida.Vestir(foto.Caso.Id, cena.Vida);
         }
 
-        private void CriarOponentes(IEnumerable<Personagem> personagens)
+        private void MostrarSituacao()
         {
-            var fila = Tela.Q("oponentes");
-            _oponentes.Clear();
-            foreach (var quem in personagens)
-            {
-                var i = _oponentes.Count;
-                var moldura = new VisualElement { name = quem.Id, focusable = true };
-                moldura.AddToClassList("oponente");
-                fila.Add(moldura);
-                var rosto = new Boneco(Peca(null, moldura, "oponente-rosto"));
-                rosto.Vestir($"Personagens/{quem.Id}-calmo", $"Personagens/{quem.Id}-calmo-fala");
-                if (!_podeEscolher)
-                {
-                    moldura.AddToClassList("oponente--travado");
-                    Peca(null, moldura, "oponente-lacre");
-                }
-                _oponentes.Add((quem, moldura, rosto));
-
-                LigarFoco(moldura);
-                moldura.RegisterCallback<FocusEvent>(_ => MostrarNome(i));
-                moldura.RegisterCallback<BlurEvent>(_ => MostrarNome(_oponente));
-                moldura.RegisterCallback<ClickEvent>(_ => EscolherOponente(i));
-                moldura.RegisterCallback<NavigationSubmitEvent>(_ =>
-                {
-                    EscolherOponente(i);
-                    if (_podeEscolher) _jogar.Focus();
-                });
-                Navegacao.Guiar(moldura, d =>
-                    d == NavigationMoveEvent.Direction.Down ? _jogar
-                    : d == NavigationMoveEvent.Direction.Up ? _abrirLivro
-                    : d == NavigationMoveEvent.Direction.Left ? i > 0 ? _oponentes[i - 1].moldura : _fotos[_escolhida].Corpo
-                    : d == NavigationMoveEvent.Direction.Right && i + 1 < _oponentes.Count ? _oponentes[i + 1].moldura : null);
-            }
-            _trocouOponente = _recusou = -10f;
-            _oponente = Mathf.Max(0, _oponentes.FindIndex(o => o.quem.Id == Partida.OponenteId));
-            if (_podeEscolher) _oponentes[_oponente].moldura.AddToClassList("oponente--escolhido");
-            Tela.Q("oponente-nome").EnableInClassList("oponente-nome--travado", !_podeEscolher);
-            MostrarNome(_oponente);
+            var foto = _fotos[_escolhida];
+            Tela.Q<Label>("situacao").text =
+                !foto.Aberta ? string.Format(Textos.De("casos.lacrado.dica"), _escolhida)
+                : _juizes.Escolhido.Id != foto.Caso.Juiz && !_perfil.CasoVencido(Partida.Papel, foto.Caso.Id) ? Textos.De("casos.outro-juiz")
+                : _estatisticas.Casos.TryGetValue(foto.Caso.Id, out var placar) ? string.Format(Textos.De("casos.placar"), placar.Julgamentos, placar.Absolvicoes)
+                : Textos.De("casos.novo");
         }
 
-        private void MostrarNome(int i) => Tela.Q<Label>("oponente-nome").text = _podeEscolher ? _oponentes[i].quem.Nome : Textos.De("casos.oponente-travado");
-
-        private void EscolherOponente(int i)
+        private void AoEscolherJuiz(bool seguir)
         {
             if (Saindo) return;
-            if (!_podeEscolher)
-            {
-                _oponentes[_recusado].moldura.Girar(0f);
-                _recusado = i;
-                _recusou = Relogio;
-                TocarVoltar();
-                return;
-            }
-            _oponentes[_oponente].moldura.RemoveFromClassList("oponente--escolhido");
-            _oponente = i;
-            _oponentes[i].moldura.AddToClassList("oponente--escolhido");
-            _trocouOponente = Relogio;
-            MostrarNome(i);
+            MostrarSituacao();
             TocarConfirmar();
+            if (seguir) _jogar.Focus();
         }
 
         private void Jogar()
         {
             if (Saindo) return;
             Partida.CasoId = _fotos[_escolhida].Caso.Id;
-            var sorteio = new System.Random();
-            Partida.OponenteId = _oponentes[_podeEscolher ? _oponente : sorteio.Next(_oponentes.Count)].quem.Id;
-            Partida.Testemunha = Testemunha.Sortear(sorteio);
+            Partida.OponenteId = _juizes.Escolhido.Id;
+            Partida.Testemunha = Testemunha.Sortear(new System.Random());
             TocarConfirmar();
             IrPara(Partida.CenaTribunal);
         }
@@ -299,6 +260,11 @@ namespace TribunalZureta
                 _livro.Fechar();
                 return;
             }
+            if (_historia.Aberto)
+            {
+                _historia.Fechar();
+                return;
+            }
             TocarVoltar();
             IrPara(Partida.CenaMenu);
         }
@@ -306,18 +272,29 @@ namespace TribunalZureta
         private void AbrirLivro()
         {
             if (Saindo) return;
+            AbrirPainel(_livro.Abrir(_perfil));
+        }
+
+        private void AbrirHistoria()
+        {
+            if (Saindo) return;
+            AbrirPainel(_historia.Abrir(_juizes.Escolhido));
+        }
+
+        private void AbrirPainel(VisualElement primeiro)
+        {
             TocarConfirmar();
-            FocarSemSom(_livro.Abrir(ServicoPerfil.Atual));
+            FocarSemSom(primeiro);
             _mural.SetEnabled(false); // nem a tecla Tab chega ao que ficou atrás
             _pasta.SetEnabled(false);
         }
 
-        private void FecharLivro()
+        private void FecharPainel(VisualElement quemAbriu)
         {
             TocarVoltar();
             _mural.SetEnabled(true);
             _pasta.SetEnabled(true);
-            FocarSemSom(_abrirLivro);
+            FocarSemSom(quemAbriu);
         }
 
         // ---- Animação ----
@@ -329,20 +306,8 @@ namespace TribunalZureta
             AnimarRetrato(relogio);
             _livro.Animar(segundos);
             _livrinho.Girar(4f * Mathf.Sin(relogio * 1.8f));
-
-            if (!_podeEscolher)
-            {
-                var tranco = relogio - _recusou;
-                _oponentes[_recusado].moldura.Girar(tranco < 0.5f ? 8f * (1f - tranco * 2f) * Mathf.Sin(tranco * 34f) : 0f);
-                return;
-            }
-            for (var i = 0; i < _oponentes.Count; i++)
-            {
-                var rosto = _oponentes[i].rosto;
-                var falando = i == _oponente && relogio - _trocouOponente < 1.1f;
-                rosto.Trocar(falando && Mathf.Repeat(relogio, 0.24f) < 0.13f);
-                if (i == _oponente) rosto.Mexer(relogio);
-            }
+            _juizes.Animar(relogio, segundos);
+            _historia.Animar(segundos);
         }
 
         // As fotos caem uma a uma, o alfinete prende cada uma e o fio vai de uma à outra.

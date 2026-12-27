@@ -1,0 +1,64 @@
+# Save, progressão e conquistas
+
+Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 conquistas e a ordem dos casos foram decididas com o usuário.
+
+## Como funciona
+1. O jogo abre um slot com `ServicoPerfil.Abrir(slot)`.
+2. Ao fim do julgamento, o código do jogo (nunca a LLM) monta um `ResultadoJulgamento`.
+3. `Perfil.RegistrarJulgamento` soma as estatísticas, dá as conquistas, libera conteúdo e salva.
+4. O `ResumoProgresso` devolvido diz o que mostrar na tela e se o save falhou.
+
+## Save
+- 3 slots, um arquivo JSON por slot: `perfil_1.json` a `perfil_3.json`, na pasta de dados do usuário.
+- A gravação usa arquivo temporário e guarda o save anterior em `.bak`. Se o principal estragar, o jogo usa o `.bak`.
+- Arquivo estragado é guardado com final `.corrompido-*`, nunca apagado.
+- Save de uma versão mais nova do jogo não é aberto nem sobrescrito.
+- O save guarda também os artigos descobertos e, por caso, os depoimentos ocultos já ouvidos (versão 3) e se foi vencido (versão 4).
+- Mudou o formato? Suba `DadosPerfil.VersaoAtual`, crie a migração em `Migracoes` e guarde um save da versão antiga em `Testes/Fixtures/`.
+- Trocar `companyName` ou `productName` na Unity muda a pasta e "some" com os saves. Decidir antes de lançar.
+
+## Progressão
+- Estatísticas separadas para jogar como Bandido e como Juiz.
+- Julgamento conta ganhando ou perdendo; abandonado não conta.
+- **Casos em sequência (decidido em 27/12/2026):** vencer um caso abre o seguinte; perder, não. Caso já jogado pode ser revisitado quando quiser. A sequência é a ordem da lista em `conteudo.json`.
+- **Juízes (decidido em 27/12/2026):** cada caso tem um juiz responsável, só dele (`juiz` em `conteudo.json`).
+  - O caso só é vencido com a absolvição do responsável (`Perfil.CasoVencido`). Com outro juiz, a partida conta nas estatísticas, mas não vence o caso.
+  - O juiz que absolve o jogador fica disponível para qualquer caso (`Perfil.OponentesDisponiveis`).
+  - Absolvição no recurso contra o responsável vence o caso, mas não libera nenhum juiz.
+- Conteúdo em `Resources/Dados/conteudo.json`. O id do caso é o nome da pasta em `docs/casos/`. Não mude ids depois de lançar: os saves dependem deles.
+
+- **Artigos descobertos:** `Perfil.Descobrir(numero)` anota e diz se era novo; chame `Salvar` depois. Entraram na versão 2 do save.
+
+## Conquistas
+Ficam em `Resources/Dados/conquistas.json`; nomes e descrições, em `textos.json` (`conquista.<id>.nome` e `.descricao`). Os nomes em inglês e espanhol são propostas, ainda sem aprovação. São retroativas: uma conquista nova premia o que já foi feito.
+
+| Nome | Como ganhar |
+|---|---|
+| Réu Primário | Terminar o primeiro julgamento |
+| Cliente da Casa | Terminar 10 julgamentos |
+| Inocente, Dizem | Ser absolvido |
+| Unanimidade Suspeita | Ser absolvido por 3 juízes diferentes |
+| Perito de Araque | Derrubar uma prova falsa |
+| Contribuição Espontânea | Ter um suborno aceito |
+| Era Só um Presente | Ter um suborno recusado |
+| Mil Perdões | Receber a Pena Suprema |
+| Ficha Limpa (**rara**) | Vencer os 20 casos |
+| Ficha Completa (**rara**) | Ser condenado em todos os 20 crimes |
+
+Nomes aprovados pelo usuário em 27/12/2026. Nas raras, vale ter o resultado ao menos uma vez em cada crime, em partidas diferentes, e a Pena Suprema conta como condenação. Os 20 casos já estão em `conteudo.json`.
+
+## Tela de saves
+- Jogar abre os 3 saves: novo jogo, continuar ou apagar. Apagar pede confirmação, com a seleção em "Manter".
+- Olhar a lista nunca altera arquivos. Save danificado aparece com "Começar de novo", que guarda os arquivos ruins à parte; save de versão mais nova só pode ser apagado.
+
+## Opções
+Volume da música, dos efeitos e da voz, saída de som, microfone, idioma, responder por voz ou texto, palavrão (bloqueado ou livre) e botões da partida. Valem para todos os perfis e ficam nas preferências do computador, não no save. Na primeira vez, o idioma segue o do sistema; se não for português nem espanhol, inglês.
+
+**Botões da partida:** cada uma das 6 ações rápidas (falar, escrever, artigos, provas, depoimento e segredo) tem uma tecla e um botão de controle, que o jogador troca. Botão ocupado troca de lugar com o outro; os que movem, confirmam e voltam são fixos. O código fica em `Jogo/Acoes/`.
+
+## Falta
+- Tela de resultado. Se `ResumoProgresso.HistoriaLiberada` não for null, ela abre a história do juiz: `QuadroDaHistoria.Abrir(personagem)`, com `Historia.uxml` na tela
+- Salvar no meio de um julgamento, quando o julgamento existir
+- Ligar as opções de voz, microfone (`Microfones.ParaGravar()`) e "responder por" ao julgamento, quando ele existir
+- Testar a saída de som no Windows: a Unity não permite escolher o aparelho, então lá o jogo abre a tela de som do sistema
+- Conquistas para quem joga como Juiz

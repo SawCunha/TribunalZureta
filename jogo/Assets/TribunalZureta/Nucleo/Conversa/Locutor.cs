@@ -7,7 +7,7 @@ namespace TribunalZureta
     /// <summary>Fala frase a frase e insere as pausas da pontuação, que o modelo de voz não respeita sozinho.</summary>
     public sealed class Locutor
     {
-        // Valores ouvidos nos testes do narrador; ver docs/testes-ia.md.
+        // Valores ouvidos nos testes do narrador; ver docs/tecnico/testes-ia.md.
         public const float PausaEntreFrases = 0.45f;
         public const float PausaEntreParagrafos = 0.95f;
         private const float Folga = 0.04f;

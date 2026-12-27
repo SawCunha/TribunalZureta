@@ -1,0 +1,234 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace TribunalZureta
+{
+    /// <summary>
+    /// O julgamento jogável com a IA de juiz: reconhece a fala do réu, aplica as regras do <see cref="Julgamento"/> e faz o juiz responder.
+    /// Quem chama segue <see cref="Julgamento.Fase"/> e mostra eventos, pena e textos do narrador; aqui não há tela.
+    /// Uma chamada por vez. Se uma for cancelada ou falhar antes de a fala valer, o julgamento não muda.
+    /// </summary>
+    public sealed class SessaoDoTribunal
+    {
+        private readonly ILinguagem _llm;
+        private readonly Causa _causa;
+        private readonly Func<string, FichaDoJuiz> _fichaDe;
+        private readonly Func<Interprete, Conversa> _novaConversa;
+        private readonly Func<string, Voz> _vozDe;
+        private readonly Idioma _idioma;
+        private readonly bool _palavraoLivre;
+        private readonly Reconhecedor _reconhecedor;
+
+        private Interprete _interprete;
+        private Conversa _conversa;
+        private string _recurso;
+        private bool _depoimentoLido;
+        private int _semPalavras;
+
+        /// <param name="fichaDe">Ficha pelo id do juiz: no recurso, entra outro.</param>
+        /// <param name="novaConversa">Cria a conversa com ou sem voz; ver MotorDoJogo.NovaConversa.</param>
+        /// <param name="vozDe">Voz pelo id do juiz, ou null para jogar só com texto.</param>
+        public SessaoDoTribunal(Julgamento julgamento, ILinguagem llm, Causa causa, Func<string, FichaDoJuiz> fichaDe,
+            Func<Interprete, Conversa> novaConversa, Idioma idioma, bool palavraoLivre, Func<string, Voz> vozDe = null)
+        {
+            Julgamento = julgamento ?? throw new ArgumentNullException(nameof(julgamento));
+            _llm = llm ?? throw new ArgumentNullException(nameof(llm));
+            _causa = causa ?? throw new ArgumentNullException(nameof(causa));
+            _fichaDe = fichaDe ?? throw new ArgumentNullException(nameof(fichaDe));
+            _novaConversa = novaConversa ?? throw new ArgumentNullException(nameof(novaConversa));
+            _vozDe = vozDe;
+            _idioma = idioma;
+            _palavraoLivre = palavraoLivre;
+            _reconhecedor = new Reconhecedor(llm, causa);
+            Sentar();
+        }
+
+        public Julgamento Julgamento { get; }
+        public FichaDoJuiz Juiz { get; private set; }
+
+        /// <summary>O juiz lê a acusação e faz a primeira pergunta. O bordão de abertura e a narração vêm antes.</summary>
+        public Task<Resposta> AbrirAsync(Action<string> aoFalar, CancellationToken cancelar) => MomentoAsync(Momento.Abertura, aoFalar, cancelar);
+
+        /// <summary>O juiz comenta um de <see cref="Julgamento.Eventos"/>. O depoimento e a testemunha oculta são lidos pelo jogo antes.</summary>
+        public Task<Resposta> ComentarAsync(EventoDoRoteiro evento, Action<string> aoFalar, CancellationToken cancelar)
+        {
+            switch (evento.Tipo)
+            {
+                case TipoDeEvento.Prova:
+                    var prova = _causa.Caso.ProvaDe(evento);
+                    return MomentoAsync(Momento.Prova, aoFalar, cancelar, ("nome", prova.Nome), ("acusacao", prova.Acusacao));
+                case TipoDeEvento.Assunto:
+                    return MomentoAsync(Momento.Assunto, aoFalar, cancelar, ("pergunta", _causa.Caso.PerguntaDe(evento)));
+                case TipoDeEvento.Depoimento:
+                    _depoimentoLido = true;
+                    return MomentoAsync(Momento.Depoimento, aoFalar, cancelar);
+                default:
+                    return MomentoAsync(Momento.Oculta, aoFalar, cancelar);
+            }
+        }
+
+        /// <summary>Uma fala do réu, do reconhecimento à resposta do juiz.</summary>
+        /// <param name="aoJulgar">Chamado quando o efeito já vale e o juiz ainda não respondeu: hora de atualizar a tela e a expressão dele.</param>
+        public async Task<Lance> ResponderAsync(string fala, Action<Lance> aoJulgar, Action<string> aoFalar, CancellationToken cancelar)
+        {
+            if (string.IsNullOrWhiteSpace(fala)) throw new ArgumentException("Fala vazia.", nameof(fala));
+            var naSegunda = Julgamento.Fase == Fase.SegundaInstancia;
+            // Tudo o que pode falhar vem antes de mexer no julgamento. A reação depende do lance; se ela falhar, o juiz fica indiferente.
+            var jogada = await _reconhecedor.JogadaAsync(fala, Julgamento.OcultaDepos, cancelar);
+            var citacao = jogada == Jogada.CitarArtigo ? await _reconhecedor.CitacaoAsync(fala, cancelar) : null;
+
+            var lance = Julgamento.Jogar(fala, jogada, citacao);
+            var reacao = ReacaoDoJuiz.Indiferente;
+            if (lance.PedeReacao)
+            {
+                try { reacao = await _reconhecedor.ReacaoAsync(lance, Juiz, cancelar); }
+                catch (FalhaDeMotorException) { }
+                finally { Julgamento.Reagir(reacao); }
+            }
+            aoJulgar?.Invoke(lance);
+            await DizerAsync(fala, Direcao(lance, reacao, naSegunda), aoFalar, cancelar);
+            return lance;
+        }
+
+        /// <summary>O réu abriu o regulamento.</summary>
+        public Task<Resposta> ConsultarAsync(Action<string> aoFalar, CancellationToken cancelar) => RepreenderAsync(Julgamento.ConsultarRegulamento(), aoFalar, cancelar);
+
+        /// <summary>O réu ficou calado. Se a paciência acabar, a fase muda: siga com <see cref="EncerrarAsync"/>.</summary>
+        public Task<Resposta> CobrarAsync(Action<string> aoFalar, CancellationToken cancelar) => RepreenderAsync(Julgamento.Silenciar(), aoFalar, cancelar);
+
+        public Task<Resposta> PedirDefesaFinalAsync(Action<string> aoFalar, CancellationToken cancelar) => MomentoAsync(Momento.DefesaFinal, aoFalar, cancelar);
+
+        /// <summary>O juiz perdeu a paciência e cortou o que faltava.</summary>
+        public Task<Resposta> EncerrarAsync(Action<string> aoFalar, CancellationToken cancelar) => MomentoAsync(Momento.Encerrar, aoFalar, cancelar);
+
+        /// <summary>A defesa final que o juiz não quer mais ouvir. Depois dela vem a sentença.</summary>
+        public Task<Resposta> RecusarDefesaAsync(string fala, Action<string> aoFalar, CancellationToken cancelar) =>
+            DizerAsync(fala, _causa.Preencher(_causa.Textos.Direcoes[Julgamento.RecusarDefesa().ToString()]), aoFalar, cancelar);
+
+        /// <summary>O juiz comenta a pena, que a tela já mostrou. O bordão de sentença vem depois.</summary>
+        public Task<Resposta> ComentarSentencaAsync(Action<string> aoFalar, CancellationToken cancelar) =>
+            MomentoAsync(Momento.Sentenca, aoFalar, cancelar, ("pena", _causa.Preencher(_causa.Textos.Penas[Julgamento.Pena.Value])));
+
+        /// <summary>Leva a causa a outro juiz.</summary>
+        /// <returns>O resumo que o narrador lê antes de o novo juiz falar.</returns>
+        public async Task<string> RecorrerAsync(Recurso recurso, CancellationToken cancelar)
+        {
+            var anterior = Juiz.Nome;
+            var pena = Julgamento.Pena.Value;
+            var resumo = await ResumirAsync(anterior, pena, cancelar);
+            Julgamento.Recorrer(recurso);
+            _recurso = _causa.Preencher(_causa.Textos.SegundaInstancia,
+                ("anterior", anterior), ("resumo", resumo), ("pena", _causa.Preencher(_causa.Textos.Penas[pena])), ("recurso", _causa.Textos.Recursos[recurso]));
+            Sentar();
+            return resumo;
+        }
+
+        /// <summary>O novo juiz, depois do bordão dele, comenta a sentença do colega.</summary>
+        public Task<Resposta> AssumirRecursoAsync(Action<string> aoFalar, CancellationToken cancelar) =>
+            MomentoAsync(Momento.AssumirRecurso, aoFalar, cancelar, ("anterior", _fichaDe(Julgamento.JuizAnterior.Id).Nome));
+
+        /// <summary>Uma tentativa na Pena Suprema.</summary>
+        public async Task<RespostaADesculpa> PedirDesculpaAsync(string fala, Action<string> aoFalar, CancellationToken cancelar)
+        {
+            var resposta = Julgamento.PedirDesculpa(fala);
+            var momento = resposta == RespostaADesculpa.Aceita ? Momento.AceitarDesculpa
+                : resposta == RespostaADesculpa.RecusadaPorOfensa ? Momento.RecusarDesculpaComOfensa
+                : resposta == RespostaADesculpa.RecusadaPorSerCurtaOuRepetida ? Momento.RecusarDesculpaCurta : Momento.RecusarDesculpa;
+            await DizerAsync(fala, _causa.Preencher(_causa.Textos.Momentos[momento.ToString()]), aoFalar, cancelar);
+            return resposta;
+        }
+
+        private void Sentar()
+        {
+            var id = Julgamento.Juiz.Id;
+            Juiz = _fichaDe(id);
+            _interprete = new Interprete { Nome = Juiz.Nome, Papel = Papel.Juiz, Idioma = _idioma, PalavraoLivre = _palavraoLivre, Voz = _vozDe?.Invoke(id) };
+            AtualizarInstrucoes();
+            _conversa = _novaConversa(_interprete);
+        }
+
+        private void AtualizarInstrucoes() =>
+            _interprete.Instrucoes = _causa.Instrucoes(Juiz, Julgamento.Juiz.Id, _palavraoLivre, _depoimentoLido || _recurso != null, Julgamento.OcultaDepos, _recurso);
+
+        private Task<Resposta> MomentoAsync(Momento momento, Action<string> aoFalar, CancellationToken cancelar, params (string, string)[] extras) =>
+            DizerAsync(null, _causa.Preencher(_causa.Textos.Momentos[momento.ToString()], extras), aoFalar, cancelar);
+
+        private Task<Resposta> RepreenderAsync(Lance lance, Action<string> aoFalar, CancellationToken cancelar) =>
+            DizerAsync(null, Direcao(lance, ReacaoDoJuiz.Indiferente, false), aoFalar, cancelar);
+
+        private async Task<Resposta> DizerAsync(string fala, string direcao, Action<string> aoFalar, CancellationToken cancelar)
+        {
+            AtualizarInstrucoes();
+            var resposta = await _conversa.ResponderAsync(fala, direcao, null, aoFalar, cancelar);
+            if (resposta.Texto.Length == 0)
+            {
+                // Nada passou no filtro: o juiz diz algo pronto, para a partida não parar.
+                var reservas = _causa.Textos.SemPalavras;
+                resposta = new Resposta(reservas[_semPalavras++ % reservas.Count], resposta.ErroDeVoz);
+                aoFalar?.Invoke(resposta.Texto);
+            }
+            Julgamento.OuvirJuiz(resposta.Texto);
+            return resposta;
+        }
+
+        private string Direcao(Lance lance, ReacaoDoJuiz reacao, bool naSegunda)
+        {
+            var textos = _causa.Textos;
+            var extras = textos.Complementos;
+            (string, string)[] Do(int? artigo) => artigo == null ? Array.Empty<(string, string)>()
+                : new[] { ("artigo", artigo.Value.ToString()), ("textoDoArtigo", Regulamento.Existe(artigo.Value) ? _causa.Artigo(artigo.Value) : "") };
+
+            var chave = lance.PedeReacao ? $"{lance.Direcao}.{reacao}" : lance.Direcao.ToString();
+            var modelo = naSegunda && extras.TryGetValue("SegundaInstancia." + chave, out var outro) ? outro : textos.Direcoes[chave];
+            var direcao = _causa.Preencher(modelo, Do(lance.Artigo));
+
+            if (lance.ErrouONumero) direcao += _causa.Preencher(extras["errouONumero"], Do(lance.Artigo));
+            if (lance.ArtigoSugerido != null) direcao += _causa.Preencher(extras["citar"], Do(lance.ArtigoSugerido));
+            if (lance.Infracao != null) direcao += _causa.Preencher(extras["infracao"], Do(lance.Infracao));
+            if (lance.Palavrao) direcao += extras[_palavraoLivre ? "palavraoLivre" : "palavrao"];
+            // A história aceita agora já está na direção.
+            var antigas = Julgamento.HistoriasAceitas.Where(h => h != lance.Fala).ToList();
+            if (antigas.Count > 0) direcao += _causa.Preencher(extras["aceitas"], ("historias", string.Join(" / ", antigas).Replace('[', '(').Replace(']', ')')));
+            if (Julgamento.QuaseSemPaciencia) direcao += extras["seco"];
+            return direcao + extras["fim"];
+        }
+
+        /// <summary>A LLM só costura fatos que o jogo registrou; juiz e pena entram prontos no fim.</summary>
+        private async Task<string> ResumirAsync(string anterior, Pena pena, CancellationToken cancelar)
+        {
+            var t = _causa.Textos.Resumo;
+            var fatos = Julgamento.FatosParaResumo();
+            var confessou = fatos.Any(f => f.Jogada == Jogada.ContarSegredo || f.Jogada == Jogada.PedirDesculpa);
+            var fim = _causa.Preencher(t.Fim, ("juiz", anterior), ("pena", _causa.Preencher(t.Penas[pena])));
+
+            string Fato(Lance f) =>
+                f.Jogada == Jogada.Ofender || f.Palavrao ? t.FatoOfensa
+                : f.Jogada == Jogada.CitarArtigo && f.Artigo != null ? t.FatoComArtigo.Replace("{artigo}", f.Artigo.ToString())
+                : _causa.Preencher(t.FatoComFala, ("feito", t.Feitos[f.Jogada.Value]), ("fala", f.Fala));
+
+            var mensagens = new[]
+            {
+                new Mensagem(Autor.Sistema, _causa.Preencher(t.Instrucoes, ("confissao", confessou ? "" : t.NaoConfessou))),
+                new Mensagem(Autor.Jogador, _causa.Preencher(t.Pedido, ("fatos", string.Join("\n", fatos.Select(Fato)))))
+            };
+            for (var tentativa = 0; tentativa < 3 && fatos.Count > 0; tentativa++)
+            {
+                var texto = "";
+                try
+                {
+                    await _llm.GerarAsync(mensagens, new OpcoesDeGeracao { Temperatura = 0.3f, MaxTokens = 140, Semente = tentativa, Avulsa = true },
+                        pedaco => { texto += pedaco; return true; }, cancelar);
+                }
+                catch (FalhaDeMotorException) { break; }
+                texto = Regex.Replace(texto, @"\s+", " ").Trim().Trim('"');
+                texto = texto.Substring(0, texto.LastIndexOf('.') + 1); // descarta frase cortada
+                if (texto.Length > 0 && FiltroDePalavrao.PodeSerDita(texto, false) && (confessou || !Regex.IsMatch(texto, t.Proibido, RegexOptions.IgnoreCase))) return texto + " " + fim;
+            }
+            return t.Reserva + " " + fim;
+        }
+    }
+}

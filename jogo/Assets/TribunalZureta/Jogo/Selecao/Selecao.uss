@@ -168,14 +168,48 @@
 .oponentes {
     position: absolute;
     left: 1380px;
-    top: 694px;
+    top: 688px;
     width: 456px;
-    height: 144px;
-    flex-direction: row;
-    justify-content: space-around;
+    height: 150px;
+    overflow: hidden;
+}
+
+.oponentes-fila {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 150px;
+}
+
+/* Na margem da pasta, dos dois lados da faixa. */
+.oponentes-seta {
+    position: absolute;
+    top: 726px;
+    width: 40px;
+    height: 72px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Historia/Arte/seta.svg");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: scale;
+    transition-duration: 120ms;
+}
+
+.oponentes-seta:hover {
+    scale: 1.2;
+}
+
+.oponentes-seta--antes {
+    left: 1340px;
+    rotate: 180deg;
+}
+
+.oponentes-seta--depois {
+    left: 1838px;
 }
 
 .oponente {
+    position: absolute;
+    top: 6px;
+    margin: 0 7px;
     width: 138px;
     height: 138px;
     overflow: hidden;
@@ -293,14 +327,59 @@
     top: 30px;
     width: 64px;
     height: 64px;
+    display: none;
     background-image: url("project://database/Assets/TribunalZureta/Jogo/Regulamento/Arte/lacre.svg");
 }
 
-.oponente-nome--travado {
-    top: 834px;
-    height: 56px;
-    -unity-font-definition: var(--fonte-texto);
-    white-space: normal;
-    padding: 0 40px;
-    font-size: 22px;
+.oponente--responsavel.oponente--travado .oponente-lacre {
+    display: flex;
+}
+
+/* Preso à pasta: é o juiz deste caso, e só ele o vence. */
+.oponente-alfinete {
+    position: absolute;
+    left: 46px;
+    top: -6px;
+    width: 42px;
+    height: 44px;
+    display: none;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Selecao/Arte/alfinete.svg");
+}
+
+.oponente--responsavel .oponente-alfinete {
+    display: flex;
+}
+
+.oponente--responsavel.oponente--travado .oponente-alfinete {
+    display: none;
+}
+
+.oponente-nome--com-historia {
+    width: 396px;
+    font-size: 28px;
+}
+
+.ler-historia {
+    position: absolute;
+    left: 1778px;
+    top: 832px;
+    width: 60px;
+    height: 58px;
+    margin: 0;
+    padding: 0;
+    border-width: 5px;
+    border-radius: 18px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Historia/Arte/carta.svg");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: scale, background-color;
+    transition-duration: 120ms;
+}
+
+.ler-historia:hover,
+.ler-historia:focus {
+    border-color: var(--tinta);
+    background-color: var(--menta);
+    scale: 1.12;
 }

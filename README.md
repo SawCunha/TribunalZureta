@@ -9,7 +9,7 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 ## Como é o jogo
 
 - **20 casos** absurdos, nunca graves, abertos em sequência.
-- **3 juízes** até agora: Incisório Vírgulus, Dramélio Faniquito e Corúncio Espreitov.
+- **20 juízes**, cada um com o seu caso, a sua mania e uma história que ele só conta depois de absolver você.
 - **69 artigos** no regulamento, que você descobre e coleciona.
 - **Voz ou texto:** o juiz ouve, responde falando e muda de tom.
 - **IA no seu computador:** sem conta, sem API e sem custo por uso.
@@ -27,7 +27,7 @@ Na primeira versão, a IA faz só os juízes. Depois, também será possível se
 | Placa de vídeo | 8 GB de VRAM, com Vulkan |
 | Espaço | 10 GB só em português; 16 GB com todos os idiomas |
 
-O motor de IA só foi testado no Linux até agora. Detalhes em [docs/requisitos.md](docs/requisitos.md).
+O motor de IA só foi testado no Linux até agora. Detalhes em [docs/tecnico/requisitos.md](docs/tecnico/requisitos.md).
 
 ## Instalar (Ubuntu)
 
@@ -45,7 +45,7 @@ Depois, instale a Unity **6000.7.1f1** pelo Unity Hub.
 **Julgamento por texto**, com o caso do pombo:
 
 ```bash
-python3 scripts/jogar.py
+python3 scripts/testes-ia/jogar.py
 ```
 
 **Jogo na Unity:** abra a pasta `jogo/` pelo Unity Hub e rode a cena `Assets/Scenes/Menu.unity`.
@@ -56,7 +56,7 @@ python3 scripts/jogar.py
 unity test jogo --mode EditMode --output /tmp/edit.xml
 ```
 
-**Gerar o jogo** para Linux e Windows, em `dist/` ([detalhes](docs/compilar.md)):
+**Gerar o jogo** para Linux e Windows, em `dist/` ([detalhes](docs/tecnico/compilar.md)):
 
 ```bash
 bash scripts/compilar.sh
@@ -67,11 +67,11 @@ bash scripts/compilar.sh
 | Pasta | Conteúdo |
 |---|---|
 | `jogo/` | Projeto da Unity |
-| `arte/` | Scripts que geram a arte, a música e os efeitos |
-| `docs/` | Regras, casos, personagens e decisões do projeto |
+| `arte/` | Scripts que geram a arte, a música e os efeitos, com uma pasta por caso e por personagem |
+| `docs/` | `jogo/` (regras), `casos/`, `personagens/`, `tecnico/` e o plano |
 | `scripts/` | Instalação, protótipo por texto e testes da IA |
 
-Comece por [docs/plano.md](docs/plano.md) para ver o que falta, [docs/tribunal.md](docs/tribunal.md) para as regras e [docs/motor.md](docs/motor.md) para a IA.
+Comece por [docs/plano.md](docs/plano.md) para ver o que falta, [docs/jogo/tribunal.md](docs/jogo/tribunal.md) para as regras e [docs/tecnico/motor.md](docs/tecnico/motor.md) para a IA.
 
 ## Licença
 

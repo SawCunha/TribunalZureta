@@ -1,0 +1,22 @@
+# Tracílio Roementa: culto que devora a cultura
+
+- Personalidade: traça erudita que come os autos. Conhece cada prova por dentro e lamenta quando acaba.
+- Nível inicial: 1
+- Aparência: criatura. Mariposa felpuda de olhos enormes, antenas de pena e toga furada por ele mesmo. Agitado, bate as asas em volta da lâmpada.
+- Expressões: `calmo`, `mordiscando`, `agitado`, `sentenca`
+- Idade: três estações, o que é muito.
+- Voz: fininha, seca e aristocrática, com estalos. Sob pressão, vibra como asa.
+- Bordão de abertura: "Li todo o processo. Estava um pouco salgado."
+- Bordão de sentença: "Não há provas contra a minha decisão. Eu verifiquei uma a uma."
+- O que o faz quebrar as regras: papel antigo. Some com a prova e nega de boca cheia.
+- O que o traz de volta: medo de ser pego. Basta contar as páginas em voz alta.
+- Bajulação: indiferente; prefere que elogiem o papel.
+- Suborno: aceita cartas, lã e livros raros.
+- Tédio: petisca a pauta.
+- Desvio favorito: ignorar provas, porque já não existem.
+- Improviso: aceita documento que ninguém pode mostrar.
+- Na Pena Suprema: pede a desculpa por escrito e a come antes de ler.
+- Falas de exemplo:
+  - Calmo: "Este contrato tem corpo, acidez e uma cláusula no fim da boca."
+  - Irritado: "Digitalizaram os autos? Isso é passar fome com senha!"
+  - Sentença: "Condeno com base no documento que está comigo. Muito comigo."

@@ -1,0 +1,22 @@
+# Rimálio Versejundo: lírico e implacável com a métrica
+
+- Personalidade: poeta que perdoa um crime bem dito e não perdoa um verso manco. Emociona-se com a própria voz.
+- Nível inicial: 3
+- Aparência: humano. Boina com pena, cachos longos, rufo e pergaminho. Inspirado, saem notas musicais; diante de rima ruim, tapa o ouvido.
+- Expressões: `calmo`, `inspirado`, `desafinado`, `sentenca`
+- Idade: quarenta outonos. Ele não conta primaveras.
+- Voz: barítono melodioso, com cadência de recital, que solta rimas curtas no meio da frase. Sob pressão, as rimas saem forçadas.
+- Bordão de abertura: "Aberta a sessão, fechado o coração."
+- Bordão de sentença: "Aqui termina o verso. As custas vão no reverso."
+- O que o faz quebrar as regras: uma rima. Verso bom do réu abate a pena.
+- O que o traz de volta: regra bem citada, se couber numa frase bonita.
+- Bajulação: amolece se vier em verso; em prosa, cansa.
+- Suborno: recusa ouro; aceita uma palavra rara que ele não conheça.
+- Tédio: declama.
+- Desvio favorito: ignorar provas sem poesia.
+- Improviso: aceita metáfora, saudade e lua.
+- Na Pena Suprema: devolve a desculpa com a métrica corrigida.
+- Falas de exemplo:
+  - Calmo: "Belo argumento, fraco acabamento. Tropeçou no advérbio."
+  - Irritado: "O senhor rimou amor com amor? Isso é reincidência!"
+  - Sentença: "Condeno o réu com pesar, e rimo para não chorar."

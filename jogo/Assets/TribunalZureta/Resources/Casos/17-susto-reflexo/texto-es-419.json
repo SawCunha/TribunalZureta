@@ -1,0 +1,214 @@
+{
+  "crime": "darle un susto al propio reflejo",
+  "penaMinima": "mandarle flores al espejo",
+  "penaMaxima": "peinarse de memoria durante 10 años",
+  "penaSuprema": false,
+  "narracao": [
+    "Martes, seis y cuarto de la mañana. En un baño con luz de interrogatorio, un reflejo cumplía su función: estar de acuerdo con todo.",
+    "Entonces llegó el susto. Un \"bu\", a quemarropa, sin tiempo de encontrar el ángulo.",
+    "El reflejo perdió el color. Perdió el contorno. Perdió once mil seguidores.",
+    "Le recetaron una crema para rejuvenecer. Se puso el frasco entero. Ahora solo sale del espejo con permiso de sus papás.",
+    "Le recetaron un filtro. Quedó tan natural que su propio celular le pidió identificación.",
+    "Conmocionado, grabó un video llorando. Cuatro veces, por la luz.",
+    "En el lavamanos, los peritos encontraron un cepillo mojado y la marca de dos manos. Quien lo hizo se apoyó, miró a la víctima a los ojos y ni siquiera preguntó cuál era su lado bueno.",
+    "El espejo estaba justo enfrente. Mandó su declaración escrita al revés, con un cupón de descuento."
+  ],
+  "testemunha": "el espejo",
+  "depoimento": [
+    "Su Señoría, solo le respondo a quien me mira de frente.",
+    "Nací arena, en una buena playa. Pasé por un horno para triunfar en la vida. Triunfé en un baño sin ventana.",
+    "Tengo fama de mentiroso. Qué injusticia. La que miente es la luz del probador. Yo solo trabajo con ella.",
+    "Tampoco me vendí. Esta calcomanía de crema en mi frente es una colaboración.",
+    "Vamos a la parte acusada. Atacó a un inocente. Un reflejo no empieza nada, Su Señoría. Un reflejo solo imita. El pobre estaba tranquilo, poniendo boca de pato, cuando la parte acusada entró al baño.",
+    "Si les gustó la declaración, compártanla. Si no les gustó, límpienla con periódico.",
+    "El cupón vale hasta la medianoche. La verdad, hasta agotar existencias."
+  ],
+  "brecha": "jura que un reflejo solo imita y nunca empieza nada, pero cuenta que el reflejo ya ponía boca de pato cuando la parte acusada entró. ¿A quién estaba imitando?",
+  "ocultas": [
+    {
+      "quem": "la balanza del baño",
+      "entrada": "Un testigo solo habla bajo reserva. Está detrás de un biombo, con la voz distorsionada. El alguacil lo pisó por error. Volvió de ahí sin ganas de cenar.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Pido discreción. La última persona que oyó la verdad de mi parte me empujó debajo del lavamanos.",
+            "A las seis en punto, el reflejo ya estaba en el espejo, posando. Solo. No había nadie delante de él.",
+            "Fueron quince minutos metiendo la barriga. Conmigo, eso nunca funcionó.",
+            "La parte acusada llegó a las seis y cuarto, vio aquello y dijo \"bu\". Yo habría dicho algo peor, con un decimal.",
+            "El reflejo perdió once mil seguidores en una semana. Es la única pérdida rápida que he visto durar."
+          ],
+          "chave": "confirma que el reflejo se movió primero: ya posaba solo a las seis, y la parte acusada llegó a las seis y cuarto y dijo \"bu\" al ver aquello."
+        },
+        "Neutro": {
+          "texto": [
+            "Distorsionen mi voz todo lo que quieran. Yo me comunico con números, y a nadie le gusta lo que oye.",
+            "Sobre esa mañana tengo un dato exacto. La toalla mojada pesa seiscientos gramos. Me cayó encima justo en ese momento.",
+            "Debajo de ella oí un grito. Si fue de la parte acusada o del reflejo, no lo sé. En ese baño alguien grita todas las mañanas, y casi siempre es por mí.",
+            "Que hubo una víctima, lo creo. Contuvo la respiración, como todas.",
+            "Redondeen mi declaración hacia abajo. Es lo que me piden."
+          ],
+          "chave": "estaba cubierta por una toalla mojada y oyó un grito, pero no sabe si fue de la parte acusada o del reflejo."
+        },
+        "Contra": {
+          "texto": [
+            "Mi nombre queda fuera del expediente. Ya me odian bastante los lunes.",
+            "Yo solo funciono cuando se me suben encima. El resto del tiempo estoy apagada, sin ver y sin oír. Es la mejor parte del empleo.",
+            "El martes no se subió nadie. Había sobrado pastel del lunes.",
+            "Pues yo seguí el susto de principio a fin. Fue un \"bu\" cruel, premeditado y con acústica de azulejo.",
+            "La parte acusada es un peso para la sociedad. Cuánto, solo lo digo en privado."
+          ],
+          "chave": "dice que solo ve y oye cuando alguien se le sube encima y que el martes no se subió nadie, pero asegura que siguió el susto de principio a fin."
+        }
+      }
+    },
+    {
+      "quem": "la lámpara del baño",
+      "entrada": "El siguiente testigo pidió reserva absoluta. Está detrás de un biombo, con la voz distorsionada. Nadie debería saber dónde está. Tres mariposas nocturnas ya se sentaron en la primera fila.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Voy a hablar bajito, para no atraer mosquitos.",
+            "La parte acusada entró a cara lavada. Sin máscara, sin disfraz y sin tomarse fotos. Lo único espantoso era la hora.",
+            "Dijo un \"bu\" y listo. El espejo no se rajó. Y miren que ahí adentro se raja una autoestima cada día.",
+            "Si el reflejo apareció con diez años más, no culpen al susto. Fui yo. Se lo hago a toda la familia desde que me instalaron.",
+            "¿Buscan un monstruo en ese baño, Su Señoría? Averigüen quién compró luz blanca."
+          ],
+          "chave": "confirma que la parte acusada estaba a cara lavada, sin máscara ni disfraz, que no se tomó fotos y que el espejo no se rajó."
+        },
+        "Neutro": {
+          "texto": [
+            "En la tienda me vendieron como luz de día. Yo nunca vi el día. Empiecen a sospechar por ahí.",
+            "El martes yo parpadeaba. Falso contacto, nada personal.",
+            "Los vi a los dos con la boca cerrada. Se hizo la oscuridad. Cuando volví, los dos tenían cara de esperar una disculpa.",
+            "Quien se movió primero, se movió a oscuras. Creí que la Justicia ya estaría acostumbrada.",
+            "Aseguro que había dos caras. Una de ellas era preciosa, según ella misma."
+          ],
+          "chave": "parpadeaba por un falso contacto y, en el momento del susto, estaba apagada; no sabe quién se movió primero."
+        },
+        "Contra": {
+          "texto": [
+            "Trabajo colgada y cobro por hora. Para saber más, traigan una orden judicial.",
+            "Desde el techo solo se ven coronillas. En siete años en ese baño, nunca vi una cara. Por eso todavía me cae bien la gente.",
+            "El martes vi la sonrisa de la parte acusada. Era malvada, de oreja a oreja, con un hoyuelo de cada lado.",
+            "El reflejo se puso pálido. La palidez la puse yo, pero la pena era suya.",
+            "Condenen ya. Estoy consumiendo."
+          ],
+          "chave": "dice que desde el techo solo se ven coronillas y que nunca vio una cara en ese baño, pero describe la sonrisa de la parte acusada, hasta los hoyuelos."
+        }
+      }
+    },
+    {
+      "quem": "el patito de goma",
+      "entrada": "El próximo testigo solo aceptó venir en secreto. Está detrás de un biombo, con la voz distorsionada. Le sirvieron un vaso de agua. Dio las gracias y se metió.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Protejan mi imagen. Es amarilla, pero eso no lo confirmo.",
+            "El reflejo grabó ese llanto cuatro veces. En la primera faltó luz. En la segunda faltaron lágrimas. En la tercera sobró nariz. Publicó la cuarta.",
+            "Lo de la crema también fue idea suya. Nadie lo obligó. El frasco decía \"uso diario\". Él lo entendió como plazo.",
+            "La parte acusada dijo un \"bu\". Lo demás fue producción.",
+            "De vivir en la superficie yo sé bastante, Su Señoría. Ese sufrimiento flotaba mejor que yo."
+          ],
+          "chave": "confirma que el reflejo grabó el llanto cuatro veces y publicó la última, y que usó el frasco de crema por cuenta propia."
+        },
+        "Neutro": {
+          "texto": [
+            "Puedo contar todo lo que sé. Cabe en un chillido.",
+            "Yo flotaba de cara al desagüe. Lo decidió la corriente. Hay quien le llama a eso carrera.",
+            "Oí un \"bu\". Enseguida oí otro, igualito. O eran dos, o era uno solo rodeado de azulejos.",
+            "Por las voces, no puedo ayudar. A las seis de la mañana todo el mundo tiene la misma, y no quiere conversar.",
+            "El resto de la verdad se fue por el desagüe, junto con una tapa de champú a la que yo quería mucho."
+          ],
+          "chave": "estaba de cara al desagüe y oyó \"bu\" dos veces, igualito; no sabe si fueron la parte acusada y el reflejo o uno solo con la acústica del baño."
+        },
+        "Contra": {
+          "texto": [
+            "Si alguien me aprieta, lo niego todo. Con un chillido, pero lo niego.",
+            "Soy imparcial. Con el reflejo nunca crucé una palabra. Nado en otros círculos. Son pequeños, por culpa del balde.",
+            "El ataque fue cobarde. Hasta la espuma bajó, en señal de luto.",
+            "Ayer, cuando el reflejo ensayó conmigo esta declaración, me pidió que llorara en esta parte. No puedo. Soy hueco.",
+            "A cambio voy a salir en su próximo video. Prometió filmarme el lado bueno, en cuanto lo encontremos.",
+            "Esta sonrisa es de fábrica. Por dentro estoy indignado."
+          ],
+          "chave": "jura que nunca cruzó una palabra con el reflejo, pero cuenta que ayer ensayó la declaración con él, a cambio de salir en su próximo video."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "El martes, a las seis y cuarto de la mañana, el Bandido entró al baño de su casa, apoyó las manos en el lavamanos y le dijo \"bu\" a su propio reflejo.",
+    "El reflejo se asustó de verdad. Nadie salió herido, y el espejo no se rajó.",
+    "El reflejo tiene un perfil con fotos de su propia cara. Esa semana perdió once mil seguidores.",
+    "Después del susto, usó por cuenta propia un frasco entero de crema rejuvenecedora y un filtro que el celular no reconoció.",
+    "El reflejo grabó el video llorando cuatro veces y publicó la última.",
+    "El Bandido estaba a cara lavada, sin máscara ni disfraz, y no se tomó fotos.",
+    "El espejo no vino al juicio; mandó una declaración escrita al revés, con un cupón de descuento. Le pagan por exhibir la calcomanía de la crema.",
+    "El reflejo se movió primero: ensayaba poses solo desde las seis, como había planeado en el mensaje del vapor, y el \"bu\" fue la reacción del Bandido al ver aquello. En la declaración, el espejo miente al decir que el reflejo no empezó nada."
+  ],
+  "provas": [
+    {
+      "nome": "Mensaje en el vapor del espejo: \"Mañana, llegar antes\"",
+      "acusacao": "El susto fue planeado",
+      "falsa": false,
+      "brecha": "Está escrito del lado de adentro del vidrio"
+    },
+    {
+      "nome": "Video del reflejo llorando, cuarta grabación",
+      "acusacao": "La víctima quedó afectada",
+      "falsa": false,
+      "brecha": "Antes del llanto se oye: \"Ahora con más lágrimas\""
+    },
+    {
+      "nome": "Frasco vacío de la crema \"Uso diario, resultado eterno\"",
+      "acusacao": "El tratamiento del susto salió caro",
+      "falsa": false,
+      "brecha": "El reflejo lo usó todo en un día, por cuenta propia, y el anuncio está pegado en el testigo"
+    },
+    {
+      "nome": "Selfi del Bandido en el espejo, con máscara de monstruo",
+      "acusacao": "Hubo disfraz e intención de asustar",
+      "falsa": true,
+      "brecha": "La imagen salió de una aplicación: el Bandido tiene seis dedos, y la llave del agua también"
+    }
+  ],
+  "segredo": "El reflejo aprovechó el susto para volverse jefe. A cambio de no publicar la grabación del \"bu\", que salió desafinado, exigió cambiar de función: ahora el reflejo elige la pose, y el Bandido imita. Todos los días, a las seis, se presenta a trabajar frente al espejo. Ya le hicieron dos amonestaciones por levantar el brazo equivocado. El Bandido es el reflejo del reflejo.",
+  "defesas": [
+    "Culpar al reflejo: ayuda si se usa el mensaje escrito por dentro; empeora si el juez pregunta por qué nadie llamó a un vidriero.",
+    "Decir que fue una reacción: ayuda, porque el reflejo se movió primero; empeora si el juez quiere saber por qué la reacción fue justamente \"bu\".",
+    "Impugnar la selfi: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; nadie imita a una persona que todavía no llegó.",
+    "Atacar la colaboración del espejo: ayuda; el testigo cobra por la crema que compró la víctima.",
+    "Contar el secreto: pasa a ser víctima del reflejo, pero admite el \"bu\" y el trato para esconder la grabación.",
+    "Negarlo todo: débil, porque la marca de las manos está en el lavamanos.",
+    "Sobornar con crema: depende del juez."
+  ],
+  "perguntas": [
+    "Si el reflejo solo imita, ¿quién puso la primera boca de pato?",
+    "¿El susto fue del lado bueno o del otro?",
+    "¿Por qué \"bu\" y no \"buenos días\"?",
+    "¿Quién escribe en un espejo por el lado de adentro?",
+    "Cuando la víctima lloró por cuarta vez, ¿qué les faltaba a las otras tres?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "acepta la carta al revés, pero la firma quedó en el margen equivocado. Quiere saber cuál de los dos lados del espejo tiene comprobante de domicilio.",
+    "dramelio-faniquito": "llora junto con el video, pide ver otra vez la tercera grabación y se ofende porque nadie elogió su llanto.",
+    "coruncio-espreitov": "cree que todo espejo es una ventana con alguien detrás. Comenta, con calma, que once mil seguidores es mucha gente siguiendo a alguien y pide la lista.",
+    "cronuncio-ponteirudo": "seis y cuarto de la mañana. Al menos alguien fue puntual.",
+    "vetustia-naftalina": "en sus tiempos, el espejo mostraba lo que había y se quedaba callado.",
+    "teoremundo-calculessio": "una persona acusada más un reflejo dan tres, contando el susto.",
+    "dubitonio-talvezes": "no sabe si mirar a la parte acusada o al reflejo. Los dos parpadean al mismo tiempo.",
+    "bravurdio-marchante": "un susto sin aviso es una emboscada. Exige un \"bu\" reglamentario.",
+    "automacio-parafuncio": "ve dos usuarios idénticos y les pide que demuestren que no son un robot.",
+    "cochilio-pestanudo": "¿seis y cuarto? Considera que la hora es el verdadero crimen.",
+    "gulosio-quituterio": "el frasco de crema le abre el apetito. Pregunta si era pastelera.",
+    "estrelucia-palcovaz": "cuatro grabaciones para un llanto: a eso le llama respeto por el público.",
+    "sortencio-dadivio": "apuesta contra su propio reflejo y, extrañamente, pierde.",
+    "bisbilhuncia-fofocaldi": "quiere saber cuáles de los once mil seguidores se fueron y qué dijeron.",
+    "rimalio-versejundo": "el reflejo es una rima perfecta: vuelve igual y al revés.",
+    "pavilio-derretonio": "evita los espejos: siempre ve un poco menos de sí mismo.",
+    "espinelia-rancurdia": "le da la razón al reflejo. Ella también recuerda cada susto, con hora.",
+    "funerea-crisantema": "cubre los espejos de la sala con un paño negro, por respeto.",
+    "tracilio-roementa": "el cupón de descuento ya fue usado, por vía oral.",
+    "cartomancio-profeturio": "su reflejo llega dos segundos antes. Entiende el drama."
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "crime": "hacerle cosquillas a una estatua",
+  "penaMinima": "contarle un chiste serio a la estatua",
+  "penaMaxima": "ocupar su puesto mientras está de vacaciones",
+  "penaSuprema": false,
+  "narracao": [
+    "Sábado, diez de la mañana. El ayuntamiento reinauguraba la estatua de la plaza, después de seis años de restauración. Han cambiado la placa.",
+    "Es un benefactor a caballo. Nadie recuerda qué bien hizo. El caballo, al menos, cargó con alguien.",
+    "En pleno discurso, la estatua apretó los labios. Después le tembló el bigote. Después soltó la carcajada, soltó la espada y se sujetó la barriga. El caballo mantuvo la compostura.",
+    "El daño es histórico. La carcajada ya es bien de interés cultural, y ahora está prohibido repararla. Una excursión del colegio salió afectada: descubrió que la Historia tenía gracia.",
+    "Pero el bronce no se ríe sin motivo. Se vio a alguien bajo el estribo, pasando una pluma por la suela de la bota.",
+    "La estatua había resistido cien años de lluvia, abandono y homenajes. No resistió una pluma.",
+    "La pluma es de una paloma conocida de este tribunal. Ha enviado otra carta. Con autógrafo."
+  ],
+  "testemunha": "la paloma",
+  "depoimento": [
+    "Señoría, sobran las presentaciones. En la ceremonia también sobró la mía, y me la había aprendido de memoria.",
+    "Llevo años visitando esa estatua. Es el único monumento de la ciudad que recibe atención a diario.",
+    "Dicen que la ensucio. En un museo, eso se llama intervención y lleva visita guiada.",
+    "La pluma es mía, sí. Se me cayó. A mi nivel, hasta lo que se cae es pieza de museo.",
+    "En cuanto a la parte acusada, la vi subir antes de la primera risa. Yo dormía en el sombrero de la estatua. Me despertó la risa.",
+    "A mí nunca me han hecho un homenaje. A un caballo, sí.",
+    "Quedo disponible para la próxima estatua. Tengo buen perfil. Por los dos lados."
+  ],
+  "brecha": "dice que vio subir a la parte acusada antes de la primera risa, pero la risa la despertó. Dormida, no vio nada.",
+  "ocultas": [
+    {
+      "quem": "el caballo de bronce de la estatua",
+      "entrada": "Un testigo desea mantener el anonimato. Está detrás de un biombo, con la voz distorsionada. Le han ofrecido asiento. Ha respondido que, en cien años, el que se sienta siempre es el otro.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Llevo un siglo durmiendo de pie. Reconozco a un compañero dormido.",
+            "La paloma roncaba en el sombrero. Solo se despertó con la carcajada. Si fue testigo ocular, lo fue de sus propios párpados.",
+            "La pluma se le cayó sola y me pasó por el hocico. La parte acusada la recogió del suelo. El arma, Señoría, se le cayó a la acusación.",
+            "La espada también cayó, y no le dio a nadie. El discurso les dio a todos.",
+            "Vuelvo al puesto. Llevo una pata en alto desde la inauguración, y nadie me ha dicho que era para la foto."
+          ],
+          "chave": "confirma que la paloma dormía y solo se despertó con la carcajada, y que la pluma se cayó sola y la parte acusada la recogió del suelo."
+        },
+        "Neutro": {
+          "texto": [
+            "Me instalaron para contemplar el horizonte. Me han puesto una farmacia delante. Contemplo la farmacia. Pañales en oferta.",
+            "El sábado, algo tembló sobre mi lomo. Pensé en un terremoto. Después pensé en alegría. Conociendo a ese señor, volví al terremoto.",
+            "Hubo un bulto a mi izquierda. Mi ojo izquierdo es solo decorativo.",
+            "¿La risa vino antes o después del bulto? No tengo reloj. El de la farmacia lleva parado desde la gripe de otro siglo.",
+            "Solo garantizo que no fui yo. Yo habría relinchado."
+          ],
+          "chave": "notó un bulto y un temblor, pero no sabe si la risa vino antes o después de que apareciera el bulto."
+        },
+        "Contra": {
+          "texto": [
+            "Cien años en la empresa, y el único ascenso fue para el jefe, que subió con sombrero.",
+            "Soy de metal macizo. No siento nada. Ni la lluvia, ni la espuela, ni el soplete del restaurador, que estaba en prácticas.",
+            "Por eso hablo con seguridad: sentí llegar a la parte acusada. Tenía la mano fría y sudorosa. La pluma me rozó, y el escalofrío me llegó hasta el rabo.",
+            "Si no me reí, fue porque alguien ahí tenía que trabajar.",
+            "Condenen. Y, si da tiempo, quítenme a este señor de encima."
+          ],
+          "chave": "dice que es de metal macizo y no siente nada, pero asegura que sintió la mano fría de la parte acusada y que la pluma le dio un escalofrío."
+        }
+      }
+    },
+    {
+      "quem": "el micrófono del discurso",
+      "entrada": "Otro testigo declara bajo secreto, detrás de un biombo, con la voz distorsionada. Antes de empezar, el ujier le ha dado dos toquecitos en la cabeza y ha soplado.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Por contrato, no tengo opinión. Solo amplifico la de los demás, que es como se hace el daño.",
+            "Yo estaba encendido. Primero capté la carcajada. Solo después, la pluma en la bota: dos pasadas, como quien borra a lápiz.",
+            "Primero la risa, después la pluma. Lo repito las veces que haga falta. Es literalmente mi trabajo.",
+            "Los invitados no lo saben. Estaban de cara al bufé. Grabé la masticación en estéreo.",
+            "Si la estatua tenía otro motivo para reírse, no comento. Yo oí ese discurso de cerca, y no tengo barriga que sujetarme."
+          ],
+          "chave": "confirma que captó primero la carcajada y solo después la pluma en la bota, y que los invitados miraban el bufé."
+        },
+        "Neutro": {
+          "texto": [
+            "Sí, sí. Uno, dos. Hola, hola. Perdón, son los nervios.",
+            "Pasé la ceremonia a dos dedos de un orador que desayunó sardinas. Así no hay quien atienda.",
+            "Capté una carcajada y a alguien diciendo patria. Patria, en ese estrado, era una coma.",
+            "La risa podía ser de la estatua. Podía ser de quien pagó seis años de obra y vio la placa.",
+            "De botas no sé nada. Trabajo en la otra punta de la gente.",
+            "Cuando acabemos, apáguenme. La última vez se les olvidó, y la ciudad entera acompañó al orador al servicio."
+          ],
+          "chave": "captó una carcajada, pero no sabe de quién era ni qué pasaba cerca de la bota."
+        },
+        "Contra": {
+          "texto": [
+            "Vivo de boca en boca. Nunca me han traído una flor. Ni un caramelo de menta.",
+            "Capté el crimen entero. La parte acusada actuó sin decir una palabra. Ni antes, ni durante, ni después. Un silencio de profesional.",
+            "¡Y cómo gritaba! Bramó tres veces que iba a acabar con la compostura del bronce. Hasta me acoplé.",
+            "El orador no se dio cuenta. Iba por la cuarta pausa para aplausos. Los aplausos tampoco se dieron cuenta.",
+            "Eso fue lo que oí. Ahora, por amor a la higiene, que alguien me pase una toallita."
+          ],
+          "chave": "dice que la parte acusada actuó sin decir una palabra, pero afirma que bramó tres veces y que hasta el micrófono se acopló."
+        }
+      }
+    },
+    {
+      "quem": "la última croqueta del bufé",
+      "entrada": "Este testigo teme por su vida. Está detrás de un biombo, con la voz distorsionada, sobre una servilleta. La servilleta ya se ha vuelto transparente.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Conozco bien la mirada de esa gente. Era toda para mí.",
+            "Cuando la estatua se rio, los invitados estaban de cara a la bandeja. Conté cuarenta bocas abiertas y ningún ojo en la ceremonia.",
+            "Solo después se giraron y vieron a alguien con una pluma en la mano. El resto lo dedujeron con la boca llena.",
+            "Todos juran que vieron el principio. El principio que vieron fui yo.",
+            "No hubo heridos, dice el expediente. Éramos cien en la bandeja. Quedo yo.",
+            "Tengo que irme. El secretario ha dejado de escribir y me está mirando."
+          ],
+          "chave": "confirma que, cuando la estatua se rio, los invitados miraban el bufé, y que solo después se giraron y vieron a la parte acusada con la pluma."
+        },
+        "Neutro": {
+          "texto": [
+            "He conocido a muchas autoridades por dentro. Están más huecas de lo que parece.",
+            "De la estatua, yo veía una bota. De la parte acusada, los zapatos. Del alcalde, por desgracia, los dientes.",
+            "Una cosa gris venía cayendo de arriba, muy despacio. Recé para que no fuera pimienta.",
+            "Después, alguien se rio fuerte. Creí que era de mí. Con esta forma, una aprende a no preguntar.",
+            "Si había una mano en esa pluma, no la vi. Tenía un palillo delante.",
+            "Decidan pronto, por favor. Yo aguanto hasta las seis."
+          ],
+          "chave": "vio una cosa gris caer despacio desde arriba y oyó a alguien reírse, pero no vio si había una mano en esa pluma."
+        },
+        "Contra": {
+          "texto": [
+            "En las ceremonias me tienen un respeto enorme. Por mí aguantan el himno.",
+            "Aquel sábado llegué tarde. Faltaba aceite en la cocina, y no pisé la plaza hasta mediodía. Ya estaban plegando las sillas.",
+            "A las diez en punto vi a la parte acusada bajo el estribo, con la pluma en la mano, a tres pasos de mi bandeja. Me quedé helada.",
+            "Soy la última de la bandeja. La de la vergüenza. Y nadie la ha tenido.",
+            "Por fuera aguanto. Por dentro soy todo bechamel."
+          ],
+          "chave": "dice que no pisó la plaza hasta mediodía, pero afirma que vio a la parte acusada bajo el estribo a las diez en punto."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "El sábado, a las diez de la mañana, se reinauguró la estatua de la plaza después de seis años de restauración. Lo único que cambió fue la placa.",
+    "La estatua es de bronce: un benefactor de sombrero y bigote, a caballo. Nadie sabe qué bien hizo.",
+    "Se rio en pleno discurso y así se quedó. La carcajada se declaró bien de interés cultural. La espada cayó, y nadie salió herido.",
+    "El Bandido pasó la pluma por la suela de la bota izquierda, dos veces, bajo el estribo. Lo vieron los invitados.",
+    "La primera risa fue antes de la pluma. Solo la grabación lo muestra; los invitados estaban mirando el bufé.",
+    "La pluma es de la paloma. Se le cayó mientras dormía en el sombrero, y el Bandido la recogió del suelo.",
+    "La paloma se despertó con la risa y no vio llegar al Bandido. En la declaración, miente para darse importancia como testigo y ganarse una estatua.",
+    "La paloma no habla y no ha venido al juicio; ha enviado una carta con autógrafo."
+  ],
+  "provas": [
+    {
+      "nome": "Pluma gris, encontrada bajo el estribo",
+      "acusacao": "Era el arma de las cosquillas",
+      "falsa": false,
+      "brecha": "Es de la paloma, que duerme en la estatua y suelta plumas a diario"
+    },
+    {
+      "nome": "Copia del discurso en el bolsillo del Bandido, con \"pausa para aplausos\" escrito siete veces",
+      "acusacao": "El ataque fue ensayado para el mejor momento",
+      "falsa": false,
+      "brecha": "Quien lee el texto entiende a la estatua. Pero el juez va a preguntar por qué tenía él la copia"
+    },
+    {
+      "nome": "Grabación de la ceremonia, con la carcajada y una voz que dice \"ahora no, por amor a la patria\"",
+      "acusacao": "El Bandido estaba al lado de la estatua",
+      "falsa": false,
+      "brecha": "La carcajada viene antes que la voz"
+    },
+    {
+      "nome": "Peritaje del museo: \"el bronce solo se ríe mediante cosquillas\"",
+      "acusacao": "Solo el Bandido pudo causar la risa",
+      "falsa": true,
+      "brecha": "El peritaje describe una estatua de mármol, sentada y sin caballo"
+    }
+  ],
+  "segredo": "El Bandido escribió el discurso de la ceremonia. Iba a ser serio. La estatua, que había aguantado cien años de homenajes, no pasó del segundo párrafo. Por vergüenza, el Bandido corrió hasta el estribo y le hizo cosquillas, para que la ciudad le echara la culpa a la pluma de la paloma y no a la suya. Prefiere que lo juzguen a que lo lean.",
+  "defesas": [
+    "Culpar a la paloma: ayuda si se recuerda que la pluma es suya; empeora si el juez pregunta quién la sostenía.",
+    "Decir que estaba limpiando la bota: ayuda, porque en seis años de restauración nadie la limpió; empeora si el juez pregunta por la voz de la grabación.",
+    "Impugnar el peritaje: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; quien se despertó con la risa no pudo ver nada antes.",
+    "Contar el secreto: prueba que la risa vino antes, pero admite las cosquillas y, peor, la autoría del discurso.",
+    "Negarlo todo: débil, porque los invitados vieron la pluma en la bota.",
+    "Sobornar con un homenaje: depende del juez."
+  ],
+  "perguntas": [
+    "¿Qué bien hizo el benefactor?",
+    "¿Por qué la bota izquierda y no la derecha?",
+    "¿Qué hacía una copia del discurso en el bolsillo de la parte acusada?",
+    "¿El caballo colaboró o solo se dejó montar?",
+    "¿Quién dijo \"ahora no, por amor a la patria\"?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "las cosquillas son un detalle; lo grave es que la estatua se riera fuera del programa oficial. Quiere incluir la carcajada en el acta.",
+    "dramelio-faniquito": "llora por el caballo, al que nadie consoló, y se ofende porque nunca se han reído así con él.",
+    "coruncio-espreitov": "cree que la estatua se reía de él y que hay un micrófono en el bigote. Pregunta, por cultura general, cuánto cuesta un pedestal.",
+    "cronuncio-ponteirudo": "el discurso iba por la segunda página, y la carcajada lo acortó. Lo considera un servicio público.",
+    "vetustia-naftalina": "en sus tiempos, las estatuas no se reían ni de los chistes buenos.",
+    "teoremundo-calculessio": "demuestra, con dibujo, que la bota izquierda es la derecha vista por detrás.",
+    "dubitonio-talvezes": "reírse estuvo mal, pero el discurso también. Oscila entre los dos.",
+    "bravurdio-marchante": "la espada cayó en plena ceremonia. El caballo merece una medalla.",
+    "automacio-parafuncio": "un bronce que se ríe es un defecto de fábrica. Quiere abrir una incidencia.",
+    "cochilio-pestanudo": "se durmió en el primer párrafo del discurso, como todo el mundo.",
+    "gulosio-quituterio": "los invitados miraban el bufé. Quiere saber exactamente qué había en el bufé.",
+    "estrelucia-palcovaz": "seis años de restauración para una sola reacción. Ella lo consigue en dos minutos.",
+    "sortencio-dadivio": "apuesta a que la estatua se ríe otra vez si alguien lee el segundo párrafo.",
+    "bisbilhuncia-fofocaldi": "quiere saber quién escribió el discurso, porque ya ha oído ponerlo verde en tres barrios.",
+    "rimalio-versejundo": "quiere oír el discurso completo y juzgar la métrica de las siete pausas.",
+    "pavilio-derretonio": "esa estatua ha visto pasar cien años. Él apenas pasa de una cena.",
+    "espinelia-rancurdia": "nadie le ha hecho cosquillas jamás. Los motivos saltan a la vista, pero ella lo ha apuntado.",
+    "funerea-crisantema": "la carcajada le parece una falta de respeto preciosa y pide otra, bajito.",
+    "tracilio-roementa": "se ha comido la copia del discurso y entiende a la estatua.",
+    "cartomancio-profeturio": "oyó la carcajada una semana antes y sigue sin verle la gracia."
+  }
+}

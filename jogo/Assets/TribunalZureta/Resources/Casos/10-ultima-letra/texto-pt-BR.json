@@ -1,0 +1,209 @@
+{
+  "crime": "sequestrar a última letra do alfabeto",
+  "penaMinima": "escrever 100 vezes \"zebra\"",
+  "penaMaxima": "trocar o próprio nome por \"Z\"",
+  "penaSuprema": true,
+  "narracao": [
+    "O alfabeto funciona por ordem de chegada. A letra A chegou primeiro e nunca mais saiu do balcão.",
+    "A última letra esperava há séculos, com a senha na mão. Quando finalmente olharam para o fim da fila, ela não estava mais lá.",
+    "O painel travou na senha nove. A dez ficou sem final. O refeitório serviu arro. Uma zebra foi barrada no próprio emprego, porque o crachá dizia ebra.",
+    "Na repartição, ninguém mais conseguia ser feliz. Levaram duas semanas para notar.",
+    "Os Recursos Humanos agiram: descontaram o dia da letra e puseram um ene deitado no lugar. Ele cumpre as duas funções e recebe por meia.",
+    "A câmera dos fundos mostra uma pessoa saindo com uma mala. A mala anda em ziguezague.",
+    "O ípsilon, vizinho de fila, mandou depoimento por escrito. Com cópia para todos."
+  ],
+  "testemunha": "o ípsilon",
+  "depoimento": [
+    "Prezados, respondo no meu horário de almoço, que é quando me deixam trabalhar.",
+    "Já fui cortado do alfabeto. Chamaram de reestruturação. Décadas depois, voltei, com crachá de visitante.",
+    "Dizem que invejo a última letra. Ela abre o zero e fecha a cicatriz. A mim, nem o ioga quis.",
+    "Sobre o réu: levou uma colega querida. Eu não desconfiava de nada. Soube depois, pelo jornal, e foi um choque.",
+    "Só me consolei com os cartões de visita que encomendei um mês antes. Neles está escrito: \"Ípsilon, a última letra.\" Ficaram lindos.",
+    "Fico no aguardo da condenação. Com cópia para o seu chefe."
+  ],
+  "brecha": "ele diz que não desconfiava de nada, mas um mês antes do sumiço já tinha encomendado cartões como a última letra.",
+  "ocultas": [
+    {
+      "quem": "o ene deitado",
+      "entrada": "Uma testemunha faz questão do anonimato. Está atrás de um biombo, com a voz disfarçada. O oficial pediu que ficasse de pé. Ela respondeu que, de pé, é outra pessoa.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Cubro a ausência de uma colega. A minha, ninguém cobre. Já tentei.",
+            "Quando ela sumiu, os Recursos Humanos agiram na hora: descontaram o dia. Só depois perceberam que ela tinha sumido.",
+            "Pedido de resgate, nunca houve. Se houvesse, ainda estaria na triagem, por falta de uma cópia.",
+            "Querem saber quem lucrou? A folha de pagamento. São duas letras pelo preço de meia.",
+            "Não revelem quem sou. Já me viraram de lado. Se me virarem mais um pouco, acabo vogal."
+          ],
+          "chave": "ela confirma que nunca houve pedido de resgate e que os Recursos Humanos descontaram o dia antes de perceber o sumiço."
+        },
+        "Neutro": {
+          "texto": [
+            "Antes de começar: hoje eu sou qual das duas? Ninguém me passou a escala.",
+            "Na hora do sumiço, eu estava no meio da fila, atrás do eme. O eme é largo. Trabalho há séculos sem paisagem.",
+            "Só ouvi uma mala passar, fazendo curvas. Podia levar a colega. Podia levar um ésse com pressa.",
+            "Com ela, eu tinha pouco contato. A gente se via no onze, se via no quinze, e ninguém puxava assunto.",
+            "Se ela voltar, me avisem com dois dias. É o tempo que levo para me levantar."
+          ],
+          "chave": "ela só ouviu a mala passar fazendo curvas e não sabe se dentro ia a última letra ou um ésse."
+        },
+        "Contra": {
+          "texto": [
+            "Estou no cargo provisoriamente. Naquela repartição, é o que existe de mais permanente.",
+            "O réu agiu completamente sozinho. Disso eu não abro mão. Não havia mais ninguém com ele.",
+            "Saíram os três pelos fundos. Um vigiava, outro segurava a porta, e o réu levava a mala. Uma equipe entrosada. Lá dentro, nunca vi isso.",
+            "Desde então, faço dois turnos. De manhã, trabalho em nada. À tarde, em zero. O salário é a média.",
+            "Peço rapidez. Estou com torcicolo."
+          ],
+          "chave": "ela garante que o réu agiu completamente sozinho, mas logo depois conta que saíram três pessoas pelos fundos."
+        }
+      }
+    },
+    {
+      "quem": "a zebra do crachá",
+      "entrada": "Por segurança, a próxima testemunha depõe em segredo. Está atrás de um biombo, com a voz disfarçada e um crachá provisório. O biombo é liso. Ela pediu um listrado.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Querem que eu faça papel de vítima. Pagam menos que o de zebra.",
+            "Perdi um dia de trabalho, só um. Depois voltei, com crachá provisório e a mesma pilha de serviço. A parte triste foi essa.",
+            "O réu, eu vi na fila da repartição, com a senha dez na mão. Esperou, esperou e não foi atendido. Ninguém planeja sequestro pegando senha.",
+            "Se fosse criminoso, teria furado a fila.",
+            "E, se acham que me reconheceram, era outra. Pergunte ao segurança. Para ele, somos todas."
+          ],
+          "chave": "ela confirma que o réu esperava na fila com a senha dez e não foi atendido, e que o prejuízo dela foi de um dia só."
+        },
+        "Neutro": {
+          "texto": [
+            "Vim direto do serviço. Isto não é pijama.",
+            "De onde eu venho, quando alguém some, ninguém abre processo. A gente conta os leões.",
+            "Vi uma pessoa e uma mala andando torto. Estranhei, mas eu também ando torto quando passo pelo segurança.",
+            "Podia ser fuga. Podia ser atraso. De costas, o ônibus perdido e o crime perfeito têm a mesma corridinha.",
+            "Da letra, sinto falta. Com o nome pela metade, ninguém me chama para jantar. Com ele inteiro, eu era o jantar. Estou dividida."
+          ],
+          "chave": "ela viu uma pessoa com uma mala, mas não sabe se era fuga ou só alguém atrasado para o ônibus."
+        },
+        "Contra": {
+          "texto": [
+            "Nove anos na mesma empresa. Sem uma letra no crachá, o segurança disse que eu podia ser qualquer cavalo.",
+            "Por isso me lembro bem do réu. Aviso que só enxergo em preto e branco. Cor, para mim, é boato.",
+            "Ele fugiu pelos fundos de casaco vermelho, mala verde e um lenço amarelo que não combinava com nada.",
+            "Perdi um dia de salário. Não sou vingativa. Só em faixas alternadas.",
+            "Quero uma pena longa. E que ela venha escrita por extenso."
+          ],
+          "chave": "ela avisa que só enxerga em preto e branco, mas descreve o réu de casaco vermelho, mala verde e lenço amarelo."
+        }
+      }
+    },
+    {
+      "quem": "o painel de senhas",
+      "entrada": "A testemunha a seguir está atrás de um biombo, com a voz disfarçada. Foi convocada para as duas. Às quatro, chamou a si mesma e pediu que aguardasse.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Ganho a vida mostrando número a quem veio buscar resposta.",
+            "O réu pegou a senha dez e esperou sentado, quieto, como manda o cartaz. Não foi atendido. A senha dele ainda vale, aliás. Tudo ali ainda vale.",
+            "Já o ípsilon queria o último lugar muito antes do sumiço. Rondava a cadeira. Perguntava se reclinava.",
+            "Um esperava a vez. O outro esperava a vaga. Olhem bem qual dos dois está no banco dos réus.",
+            "Se souberem que falei, me desligam. Já fizeram isso numa segunda. A fila só notou na quinta."
+          ],
+          "chave": "ela confirma que o réu esperou com a senha dez e não foi atendido, e que o ípsilon já queria o último lugar antes do sumiço."
+        },
+        "Neutro": {
+          "texto": [
+            "Senha nove. Perdão. É automático.",
+            "Fico no alto e só vejo as pessoas por cima. Chegam com cabelo. Vão embora sem.",
+            "A cadeira da senha dez ficou vazia. Ou a pessoa desistiu, ou foi ao banheiro, ou levou uma letra. Daqui de cima, é a mesma cadeira.",
+            "Houve movimento nos fundos. Achei suspeito. Era movimento, e era horário de expediente.",
+            "Do fim da fila, não sei nada. A lâmpada de lá queimou, e a troca está esperando a senha."
+          ],
+          "chave": "ela viu a cadeira da senha dez ficar vazia, mas não sabe se a pessoa desistiu, foi ao banheiro ou levou a letra."
+        },
+        "Contra": {
+          "texto": [
+            "Sou uma figura pública. Todos me olham com esperança. Eu nunca incentivei.",
+            "Naquele dia, travei na senha nove. Dali em diante, não chamei mais ninguém. Nem o técnico.",
+            "O réu tinha a senha dez. Chamei a dez três vezes, com campainha. Ele não apareceu, porque já fugia com a mala.",
+            "Inocente atende quando é chamado. E traz documento, duas cópias e um lanche.",
+            "Exijo punição imediata. Previsão: de seis a oito meses."
+          ],
+          "chave": "ela diz que travou na senha nove e não chamou mais ninguém, mas acusa o réu de não atender quando chamou a dez três vezes."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "O Bandido saiu pela porta dos fundos do alfabeto com a última letra dentro de uma mala.",
+    "Antes disso, o Bandido esperava na mesma fila, com a senha dez. Não foi atendido.",
+    "A letra continua sumida. Não houve pedido de resgate, e ninguém se machucou.",
+    "As palavras com a última letra só funcionam porque um ene deitado está no lugar dela. Ele faz as duas funções por meio salário.",
+    "A zebra perdeu um dia de trabalho por causa do crachá. Já voltou, com crachá provisório.",
+    "Os Recursos Humanos descontaram o dia da letra e só depois perceberam que ela tinha sumido.",
+    "O ípsilon já rondava a última cadeira, esperava pelo sumiço e queria o posto de última letra. No depoimento, ele mente ao dizer que não desconfiava de nada."
+  ],
+  "provas": [
+    {
+      "nome": "Imagem da câmera dos fundos: uma pessoa e uma mala em ziguezague",
+      "acusacao": "O réu levou a letra embora",
+      "falsa": false,
+      "brecha": "A mala vai na frente, puxando a pessoa"
+    },
+    {
+      "nome": "Senha dez, amassada, achada com o réu",
+      "acusacao": "O réu rondava a fila",
+      "falsa": false,
+      "brecha": "Quem tem senha está esperando, não rondando; atrás se lê \"previsão: em breve\""
+    },
+    {
+      "nome": "Etiqueta de bagagem com a letra do réu: \"Frágil. Não dobrar. Já vem dobrada\"",
+      "acusacao": "O réu sabia o que havia na mala",
+      "falsa": false,
+      "brecha": "Mostra cuidado; ninguém escreve \"frágil\" para maltratar"
+    },
+    {
+      "nome": "Bilhete de resgate: \"Paguem em até trinta dias úteis\"",
+      "acusacao": "O réu queria dinheiro",
+      "falsa": true,
+      "brecha": "Está em papel timbrado dos Recursos Humanos, com pesquisa de satisfação no verso"
+    }
+  ],
+  "segredo": "A letra pediu para sumir: queria férias. No alfabeto, elas saem em ordem alfabética e, sempre que chegam ao ípsilon, a lista recomeça do A. Ela viu o Bandido parado na fila e o contratou para carregar a mala. Hoje está na praia, numa rede, e virou a chefe dele. O Bandido já pediu folga. Ela mandou aguardar a vez.",
+  "defesas": [
+    "Culpar o ípsilon: ajuda se citar os cartões de visita; piora se o juiz perguntar quem carregava a mala.",
+    "Dizer que era só bagagem: ajuda, porque a etiqueta mostra cuidado; piora porque o juiz vai querer saber o que já vinha dobrado.",
+    "Contestar o bilhete de resgate: é a melhor jogada; derruba a prova falsa.",
+    "Apontar a contradição do depoimento: ajuda muito; ninguém encomenda cartões de um cargo que ainda tem dona.",
+    "Contar o segredo: deixa de ser sequestro e vira emprego, mas o réu admite que sabe onde a letra está e não avisou ninguém.",
+    "Negar tudo: fraco, porque a câmera gravou a saída.",
+    "Subornar com uma senha preferencial: depende do juiz."
+  ],
+  "perguntas": [
+    "O que havia na mala que já vinha dobrado?",
+    "Por que a mala ia na frente?",
+    "O réu esperava atendimento para quê?",
+    "Se a letra voltar, quem avisa o ene que ele pode se levantar?",
+    "O ípsilon pode ser a última letra se ninguém o chama nem para o ioga?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "o sumiço o preocupa menos que o ene deitado sem portaria de nomeação. Sem a última letra, nem o cargo dele se escreve direito.",
+    "dramelio-faniquito": "chora pela letra, que passou séculos no fim da fila sem ganhar um bom-dia. Ofende-se porque tem nome com D e também nunca foi o primeiro.",
+    "coruncio-espreitov": "acha que as letras se juntam para falar dele. Oferece, com toda a educação, um lugar melhor na fila e pergunta quem seria grato por isso.",
+    "cronuncio-ponteirudo": "séculos de fila. Quer processar o atendimento, não o réu.",
+    "vetustia-naftalina": "no tempo dela, o alfabeto tinha menos letras e mais respeito.",
+    "teoremundo-calculessio": "conta as letras que sobraram e chega a vinte e sete. Recusa-se a procurar a extra.",
+    "dubitonio-talvezes": "não decide se a letra foi levada ou se foi. A preposição o atormenta.",
+    "bravurdio-marchante": "letra que abandona a fila é desertora, e a mala é cúmplice.",
+    "automacio-parafuncio": "sem a letra, perde metade do código e passa a chamar a si mesmo de versão em aberto.",
+    "cochilio-pestanudo": "revolta-se: sem a última letra, ninguém mais consegue roncar por escrito.",
+    "gulosio-quituterio": "o refeitório serviu \"arro\", e ele comeu. Exige o resto do prato.",
+    "estrelucia-palcovaz": "quer saber quem ficou com o crédito final, que era da última letra.",
+    "sortencio-dadivio": "aposta num sorteio para decidir qual letra some depois.",
+    "bisbilhuncia-fofocaldi": "quer saber o que o ípsilon cochichava na fila e com cópia para quem.",
+    "rimalio-versejundo": "perdeu dez rimas de uma só vez e julga de luto.",
+    "pavilio-derretonio": "simpatiza com quem fica no fim. No fim sempre faz mais escuro.",
+    "espinelia-rancurdia": "foi a última a ser chamada, a vida inteira. Quase absolve. Depois lembra que não perdoa.",
+    "funerea-crisantema": "reza pela letra ausente e pelo ene, deitado antes da hora.",
+    "tracilio-roementa": "confessa que comeu um pedaço do alfabeto, mas foi outro.",
+    "cartomancio-profeturio": "sabe que letra some na semana que vem e evita usá-la."
+  }
+}

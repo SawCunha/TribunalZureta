@@ -1,0 +1,42 @@
+{
+  "pt-BR": {
+    "titulo": "Versão Um",
+    "texto": [
+      "Automácio Parafúncio foi montado para abrir a porta do tribunal. Na versão um, dizia bom-dia a todos. Ninguém respondia.",
+      "Na versão dois, tiraram o bom-dia, para economizar energia. Na três, instalaram as leis. Na quatro, tiraram a porta.",
+      "A cada atualização, ele esquece alguma coisa. Só há um arquivo que os técnicos não conseguem apagar. Dura um segundo.",
+      "É a voz de uma criança, na porta, numa terça-feira. Ela diz: bom dia, robô.",
+      "Depois da absolvição, o sistema reiniciou sozinho. A porta do tribunal se abriu. Quem passava jura que ela disse bom-dia."
+    ]
+  },
+  "en": {
+    "titulo": "Version One",
+    "texto": [
+      "Automácio Parafúncio was built to open the courthouse door. In version one, he said good morning to everyone. Nobody answered.",
+      "In version two, they removed the good morning, to save power. In version three, they installed the laws. In version four, they removed the door.",
+      "With every update, he forgets something. There is just one file the technicians cannot delete. It lasts one second.",
+      "It is a child's voice, at the door, on a Tuesday. It says: good morning, robot.",
+      "After the acquittal, the system restarted by itself. The courthouse door swung open. Passersby swear it said good morning."
+    ]
+  },
+  "es": {
+    "titulo": "Versión Uno",
+    "texto": [
+      "Automácio Parafúncio fue armado para abrir la puerta del tribunal. En la versión uno, daba los buenos días a todos. Nadie respondía.",
+      "En la versión dos, le quitaron los buenos días, para ahorrar energía. En la tres, le instalaron las leyes. En la cuatro, le quitaron la puerta.",
+      "Con cada actualización olvida algo. Solo hay un archivo que los técnicos no consiguen borrar. Dura un segundo.",
+      "Es la voz de un niño, en la puerta, un martes. Dice: buenos días, robot.",
+      "Después de la absolución, el sistema se reinició solo. La puerta del tribunal se abrió. Quienes pasaban juran que dijo buenos días."
+    ]
+  },
+  "es-ES": {
+    "titulo": "Versión Uno",
+    "texto": [
+      "Automácio Parafúncio fue montado para abrir la puerta del tribunal. En la versión uno, daba los buenos días a todos. Nadie contestaba.",
+      "En la versión dos, le quitaron los buenos días, para ahorrar energía. En la tres, le instalaron las leyes. En la cuatro, le quitaron la puerta.",
+      "Con cada actualización olvida algo. Solo hay un archivo que los técnicos no logran borrar. Dura un segundo.",
+      "Es la voz de un niño, en la puerta, un martes. Dice: buenos días, robot.",
+      "Después de la absolución, el sistema se ha reiniciado solo. La puerta del tribunal se ha abierto. Los que pasaban juran que ha dado los buenos días."
+    ]
+  }
+}

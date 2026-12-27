@@ -1,0 +1,209 @@
+{
+  "crime": "secuestrar la última letra del alfabeto",
+  "penaMinima": "escribir 100 veces \"zorro\"",
+  "penaMaxima": "cambiar el propio nombre por \"Z\"",
+  "penaSuprema": true,
+  "narracao": [
+    "El alfabeto funciona por orden de llegada. La letra A llegó primero y nunca más se movió de la ventanilla.",
+    "La última letra esperaba desde hacía siglos, con su turno en la mano. Cuando por fin miraron hacia el final de la fila, ya no estaba.",
+    "La pantalla se trabó en el turno nueve. El diez se quedó sin final. El comedor sirvió arro. A un zorro le negaron la entrada a su propio empleo, porque su credencial decía orro.",
+    "En la oficina, ya nadie lograba ser feliz. Tardaron dos semanas en notarlo.",
+    "Recursos Humanos actuó: le descontó el día a la letra y puso una ene acostada en su lugar. Cumple las dos funciones y cobra por media.",
+    "La cámara de atrás muestra a una persona que sale con una maleta. La maleta anda en zigzag.",
+    "La i griega, vecina de fila, mandó su declaración por escrito. Con copia para todos."
+  ],
+  "testemunha": "la i griega",
+  "depoimento": [
+    "Estimados, respondo en mi hora de almuerzo, que es cuando me dejan trabajar.",
+    "Toda la vida fui i griega. Un día, una academia decidió que me llamo ye. Lo llamaron modernización. Me enteré por el diccionario.",
+    "Dicen que envidio a la última letra. Ella abre el zapato y cierra la cicatriz. A mí me dieron el yeso.",
+    "Sobre la parte acusada: se llevó a una colega querida. Yo no sospechaba nada. Me enteré después, por el periódico, y fue un golpe.",
+    "Solo me consolaron las tarjetas de presentación que había encargado un mes antes. Dicen: \"I griega, la última letra.\" Quedaron preciosas.",
+    "Quedo a la espera de la condena. Con copia para su jefe."
+  ],
+  "brecha": "dice que no sospechaba nada, pero un mes antes de la desaparición ya había encargado tarjetas como la última letra.",
+  "ocultas": [
+    {
+      "quem": "la ene acostada",
+      "entrada": "Un testigo insiste en el anonimato. Está detrás de un biombo, con la voz distorsionada. El alguacil le pidió que se pusiera de pie. Respondió que, de pie, es otra persona.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Cubro la ausencia de una colega. La mía no la cubre nadie. Ya lo intenté.",
+            "Cuando desapareció, Recursos Humanos actuó de inmediato: le descontó el día. Solo después se dio cuenta de que había desaparecido.",
+            "Petición de rescate, nunca hubo. Si la hubiera, seguiría en trámite, por falta de una copia.",
+            "¿Quieren saber quién salió ganando? La nómina. Son dos letras por el precio de media.",
+            "No revelen quién soy. Ya me pusieron de lado. Si me giran un poco más, termino de vocal."
+          ],
+          "chave": "confirma que nunca hubo petición de rescate y que Recursos Humanos descontó el día antes de darse cuenta de la desaparición."
+        },
+        "Neutro": {
+          "texto": [
+            "Antes de empezar: ¿hoy cuál de las dos soy? Nadie me pasó el horario.",
+            "A la hora de la desaparición, yo estaba a mitad de la fila, detrás de la eme. La eme es ancha. Llevo siglos trabajando sin paisaje.",
+            "Solo oí pasar una maleta, haciendo curvas. Podía llevar a mi colega. Podía llevar a una ese con prisa. De oído, por aquí, nadie las distingue.",
+            "Con ella tenía poco trato. Nos veíamos en la danza, nos veíamos en la venganza, y ninguna sacaba tema.",
+            "Si vuelve, avísenme con dos días. Es lo que tardo en levantarme."
+          ],
+          "chave": "solo oyó pasar la maleta haciendo curvas y no sabe si adentro iba la última letra o una ese."
+        },
+        "Contra": {
+          "texto": [
+            "Estoy en el cargo de manera provisional. En esa oficina, es lo más permanente que existe.",
+            "La parte acusada actuó completamente sin ayuda. En eso no cedo. No había nadie más.",
+            "Salieron los tres por atrás. Uno vigilaba, otro sostenía la puerta, y la parte acusada llevaba la maleta. Un equipo muy unido. Allá adentro, nunca vi eso.",
+            "Desde entonces hago dos turnos. Por la mañana trabajo en nada. Por la tarde, en pereza. El sueldo es el promedio.",
+            "Pido rapidez. Tengo tortícolis."
+          ],
+          "chave": "asegura que la parte acusada actuó completamente sin ayuda, pero enseguida cuenta que salieron tres personas por atrás."
+        }
+      }
+    },
+    {
+      "quem": "el zorro de la credencial",
+      "entrada": "Por seguridad, el siguiente testigo declara en secreto. Está detrás de un biombo, con la voz distorsionada y una credencial provisional. Preguntó dos veces si había gallinas entre el público.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Quieren que haga el papel de víctima. Pagan menos que el de zorro.",
+            "Perdí un día de trabajo, solo uno. Después volví, con credencial provisional y la misma montaña de pendientes. Eso fue lo triste.",
+            "A la parte acusada la vi en la fila de la oficina, con el turno diez en la mano. Esperó, esperó y no la atendieron. Nadie planea un secuestro sacando turno.",
+            "Si fuera delincuente, se habría colado.",
+            "Y, si creen que me reconocieron, era otro. Pregúntenle al guardia. Para él, todos somos perros."
+          ],
+          "chave": "confirma que la parte acusada esperaba en la fila con el turno diez y no la atendieron, y que él solo perdió un día."
+        },
+        "Neutro": {
+          "texto": [
+            "Vengo directo del trabajo. El abrigo de piel es mío. De nacimiento.",
+            "De donde vengo, cuando alguien desaparece, nadie abre un expediente. Cuentan las gallinas y me miran a mí.",
+            "Vi a una persona y una maleta que andaban torcidas. Yo también ando de lado cuando paso junto al guardia.",
+            "Podía ser una fuga. Podía ser un retraso. De espaldas, el autobús perdido y el crimen perfecto tienen la misma carrerita.",
+            "A la letra la extraño. Con el nombre a medias, nadie me acusaba de nada. Con el nombre completo, siempre falta una gallina. Estoy dividido."
+          ],
+          "chave": "vio a una persona con una maleta, pero no sabe si era una fuga o solo alguien con prisa por alcanzar el autobús."
+        },
+        "Contra": {
+          "texto": [
+            "Nueve años en la misma empresa. Con una letra menos en la credencial, el guardia dijo que yo podía ser cualquier perro.",
+            "Por eso recuerdo bien a la parte acusada. Aviso que solo veo en blanco y negro. El color, para mí, es un rumor.",
+            "Huyó por atrás con abrigo rojo, maleta verde y un pañuelo amarillo que no combinaba con nada.",
+            "Perdí un día de sueldo. No soy vengativo. Solo de noche.",
+            "Quiero una pena larga. Y que la escriban con todas las letras."
+          ],
+          "chave": "avisa que solo ve en blanco y negro, pero describe a la parte acusada con abrigo rojo, maleta verde y pañuelo amarillo."
+        }
+      }
+    },
+    {
+      "quem": "la pantalla de turnos",
+      "entrada": "El siguiente testigo está detrás de un biombo, con la voz distorsionada. Lo citaron a las dos. A las cuatro se llamó a sí mismo y se pidió que esperara.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Me gano la vida mostrando números a quien busca respuestas.",
+            "La parte acusada sacó el turno diez y esperó sentada, en silencio, como manda el letrero. No la atendieron. Su turno todavía vale, por cierto. Ahí todo vale todavía.",
+            "En cambio, la i griega quería el último lugar mucho antes de la desaparición. Rondaba la silla. Preguntaba si se reclinaba.",
+            "Una esperaba su turno. La otra esperaba la vacante. Fíjense bien cuál de las dos está en el banquillo.",
+            "Si se enteran de que hablé, me apagan. Ya lo hicieron un lunes. La fila lo notó el jueves."
+          ],
+          "chave": "confirma que la parte acusada esperó con el turno diez y no la atendieron, y que la i griega ya quería el último lugar antes de la desaparición."
+        },
+        "Neutro": {
+          "texto": [
+            "Turno nueve. Perdón. Es automático.",
+            "Estoy en lo alto y solo veo a la gente desde arriba. Llegan con pelo. Se van sin él.",
+            "La silla del turno diez quedó vacía. O la persona desistió, o fue al baño, o se llevó una letra. Desde aquí arriba, es la misma silla.",
+            "Hubo movimiento en la parte de atrás. Me pareció sospechoso. Era movimiento, y era horario de oficina.",
+            "Del final de la fila no sé nada. Se fundió la bombilla, y el cambio está esperando turno."
+          ],
+          "chave": "vio que la silla del turno diez quedó vacía, pero no sabe si la persona desistió, fue al baño o se llevó la letra."
+        },
+        "Contra": {
+          "texto": [
+            "Soy una figura pública. Todos me miran con esperanza. Yo nunca la fomenté.",
+            "Aquel día me trabé en el turno nueve. De ahí en adelante, no llamé a nadie más. Ni al técnico.",
+            "La parte acusada tenía el turno diez. Llamé al diez tres veces, con timbre. No se presentó, porque ya huía con la maleta.",
+            "La gente inocente acude cuando la llaman. Y trae identificación, dos copias y algo de comer.",
+            "Exijo castigo inmediato. Tiempo estimado: de seis a ocho meses."
+          ],
+          "chave": "dice que se trabó en el turno nueve y no llamó a nadie más, pero acusa a la parte acusada de no presentarse cuando llamó al diez tres veces."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "El Bandido salió por la puerta de atrás del alfabeto con la última letra dentro de una maleta.",
+    "Antes de eso, el Bandido esperaba en la misma fila, con el turno diez. No lo atendieron.",
+    "La letra sigue desaparecida. No hubo petición de rescate, y nadie salió herido.",
+    "Las palabras con la última letra solo funcionan porque hay una ene acostada en su lugar. Hace las dos funciones por medio sueldo.",
+    "El zorro perdió un día de trabajo por culpa de la credencial. Ya volvió, con credencial provisional.",
+    "Recursos Humanos descontó el día a la letra y solo después se dio cuenta de que había desaparecido.",
+    "La i griega ya rondaba la última silla, esperaba la desaparición y quería el puesto de última letra. En la declaración, miente al decir que no sospechaba nada."
+  ],
+  "provas": [
+    {
+      "nome": "Imagen de la cámara de atrás: una persona y una maleta en zigzag",
+      "acusacao": "El Bandido se llevó la letra",
+      "falsa": false,
+      "brecha": "La maleta va adelante, tirando de la persona"
+    },
+    {
+      "nome": "Turno diez, arrugado, encontrado en poder del Bandido",
+      "acusacao": "El Bandido rondaba la fila",
+      "falsa": false,
+      "brecha": "Quien tiene turno está esperando, no rondando; al reverso se lee \"tiempo estimado: pronto\""
+    },
+    {
+      "nome": "Etiqueta de equipaje con la letra del Bandido: \"Frágil. No doblar. Ya viene doblada\"",
+      "acusacao": "El Bandido sabía lo que había en la maleta",
+      "falsa": false,
+      "brecha": "Muestra cuidado; nadie escribe \"frágil\" para maltratar"
+    },
+    {
+      "nome": "Nota de rescate: \"Paguen en un plazo de treinta días hábiles\"",
+      "acusacao": "El Bandido quería dinero",
+      "falsa": true,
+      "brecha": "Está en papel membretado de Recursos Humanos, con encuesta de satisfacción al reverso"
+    }
+  ],
+  "segredo": "La letra pidió desaparecer: quería vacaciones. En el alfabeto se dan por orden alfabético y, siempre que llegan a la i griega, la lista vuelve a empezar por la A. Ella vio al Bandido parado en la fila y lo contrató para llevarle la maleta. Hoy está en la playa, en una hamaca, y se convirtió en su jefa. El Bandido ya le pidió un día libre. Ella le dijo que esperara su turno.",
+  "defesas": [
+    "Culpar a la i griega: ayuda si se citan las tarjetas de presentación; empeora si el juez pregunta quién llevaba la maleta.",
+    "Decir que era solo equipaje: ayuda, porque la etiqueta muestra cuidado; empeora porque el juez va a querer saber qué venía ya doblado.",
+    "Impugnar la nota de rescate: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; nadie encarga tarjetas de un cargo que todavía tiene dueña.",
+    "Contar el secreto: deja de ser secuestro y pasa a ser empleo, pero el Bandido admite que sabe dónde está la letra y que no avisó a nadie.",
+    "Negarlo todo: débil, porque la cámara grabó la salida.",
+    "Sobornar con un turno preferencial: depende del juez."
+  ],
+  "perguntas": [
+    "¿Qué había en la maleta que ya venía doblado?",
+    "¿Por qué la maleta iba adelante?",
+    "¿Para qué trámite esperaba la parte acusada?",
+    "Si la letra vuelve, ¿quién le avisa a la ene que ya puede levantarse?",
+    "¿Puede la i griega ser la última letra, si siempre necesita que venga algo después?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "la desaparición le preocupa menos que la ene acostada sin nombramiento oficial. Sin la última letra, ni la palabra \"juez\" se escribe bien.",
+    "dramelio-faniquito": "llora por la letra, que pasó siglos al final de la fila sin recibir un buenos días. Se ofende porque su nombre empieza con D y él tampoco fue nunca el primero.",
+    "coruncio-espreitov": "cree que las letras se juntan para hablar de él. Ofrece, con toda cortesía, un lugar mejor en la fila y pregunta quién sabría agradecerlo.",
+    "cronuncio-ponteirudo": "siglos de fila. Quiere procesar a la ventanilla, no a la parte acusada.",
+    "vetustia-naftalina": "en sus tiempos, la che y la elle eran letras, y nadie salía del alfabeto sin permiso.",
+    "teoremundo-calculessio": "cuenta las letras que quedaron y llega a veintiocho. Se niega a buscar la que sobra.",
+    "dubitonio-talvezes": "no decide si a la letra se la llevaron o si se fue. El pronombre lo atormenta.",
+    "bravurdio-marchante": "una letra que abandona la fila es desertora, y la maleta es cómplice.",
+    "automacio-parafuncio": "sin la letra, pierde la mitad del código y empieza a llamarse a sí mismo versión sin finalizar.",
+    "cochilio-pestanudo": "se indigna: sin la última letra, ya nadie puede roncar por escrito.",
+    "gulosio-quituterio": "el comedor sirvió \"arro\", y él se lo comió. Exige el resto del plato.",
+    "estrelucia-palcovaz": "quiere saber quién se quedó con el crédito final, que era de la última letra.",
+    "sortencio-dadivio": "propone un sorteo para decidir qué letra desaparece después, y apuesta.",
+    "bisbilhuncia-fofocaldi": "quiere saber qué cuchicheaba la i griega en la fila y con copia para quién.",
+    "rimalio-versejundo": "perdió \"paz\", \"luz\" y \"feliz\" de un solo golpe, y juzga de luto.",
+    "pavilio-derretonio": "simpatiza con quien está al final. Al final siempre está más oscuro.",
+    "espinelia-rancurdia": "toda la vida la llamaron de última. Casi absuelve. Después recuerda que no perdona.",
+    "funerea-crisantema": "reza por la letra ausente y por la ene, acostada antes de tiempo.",
+    "tracilio-roementa": "confiesa que se comió un pedazo del alfabeto, pero fue otro.",
+    "cartomancio-profeturio": "sabe qué letra desaparece la semana que viene y evita usarla."
+  }
+}

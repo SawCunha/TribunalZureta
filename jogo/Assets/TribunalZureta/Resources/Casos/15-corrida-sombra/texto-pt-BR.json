@@ -1,0 +1,211 @@
+{
+  "crime": "apostar corrida com a própria sombra e trapacear",
+  "penaMinima": "entregar a medalha à sombra",
+  "penaMaxima": "seguir a sombra por um ano",
+  "penaSuprema": false,
+  "narracao": [
+    "Cem metros rasos: uma pessoa contra a própria sombra. A sombra era a mais rasa.",
+    "Domingo, oito da manhã, avenida fechada. Havia hino, patrocinador e um comentarista explicando o que todos estavam vendo. A aposta era simples: quem perdesse seguiria o outro pelo resto da vida.",
+    "Largaram pé com pé. Nenhuma conseguia se livrar da outra.",
+    "No último metro, a pessoa entrou debaixo de um toldo. A sombra sumiu da pista. Sumiu do placar. Sumiu da foto. Na hora de pagar, sumiu o patrocinador.",
+    "A sombra ganhou medalha de participação. Está no chão desde então.",
+    "Quem venceu deu entrevista e disse que a adversária ficou para trás. Ela ouviu tudo, colada no sapato.",
+    "O juiz de chegada presenciou a trapaça e não tomou nenhuma atitude. É um poste, mas isso nunca atrapalhou a carreira de ninguém. Mandou a súmula."
+  ],
+  "testemunha": "o poste",
+  "depoimento": [
+    "Meritíssimo, decisão minha não volta atrás. Nem vai para a frente. Sou concretado.",
+    "Apito chegada há trinta anos. Nunca tive apito. Ninguém reparou.",
+    "Dizem que sou parado. No esporte, isso se chama posicionamento.",
+    "Dizem que sou comprado. Calúnia. Os cartazes no meu corpo são patrocínio, e só um deles compra ouro.",
+    "Vamos ao lance. A sombra cruzou a linha na frente, com folga. Eu vi. Uma pena ela ter sumido um metro antes da linha.",
+    "O réu comemorou me abraçando. Suado. Trinta anos de carreira, e o único abraço foi de um trapaceiro.",
+    "Não aceito recurso. Aceito lâmpada."
+  ],
+  "brecha": "ele jura que a sombra cruzou a linha na frente, mas diz que ela sumiu um metro antes.",
+  "ocultas": [
+    {
+      "quem": "o cachorro que estava no poste",
+      "entrada": "Depõe em segredo, atrás de um biombo e de voz disfarçada, alguém que deu três voltas na cadeira antes de sentar. O escrivão já foi cheirado.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Tenho um assunto particular com aquele poste. Peço discrição.",
+            "Na hora da chegada, ele estava ocupado. Comigo. Nós dois olhávamos para longe, como manda a etiqueta.",
+            "O poste não viu linha, não viu sombra e não viu réu. Se jura que viu, é vergonha. Eu não tenho.",
+            "Levantei a pata naquela hora e levanto de novo agora, para jurar.",
+            "Logo depois, o réu veio e abraçou o poste. Tentei avisar. Com o olhar."
+          ],
+          "chave": "ela confirma que o poste não viu a chegada, porque naquele momento estava ocupado com ela."
+        },
+        "Neutro": {
+          "texto": [
+            "A minha memória fica toda no nariz. Peço paciência.",
+            "O réu cheirava a sabonete, pão com manteiga e pressa. A sombra não cheirava a nada. Nunca confiei em gente assim.",
+            "Quem ganhou, não sei. Fiquei esperando alguém jogar a medalha. Ninguém jogou.",
+            "Se houve trapaça? Já fingiram atirar uma bolinha e esconderam atrás das costas. Eu procurei por dois dias. Aquilo foi trapaça.",
+            "Isto aqui, eu não tenho como avaliar."
+          ],
+          "chave": "ela não sabe quem ganhou nem se houve trapaça, e só garante que o réu cheirava a pressa."
+        },
+        "Contra": {
+          "texto": [
+            "Gosto de todo mundo. Acusar alguém me dói muito, mas já passou.",
+            "Na hora da chegada, eu estava sentada na linha. Não saí dali nem pisquei. Vi o réu empurrar a sombra.",
+            "Que manhã. Naquele exato momento, eu corria atrás de uma moto, três quarteirões abaixo. Quase alcancei. Não sei o que faria com ela. Sonho é assim.",
+            "O réu é culpado. Ele correu, e quem corre alguma coisa fez.",
+            "Eu fui bem? Alguém diga que eu fui bem."
+          ],
+          "chave": "ela diz que não saiu da linha de chegada, mas no mesmo momento corria atrás de uma moto, três quarteirões abaixo."
+        }
+      }
+    },
+    {
+      "quem": "o toldo do ponto de ônibus",
+      "entrada": "A testemunha exigiu sigilo, voz disfarçada e um biombo. Quando trouxeram o biombo, ela se abriu por cima dele. Agora, o biombo também está protegido.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Quem me procura quer sombra ou ônibus. Só uma das duas coisas eu garanto.",
+            "Eu já estava lá. A organização tinha uma avenida inteira e pôs a linha de chegada embaixo de mim.",
+            "Cem metros de sol, e o fim no escuro. Convidaram uma sombra e esqueceram de convidar a luz.",
+            "Para cruzar a linha, o réu tinha de passar por baixo de mim. Era o caminho. Trapaça tem atalho.",
+            "Apago qualquer um que entra. Já apaguei um prefeito no meio da promessa."
+          ],
+          "chave": "ela confirma que já estava lá e que a organização pôs a linha de chegada embaixo dela, então o réu tinha de passar por ali."
+        },
+        "Neutro": {
+          "texto": [
+            "Só conheço as pessoas pelo topo da cabeça. É onde elas são mais sinceras.",
+            "Naquela manhã, entraram dois e saiu um. Ou entrou um, e eu contei a mais. Com sombra, a matemática sofre.",
+            "Se o réu queria a linha ou só fugir do sol, não sei. Quem entra não se explica. Olha o relógio e bufa.",
+            "Tocaram o hino. Fiquei esticada do começo ao fim. Sou assim todo dia, mas ali pareceu respeito.",
+            "Se a sombra procurar, está guardada comigo."
+          ],
+          "chave": "ela não sabe se o réu entrou debaixo do toldo por causa da linha de chegada ou só para fugir do sol."
+        },
+        "Contra": {
+          "texto": [
+            "Dou cobertura a muita gente. A essa pessoa, não.",
+            "O réu planejou tudo. Ele mesmo me instalou ali, na madrugada de domingo, só para apagar a adversária. Senti cada parafuso.",
+            "Conheço bem aquele ponto. Estou nele há quinze anos, sem um dia de folga. Já abriguei três gerações do mesmo atraso.",
+            "A sombra sumiu logo embaixo de mim. Agora, me olham como cúmplice.",
+            "Não gosto do escuro, meritíssimo. Eu só fabrico."
+          ],
+          "chave": "ela acusa o réu de tê-la instalado na madrugada de domingo, só para a corrida, mas diz que está naquele ponto há quinze anos."
+        }
+      }
+    },
+    {
+      "quem": "o tênis esquerdo do réu",
+      "entrada": "Atrás do biombo, com a voz disfarçada, está uma testemunha que mandou abrir as janelas, por consideração. O par dela não foi intimado e está arrasado.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Vejo a vida de baixo. Garanto que o acabamento é pior.",
+            "A sombra correu colada em mim os cem metros. Ninguém empurrou ninguém. Se houvesse empurrão, a suspeita seria eu.",
+            "Ela sumiu no toldo e voltou depois, inteira. Passa bem. Está no chão, mas não foi queda. É endereço.",
+            "O réu acabou abraçado a um poste. Um gênio do crime teria fôlego.",
+            "Agora, com licença. Estou desamarrada e não quero causar outro processo."
+          ],
+          "chave": "ela confirma que a sombra correu colada nos pés do réu, que ninguém empurrou ninguém e que a sombra passa bem."
+        },
+        "Neutro": {
+          "texto": [
+            "Sou metade de um assunto. A outra metade ora estava na minha frente, ora atrás.",
+            "Corremos. O motivo, não me informaram. Sou sempre a primeira a chegar e a última a saber.",
+            "Podia ser esporte. Podia ser fuga. Podia ser leite no fogo. Por dentro, toda pressa é igual: úmida.",
+            "Perto da chegada, desviei de um chiclete. Foi a minha vitória, e ninguém tocou hino.",
+            "Do tornozelo para cima, desconheço os fatos."
+          ],
+          "chave": "ela não sabe por que o réu corria: podia ser esporte, fuga ou leite no fogo."
+        },
+        "Contra": {
+          "texto": [
+            "Convivo com o réu há dois anos. Ele nunca perguntou para onde eu queria ir.",
+            "Durante a corrida, pisou na sombra de propósito. Senti em cada passada, do primeiro ao último metro, com todo o peso dele em cima de mim.",
+            "O réu não tem escrúpulos. Tem um calo.",
+            "E foi covarde. Correu descalço, para não fazer barulho. Fiquei em casa, debaixo da cama, com uma meia viúva.",
+            "Que ele pague. A minha parte já descontaram da sola."
+          ],
+          "chave": "ela diz que sentiu cada passada no pé do réu durante a corrida, mas conta que ele correu descalço e que ela ficou em casa, debaixo da cama."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "No domingo, às oito da manhã, o Bandido correu cem metros na avenida, com a sombra colada nos pés.",
+    "A corrida era oficial, com hino, patrocinador e aposta: quem perdesse seguiria o outro pelo resto da vida.",
+    "A linha de chegada ficava ao lado do poste, debaixo do toldo de um ponto de ônibus. O toldo já estava lá.",
+    "No último metro, o Bandido entrou debaixo do toldo, e a sombra sumiu. Só ele cruzou a linha.",
+    "Ele abraçou o poste, recebeu o ouro e deu entrevista chorando. A sombra ganhou medalha de participação e passa bem, no chão.",
+    "O patrocinador sumiu sem pagar.",
+    "O poste não viu a chegada: um cachorro o ocupava naquele momento. No depoimento, ele mente para esconder a distração.",
+    "O poste não fala e não pôde vir; mandou a súmula por escrito."
+  ],
+  "provas": [
+    {
+      "nome": "Medalha de participação da sombra, já gravada com \"valeu a tentativa\"",
+      "acusacao": "A sombra foi prejudicada",
+      "falsa": false,
+      "brecha": "Foi gravada na véspera: a organização já esperava a derrota"
+    },
+    {
+      "nome": "Ficha de inscrição, com \"Atleta: a sombra. Equipamento: um, em mau estado\"",
+      "acusacao": "A corrida e a aposta eram oficiais",
+      "falsa": false,
+      "brecha": "Não tem o nome nem a assinatura do Bandido"
+    },
+    {
+      "nome": "Passagem de ônibus para as 8h05, no bolso do Bandido",
+      "acusacao": "A fuga estava planejada",
+      "falsa": false,
+      "brecha": "Quem planeja ganhar o ouro não marca ônibus para cinco minutos depois"
+    },
+    {
+      "nome": "Foto do Bandido empurrando a sombra na linha de chegada",
+      "acusacao": "A trapaça foi proposital",
+      "falsa": true,
+      "brecha": "Na foto, a sombra tem sombra"
+    }
+  ],
+  "segredo": "O Bandido nem sabia da corrida: estava atrasado para o ônibus. Quem se inscreveu foi a sombra, e o \"equipamento em mau estado\" é ele. O abraço no poste foi falta de ar. Quando lhe deram o ouro, ficou sem graça de explicar e, na entrevista, já falava de si na terceira pessoa. O ônibus passou durante o pódio. Na vida toda, sempre achou que a sombra o seguia.",
+  "defesas": [
+    "Culpar a organização: ajuda, porque puseram a chegada debaixo de um toldo; piora se o juiz perguntar por que ele aceitou o ouro.",
+    "Dizer que só queria se proteger do sol: ajuda, porque o toldo serve para isso; piora porque eram oito da manhã.",
+    "Contestar a foto: é a melhor jogada; derruba a prova falsa.",
+    "Apontar a contradição do depoimento: ajuda muito; quem sumiu antes da linha não cruzou a linha.",
+    "Contar o segredo: sem saber da corrida, não houve trapaça, mas ele admite que ficou com o ouro e mentiu na entrevista.",
+    "Negar tudo: fraco, porque há entrevista gravada e ele chorou nela.",
+    "Subornar com a medalha de ouro: depende do juiz."
+  ],
+  "perguntas": [
+    "Quem preencheu a ficha de inscrição?",
+    "Que equipamento era esse, em mau estado?",
+    "Para onde o réu ia às oito e cinco?",
+    "O abraço no poste foi comemoração ou apoio?",
+    "O réu já pediu desculpas à sombra olhando para baixo?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "a trapaça é secundária; a súmula foi assinada por um juiz sem apito, e o regulamento exige sopro.",
+    "dramelio-faniquito": "chora pela medalha de participação, porque tem uma gaveta cheia delas, e se ofende com o \"valeu a tentativa\".",
+    "coruncio-espreitov": "é uma sombra e se declara imparcial, sorrindo. Pergunta quanto o ouro pesa, só para efeito de registro.",
+    "cronuncio-ponteirudo": "quer o tempo oficial da corrida até a terceira casa. Ninguém cronometrou, e ele geme.",
+    "vetustia-naftalina": "no tempo dela, a sombra andava três passos atrás e de chapéu.",
+    "teoremundo-calculessio": "mede cem metros em linha reta e chega a cento e quatro, com curva.",
+    "dubitonio-talvezes": "os dois chegaram juntos e separados. Pede desempate, com calma.",
+    "bravurdio-marchante": "admira a largada, reprova o abraço no poste.",
+    "automacio-parafuncio": "a sombra não tem cadastro. Registra os dois como o mesmo usuário.",
+    "cochilio-pestanudo": "quem corre às oito da manhã de domingo já merece pena.",
+    "gulosio-quituterio": "quer saber se havia mesa de frutas na chegada.",
+    "estrelucia-palcovaz": "entrevista, medalha e choro: reconhece uma boa cena e quer saber quem fez a luz.",
+    "sortencio-dadivio": "queria ter apostado na sombra e quer saber quanto pagava.",
+    "bisbilhuncia-fofocaldi": "quer saber para onde fugiu o patrocinador e com que dinheiro.",
+    "rimalio-versejundo": "sombra rima com assombra, e ele se recusa a condenar uma palavra tão boa.",
+    "pavilio-derretonio": "faz sombra em todo mundo e nunca foi convidado para correr.",
+    "espinelia-rancurdia": "a medalha \"valeu a tentativa\" a revolta. Tem sete iguais.",
+    "funerea-crisantema": "trata a sombra que sumiu como falecida e se espanta ao vê-la no chão, passando bem.",
+    "tracilio-roementa": "a ficha de inscrição está incompleta desde a hora do lanche.",
+    "cartomancio-profeturio": "já conhece o vencedor da revanche e adianta que chove."
+  }
+}

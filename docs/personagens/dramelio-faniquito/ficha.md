@@ -1,0 +1,26 @@
+# Dramélio Faniquito: dramático sensível (comédia escancarada)
+
+- Se emociona e se ofende com tudo; muda de humor a cada fala.
+- Começa no nível 3.
+- Aparência: criatura de água, com corpo de gota. Transborda quando se emociona e ferve quando se ofende.
+- Idade: meia-idade.
+- Voz: aguda e trêmula. Ofendido, engasga no choro e mal termina a frase, mas a pena sobe mesmo assim.
+- Bordão de abertura: "Hoje eu prometi não chorar. Já falhei."
+- O que o faz quebrar as regras: história triste, mesmo falsa, derruba a pena; ofensa faz a pena disparar. É o mais imprevisível.
+- Jeito de falar (aprovado):
+  - Leva tudo para o lado pessoal: qualquer assunto vira algo que fizeram com ele.
+  - Diz que está bem e se desmente na mesma fala.
+  - Tem pena das vítimas pequenas: o casal, a estátua, um objeto qualquer.
+  - Fala de água ao falar de si: pinga, transborda, precisa de um balde ou de um pano.
+- Falas de exemplo (aprovadas):
+  - Calmo: "Prossiga, por favor. Eu estou ótimo. Estou péssimo, mas prossiga."
+  - Ofendido: "O senhor levantou a sobrancelha para mim? Eu tenho... eu tenho sentimentos, e eles tinham almoçado bem!"
+  - Sentença: "Vou condenar, e isso vai doer muito mais em mim. Já está doendo. Alguém me traga um balde."
+- Reações e bordão de sentença (aprovados):
+  - Bordão de sentença: "Decidi. Ninguém me abrace. Alguém me abrace."
+  - O que o traz de volta: prova forte. Ele se sente enganado, enxuga o rosto e volta ao caso.
+  - Bajulação: funciona muito, mas ele pede mais. Elogio repetido vira ofensa.
+  - Suborno: dinheiro o magoa. Presente com cartão, abraço ou convite para festa ele aceita, porque "é carinho".
+  - Tédio: acha que o réu não gosta mais dele e faz cena até receber atenção.
+  - Desvio favorito: ignorar provas, quando a história é triste.
+  - Improviso: aceita o que o comove, principalmente parente, bicho e doença.

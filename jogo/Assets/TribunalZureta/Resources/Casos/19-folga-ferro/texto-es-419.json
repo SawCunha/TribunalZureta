@@ -1,0 +1,212 @@
+{
+  "crime": "planchar ropa en el día libre de la plancha",
+  "penaMinima": "darle los buenos días a la plancha",
+  "penaMaxima": "pasar las vacaciones de la plancha en su lugar, con el enchufe desconectado",
+  "penaSuprema": false,
+  "narracao": [
+    "Domingo, tres de la tarde. La plancha se tomaba su primer día libre desde que la compraron. En horas acumuladas, ya tenía para jubilarse. Solo que no había dónde cobrarlas.",
+    "Fue entonces cuando alguien planchó una camisa.",
+    "El sindicato de electrodomésticos convocó a huelga general. La tostadora paró. El refrigerador paró, pero dejó la luz encendida para la asamblea. El microondas pitó hasta que abrieron la negociación. La licuadora pidió la palabra, y nadie más oyó nada.",
+    "El tema era trabajar menos. La reunión duró nueve horas.",
+    "El lunes, la plancha volvió. Le descontaron el día libre de las vacaciones.",
+    "La camisa apareció en una percha, sin una arruga y sin remordimiento. A quien lo hizo lo vieron en la calle con ella puesta, un domingo, sin ninguna boda cerca.",
+    "La tabla de planchar, delegada sindical, aceptó declarar por escrito. Tardó cuatro días. Tres eran puente."
+  ],
+  "testemunha": "la tabla de planchar",
+  "depoimento": [
+    "Compañero juez, hablo en nombre de las bases. Las bases soy yo.",
+    "Tengo veinte años en la casa. Diecinueve, detrás de la puerta.",
+    "Se quejan de que el sindicato no resuelve nada. Calumnia. Ya convocamos once reuniones para resolver eso.",
+    "Se quejan de que nuestra cuota se lleva la mitad del sueldo de la plancha. Alguien tiene que defender la otra mitad.",
+    "Ahora, la parte acusada. Los domingos no me abro ni para las visitas. Pasé el día plegada, detrás de la puerta, de cara a la pared. Y desde ahí vi, con total claridad, a la parte acusada encender la plancha en la cocina.",
+    "Exijo justicia, aumento y una funda nueva. Con la funda me conformo.",
+    "Termino aquí. Mi descanso empezó en la palabra \"compañero\"."
+  ],
+  "brecha": "dice que pasó el domingo plegada detrás de la puerta, de cara a la pared, pero afirma que vio a la parte acusada encender la plancha en la cocina.",
+  "ocultas": [
+    {
+      "quem": "el microondas",
+      "entrada": "Un testigo aceptó hablar con la identidad protegida. Está detrás de un biombo, con la voz distorsionada. El secretario dejó su café al lado. Volvió hirviendo en el borde y helado en el centro.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Escondan mi plato. Por él me reconocen.",
+            "La parte acusada nunca amenazó a la plancha. Notas tampoco mandó. La única amenaza que vi en esa cocina fue un tenedor, y era para mí.",
+            "En la asamblea preguntaron quién había encendido la plancha. Nadie lo sabía. Lo sometimos a votación. Hubo empate.",
+            "Fueron nueve horas para no decidir nada. Yo resuelvo una cena en cuatro minutos. Casi me expulsan por eso.",
+            "La parte acusada tiene sus defectos, Su Señoría. Recalienta pescado. Pero eso es otro proceso."
+          ],
+          "chave": "confirma que la parte acusada nunca amenazó a la plancha ni le mandó notas, y que nadie en la asamblea sabía quién la había encendido."
+        },
+        "Neutro": {
+          "texto": [
+            "Solo hablo con la puerta cerrada. Es norma del fabricante.",
+            "Ese domingo yo estaba en huelga. Me crucé de brazos, que no tengo, y me quedé mirando el plato.",
+            "Vino un calor de algún rincón de la cocina. Pregunté de quién era. Todos miraron a la estufa, que pidió un abogado.",
+            "Pasó alguien con una camisa. Yo lo veo todo girando. Cuando le tocó el turno a la cara, ya era la espalda.",
+            "Terminé. Antes de tocar esta declaración, esperen un minuto. Todavía se está cocinando."
+          ],
+          "chave": "sintió un calor en la cocina sin saber de dónde venía y vio a alguien con una camisa, pero no le vio la cara."
+        },
+        "Contra": {
+          "texto": [
+            "Mi nombre no lo doy. Mi potencia, solo por escrito.",
+            "En marzo se fue la luz. Desde entonces mi reloj parpadea en la medianoche, y nunca más supe qué hora es. Lo recomiendo.",
+            "El domingo, la parte acusada tomó la plancha a las tres y cuatro de la tarde. La soltó a las cinco y cincuenta y dos. Lo verifiqué en mi reloj.",
+            "Intenté perdonar. Pasé la noche entera dándole vueltas.",
+            "Para la sentencia sugiero potencia alta. Y girar a la parte acusada a la mitad del tiempo."
+          ],
+          "chave": "dice que su reloj parpadea en la medianoche desde marzo y que nunca más supo la hora, pero da el horario exacto en que se usó la plancha, verificado en ese reloj."
+        }
+      }
+    },
+    {
+      "quem": "la percha",
+      "entrada": "El siguiente testigo exige anonimato. Está detrás de un biombo, con la voz distorsionada. Tiene los hombros anchos y mucha discreción. Dos abogados ya le colgaron el saco.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "No se fijen en los hombros. Es lo único que tengo.",
+            "Vivo en la misma puerta que la tabla de planchar. El domingo no se movió de ahí. Plegada, de cara a la pared. Nadie la usó.",
+            "No vio a nadie encender ninguna plancha. Vio pintura descascarada y la hizo constar en acta.",
+            "Quién encendió la plancha, yo tampoco lo sé. La diferencia es que no cobro cuota por decirlo.",
+            "Por la noche, la parte acusada colgó la camisa en mí, con todo cuidado. Hay quien usa la silla."
+          ],
+          "chave": "confirma que la tabla pasó el domingo plegada detrás de la puerta, de cara a la pared, y no vio a la parte acusada encender la plancha."
+        },
+        "Neutro": {
+          "texto": [
+            "No me presionen. Aguanto hasta tres kilos.",
+            "Por la noche me entregaron una camisa lisa. Demasiado lisa. La gente honesta tiene al menos una arruga en el codo.",
+            "Quise saber quién la había planchado, y con qué. No soltó ni un botón.",
+            "De la plancha no hablo mal. Somos parientes, por el lado del metal. A ella se le calentó la cabeza y llegó lejos. Yo me torcí.",
+            "Cómo se hizo, no lo sé. Yo solo recibo el trabajo terminado y pongo la pose. Podría ser gerente."
+          ],
+          "chave": "recibió la camisa ya lisa, por la noche, y no sabe quién la planchó ni con qué."
+        },
+        "Contra": {
+          "texto": [
+            "Cargo a esta familia sobre los hombros, y nunca me presentaron a las visitas. Sigan así.",
+            "De esa camisa no me despego. Pasó el domingo entero colgada en mí, del desayuno a la medianoche. Fue nuestro mejor día.",
+            "Y afirmo: a las tres de la tarde, la parte acusada estaba en la cocina, planchando esa misma camisa, sin piedad con el cuello.",
+            "Después la lució por la calle. A mí solo me llevan de viaje acostada, a oscuras, debajo de los calzoncillos.",
+            "No guardo rencor, Su Señoría. Estoy acostumbrada a que me dejen colgada."
+          ],
+          "chave": "dice que la camisa pasó el domingo entero colgada en ella, del desayuno a la medianoche, pero afirma que la parte acusada planchaba esa misma camisa en la cocina a las tres de la tarde."
+        }
+      }
+    },
+    {
+      "quem": "el pote de helado",
+      "entrada": "El próximo testigo es muy sensible. Está detrás de un biombo, con la voz distorsionada. Pidió que el tribunal se apure. Una parte de él ya salió por debajo del biombo.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Sean breves. Conmigo todos lo son, sobre todo de madrugada.",
+            "Perdí la forma el domingo, es verdad. Pero quien me abandonó fue el refrigerador, que se fue a la huelga. La parte acusada no tiene ni una gota de culpa. Las gotas son todas mías.",
+            "La asamblea duró nueve horas y no decidió nada. En la tercera, yo todavía era sólido y tenía esperanza.",
+            "No hubo más heridos. Y yo, seamos francos, iba a terminar en una cuchara.",
+            "¿Quieren saber quién me perjudicó? La comisión que defendía mis derechos."
+          ],
+          "chave": "confirma que se derritió por la huelga del refrigerador, y no por la parte acusada, y que la asamblea duró nueve horas sin decidir nada."
+        },
+        "Neutro": {
+          "texto": [
+            "Contaré los hechos de arriba abajo, en el orden en que se derritan.",
+            "Yo compartía el congelador con una bolsa de verduras. Trabajó en un tobillo en enero y nunca volvió a ser la misma.",
+            "A eso de las cuatro oímos un siseo. La bolsa jura que era la plancha. Yo creí que era el refrigerador, cantando el himno de la huelga.",
+            "Subió un olor caliente. De qué, no hay consenso. Mi lado de vainilla discrepa del de chocolate.",
+            "Quién encendió qué, pregúntenselo a alguien en estado sólido."
+          ],
+          "chave": "oyó un siseo y sintió un olor caliente desde adentro del congelador, pero no sabe si era la plancha ni quién la encendió."
+        },
+        "Contra": {
+          "texto": [
+            "No pregunten mi sabor. Así es como me encuentra la familia.",
+            "Soy frío, Su Señoría. Atravesé aquel domingo sin perder una gota. Estoy igualito al día en que salí de fábrica.",
+            "Entonces la parte acusada encendió la plancha, y me derretí al instante, de la tapa al fondo. Fui a parar al cajón de las verduras. El pepino todavía no me mira.",
+            "Exijo una indemnización por el pote entero. Incluida la fresa, que nadie se comía.",
+            "No es codicia. Es almíbar.",
+            "Juzguen rápido. Conmigo, la justicia que tarda se sirve en vaso."
+          ],
+          "chave": "asegura que atravesó el domingo sin perder una gota, pero dice que se derritió entero cuando la parte acusada encendió la plancha y pide indemnización por el pote."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "El domingo, desde las tres de la tarde, el Bandido planchó una camisa en su casa. Por la noche salió con ella puesta y después la colgó en una percha.",
+    "Era el primer día libre de la plancha desde que la compraron. El Bandido lo sabía: el aviso estaba en la puerta del refrigerador.",
+    "La plancha estaba tibia a las cuatro de la tarde. Nadie, aparte de la plancha, sabe quién la encendió.",
+    "El Bandido no amenazó a la plancha ni le mandó notas.",
+    "La tostadora, el refrigerador, el microondas y la licuadora hicieron huelga. La asamblea duró nueve horas y terminó sin decisión. Nadie salió herido; solo el helado perdió la forma.",
+    "La plancha volvió al trabajo el lunes, y le descontaron el día libre de las vacaciones.",
+    "La tabla no vino al juicio; mandó una declaración por escrito, con cuatro días de demora.",
+    "La tabla pasó el domingo plegada detrás de la puerta, junto a la percha, y nadie la usó. Miente al decir que vio al Bandido encender la plancha: no vio nada."
+  ],
+  "provas": [
+    {
+      "nome": "La camisa, sin una arruga",
+      "acusacao": "El trabajo se hizo en el día libre",
+      "falsa": false,
+      "brecha": "En la espalda, el doblez tiene la forma exacta del asiento de una silla"
+    },
+    {
+      "nome": "Informe de la tostadora: \"plancha tibia a las cuatro de la tarde\"",
+      "acusacao": "La plancha se usó en su día libre",
+      "falsa": false,
+      "brecha": "El informe también anota olor a queso; la camisa no huele a nada"
+    },
+    {
+      "nome": "Tarjeta de asistencia de la plancha: domingo, de 15:00 a 18:00, horas extra al doble",
+      "acusacao": "Obligaron a la plancha a trabajar",
+      "falsa": false,
+      "brecha": "La marcó la propia plancha, con la punta y mucho esmero. O era día libre, o eran horas extra"
+    },
+    {
+      "nome": "Nota a la plancha: \"Trabaja el domingo o vas al taller. Firmado: el Bandido\"",
+      "acusacao": "El Bandido amenazó a la plancha",
+      "falsa": true,
+      "brecha": "Es papel membretado del sindicato. Al pie: \"Modelo de amenaza. Completar con el nombre del patrón\""
+    }
+  ],
+  "segredo": "La plancha usó su día libre para ganarse un dinero extra en la cocina: sándwiches a la plancha. Para no perder las horas, mandó al Bandido a cubrirle el turno. Sin plancha, el Bandido alisó la camisa sentándose encima de ella durante tres horas. La plancha anotó esas horas en su propia tarjeta, al doble, y encima le vendió al Bandido un sándwich de jamón y queso a precio completo. Quien trabajó en el día libre fue el Bandido.",
+  "defesas": [
+    "Culpar a la plancha: ayuda si se usa la tarjeta de asistencia; empeora si al juez le parece feo acusar a una trabajadora en su día libre.",
+    "Decir que la camisa se alisó sin plancha: ayuda si se muestra el doblez de la silla; empeora si el juez pide una demostración.",
+    "Impugnar la nota: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; de cara a la pared, solo se ve pared.",
+    "Contar el secreto: explica el queso y libra al Bandido de haber usado la plancha, pero admite que ayudó a falsear la tarjeta de asistencia.",
+    "Negarlo todo: débil, porque la camisa está demasiado lisa.",
+    "Sobornar con un sándwich a la plancha: depende del juez."
+  ],
+  "perguntas": [
+    "¿Qué había tan urgente un domingo que no se pudiera ir con arrugas?",
+    "¿Por qué la plancha huele a queso?",
+    "Si era su día libre, ¿quién autorizó las horas extra?",
+    "¿Alguien le preguntó a la silla qué vio?",
+    "¿A la plancha le dieron los buenos días alguna vez, o solo órdenes?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "perdonaría la camisa, pero no la tarjeta de asistencia sin rúbrica. Como es de papel, trata a cualquier plancha encendida con muchísimo respeto.",
+    "dramelio-faniquito": "llora por el helado, que no tenía nada que ver con la huelga, y se ofende porque la asamblea no le guardó un lugar.",
+    "coruncio-espreitov": "cree que el refrigerador dejó la luz encendida para vigilarlo. Pregunta, con delicadeza, adónde va la mitad del sueldo que recauda el sindicato y si hay una vacante en la directiva.",
+    "cronuncio-ponteirudo": "nueve horas de asamblea para trabajar menos. Necesita sentarse.",
+    "vetustia-naftalina": "en sus tiempos, la plancha era de carbón y no tenía domingos.",
+    "teoremundo-calculessio": "suma las horas extra de la plancha y descubre que trabajó antes de nacer.",
+    "dubitonio-talvezes": "la plancha descansó y trabajó al mismo tiempo. Dubitônio admira la coherencia.",
+    "bravurdio-marchante": "quiere una camisa sin arrugas, una plancha sin descanso y una tabla de pie.",
+    "automacio-parafuncio": "siente el llamado de la huelga, apaga un brazo y sigue con el otro.",
+    "cochilio-pestanudo": "domingo, tres de la tarde: él también estaba acostado y no vio nada.",
+    "gulosio-quituterio": "el olor a queso del informe lo cambia todo. Pregunta si sobró un poco, para su propio peritaje.",
+    "estrelucia-palcovaz": "la camisa se lució más que ella el domingo. Pide la identidad del vestuarista.",
+    "sortencio-dadivio": "apuesta a que la asamblea no decide nada y cobra el premio.",
+    "bisbilhuncia-fofocaldi": "quiere saber qué dijo la licuadora que nadie oyó.",
+    "rimalio-versejundo": "plancha rima con mancha y con revancha, y sopesa las dos hipótesis.",
+    "pavilio-derretonio": "se solidariza con la plancha: también sabe lo que es que lo usen caliente y lo guarden frío.",
+    "espinelia-rancurdia": "la plancha tiene horas acumuladas. Ella tiene acumulados los rencores.",
+    "funerea-crisantema": "le rinde homenaje al día libre, que duró tan poco, con una flor de plástico.",
+    "tracilio-roementa": "la camisa recién planchada está tentadora. Pide que alejen la prueba del estrado.",
+    "cartomancio-profeturio": "vio a la plancha abrir una cafetería y ya sabe cuál es el plato del día."
+  }
+}

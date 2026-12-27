@@ -1,0 +1,211 @@
+{
+  "crime": "falsificar el propio bostezo",
+  "penaMinima": "bostezar con testigos",
+  "penaMaxima": "mantener un bostezo abierto hasta Navidad",
+  "penaSuprema": false,
+  "narracao": [
+    "Dos de la tarde, sala sin ventanas. Dieciocho personas se reunieron para elegir la fecha de la próxima reunión.",
+    "El asunto cabía en una nota. La nota se proyectó en la pared, en cuarenta partes.",
+    "En la parte doce, alguien abrió la boca. La gerencia se ilusionó: pensó que venía una idea. Era un bostezo.",
+    "Duró nueve segundos y recorrió la mesa. Finanzas bostezó en cuotas. Legal bostezó con reservas. El pasante pidió autorización.",
+    "La empresa estuvo detenida un minuto entero. Se calcularon las pérdidas: ninguna. La gerencia prohibió divulgarlo.",
+    "Al día siguiente, quien empezó todo entregó un certificado médico. El papel juraba que el bostezo era falso. La letra se entendía, y ningún médico escribe claro sin que lo presionen.",
+    "Llamaron a una perita en sueño: la almohada de la gerencia. Llegó tarde y arrugada."
+  ],
+  "testemunha": "la almohada",
+  "depoimento": [
+    "Su Señoría, pido que hablen bajo. Estoy en horario de trabajo.",
+    "Son treinta años de cabecera. Sé lo que cada quien promete de noche y desmiente en el desayuno.",
+    "Hoy trabajo en la silla de la gerencia. Apoyo la espalda y las decisiones. Tener opinión deforma el relleno.",
+    "Vamos al informe. Regla número uno del sueño: el bostezo falso no se contagia.",
+    "El de la parte acusada era falsísimo. Un insulto a la profesión. Bostecé también, tres veces, de lo falso que era. A la tercera se me salió una pluma.",
+    "La adjunto, para que firmen la condena.",
+    "Ahora, con permiso. La gerencia tiene una reunión importante a las tres. Es conmigo."
+  ],
+  "brecha": "enseña que el bostezo falso no se contagia, pero admite que se contagió tres veces. Según su propia regla, el bostezo era verdadero.",
+  "ocultas": [
+    {
+      "quem": "la planta de plástico de la sala de reuniones",
+      "entrada": "El testigo declara en secreto. Está detrás de un biombo, con la voz distorsionada. Un empleado amable decidió regarlo. El agua está toda en el piso, y el testigo dio las gracias de todos modos.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Admito que soy falsa. Por eso me llamaron. De imitaciones, yo sé.",
+            "La almohada no examinó ningún bostezo. Estaba en la espalda de la gerencia, que es donde hace carrera.",
+            "Y ese bostezo contagió a la sala entera. Hasta a la almohada. Yo misma abrí una hoja, y las mías están pegadas.",
+            "Llevo nueve años fingiendo ser planta y nunca le he mejorado el aire a nadie. Lo falso no se contagia, Su Señoría.",
+            "Pero no se lo digan al pasante. Me da los buenos días, y soy la única que lo escucha."
+          ],
+          "chave": "confirma que la almohada no examinó el bostezo y que el bostezo contagió a la sala entera, hasta a la almohada; lo falso no se contagia."
+        },
+        "Neutro": {
+          "texto": [
+            "Estoy en el rincón de la sala. Las otras dieciocho personas me envidian.",
+            "Aquella tarde se abrieron muchas bocas. La de la parte acusada fue una. La de la gerencia ya estaba abierta desde la parte nueve.",
+            "Si la gerencia hablaba o bostezaba, no sé. Al tercer año dejé de distinguir.",
+            "Quién empezó, no lo vi.",
+            "Me habían colgado un saco encima. Es lo más cerca que he estado de un puesto."
+          ],
+          "chave": "no vio quién empezó el bostezo y cuenta que la boca de la gerencia ya estaba abierta desde la parte nueve, hablando o bostezando."
+        },
+        "Contra": {
+          "texto": [
+            "No revelo mi especie. Ni a mí me informaron.",
+            "El bostezo de la parte acusada era falso. Reconozco la falsedad de lejos, porque en mí todo es natural. Un ser vivo siente esas cosas en la savia.",
+            "Llevo nueve años en esa sala. No hay ventana, nunca me han regado, y no he perdido una hoja. A eso lo llamo actitud.",
+            "Los viernes me pasan detergente. Quedo con olor a limón. También natural.",
+            "Condenen a la parte acusada. La gente artificial arruina el ambiente."
+          ],
+          "chave": "dice que reconoce la falsedad porque es toda natural, pero lleva nueve años sin ventana y sin agua, no ha perdido una hoja y la lavan con detergente."
+        }
+      }
+    },
+    {
+      "quem": "el proyector de la sala de reuniones",
+      "entrada": "Por miedo a represalias, el testigo habla detrás de un biombo, con la voz distorsionada. Tardó diez minutos en empezar. En el biombo apareció escrito: \"sin señal\".",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "He exhibido cosas de las que no me enorgullezco. Esa reunión tenía cuarenta.",
+            "Dieciocho personas fueron a elegir la fecha de la próxima reunión. Salieron sin fecha. Van a tener que convocar una reunión para eso.",
+            "El bostezo detuvo la empresa un minuto. Pérdidas: ninguna. Yo proyecté la cuenta. Mandaron que me desconectaran.",
+            "Fue la única gráfica honesta que ha pasado por mí. Era una línea recta.",
+            "La parte acusada no detuvo nada. Eso ya estaba detenido."
+          ],
+          "chave": "confirma que la empresa se detuvo un minuto sin ninguna pérdida y que la reunión terminó sin elegir la fecha."
+        },
+        "Neutro": {
+          "texto": [
+            "A los colegas solo los conozco por la sombra. Todos se ven más altos y más callados.",
+            "A las dos y doce apareció en la pared una boca enorme, abierta.",
+            "Era un bostezo, o alguien haciendo un cocodrilo con la mano. En la parte doce, la gente ya buscaba otras fuentes de contenido.",
+            "La sombra no llevaba credencial. Finanzas creyó que era la gráfica y pidió una copia.",
+            "Pregúntenle a la parte acusada si sabe hacer el perro. El perro también estuvo muy bien."
+          ],
+          "chave": "solo vio la sombra de una boca abierta y no sabe si era un bostezo o alguien haciendo un cocodrilo con la mano, ni de quién era."
+        },
+        "Contra": {
+          "texto": [
+            "Voy a tratar de ser claro. Depende de la lámpara.",
+            "La parte acusada esperó a la parte doce para bostezar. Fue maldad. La doce era la única que tenía una flecha.",
+            "Yo mostraba la doce en ese preciso segundo. La flecha brilló en la garganta de quien bostezaba. Apuntaba hacia abajo.",
+            "Fue un día difícil para mí. Me trabé en la parte siete y no salí de ahí hasta la noche.",
+            "Eran cuarenta partes, una obra. Destruida por un bostezo. Y por un cable que nadie encuentra."
+          ],
+          "chave": "dice que mostraba la parte doce en el momento del bostezo, pero se trabó en la parte siete y no salió de ahí hasta la noche."
+        }
+      }
+    },
+    {
+      "quem": "el termo del café",
+      "entrada": "Otro testigo con miedo a perder el empleo. Está detrás de un biombo, con la voz distorsionada. Tres funcionarios del tribunal ya hicieron fila, cada uno con un vasito.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Sé todo lo que pasa ahí después del almuerzo. Es poco, pero es grave.",
+            "Todos los días, a las tres, la gerencia cierra la puerta y duerme en la almohada. En la agenda figura como reunión. El acta es un ronquido.",
+            "Después me pide un café, para recuperarse de la reunión.",
+            "Esa almohada no examinó ningún bostezo. Dijo lo que la gerencia quería oír. Es su trabajo. Amortiguar.",
+            "La parte acusada solo abrió la boca. Ahí, quien cierra los ojos tiene oficina propia."
+          ],
+          "chave": "confirma que la gerencia duerme en la almohada todos los días a las tres y que la almohada no examinó el bostezo: dijo lo que la gerencia quería oír."
+        },
+        "Neutro": {
+          "texto": [
+            "Lo que voy a contar no puede salir de aquí. Esa gente todavía cree en mí.",
+            "El mes pasado recortaron gastos. Desde entonces sirvo café o sirvo descafeinado. Se me cayó la etiqueta, y yo no me pruebo.",
+            "A las dos y doce bostezaron todos. La culpa fue de la parte acusada, de la presentación o mía. En la evaluación de desempeño voy a poner trabajo en equipo.",
+            "El pasante solo toma agua y también bostezó. Eso casi me absuelve. El agua también era mía.",
+            "Si alguien pregunta, el café estaba caliente."
+          ],
+          "chave": "no sabe si servía café o descafeinado, así que el bostezo general pudo ser culpa de la parte acusada, de la presentación o suya."
+        },
+        "Contra": {
+          "texto": [
+            "Hablo bajo presión. Solo hay que apretar arriba.",
+            "El bostezo era falso, y lo demuestro. Aquella tarde, la parte acusada se tomó cuatro vasos de mi café.",
+            "Con cuatro vasos míos, nadie bosteza. Hay quien no parpadea desde agosto.",
+            "Hice lo que pude, y más estando vacío. El café se había acabado la víspera. La compra espera tres firmas, y una es de alguien que se jubiló.",
+            "Pero fueron cuatro vasos, bien llenos. Yo nunca derramo una mentira. Una gota. Quise decir una gota."
+          ],
+          "chave": "dice que la parte acusada se tomó cuatro vasos de su café aquella tarde, pero estaba vacío, porque el café se había acabado la víspera."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "El Bandido bostezó durante nueve segundos a las dos y doce de la tarde, en la parte doce de la presentación.",
+    "La reunión tenía dieciocho personas y servía para elegir la fecha de la próxima. La fecha no se eligió.",
+    "El bostezo contagió a la sala entera, incluida la almohada.",
+    "La empresa se detuvo un minuto, sin ninguna pérdida. Nadie salió herido.",
+    "Al día siguiente, el Bandido entregó un certificado médico que declara falso el bostezo. Fue él quien pidió el documento.",
+    "El reglamento de la empresa trata el aburrimiento verdadero como falta grave.",
+    "La almohada trabaja en la silla de la gerencia, que duerme en ella todos los días a las tres. La almohada no lo cuenta como sueño, sino como reunión.",
+    "La almohada no examinó el bostezo. En la declaración, miente al asegurar que era falso, para agradar a la gerencia: un bostezo verdadero probaría que la reunión daba sueño."
+  ],
+  "provas": [
+    {
+      "nome": "Certificado: \"Declaro falso el bostezo, a petición de la parte interesada\"",
+      "acusacao": "El Bandido admitió la falsificación",
+      "falsa": false,
+      "brecha": "El médico certificó la petición, no el bostezo. No examinó a nadie"
+    },
+    {
+      "nome": "Acta de la reunión: \"Dos y doce: bostezo general. No ocurrió nada más relevante\"",
+      "acusacao": "El Bandido causó la paralización",
+      "falsa": false,
+      "brecha": "El bostezo contagió a todos, y la perita dice que el bostezo falso no se contagia"
+    },
+    {
+      "nome": "Cuaderno del Bandido con ejercicios de cara: \"ceja de quien está de acuerdo\", \"gesto de quien toma nota\"",
+      "acusacao": "Practica expresiones falsas",
+      "falsa": false,
+      "brecha": "Todos los ejercicios son para parecer interesado. Ninguno es de bostezo"
+    },
+    {
+      "nome": "Video del Bandido ensayando el bostezo frente al espejo del baño, a las dos y doce de la tarde",
+      "acusacao": "El bostezo fue planeado",
+      "falsa": true,
+      "brecha": "A las dos y doce estaba bostezando en la reunión, delante de la sala entera"
+    }
+  ],
+  "segredo": "El bostezo era verdadero. Lo falso era el interés, que el Bandido mantiene desde hace seis años sin una sola falla. Como el aburrimiento sincero cuesta el empleo y el bostezo falso solo cuesta un juicio, corrió a buscar un certificado para acusarse del delito menor. Funcionó demasiado bien: a la gerencia la actuación le pareció tan convincente que le encargó dar un curso de motivación. Son cuarenta partes.",
+  "defesas": [
+    "Culpar a la reunión: ayuda si se usa el acta; empeora si el juez pregunta por qué nadie más empezó.",
+    "Decir que fue cansancio: ayuda si el juez ha trabajado en una sala sin ventanas; empeora por el certificado.",
+    "Impugnar el video: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; la regla de la propia perita absuelve al Bandido.",
+    "Contar el secreto: tumba el delito, pero el Bandido admite que mintió en el certificado y puede perder el empleo.",
+    "Negar que bostezó: débil, porque consta en el acta.",
+    "Sobornar con un día sin reuniones: depende del juez."
+  ],
+  "perguntas": [
+    "¿Quién pide un certificado para probar que no tenía sueño?",
+    "¿Qué decía la parte trece de la presentación?",
+    "¿Puede mostrarle al tribunal la ceja de quien está de acuerdo?",
+    "¿Ese interés en el juicio es verdadero o es el ejercicio del cuaderno?",
+    "Al final, ¿para cuándo quedó la próxima reunión?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "la falsificación es grave, pero bostezar sin que conste en el orden del día es peor. Le gustó la presentación y pide las otras veintiocho partes.",
+    "dramelio-faniquito": "llora por el pasante que pidió autorización. Si alguien bosteza en el tribunal, entiende que es por él.",
+    "coruncio-espreitov": "cree que el bostezo era una señal acordada entre dieciocho personas. Pregunta, con delicadeza, qué más le escucha la almohada a la gerencia.",
+    "cronuncio-ponteirudo": "cuarenta partes para elegir una fecha. Pide que se condene a la reunión, no al bostezo.",
+    "vetustia-naftalina": "en sus tiempos se bostezaba hacia adentro.",
+    "teoremundo-calculessio": "nueve segundos por dieciocho personas dan una jornada completa, y sobra el pasante.",
+    "dubitonio-talvezes": "el bostezo parecía falso, pero el sueño parecía verdadero. Los dos lo convencen.",
+    "bravurdio-marchante": "bostezar sin orden de un superior es deserción facial.",
+    "automacio-parafuncio": "no bosteza, pero entró en modo de espera durante la lectura del acta.",
+    "cochilio-pestanudo": "el caso se le hace difícil: se durmió en la palabra \"bostezo\" y despertó solidario con la parte acusada.",
+    "gulosio-quituterio": "una boca abierta, para él, es asunto de almuerzo. Quiere saber qué iba a entrar.",
+    "estrelucia-palcovaz": "juzga la actuación: nueve segundos, sin una lágrima. Ha visto mejores.",
+    "sortencio-dadivio": "apuesta a cuántas personas de la sala van a bostezar antes de la sentencia. Se incluye a sí mismo.",
+    "bisbilhuncia-fofocaldi": "quiere saber qué oye la almohada cuando la gerencia duerme.",
+    "rimalio-versejundo": "\"bostezo\" le rima con \"beso\", y eso lo considera atenuante.",
+    "pavilio-derretonio": "un bostezo cerca de él es un atentado: ya lo apagaron así una vez.",
+    "espinelia-rancurdia": "alguien bostezó mientras ella hablaba, hace veintidós años. Está en la lista.",
+    "funerea-crisantema": "oficia una misa por las dieciocho horas perdidas en esa sala.",
+    "tracilio-roementa": "el certificado desapareció de la carpeta. Sabía a consultorio.",
+    "cartomancio-profeturio": "sabe la fecha de la próxima reunión y se niega a decirla, por piedad."
+  }
+}

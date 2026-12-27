@@ -1,0 +1,98 @@
+/* A tela que usa a barra diz onde ela fica. */
+.barra-de-acoes {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.ficha {
+    width: 250px;
+    height: 156px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0);
+    transform-origin: 50% 100%;
+    transition-property: scale, rotate, translate;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+}
+
+.ficha-desenho {
+    width: 112px;
+    height: 112px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Acoes/Arte/ficha.svg");
+}
+
+.ficha-simbolo {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    width: 82px;
+    height: 82px;
+}
+
+.ficha-botao {
+    position: absolute;
+    left: 82px;
+    top: -4px;
+    min-width: 54px;
+    max-width: 172px;
+    height: 54px;
+    margin: 0;
+    padding: 0 12px 8px 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Acoes/Arte/tecla.svg");
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    -unity-slice-left: 22;
+    -unity-slice-right: 22;
+    -unity-slice-top: 22;
+    -unity-slice-bottom: 22;
+    font-size: 26px;
+}
+
+.ficha-botao--controle {
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Acoes/Arte/botao-controle.svg");
+    color: var(--creme);
+}
+
+.ficha-botao--longo {
+    font-size: 21px;
+}
+
+.ficha-nome {
+    height: 38px;
+    margin: 2px 0 0 0;
+    padding: 0 16px;
+    border-radius: 14px;
+    background-color: var(--tinta);
+    color: var(--creme);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 26px;
+}
+
+.ficha:hover,
+.ficha:focus {
+    background-color: rgba(0, 0, 0, 0);
+    scale: 1.1;
+    rotate: -2deg;
+}
+
+.ficha:hover .ficha-nome,
+.ficha:focus .ficha-nome {
+    background-color: var(--menta);
+    color: var(--tinta);
+}
+
+.ficha:active {
+    scale: 0.97;
+    translate: 0 6px;
+}
+
+.ficha:disabled {
+    opacity: 0.45;
+}

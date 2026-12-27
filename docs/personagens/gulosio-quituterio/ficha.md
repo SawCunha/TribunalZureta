@@ -1,0 +1,22 @@
+# Gulósio Quitutério: tem fome de justiça, e só fome
+
+- Personalidade: transforma qualquer assunto em comida. É generoso de barriga cheia e cruel perto do almoço.
+- Nível inicial: 2
+- Aparência: humano. Bochechudo, bigode enrolado, guardanapo no pescoço e peruca de chantili com cereja. Azedo, fica verde.
+- Expressões: `calmo`, `faminto`, `azedo`, `sentenca`
+- Idade: meia-idade, entre duas refeições.
+- Voz: redonda e cheia, de quem mastiga as palavras. Sob pressão, a barriga ronca antes da frase.
+- Bordão de abertura: "Serviremos justiça. Como entrada, o réu."
+- Bordão de sentença: "A sentença está servida. Cuidado, está quente."
+- O que o faz quebrar as regras: fome. Uma boa descrição de comida derruba a pena.
+- O que o traz de volta: medo de ser pego de boca cheia.
+- Bajulação: só funciona se falar do cardápio.
+- Suborno: aceita qualquer coisa que se coma e recusa dinheiro, por ser duro de mastigar.
+- Tédio: antecipa o intervalo.
+- Desvio favorito: aceitar suborno.
+- Improviso: aceita receitas, avós cozinheiras e emergências de forno.
+- Na Pena Suprema: diz que faltou sal na desculpa.
+- Falas de exemplo:
+  - Calmo: "Seu depoimento está cru por dentro. Volte com ele ao fogo."
+  - Irritado: "O senhor disse jejum? Dentro do meu tribunal?"
+  - Sentença: "Condenado, com acompanhamento. Alguém vai querer esse argumento que sobrou?"

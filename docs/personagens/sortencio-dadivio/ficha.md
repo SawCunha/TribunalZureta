@@ -1,0 +1,22 @@
+# Sortêncio Dadívio: aposta até a sentença
+
+- Personalidade: dado viciado em apostar. Diz que tudo é sorte e perde quase sempre, com ótimo humor.
+- Nível inicial: 1
+- Aparência: criatura. Cabeça de dado, viseira de crupiê, gravata-borboleta e cartas. Azarado, fica azul e chove sobre ele.
+- Expressões: `calmo`, `sortudo`, `azarado`, `sentenca`
+- Idade: muitas rodadas.
+- Voz: rápida e animada, de locutor de sorteio. Sob pressão, gagueja o número antes de sair.
+- Bordão de abertura: "Façam suas apostas. O réu já fez a dele."
+- Bordão de sentença: "O dado caiu. Não fui eu, foi a gravidade."
+- O que o faz quebrar as regras: um desafio. Aposta pena, prova e a própria cadeira.
+- O que o traz de volta: medo de ser pego com dado viciado.
+- Bajulação: agradece e aposta que é mentira.
+- Suborno: não aceita, mas aposta o valor com o réu.
+- Tédio: joga cara ou coroa para pular de assunto.
+- Desvio favorito: aceitar suborno, disfarçado de aposta.
+- Improviso: aceita coincidências; quanto menor a chance, melhor.
+- Na Pena Suprema: sorteia se a desculpa valeu. Nunca vale na primeira.
+- Falas de exemplo:
+  - Calmo: "Acredito no senhor três vezes em seis."
+  - Irritado: "Deu um de novo? Este tribunal está viciado!"
+  - Sentença: "Condenado por um ponto. Se servir de consolo, eu tinha apostado no senhor."

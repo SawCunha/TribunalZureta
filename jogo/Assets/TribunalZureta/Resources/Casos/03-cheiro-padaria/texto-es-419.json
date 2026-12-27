@@ -1,0 +1,211 @@
+{
+  "crime": "robar el olor de una panadería",
+  "penaMinima": "devolver el olor en un frasco",
+  "penaMaxima": "oler solo pan imaginario durante 100 años",
+  "penaSuprema": false,
+  "narracao": [
+    "Sábado, ocho de la mañana. En la panadería artesanal de la esquina, un pancito costaba lo mismo que una bicicleta. El olor era la única muestra gratis.",
+    "Era. La gerencia descubrió que había gente respirando sin consumir.",
+    "Crearon, entonces, el menú de olores. Había olfateada simple, olfateada con maridaje y media olfateada, para estudiantes. Quien estornudaba perdía la reservación.",
+    "Aquel sábado, una persona entró con un frasco vacío, respiró hondo y salió con el frasco cerrado. El olor desapareció.",
+    "Hubo pánico. Sin el olor, solo quedaba el pan.",
+    "Un cliente se dio cuenta de que llevaba diez minutos masticando la servilleta. Era lo más elogiado de la casa.",
+    "La panadería quiere que le devuelvan el olor, con intereses y corteza.",
+    "Solo había un testigo junto al mostrador. Es un pan de ayer. Jura que estaba despierto."
+  ],
+  "testemunha": "el pan de ayer",
+  "depoimento": [
+    "Antes que nada, no soy viejo. Soy de maduración prolongada.",
+    "Nací agua y harina. Luego me pusieron sobre una tabla de madera y pasé a costar el triple. La tabla no vio un centavo.",
+    "Dicen que estoy duro. Estoy crujiente por dentro también.",
+    "La semana que viene seré pan tostado. La otra, pan molido. En mi ramo, a eso se le llama carrera.",
+    "En cuanto a la parte acusada, lo vi todo con estas migas. Eran las ocho en punto. Vi el frasco, vi la tapa, vi la olfateada criminal. Entonces me desperté. Ya era mediodía.",
+    "Ahora, con permiso. A las cinco me hacen budín."
+  ],
+  "brecha": "dice que lo vio todo a las ocho, pero se despertó al mediodía. Si el jugador lo señala, la declaración queda en lo que es: un sueño.",
+  "ocultas": [
+    {
+      "quem": "la servilleta masticada",
+      "entrada": "Este testigo solo aceptó declarar en secreto. Está detrás de un biombo, con la voz distorsionada. Le faltan algunos pedazos. El cliente pide disculpas y la receta.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Me paso la vida limpiando bocas ajenas. Hoy voy a usar la mía.",
+            "La parte acusada no se llevó pan, no se llevó pastel, no se llevó ni una servilleta, que es gratis. Respiró hondo y cerró un frasco. Nada más.",
+            "Heridos no hubo. El cliente que me masticó diez minutos está bien y pidió otra.",
+            "En cambio, la panadería tenía tres precios por respirar. Exhalar todavía estaba en estudio.",
+            "Si ahí mordieron a alguien, Su Señoría, fue a mí. Y no presenté denuncia."
+          ],
+          "chave": "confirma que la parte acusada solo respiró hondo y cerró un frasco, sin llevarse ningún producto, y que el cliente de la servilleta está bien y pidió otra."
+        },
+        "Neutro": {
+          "texto": [
+            "Vine en un paquete de doscientas. Cualquier hermana mía podría estar aquí. Yo soy la que sobró.",
+            "La parte acusada pasó junto a mí y no me usó. Que conste la ofensa.",
+            "Un cliente me untó mermelada y me mordió. Fue antes del frasco, o después. Yo estaba ocupada siendo el desayuno.",
+            "Si fue antes, ahí nadie distinguía el pan del papel ni con olor. Si fue después, pobre hombre. Le cobraron en los dos casos.",
+            "La mermelada era de durazno. De esa parte estoy segura."
+          ],
+          "chave": "no sabe si el cliente empezó a masticar la servilleta antes o después del frasco; si fue antes, la confusión no se debió a que faltara el olor."
+        },
+        "Contra": {
+          "texto": [
+            "Identificación tenía. Estaba en la esquina que se tragaron.",
+            "Seguí el robo de principio a fin. Vi a la parte acusada entrar, olfatear y cerrar la tapa con maldad.",
+            "Tenía una vista privilegiada. A esa hora ya estaba dentro de la boca de un cliente, bien humedecida.",
+            "Un señor finísimo. Mastica siempre con la boca cerrada.",
+            "Después del delito me ascendieron a hojaldre. Aun así, exijo castigo. Es una carrera muy corta."
+          ],
+          "chave": "dice que vio el robo entero, pero a esa hora estaba dentro de la boca de un cliente que mastica siempre con la boca cerrada."
+        }
+      }
+    },
+    {
+      "quem": "el congelador del fondo de la panadería",
+      "entrada": "Por seguridad, el siguiente testigo habla detrás de un biombo, con la voz distorsionada. Solo pidió un enchufe. El biombo ya tiene escarcha del lado de adentro.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Guardo secretos desde hace nueve años. Y la lasaña de la gerencia.",
+            "La panadería se dice artesanal. El artesano llega los miércoles, en camión, en cajas de sesenta.",
+            "Ese pan llega congelado y no huele a nada. Acusar a alguien de robarle el olor es como robarle la billetera a un pijama.",
+            "Cobraban la olfateada con maridaje. Maridaje con qué, nadie preguntó. Yo tampoco hago ruido hasta la madrugada.",
+            "Abran mi puerta y compruébenlo. Traigan abrigo y un buen abogado. Para la panadería."
+          ],
+          "chave": "confirma que la panadería no es artesanal: el pan llega congelado y, congelado, no huele a nada."
+        },
+        "Neutro": {
+          "texto": [
+            "Conmigo, ningún tema se calienta.",
+            "Vivo al fondo. De vez en cuando se abre la puerta, se prende la luz, alguien me mira, suspira y se va. Es mi vida social.",
+            "El viernes me dejaron la puerta abierta. El sábado, el salón amaneció polar, con toda la clientela de nariz tapada.",
+            "O el olor desapareció, o se cerraron las narices. Cuál de las dos, no sé. No tengo nariz. Tengo cajón de verduras.",
+            "En cuanto a la parte acusada, busqué aquí adentro. Encontré media cebolla."
+          ],
+          "chave": "no sabe si el olor desapareció de verdad o si la clientela tenía la nariz tapada por el frío del salón."
+        },
+        "Contra": {
+          "texto": [
+            "Voy a responder con frialdad. Me viene de fábrica.",
+            "El olor robado era de pan fresco, amasado a mano, de madrugada. En esa panadería no se congela nada. Pongo la puerta en el fuego.",
+            "La parte acusada destruyó una tradición familiar con un frasco de aceitunas.",
+            "Y de frescura sé mucho. Guardo trescientos de esos panes, duros como piedra, desde marzo. Les rasparon la fecha, por modestia.",
+            "Pido la pena máxima. Y cierren al salir. Estoy gastando."
+          ],
+          "chave": "jura que en esa panadería no se congela nada, pero guarda trescientos panes de la casa, duros como piedra, desde marzo."
+        }
+      }
+    },
+    {
+      "quem": "la campanilla de la puerta",
+      "entrada": "El siguiente testigo no quiere que lo reconozcan. Está detrás de un biombo, con la voz distorsionada. Cada vez que alguien abre la puerta del tribunal, se delata.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Solo me manifiesto cuando me empujan. El alguacil empujó.",
+            "El pan de ayer jura que lo vio todo a las ocho. A las ocho roncaba. Soné cuarenta veces esa mañana, y no soltó ni una miga.",
+            "Se despertó al mediodía, con los cruasanes comentando el caso. El cruasán es así. Muchas capas, ninguna profunda.",
+            "Y se volvió testigo ocular. Miga tiene. Ojos, nunca le vi.",
+            "La parte acusada, en cambio, entró por la puerta principal y me hizo sonar. Un ladrón que se anuncia con campanilla es, como mínimo, educado."
+          ],
+          "chave": "confirma que el pan de ayer dormía a las ocho, se despertó al mediodía y oyó el caso en la conversación de los cruasanes; la parte acusada entró por la puerta principal."
+        },
+        "Neutro": {
+          "texto": [
+            "Veo a la humanidad desde arriba. Es mucho peinado para tan poca convicción.",
+            "A las ocho pasó una cabeza con un frasco. Enseguida, otra cabeza, otro frasco. Con esos precios, mucha gente trae la comida de casa.",
+            "Cuál era la de la parte acusada, no sé. Si pudiera agacharse, lo intento.",
+            "Soné igual para todas. No hago distinciones. Por eso nunca fui gerente.",
+            "Solo noté que alguien salió satisfecho. En esa casa, eso sí que era sospechoso."
+          ],
+          "chave": "solo ve la parte de arriba de las cabezas, vio más de una con frasco y no sabe cuál era la de la parte acusada."
+        },
+        "Contra": {
+          "texto": [
+            "Voy a hablar bajito, para que nadie sepa quién soy. Practico desde ayer.",
+            "Nadie cruza esa puerta sin que yo suene. Ni gato, ni viento, ni inspector. Sobre todo inspector.",
+            "Así atrapé a la parte acusada. Entró a las ocho sin hacer un solo ruido. Yo no soné. Un silencio de profesional.",
+            "Salió igual, con el frasco bajo el brazo.",
+            "Pasó justo debajo de mí, y ni me moví. Quedé en shock. En mí, eso suele hacer ruido."
+          ],
+          "chave": "asegura que nadie cruza la puerta sin que ella suene, pero dice que la parte acusada entró y salió sin que sonara."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "El sábado, a las ocho de la mañana, el Bandido entró en la panadería con un frasco vacío, respiró hondo, cerró el frasco y salió sin comprar nada.",
+    "El olor del salón desapareció poco después y no volvió.",
+    "La panadería cobraba por el olor: olfateada simple, con maridaje y media olfateada. El Bandido no pagó ese día.",
+    "La panadería se dice artesanal, pero compra los panes congelados. Congelado, el pan no huele a nada.",
+    "Un cliente masticó una servilleta durante diez minutos. Está bien y pidió otra.",
+    "El pan de ayer estaba junto al mostrador, pero durmió hasta el mediodía. En la declaración, miente: soñó con el robo después de oír la conversación de los cruasanes.",
+    "El frasco sigue cerrado."
+  ],
+  "provas": [
+    {
+      "nome": "Frasco cerrado, con la etiqueta \"no abrir: es lo único que hay\"",
+      "acusacao": "El Bandido se llevó el olor",
+      "falsa": false,
+      "brecha": "Para comprobarlo hay que abrirlo; si se abre, la prueba se va"
+    },
+    {
+      "nome": "Menú de olores, con la media olfateada",
+      "acusacao": "El olor tenía dueño y precio",
+      "falsa": false,
+      "brecha": "Al pie de la página: \"el olor puede no corresponder al pan\""
+    },
+    {
+      "nome": "Informe de la nariz oficial: \"pan tostado con mantequilla, un poco quemado\"",
+      "acusacao": "El olor del frasco es el mismo que había en el salón",
+      "falsa": false,
+      "brecha": "La panadería no vende pan tostado"
+    },
+    {
+      "nome": "Video del Bandido vaciando el salón con una aspiradora",
+      "acusacao": "El robo fue planeado, con equipo",
+      "falsa": true,
+      "brecha": "El reloj de la pared marca las tres de la tarde, y la aspiradora es una baguette con rueditas"
+    }
+  ],
+  "segredo": "El olor era suyo. El Bandido vive encima de la panadería y quema un pan tostado todas las mañanas; un ventilador escondido llevaba el humo al salón. Solo fue a buscar lo que era suyo. El problema: antes de descubrirlo, pagó dos meses de olfateada con maridaje para oler su propio pan tostado, y le puso la calificación máxima. Después de descubrirlo, aceptó tres muestras gratis al día para quedarse callado. Eran servilletas.",
+  "defesas": [
+    "Culpar a la panadería: ayuda si se usa el pie de página del menú; empeora si el juez pregunta por qué alguien lleva un frasco vacío a la panadería.",
+    "Decir que solo respiró: ayuda, porque respirar todavía es gratis fuera de ahí; empeora por la tapa.",
+    "Impugnar el video: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; nadie ve a las ocho y se despierta al mediodía.",
+    "Usar el informe: ayuda mucho; si ahí nadie hace pan tostado, el olor vino de otro lado.",
+    "Contar el secreto: pasa a ser el dueño del olor, pero admite que aceptó servilletas para callarse.",
+    "Negarlo todo: débil, porque el frasco existe.",
+    "Sobornar con mantequilla: depende del juez."
+  ],
+  "perguntas": [
+    "¿Quién lleva un frasco vacío a una panadería y sale satisfecho?",
+    "¿Cuántas olfateadas caben en ese frasco?",
+    "Si abro la prueba, ¿quién la vuelve a meter?",
+    "¿Por qué el pan artesanal huele a pan tostado quemado?",
+    "¿La servilleta venía con algo de acompañamiento?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "el robo es secundario; el frasco no indica el peso neto, y el olor no pesa. Exige una etiqueta que diga cero gramos.",
+    "dramelio-faniquito": "llora por el cliente de la servilleta y se ofende porque nadie le ofreció la media olfateada.",
+    "coruncio-espreitov": "sospecha que el pan se hacía el dormido para escucharlo y se ofrece a guardar el frasco en su casa, \"por seguridad\".",
+    "cronuncio-ponteirudo": "quiere saber cuánto dura una olfateada y quién autorizó la del maridaje, que es la más lenta.",
+    "vetustia-naftalina": "en sus tiempos, el olor a pan era gratis y a nadie tenía que gustarle.",
+    "teoremundo-calculessio": "divide el olor entre el número de narices de la sala y le sobra una nariz.",
+    "dubitonio-talvezes": "el olor era de la panadería, pero la nariz era de la parte acusada. Pesa las dos cosas y se cansa.",
+    "bravurdio-marchante": "trata al pan de ayer como a un centinela que se durmió en su puesto.",
+    "automacio-parafuncio": "no tiene nariz y pide que le describan el olor en un máximo de ocho dígitos.",
+    "cochilio-pestanudo": "siente una enorme simpatía por el pan de ayer y pide que hablen bajo cerca de él.",
+    "gulosio-quituterio": "pierde la compostura. Quiere abrir el frasco, solo para comprobar, con una cuchara.",
+    "estrelucia-palcovaz": "la servilleta fue lo más elogiado de la casa, y ella no acepta competencia.",
+    "sortencio-dadivio": "apuesta a lo que hay dentro del frasco y pierde siempre que nadie lo abre.",
+    "bisbilhuncia-fofocaldi": "quiere saber de qué hablaban los cruasanes mientras el pan se hacía el dormido.",
+    "rimalio-versejundo": "opina que \"media olfateada\" ya es un poema y que solo le falta la otra mitad.",
+    "pavilio-derretonio": "sabe de humo y reconoce, con tristeza, un pan tostado que se quedó de más.",
+    "espinelia-rancurdia": "se acuerda de cada panadería que le negó un pancito. Son once.",
+    "funerea-crisantema": "pide un minuto de silencio por el olor, con todos aguantando la respiración.",
+    "tracilio-roementa": "devoró el menú de olores. Declara que el olor no corresponde al papel.",
+    "cartomancio-profeturio": "previó el pan quemado de mañana y pide a la parte acusada que apague el fuego."
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "crime": "plantar botones y cosechar una camisa sin factura",
+  "penaMinima": "declarar las mangas",
+  "penaMaxima": "regar un traje hasta que le quede",
+  "penaSuprema": false,
+  "narracao": [
+    "En una huerta al fondo de un patio, entre la lechuga y el lavadero, alguien enterró seis botones y los regó. Era abril.",
+    "En agosto brotó un cuello. Las mangas salieron largas, porque fue un buen año de lluvias.",
+    "La camisa se cosechó madura, un sábado. Sin factura.",
+    "El inspector cobró impuesto de ropa. Le explicaron que era una planta. Cobró el de planta. Le explicaron que tenía bolsillo. Cobró los dos y revisó el bolsillo.",
+    "La moda fue comprensiva. La llamó orgánica y triplicó el precio.",
+    "Con el impuesto que faltó, el municipio iba a tapar un bache. Estaba licitando cuál.",
+    "En la parcela quedaron una regadera, seis hoyos en fila y un manual de costura abierto en el capítulo de la poda. Quien lo hizo sabía plantar. Lo que no sabía era declarar.",
+    "El espantapájaros estaba de guardia. Mandó su declaración escrita en una etiqueta. Abajo, un aviso: no retorcer."
+  ],
+  "testemunha": "el espantapájaros",
+  "depoimento": [
+    "Antes que nada, esto no es paja. Es forro.",
+    "Empecé de palo de escoba. Hoy marco tendencia en cuatro parcelas y un gallinero.",
+    "Dicen que no espanto ni a un cuervo. Lógico. Mis cuervos son clientes. Se posan, miran y preguntan si lo tengo en negro.",
+    "Y siempre fui correcto con los impuestos. Todos los años declaro que no me preguntaron.",
+    "La parte acusada, no. Se le ocurrió plantar ropa en esa huerta. Antes de eso, ahí solo se daba lechuga. Y yo jamás me pondría algo de ahí. La camisa del año pasado, sin ir más lejos, me picaba en el hombro.",
+    "Ahora sáquenme del proceso. Se levantó viento, y tengo desfile."
+  ],
+  "brecha": "dice que antes de la parte acusada la huerta solo daba lechuga y que jamás se pondría ropa de ahí, pero se queja de que la del año pasado le picaba en el hombro.",
+  "ocultas": [
+    {
+      "quem": "la lechuga de la huerta",
+      "entrada": "Un testigo vino a declarar en secreto. Está detrás de un biombo, con la voz distorsionada. El secretario, que está a dieta, ya lo saludó. Sin entusiasmo.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Alejen el aceite, y hablo.",
+            "La parte acusada cosechó una camisa. Una. Y se la quedó. No la vendió, no la anunció, ni la puso en la calle con descuento.",
+            "Vino una tienda que quería revenderla como orgánica. Rechazó la oferta. Yo, que soy orgánica desde la semilla, estaba ahí al lado. Ni me saludaron.",
+            "La huerta está bien. Compartí la parcela con un cuello y no perdí una hoja.",
+            "¿Quieren castigar a quien lucra con las plantas, Su Señoría? Busquen al restaurante que me pesa mojada."
+          ],
+          "chave": "confirma que la parte acusada cosechó una sola camisa, no la vendió ni la anunció, y rechazó la oferta de la tienda que quería revenderla."
+        },
+        "Neutro": {
+          "texto": [
+            "Soy un testigo de muchas hojas. Ninguna vio bien.",
+            "Un día apareció un cuello a mi lado. Creí que era una col de familia rica.",
+            "Alguien regaba. Desde mi altura, toda persona es un par de botas con opiniones sobre el abono.",
+            "Si las botas eran de la parte acusada, no lo sé. El espantapájaros también usa botas. Nunca lo vi caminar, pero él nunca lo negó.",
+            "Si la duda es entre ropa y planta, sugiero sal y vinagre. Lo que se queje es ropa."
+          ],
+          "chave": "solo vio un par de botas regando y no sabe si eran de la parte acusada o del espantapájaros."
+        },
+        "Contra": {
+          "texto": [
+            "Nada de nombres. Solo adelanto que participo en todos los platos y nunca soy el motivo.",
+            "Estoy en la flor de la vida. Broté hace veinte días. Una semana más, y soy un recuerdo en el fondo del cajón.",
+            "Vi a la parte acusada enterrar los botones, en abril. Vi mayo, vi junio, vi la temporada completa. Regaba primero la camisa. A nosotras, lo que goteaba.",
+            "Y cosechó sin factura. Yo salgo de aquí con factura, bolsita y elástico. Eso se llama dignidad.",
+            "Mi declaración vale hasta mañana. Después se pone marrón en las puntas."
+          ],
+          "chave": "dice que brotó hace veinte días, pero afirma que vio a la parte acusada enterrar los botones en abril y que siguió la temporada completa."
+        }
+      }
+    },
+    {
+      "quem": "el sello de la oficina de impuestos",
+      "entrada": "El siguiente testigo exige secreto, con firma certificada. Está detrás de un biombo, con la voz distorsionada. Juró decir la verdad con un golpe en la mesa. Por duplicado.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Hablo bajo secreto y sobre almohadilla.",
+            "La parte acusada vino a pedir la factura por voluntad propia. La ventanilla de ropa la mandó a la de verduras. La de verduras la mandó a la de ropa. Es la única parte de la oficina que trabaja en equipo.",
+            "Quien estampó \"producto inexistente\" fui yo. Golpeé sin mirar. Mirar es de otro departamento.",
+            "Intentó declarar, Su Señoría. Quien quiere esconderse de los impuestos no saca número.",
+            "Si preguntan, yo tampoco existo. Tengo el documento."
+          ],
+          "chave": "confirma que la parte acusada intentó sacar la factura por voluntad propia y que una ventanilla la mandó a la otra, hasta que salió el sello de producto inexistente."
+        },
+        "Neutro": {
+          "texto": [
+            "No guardo caras. Guardo tinta.",
+            "Ese día golpeé cuarenta solicitudes. Una era de camisa, o de col. Yo lo veo todo al revés y durante medio segundo.",
+            "Si la parte acusada estaba en la fila, no lo noté. Alguien suspiró. Eso no ayuda, porque ahí todos suspiran.",
+            "Lo que yo digo tiene validez. Si es verdad, ya es otro departamento.",
+            "Vuelva mañana. Perdón. Me sale solo."
+          ],
+          "chave": "golpeó cuarenta solicitudes ese día y no sabe si la parte acusada estaba en la fila, ni si la solicitud era de camisa o de col."
+        },
+        "Contra": {
+          "texto": [
+            "Mi función es confidencial. Mi ruido, por desgracia, no.",
+            "La parte acusada nunca pidió factura. Nunca puso un pie en la oficina. Si lo hubiera puesto, yo lo habría marcado.",
+            "Es de esa gente que planta y no avisa. El municipio se entera por el suavizante.",
+            "Me acuerdo de su cara cuando golpeé la solicitud de factura. Se quedó en la ventanilla, con el formulario en la mano, preguntando qué faltaba. Qué falta de respeto con la fila.",
+            "Estoy a favor de la condena. Estuve a favor de todo, la vida entera, siempre que me apretaran."
+          ],
+          "chave": "dice que la parte acusada nunca pidió factura ni pisó la oficina, pero recuerda su cara en la ventanilla cuando golpeó la solicitud de factura."
+        }
+      }
+    },
+    {
+      "quem": "la polilla del armario",
+      "entrada": "El próximo testigo pidió protección. Está detrás de un biombo, con la voz distorsionada. El biombo es de tela. Era.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "La voz acepto disimularla. El apetito, no.",
+            "La ropa del espantapájaros la conozco por dentro. Es de la cosecha pasada, de esa misma huerta. El puño estaba excelente.",
+            "Factura no había. Me la habría comido primero. El papel es la entrada.",
+            "La parte acusada plantó por primera vez este año. Cuando apareció con los botones, yo ya había engordado ahí.",
+            "El espantapájaros dice que todo empezó con esa persona. Su historia tiene muchos agujeros, Su Señoría. Los de la manga son míos."
+          ],
+          "chave": "confirma que el espantapájaros ya vestía ropa de esa huerta, de la cosecha pasada y sin factura, y que la parte acusada plantó por primera vez este año."
+        },
+        "Neutro": {
+          "texto": [
+            "Seré objetiva. Vivo pocas semanas, y una se me fue en la sala de espera.",
+            "Vi una camisa en ese patio. Vi también un paño de cocina, y confieso que me conmovió más.",
+            "Alguien cosechaba de la huerta, o descolgaba del tendedero. Para mí es cena. Para el inspector, son dos impuestos.",
+            "¿Era la parte acusada? Era un bulto de mangas largas. Me fijé en las mangas.",
+            "De quién era la camisa, no pregunté. Hablar de dueños arruina la comida."
+          ],
+          "chave": "vio un bulto con una camisa, pero no sabe si era la parte acusada ni si cosechaba de la huerta o descolgaba del tendedero."
+        },
+        "Contra": {
+          "texto": [
+            "Me han recibido con naftalina en tribunales mejores. Voy al punto. De preferencia, al punto de cruz.",
+            "Vivo en el armario de la parte acusada y paso hambre. Ahí solo hay una camisa. Una. La miro como quien mira una vitrina.",
+            "Esa persona es mayorista clandestina. El armario está repleto. Son cientos de camisas sin factura, del suelo al techo. Apenas puedo abrir las alas.",
+            "Pido que lo decomisen todo. Si falta depósito, yo guardo las pruebas.",
+            "No cobro nada. Me sirvo."
+          ],
+          "chave": "dice que en el armario de la parte acusada solo hay una camisa y que por eso pasa hambre, pero después afirma que el armario está repleto, con cientos de ellas."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "En abril, el Bandido plantó seis botones en la huerta de su propio patio y los regó hasta agosto. Fue la primera vez que plantó ropa.",
+    "Un sábado de agosto cosechó una camisa de vestir de mangas largas. Tiene cinco botones; el sexto no prendió.",
+    "El Bandido se quedó con la camisa. No la vendió, no la anunció y rechazó la oferta de una tienda que quería revenderla como orgánica.",
+    "Intentó sacar la factura. La ventanilla de ropa lo mandó a la de verduras, y la de verduras, a la de ropa.",
+    "El inspector cobró un impuesto de ropa y uno de planta. El bolsillo estaba vacío. El Bandido no pagó ninguno de los dos.",
+    "El bache de la calle sigue abierto, a la espera de la licitación. Nadie salió herido, y la lechuga está bien.",
+    "El espantapájaros no vino al juicio; mandó una declaración escrita en una etiqueta.",
+    "El espantapájaros ya cosechaba ropa en esa huerta antes que el Bandido, también sin factura, y la que lleva puesta es de la cosecha pasada. En la declaración, miente al decir que todo empezó con el Bandido."
+  ],
+  "provas": [
+    {
+      "nome": "La camisa, todavía con raíz en el borde",
+      "acusacao": "Hubo cosecha sin factura",
+      "falsa": false,
+      "brecha": "Nunca se vendió, y la factura solo es obligatoria en la venta"
+    },
+    {
+      "nome": "El sexto botón, que no prendió, encontrado en el hoyo",
+      "acusacao": "La siembra fue intencional",
+      "falsa": false,
+      "brecha": "Enterrar botones no paga impuestos; ni el inspector encontró la tarifa"
+    },
+    {
+      "nome": "Solicitud de factura con el sello \"Producto inexistente. Diríjase a la otra ventanilla\"",
+      "acusacao": "El Bandido sabía que necesitaba factura",
+      "falsa": false,
+      "brecha": "Intentó declarar, y el sello garantiza que la camisa no existe"
+    },
+    {
+      "nome": "Catálogo \"Bandido Otoño-Invierno\", con lista de precios",
+      "acusacao": "El Bandido vendía en gran escala",
+      "falsa": true,
+      "brecha": "El modelo de todas las páginas es el espantapájaros, y hay descuento para cuervos"
+    }
+  ],
+  "segredo": "Al cavar la parcela, el Bandido encontró el cuaderno de encargos del espantapájaros. En la cosecha pasada, la pieza más grande fue una toga negra, entregada al tribunal sin factura. Es la que el juez lleva puesta ahora. El juez no sabe de dónde salió, y el cuaderno está en el bolsillo del Bandido. Quien juzga la camisa lleva puesta la prueba.",
+  "defesas": [
+    "Culpar al espantapájaros: ayuda si se pregunta de dónde salió su ropa; empeora si el juez quiere saber por qué nadie lo denunció antes.",
+    "Decir que era solo jardinería: ayuda, porque no se vendió nada; empeora por el manual de costura.",
+    "Mostrar la solicitud de factura: ayuda; intentó pagar por algo que, según el sello, no existe.",
+    "Impugnar el catálogo: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; si solo se daba lechuga, ¿qué era lo que picaba el año pasado?",
+    "Contar el secreto: el juez pasa a ser parte del problema. Puede bajar la pena para tapar el asunto o tomarlo como una ofensa a la toga. Incisório, por ejemplo, se multaría a sí mismo, por triplicado.",
+    "Negarlo todo: débil, porque la camisa todavía tiene raíz.",
+    "Sobornar con una corbata de la próxima cosecha: depende del juez."
+  ],
+  "perguntas": [
+    "¿La camisa se cosechó o se desabotonó de la planta?",
+    "¿Qué se siembra para que nazca un pantalón?",
+    "¿Qué esperaba encontrar el inspector en el bolsillo?",
+    "Si el producto es inexistente, ¿qué es esto con raíz que tengo encima de la mesa?",
+    "¿La prenda se encoge al lavarla o solo en época de sequía?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "no le molesta la camisa que nació de la tierra, sino las dos ventanillas, que usaron el mismo sello.",
+    "dramelio-faniquito": "llora por el sexto botón, que no prendió, y riega la parcela sin querer. Se ofende porque la camisa no es de su talla.",
+    "coruncio-espreitov": "cree que el espantapájaros abre los brazos para medirlo a distancia. Elogia lo discreta que es la parcela y pregunta si ahí también nacen guantes.",
+    "cronuncio-ponteirudo": "de abril a agosto para una camisa. Recomienda sembrar con anticipación.",
+    "vetustia-naftalina": "en sus tiempos, la ropa se daba en los árboles, pero nadie se lo contaba al inspector.",
+    "teoremundo-calculessio": "seis botones plantados, cinco cosechados: concluye que falta una camisa entera.",
+    "dubitonio-talvezes": "¿es ropa o es planta? Desde que oyó la pregunta, no duerme.",
+    "bravurdio-marchante": "a la camisa le falta el sexto botón. Eso es uniforme incompleto.",
+    "automacio-parafuncio": "busca el producto \"camisa con raíz\", y el sistema le sugiere una ensalada.",
+    "cochilio-pestanudo": "quiere saber si se puede plantar un pijama.",
+    "gulosio-quituterio": "se interesa por la lechuga, lo único comestible del proceso.",
+    "estrelucia-palcovaz": "¿moda orgánica? La usó antes que nadie y tiene fotos.",
+    "sortencio-dadivio": "apuesta a que la próxima planta da un traje y quiere participar en la cosecha.",
+    "bisbilhuncia-fofocaldi": "quiere saber qué buscaba el inspector en el bolsillo y qué dice de él el espantapájaros.",
+    "rimalio-versejundo": "algodón rima con botón, y el cuello con todo lo bello: ya escribió dos estrofas y juzga de mala gana.",
+    "pavilio-derretonio": "acepta que todo lo que brota se marchita, incluido el cuello.",
+    "espinelia-rancurdia": "el espantapájaros tiene fama de asustar, y ella, no. Está profundamente ofendida.",
+    "funerea-crisantema": "guarda un minuto de silencio por el sexto botón, que no prendió.",
+    "tracilio-roementa": "es la prueba más apetitosa de su carrera. La manga izquierda sigue entera, por ahora.",
+    "cartomancio-profeturio": "ya vio la próxima cosecha y aprovecha para encargar un pijama."
+  }
+}

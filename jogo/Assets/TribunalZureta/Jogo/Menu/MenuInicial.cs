@@ -29,16 +29,18 @@ namespace TribunalZureta
         private int _recomecos;
         private float _espera; // pelo vídeo
 
-        private VisualElement _botoes, _aviso, _opcoes, _conquistas, _perfis, _apagar, _abertura, _raios, _martelo;
+        private VisualElement _botoes, _aviso, _opcoes, _botoesDaPartida, _conquistas, _perfis, _apagar, _abertura, _raios, _martelo;
         private readonly VisualElement[] _letras = new VisualElement[6];
         private readonly VisualElement[] _vultos = new VisualElement[3];
         private readonly Stack<(VisualElement placa, Focusable origem)> _placas = new Stack<(VisualElement, Focusable)>();
+        private Vector3 _mouse;
         private int _slotParaApagar;
         private TelaDePerfis _listaDePerfis;
         private LivroDoRegulamento _livro;
         private Cortina _cortina;
         private bool _saindo;
         private TelaDeOpcoes _controlesDeOpcoes;
+        private TelaDeBotoes _escolhaDeBotoes;
         private TelaDeConquistas _listaDeConquistas;
 
         /// <summary>Raiz da tela atual, para testes.</summary>
@@ -109,6 +111,7 @@ namespace TribunalZureta
             _botoes = Tela.Q("botoes");
             _aviso = Tela.Q("aviso");
             _opcoes = Tela.Q("tela-opcoes");
+            _botoesDaPartida = Tela.Q("tela-botoes");
             _conquistas = Tela.Q("tela-conquistas");
             _perfis = Tela.Q("tela-perfis");
             _apagar = Tela.Q("tela-apagar");
@@ -133,7 +136,10 @@ namespace TribunalZureta
             Tela.Q<Button>("sair").clicked += Sair;
             Tela.Q<Button>("voltar").clicked += FecharPlaca;
             Tela.Q<Button>("opcoes-voltar").clicked += FecharPlaca;
+            Tela.Q<Button>("botoes-da-partida").clicked += AbrirBotoes;
+            Tela.Q<Button>("botoes-voltar").clicked += FecharPlaca;
             Tela.Q<Button>("conquistas-voltar").clicked += FecharPlaca;
+            _escolhaDeBotoes = new TelaDeBotoes(_botoesDaPartida, () => _efeitos.PlayOneShot(somDeFoco));
             Traduzir();
             _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma);
             _listaDeConquistas = new TelaDeConquistas(_conquistas, LigarFoco);
@@ -150,6 +156,7 @@ namespace TribunalZureta
                 if (AberturaTerminou) ManterFoco(e);
                 TerminarAbertura();
             }, TrickleDown.TrickleDown);
+            Tela.RegisterCallback<PointerMoveEvent>(e => _mouse = e.position, TrickleDown.TrickleDown);
             Tela.RegisterCallback<NavigationSubmitEvent>(_ => TerminarAbertura(), TrickleDown.TrickleDown);
             Tela.RegisterCallback<NavigationCancelEvent>(_ => AoCancelar(), TrickleDown.TrickleDown);
 
@@ -180,6 +187,7 @@ namespace TribunalZureta
             var segundos = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             _cortina.Atualizar(segundos);
             _livro.Animar(segundos);
+            _escolhaDeBotoes.Atualizar();
             _relogio += Time.unscaledDeltaTime;
             AcertarRelogio();
             AnimarFundo(_relogio);
@@ -298,7 +306,13 @@ namespace TribunalZureta
 
         private void LigarFoco(VisualElement alvo)
         {
-            alvo.RegisterCallback<PointerEnterEvent>(_ => alvo.Focus());
+            alvo.RegisterCallback<PointerEnterEvent>(e =>
+            {
+                // Uma placa que abre debaixo do mouse parado não pode tirar a seleção de quem usa teclado ou controle.
+                if (e.position == _mouse) return;
+                _mouse = e.position;
+                if (!_escolhaDeBotoes.Esperando) alvo.Focus();
+            });
             alvo.RegisterCallback<FocusEvent>(_ => AoFocar(alvo));
         }
 
@@ -326,6 +340,7 @@ namespace TribunalZureta
         private void Traduzir()
         {
             Textos.Traduzir(Tela);
+            _escolhaDeBotoes.Traduzir();
             Tela.Q<Label>("versao").text = string.Format(Textos.De("menu.versao"), Application.version);
         }
 
@@ -410,6 +425,8 @@ namespace TribunalZureta
             AbrirPlaca(_opcoes, Tela.Q<Button>("opcoes"), Tela.Q<SliderInt>("volume-musica"));
         }
 
+        private void AbrirBotoes() => AbrirPlaca(_botoesDaPartida, Tela.Q<Button>("botoes-da-partida"), _escolhaDeBotoes.Mostrar());
+
         private void AbrirConquistas()
         {
             var primeira = _listaDeConquistas.Mostrar(ServicoPerfil.Atual ?? ServicoPerfil.Abrir(Opcoes.UltimoPerfil));
@@ -445,7 +462,7 @@ namespace TribunalZureta
         {
             if (_placas.Count == 0) return;
             var (placa, origem) = _placas.Pop();
-            if (placa == _opcoes) Opcoes.Salvar();
+            if (placa == _opcoes || placa == _botoesDaPartida) Opcoes.Salvar();
             _efeitos.PlayOneShot(somDeVoltar);
             placa.RemoveFromClassList("aviso--aberto");
             Topo.SetEnabled(true);
@@ -458,7 +475,7 @@ namespace TribunalZureta
         {
             if (!AberturaTerminou) TerminarAbertura();
             else if (_livro.Aberto) _livro.Fechar();
-            else if (!_saindo) FecharPlaca();
+            else if (!_saindo && !_escolhaDeBotoes.CancelarEspera()) FecharPlaca();
         }
 
         private static void Sair()

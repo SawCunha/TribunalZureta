@@ -3,12 +3,12 @@
 Referência aprovada pelo usuário, em formato e humor: `02-pombo-aluguel.md`.
 
 ## Passo a passo
-1. Escolher um crime novo, incluir em `docs/crimes.md` e conferir em `indice.md` as testemunhas e viradas já usadas.
-2. Copiar `em-branco.md` para `NN-nome-curto.md`, em que `NN` é o número do crime em `docs/crimes.md`.
+1. Escolher um crime novo, incluir em `docs/jogo/crimes.md` e conferir em `indice.md` as testemunhas e viradas já usadas.
+2. Copiar `em-branco.md` para `NN-nome-curto.md`, em que `NN` é o número do crime em `docs/jogo/crimes.md`.
 3. Escrever nesta ordem: fatos, segredo, provas, narração, depoimento e o resto. Com a verdade pronta antes, nada se contradiz.
 4. Passar pela lista "Conferir antes de aprovar".
 5. Mostrar ao usuário a narração, o depoimento e o segredo. Só ele aprova.
-6. Depois do português aprovado, criar as versões em `en/`, `es-419/` e `es-ES/`, adaptando as piadas. Em inglês, evitar o gênero do réu com "the defendant".
+6. Depois do português aprovado, criar `en.md`, `es-419.md` e `es-ES.md` na pasta do caso, seguindo `traducao.md`.
 7. Atualizar a situação no caso e em `indice.md`.
 
 ## As 6 partes da narração
@@ -103,4 +103,4 @@ Situação: rascunho, aguardando aprovação do usuário.
 - [ ] As piadas principais não repetem as de outro caso
 - [ ] O segredo não aparece na narração, no depoimento, nas perguntas nem nos ganchos
 - [ ] Sem palavrão, e a acidez não mira grupos de pessoas nem o jogador
-- [ ] As penas são as mesmas de `docs/crimes.md`
+- [ ] As penas são as mesmas de `docs/jogo/crimes.md`

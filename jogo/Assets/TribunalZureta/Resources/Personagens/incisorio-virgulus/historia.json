@@ -1,0 +1,42 @@
+{
+  "pt-BR": {
+    "titulo": "O Bilhete",
+    "texto": [
+      "Incisório Vírgulus nasceu bilhete. Dizia apenas: fui comprar pão. Ninguém voltou com o pão.",
+      "Passou anos preso na porta de uma geladeira, sem data e sem assinatura. Perguntavam de quem ele era. Ele não sabia responder.",
+      "Um dia, caiu por engano na gaveta do tribunal. Saiu de lá carimbado. Foi o primeiro abraço da vida dele.",
+      "Desde então, exige papel para tudo. Para ele, quem tem papel existe.",
+      "Depois da absolvição, ele desamassou o bilhete antigo e corrigiu uma vírgula. O pão, consta agora, está a caminho. Em três vias."
+    ]
+  },
+  "en": {
+    "titulo": "The Note",
+    "texto": [
+      "Incisório Vírgulus was born a note. It said only: gone to buy bread. Nobody ever came back with the bread.",
+      "He spent years stuck to a refrigerator door, undated and unsigned. People asked whose he was. He had no answer.",
+      "One day he fell, by mistake, into a drawer at the courthouse. He came out stamped. It was the first hug of his life.",
+      "Ever since, he has demanded paperwork for everything. To him, whoever has papers exists.",
+      "After the acquittal, he smoothed out the old note and corrected a comma. The bread, it is now on record, is on its way. In triplicate."
+    ]
+  },
+  "es": {
+    "titulo": "La Nota",
+    "texto": [
+      "Incisório Vírgulus nació nota. Decía solamente: fui a comprar pan. Nadie volvió con el pan.",
+      "Pasó años pegado a la puerta de un refrigerador, sin fecha y sin firma. Preguntaban de quién era. Él no sabía responder.",
+      "Un día cayó por error en un cajón del tribunal. Salió de allí sellado. Fue el primer abrazo de su vida.",
+      "Desde entonces exige papeles para todo. Para él, quien tiene papeles existe.",
+      "Después de la absolución, alisó la vieja nota y corrigió una coma. El pan, consta ahora, viene en camino. Por triplicado."
+    ]
+  },
+  "es-ES": {
+    "titulo": "La Nota",
+    "texto": [
+      "Incisório Vírgulus nació siendo una nota. Solo decía: he ido a por el pan. Nadie volvió con el pan.",
+      "Pasó años pegado a la puerta de una nevera, sin fecha y sin firma. Preguntaban de quién era. Él no sabía qué decir.",
+      "Un día cayó por error en un cajón del tribunal. Salió de allí sellado. Fue el primer abrazo de su vida.",
+      "Desde entonces exige papeles para todo. Para él, quien tiene papeles existe.",
+      "Después de la absolución, ha alisado la vieja nota y ha corregido una coma. El pan, consta ahora, viene en camino. Por triplicado."
+    ]
+  }
+}

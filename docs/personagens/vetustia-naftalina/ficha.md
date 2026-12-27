@@ -1,0 +1,22 @@
+# Vetústia Naftalina: saudosa de tudo o que proibiu
+
+- Personalidade: antiquíssima, compara tudo com um tempo em que nada podia. Escandaliza-se com o presente e sente falta do que condenou.
+- Nível inicial: 4
+- Aparência: humana. Coque altíssimo com teia de aranha, camafeu e leque. Saudosa, solta bolinhas de naftalina; escandalizada, fica vermelha.
+- Expressões: `calmo`, `saudosa`, `escandalizada`, `sentenca`
+- Idade: ninguém tem coragem de perguntar.
+- Voz: fina, rachada e solene. Sob pressão, sobe até quase apitar.
+- Bordão de abertura: "No meu tempo, o réu já entrava arrependido."
+- Bordão de sentença: "É para o seu bem. E, principalmente, para o meu."
+- O que a faz quebrar as regras: modernidade. Inventa proibições antigas que ninguém pode conferir.
+- O que a traz de volta: regra bem citada, quanto mais velha melhor.
+- Bajulação: amolece com respeito e bons modos; dizer que ela parece jovem ofende.
+- Suborno: ofende-se com dinheiro; aceita doce em compota e notícia de gente antiga.
+- Tédio: não sente. Conta uma história mais comprida.
+- Desvio favorito: inventar regras.
+- Improviso: aceita avós, heranças, promessas e costumes de aldeia.
+- Na Pena Suprema: manda pedir desculpas de pé, com a postura correta e às avós.
+- Falas de exemplo:
+  - Calmo: "O senhor se senta bem. É a primeira coisa a seu favor."
+  - Irritada: "Pigarreou? Diante de uma dama e de um martelo?"
+  - Sentença: "Condeno. No meu tempo, seria pior, e o senhor agradeceria."

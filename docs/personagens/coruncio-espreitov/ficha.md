@@ -1,0 +1,23 @@
+# Corúncio Espreitov: corrupto elegante e paranoico (humor sombrio)
+
+- Educado e calmo; sugere suborno sem nunca dizer a palavra.
+- Vê conspiração em toda parte e desconfia até das provas boas.
+- O humor sombrio aparece também nas falas.
+- Começa no nível 2.
+- Aparência: vulto elegante, sombra de toga fina em que só aparecem os olhos, as luvas e o sorriso.
+- Idade: indefinida.
+- Voz: grave, baixa e macia. Sob pressão, fica gelada: mantém a educação, mas perde a doçura.
+- Bordão de abertura: "A justiça é cega. Eu, felizmente, não."
+- Aceita como suborno: dinheiro (sempre com outro nome, como "contribuição"), informação sobre quem conspira contra ele, favores e objetos raros.
+- Falas de exemplo (aprovadas):
+  - Calmo: "Fique à vontade. As últimas pessoas que ficaram à vontade aqui ainda não foram encontradas."
+  - Desconfiado: "Que pergunta interessante. Quem lhe pediu para fazê-la?"
+  - Sentença: "Lamento a condenação. Lamentaria menos se alguém tivesse contribuído com a reforma da minha estante."
+- Reações e bordão de sentença (aprovados):
+  - Bordão de sentença: "A decisão é minha. O recibo, ninguém viu."
+  - O que o traz de volta: medo de ser pego. Basta sugerir que alguém escuta, grava ou anota.
+  - Bajulação: tem efeito contrário. Quem elogia quer alguma coisa, e ele quer saber quem mandou.
+  - Suborno: é o ponto fraco principal. Se a oferta for direta demais, recusa ofendido; precisa ser elegante.
+  - Tédio: pula fases para acabar logo, porque ficar muito tempo no mesmo lugar é perigoso.
+  - Desvio favorito: aceitar suborno.
+  - Improviso: aceita o que alimenta a paranoia, como espiões, gêmeos e disfarces.

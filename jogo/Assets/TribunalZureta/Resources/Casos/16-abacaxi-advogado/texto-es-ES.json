@@ -1,0 +1,210 @@
+{
+  "crime": "criar una piña con un título falso de abogada",
+  "penaMinima": "pagarle la academia a la piña",
+  "penaMaxima": "tenerla como única defensa, para siempre",
+  "penaSuprema": true,
+  "narracao": [
+    "Fue en este mismo juzgado. Viernes, cinco de la tarde. Entró una piña de traje, pidió la palabra y habló cuarenta minutos seguidos. Nadie entendió nada. Por eso nadie sospechó.",
+    "Ganó el primer pleito por agotamiento. En el segundo defendió a una cebolla, y el jurado lloró. En el tercero representó a las dos partes del mismo divorcio. Se venció a sí misma y les cobró a ambas.",
+    "La carrera iba bien, hasta que un becario leyó el título. Nunca nadie había leído uno.",
+    "Ponía licenciada en Desecho. Con ese, de suspenso. El sello era una patata. La patata ya está colaborando con la justicia.",
+    "Diecinueve clientes quieren que les devuelva el dinero. La piña les ha explicado que eso sería otro pleito.",
+    "Los títulos no crecen en los árboles. Las piñas tampoco. Alguien plantó las dos cosas.",
+    "La piña ha entregado su declaración por triplicado. Ya ha recurrido la segunda copia."
+  ],
+  "testemunha": "la piña",
+  "depoimento": [
+    "Con la venia, Señoría. Nada de lo que yo diga podrá ser comprendido. Es la costumbre.",
+    "Soy hija de la tierra, en sentido estricto. Estudié de noche, en el frutero. El plátano dejó la carrera en el primer cuatrimestre. Tiene la piel muy fina.",
+    "Alegan que mi título es falso. El de mis colegas es verdadero, y miren la situación del país.",
+    "Alegan que enredé a mis clientes. Enredar, enreda cualquiera. Yo lo presento por registro.",
+    "En cuanto a la parte acusada, no la he visto en mi vida. No sé quién es, no sé dónde vive, y me regaba fatal.",
+    "Por todo ello, suplico que se me dé la razón, la última palabra y una sala sin ron ni coco."
+  ],
+  "brecha": "jura que no ha visto al Bandido en su vida, pero se queja de cómo la regaba.",
+  "ocultas": [
+    {
+      "quem": "la patata del sello",
+      "entrada": "Por acuerdo con la justicia, este testigo declara detrás de un biombo, con la voz distorsionada. Ha llegado en una malla. Sus compañeras de malla se han acogido a su derecho a no declarar.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Tengo muchos ojos. Todos han visto lo mismo.",
+            "La piña estudió. Estaba matriculada y asistía a las clases desde el frutero, con la cámara encendida. Gracias a ella, media docena de tomates sabe Derecho romano.",
+            "Y nunca ha perdido un pleito. Ningún juez se ha rendido ante mi sello. Yo he visto mi sello.",
+            "Buscan a un gran falsificador, Señoría. Un gran falsificador no compra el material en la frutería.",
+            "Es todo. Quiero volver bajo tierra, que allí hay mejor conversación."
+          ],
+          "chave": "confirma que la piña estaba matriculada, asistía a las clases desde el frutero con la cámara encendida y nunca ha perdido un pleito."
+        },
+        "Neutro": {
+          "texto": [
+            "Nací enterrada. De leyes entiendo poco. De estar por debajo, lo sé todo.",
+            "Alguien me cogió, me pasó por tinta y me apretó con fuerza. Creí que era la receta.",
+            "No leí el papel. Lo tenía pegado a la cara. A esa distancia, un título y una invitación de comunión son iguales.",
+            "La mano era firme y olía a ajo. Eso descarta a muy poca gente.",
+            "Solo sé que esa noche alguien cenó sin guarnición."
+          ],
+          "chave": "no sabe qué selló, si un título o una invitación de comunión, ni de quién era la mano."
+        },
+        "Contra": {
+          "texto": [
+            "Colaboro porque quiero. La olla al fuego solo fue un detalle de la conversación.",
+            "La parte acusada dirigía una fábrica de títulos. Todas las noches, durante meses, yo sellaba un montón entero. Dentista, ingeniero, capitán de barco.",
+            "Para eso me cortó por la mitad. Desde entonces soy una persona dividida.",
+            "Recuerdo cada detalle, porque solo he tocado papel una vez en la vida. Un título, un sellazo, y de vuelta a la cesta.",
+            "Deténganla cuanto antes. Ya estoy echando brotes."
+          ],
+          "chave": "dice que selló montones de títulos durante meses, pero también dice que solo ha tocado papel una vez en la vida."
+        }
+      }
+    },
+    {
+      "quem": "el becario del juzgado",
+      "entrada": "El testigo ha pedido discreción. Ha ido a por el biombo, ha montado el biombo y se ha metido detrás, ya con la voz distorsionada. Antes ha servido los cafés.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Mi nombre no consta en autos. En nómina, tampoco.",
+            "He archivado todos los pleitos de esa piña. No ha perdido ninguno. Un letrado de aquí ha perdido tres, y el camino a su despacho.",
+            "Nadie ha ido a la cárcel por su culpa. A la cebolla la absolvieron, y ha rehecho su vida en una tortilla.",
+            "Diecinueve clientes quieren que les devuelvan el dinero. La victoria no la ha devuelto ninguno.",
+            "Llevo seis años estudiando y todavía no me dejan hablar. Ella es una fruta, y no la han interrumpido jamás."
+          ],
+          "chave": "confirma que la piña nunca ha perdido un pleito, que nadie ha ido a la cárcel por su culpa y que la cebolla fue absuelta."
+        },
+        "Neutro": {
+          "texto": [
+            "Estoy aquí para aprender. Ya sé cambiar la garrafa de agua.",
+            "Leí ese título. Había una letra cambiada. Avisé a tres personas. La primera me pidió un café. La segunda, con azúcar. La tercera era la piña, que pidió un aplazamiento.",
+            "Quién hizo el papel, no lo sé. No lo firma nadie que lo reconozca.",
+            "La piña me pareció competente. Pero la primera semana me lo parecieron todos.",
+            "No condeno ni absuelvo. No me han dado la contraseña del sistema."
+          ],
+          "chave": "leyó el título y vio que había una letra cambiada, pero no sabe quién hizo el papel."
+        },
+        "Contra": {
+          "texto": [
+            "Prefiero el anonimato. También es mi cargo.",
+            "Llevo dos años sin salir de este edificio. Ni para comer. Del verano me enteré por un sumario.",
+            "Y todas las mañanas, a las siete, pasaba por el patio de la parte acusada y veía a la piña yendo a clases de mentira. Está en la otra punta de la ciudad. Es un paseo muy agradable.",
+            "Regaba con una mano y falsificaba con la otra. Aquí nadie usa las dos.",
+            "Acuso con total seguridad. Si sale mal, la culpa es mía. Está en el contrato."
+          ],
+          "chave": "dice que lleva dos años sin salir del edificio del juzgado, pero cuenta que todas las mañanas pasaba por el patio de la parte acusada, en la otra punta de la ciudad."
+        }
+      }
+    },
+    {
+      "quem": "la impresora de la parte acusada",
+      "entrada": "Con biombo, voz distorsionada y muy mala gana, llega otro testigo. A las nueve ha dicho que estaba listo. Ha empezado a mediodía, después de dos golpes.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Vivo en esa casa, debajo de un montón de ropa. Solo me visitan cuando vence un plazo.",
+            "La piña jura que no ha visto en su vida a la parte acusada. Esa persona la plantó, la regó y la crio en ese patio. Desde mi enchufe se ve todo.",
+            "Se puso un traje y se olvidó del patio. Lo he visto también en personas.",
+            "Si miente sobre quién la regó, imaginen sobre lo demás.",
+            "Eso es todo. Se ha acabado el papel, y mi buena voluntad iba en el mismo cartucho."
+          ],
+          "chave": "confirma que la parte acusada plantó, regó y crio a la piña en el patio, y que la piña miente cuando jura que no la ha visto en su vida."
+        },
+        "Neutro": {
+          "texto": [
+            "Esa noche recibí muchas órdenes. Ignoré casi todas. Las demás las cumplí dos veces.",
+            "Salió una hoja. O era el título, o era esa página en blanco con una línea abajo. Esa sale siempre.",
+            "No leo lo que imprimo. Si lo leyera, ya habría pedido la baja.",
+            "Alguien pulsó el mismo botón once veces. Eso no identifica a la parte acusada. Identifica a la humanidad.",
+            "Mi dictamen es el de siempre: error desconocido."
+          ],
+          "chave": "no sabe si la hoja que imprimió era el título ni quién pulsó el botón."
+        },
+        "Contra": {
+          "texto": [
+            "Voy a hablar, pero a una cara. A doble cara me atasco.",
+            "El título salió de mí el mes pasado, calentito, con escudo y marco. La parte acusada lo miraba todo con una sonrisa.",
+            "Y tenía que ser conmigo, que llevo tres años sin imprimir una hoja. Ni una. Falta el amarillo. El texto es todo negro, pero falta el amarillo.",
+            "Hice lo que pude para impedirlo. Encendí una luz que nadie sabe qué significa.",
+            "Condenen. Si no funciona, apaguen y vuelvan a condenar."
+          ],
+          "chave": "dice que imprimió el título el mes pasado, pero también dice que lleva tres años sin imprimir una hoja, porque falta el amarillo."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "El Bandido plantó, regó y crio a la piña en el patio de su casa.",
+    "El título colgado en el despacho de la piña es falso: el Bandido lo imprimió en casa y lo selló con una patata.",
+    "A la piña la matricularon en una universidad a distancia y asistió a las clases desde el frutero, con la cámara encendida.",
+    "La piña nunca ha perdido un pleito. En un divorcio, defendió a las dos partes.",
+    "Diecinueve clientes piden que les devuelvan el dinero. Nadie ha ido a la cárcel por su culpa; la cebolla fue absuelta.",
+    "La piña conoce muy bien al Bandido. En la declaración, miente para que no la relacionen con el título.",
+    "La piña firma con una mancha de zumo y nunca ha escrito una frase fácil de entender."
+  ],
+  "provas": [
+    {
+      "nome": "Título de \"licenciada en Desecho\", con sello de patata",
+      "acusacao": "La piña no tiene la carrera",
+      "falsa": false,
+      "brecha": "La fecha es de tres meses después del primer pleito: ya ganaba sin ese papel"
+    },
+    {
+      "nome": "Recibo de abono del Bandido, con la nota \"para fines académicos\"",
+      "acusacao": "El Bandido invirtió en la carrera de la piña",
+      "falsa": false,
+      "brecha": "Abonar una planta no es delito, y el abono no aprobó los exámenes por ella"
+    },
+    {
+      "nome": "Expediente de la universidad a distancia: diez en todo y el elogio \"alumna seria, no parpadea\"",
+      "acusacao": "Matricularon a una fruta, y nadie se dio cuenta",
+      "falsa": false,
+      "brecha": "La matrícula está pagada, y las notas son auténticas"
+    },
+    {
+      "nome": "Contrato de sociedad entre el Bandido y la piña, con beneficios a medias",
+      "acusacao": "El Bandido se quedaba con parte de los honorarios",
+      "falsa": true,
+      "brecha": "Está en lenguaje claro, que la piña nunca usó, y la firma no tiene zumo"
+    }
+  ],
+  "segredo": "La piña es abogada de verdad: fue la primera de su promoción. En la fiesta de graduación goteó sobre su propio título, y la universidad le cobraba por el duplicado más que por la carrera entera. El Bandido imprimió uno en casa. Lo hizo por culpa: era compañero de clase de la piña, se pasó cinco años copiándole en los exámenes y, aun así, suspendió. Quien no tiene ningún título es el Bandido.",
+  "defesas": [
+    "Culpar a la piña: ayuda, porque quien les cobró a las dos partes fue ella; empeora si el juez pregunta quién la plantó.",
+    "Decir que era solo jardinería: ayuda con el recibo de abono; empeora con los \"fines académicos\".",
+    "Impugnar el contrato de sociedad: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; no puede regarte mal alguien a quien no has visto en tu vida.",
+    "Usar la fecha del título: ayuda; abre la duda de si hubo un título anterior.",
+    "Contar el secreto: salva el honor de la piña, pero confiesa la impresión, la patata y las chuletas.",
+    "Negarlo todo: débil, porque la patata está colaborando.",
+    "Sobornar con honorarios: depende del juez."
+  ],
+  "perguntas": [
+    "¿En qué momento alguien mira un frutero y ve a una jurista?",
+    "¿Qué sabe la patata?",
+    "¿Quién ganó el divorcio?",
+    "¿La piña hizo prácticas o solo maduró?",
+    "Si la piña defendió a las dos partes, ¿con quién comió el día de la vista?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "la fruta no le molesta; que la erre se haya convertido en ese, sí. Se toma el título como una ofensa personal y admira el triplicado.",
+    "dramelio-faniquito": "vuelve a llorar por la cebolla y se ofende porque la piña no lo invitó a la graduación.",
+    "coruncio-espreitov": "cree que la corona de la piña es una antena. Pregunta con dulzura si ella defendería, en secreto, a \"un amigo de toga\".",
+    "cronuncio-ponteirudo": "cuarenta minutos de alegato. Si hoy va por el mismo camino, adelanta la sentencia.",
+    "vetustia-naftalina": "en sus tiempos, la fruta no estudiaba, maduraba.",
+    "teoremundo-calculessio": "corrige el expediente de la piña y cambia el diez por un once.",
+    "dubitonio-talvezes": "la piña defendió a las dos partes del divorcio. Es su mayor ídolo.",
+    "bravurdio-marchante": "quiere a la piña con el pelo corto, como manda el reglamento.",
+    "automacio-parafuncio": "busca \"Desecho\" en el diccionario, encuentra una bolsa de basura y acepta el título.",
+    "cochilio-pestanudo": "cuarenta minutos de latín y nadie lo despertó: considera a la piña una gran abogada.",
+    "gulosio-quituterio": "pide que traigan a la piña bien fría, en rodajas, para tomarle declaración.",
+    "estrelucia-palcovaz": "una piña con corona ha entrado en la sala sin pedirle permiso a la verdadera diva.",
+    "sortencio-dadivio": "propone un jurado de frutas: si salen tres cerezas, hay absolución.",
+    "bisbilhuncia-fofocaldi": "quiere saber quiénes son los diecinueve clientes y qué ha contado la cebolla.",
+    "rimalio-versejundo": "la piña habla sin rima, sin ritmo y sin pausa. Eso sí es un crimen.",
+    "pavilio-derretonio": "admira a quien madura y respeta a quien se pudre con dignidad.",
+    "espinelia-rancurdia": "reconoce en la piña a alguien con pinchos y muy poco comprendida. Casi sonríe.",
+    "funerea-crisantema": "prepara el discurso de despedida de la carrera de la piña, con frutas de temporada.",
+    "tracilio-roementa": "el título sabía a patata. Confirma el sello y la ese de más.",
+    "cartomancio-profeturio": "ha visto a la piña en el Tribunal Supremo y aconseja tratarla con cariño."
+  }
+}

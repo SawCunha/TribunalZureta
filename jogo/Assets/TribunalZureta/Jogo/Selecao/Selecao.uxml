@@ -3,6 +3,7 @@
     <ui:Style src="Posicoes.uss" />
     <ui:Style src="Selecao.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
+    <ui:Template name="Historia" src="../Historia/Historia.uxml" />
     <ui:VisualElement name="tela" class="tela">
         <ui:VisualElement name="palco" class="palco">
             <ui:VisualElement name="mural" picking-mode="Ignore" />
@@ -23,8 +24,13 @@
                 <ui:VisualElement name="resultado" class="pasta-resultado" picking-mode="Ignore" />
                 <ui:Label name="nome" class="pasta-nome" picking-mode="Ignore" />
                 <ui:Label name="situacao" class="pasta-situacao" picking-mode="Ignore" />
-                <ui:VisualElement name="oponentes" class="oponentes" />
+                <ui:VisualElement name="oponentes" class="oponentes" picking-mode="Ignore">
+                    <ui:VisualElement name="oponentes-fila" class="oponentes-fila" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="oponentes-antes" class="oponentes-seta oponentes-seta--antes" />
+                <ui:VisualElement name="oponentes-depois" class="oponentes-seta oponentes-seta--depois" />
                 <ui:Label name="oponente-nome" class="oponente-nome" picking-mode="Ignore" />
+                <ui:Button name="ler-historia" class="ler-historia" />
                 <ui:Button name="abrir-regulamento" text="#regulamento.titulo" class="livrinho">
                     <ui:VisualElement name="livrinho" class="livrinho-desenho" picking-mode="Ignore" />
                 </ui:Button>
@@ -32,6 +38,7 @@
                 <ui:Button name="jogar" text="#menu.jogar" class="botao botao--pasta pasta-jogar" />
             </ui:VisualElement>
             <ui:Instance template="Regulamento" name="regulamento" class="camada" picking-mode="Ignore" />
+            <ui:Instance template="Historia" name="historia" class="camada" picking-mode="Ignore" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

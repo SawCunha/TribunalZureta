@@ -1,0 +1,210 @@
+{
+  "crime": "vender un lunes usado como si fuera viernes",
+  "penaMinima": "reembolsar un domingo",
+  "penaMaxima": "vivir siete lunes seguidos",
+  "penaSuprema": true,
+  "narracao": [
+    "El anuncio decía: \"Vendo viernes. Único dueño, poco uso, acepto cambio por dos sábados.\"",
+    "Un comprador pagó de contado, se lo llevó a casa y lo abrió a la mañana siguiente. Adentro había una reunión.",
+    "Le pareció raro. Raspó la etiqueta y encontró otra debajo. Era un lunes, con mancha de café y un \"buenos días, equipo\" todavía tibio.",
+    "Llamó a atención al cliente. Marcó uno para reclamar. Marcó dos para desistir. Los dos cortaban la llamada.",
+    "Intentó cambiarlo. Le pidieron el empaque original. El empaque original de un lunes es el domingo. Ya lo había usado.",
+    "Sin salida, fue a trabajar en bermudas y sandalias. Lo ascendieron. Ahora tiene dos lunes por semana.",
+    "La policía busca a alguien que vendía días dentro de un abrigo, colgados como relojes. La parte acusada vino de abrigo.",
+    "El viernes fue llamado a declarar. Llegó tarde."
+  ],
+  "testemunha": "el viernes",
+  "depoimento": [
+    "Perdón por la demora. Solo aparezco después de que todos sufren cuatro días.",
+    "Soy el día más querido del país y nunca he hecho nada. Después de las tres de la tarde, nadie hace.",
+    "Dicen que soy publicidad engañosa. Prometo descanso y entrego un mensaje del jefe a las seis. Está en la letra pequeña.",
+    "Con el lunes tengo una relación excelente. Pasamos toda la semana sin vernos.",
+    "Sobre la parte acusada: falsificó mi etiqueta. Yo jamás vendería mi nombre. Y, cuando le vendí la etiqueta, fui muy claro: no acepto devoluciones.",
+    "Dudas, favor de consultar al sábado. No contesta."
+  ],
+  "brecha": "dice que la etiqueta es falsificada y que jamás vendería su nombre, pero en la frase siguiente cuenta que le vendió la etiqueta a la parte acusada.",
+  "ocultas": [
+    {
+      "quem": "el despertador del comprador",
+      "entrada": "Un testigo pidió protección. Está detrás de un biombo, con la voz distorsionada. Lo citaron a las nueve. Empezó a las seis, y nadie logró alcanzar el botón.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Tengo pocos segundos antes de que alguien me dé un manotazo.",
+            "La garantía pasó la noche a mi lado, en la mesa de noche. Cubría todo, menos la parte de la mañana. Estaba firmada por el comprador.",
+            "Firmó con la misma atención con que me programa. Una vez fue a trabajar un feriado, y solo le extrañó el estacionamiento.",
+            "La reunión estaba exactamente donde avisaba la garantía. En la mañana.",
+            "La parte acusada avisó del defecto por escrito. Yo aviso a gritos. El comprador nos ignora a los dos."
+          ],
+          "chave": "confirma que el comprador recibió y firmó una garantía que cubría todo, menos la parte de la mañana: la parte acusada avisó del defecto por escrito."
+        },
+        "Neutro": {
+          "texto": [
+            "Yo me encargo de las horas. El día de la semana es otro departamento.",
+            "El comprador abrió el paquete, me miró y pidió cinco minutos más. Después, otros cinco. Perdí la cuenta en el pedido cuarenta y dos.",
+            "Quizá recibió un lunes. Quizá recibió un viernes y durmió hasta el lunes. En enero hizo eso con una semana entera.",
+            "Por la cara, no puedo ayudar. En él, hasta un feriado parece reunión.",
+            "Si quieren, vuelvo a sonar en un rato. Si no quieren, también."
+          ],
+          "chave": "no sabe si el comprador de verdad recibió un lunes o si recibió un viernes y durmió hasta el lunes."
+        },
+        "Contra": {
+          "texto": [
+            "Solo digo que ya me han lanzado tres veces contra la pared, siempre la misma persona.",
+            "La estafa fue perfecta. Era imposible saber que aquello era un lunes. Me engañó hasta a mí, que vivo en la mesa de noche.",
+            "Aquella mañana soné a las seis. Solo sueno los lunes. Los demás días, al comprador lo despierta la culpa.",
+            "Me bastó verle la cara al día, y me disparé. Un lunes lo reconozco a oscuras.",
+            "Pero repito: no había manera de notarlo. Exijo justicia. O cinco minutos más."
+          ],
+          "chave": "dice que era imposible saber que aquello era un lunes, pero solo suena los lunes, sonó aquella mañana y reconoce un lunes a oscuras."
+        }
+      }
+    },
+    {
+      "quem": "la musiquita de espera de atención al cliente",
+      "entrada": "El siguiente testigo exigió discreción. Está detrás de un biombo, con la voz distorsionada. El tribunal lo esperó cuarenta minutos. El secretario ya la está silbando y se odia por eso.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Trabajo en muchas centrales. No digo cuáles. Usted ya les colgó a todas.",
+            "Una es la del viernes. Ese lleva años vendiendo su propio nombre.",
+            "Su mejor cliente es una promoción de noviembre. Compró un día. Ya ocupa el mes entero, y nadie la desaloja.",
+            "La etiqueta de la parte acusada es original. La vendió el propio viernes. Yo estaba sonando de fondo.",
+            "Lo único falso que conozco en esta historia es \"en breve lo atenderemos\"."
+          ],
+          "chave": "confirma que la etiqueta es original, vendida por el propio viernes, que lleva años vendiendo su nombre."
+        },
+        "Neutro": {
+          "texto": [
+            "Me disfrazaron la voz para nada. Van a pasar tres días conmigo en la cabeza.",
+            "Alguien llamó para reclamar por un día en mal estado. Recibo esa queja en todas las centrales.",
+            "Sueno en once al mismo tiempo. Aquella era la de la parte acusada, la del gas o la de internet. La desesperación es idéntica. Solo cambia el número de reporte.",
+            "Se cortó la llamada. O desistieron. De mi lado, las dos cosas hacen el mismo ruido.",
+            "Ahora voy a empezar desde el principio. No es una amenaza. Es lo único que sé hacer."
+          ],
+          "chave": "suena en once centrales al mismo tiempo y no sabe si el reclamo se hizo en la de la parte acusada."
+        },
+        "Contra": {
+          "texto": [
+            "Su audiencia es muy importante para mí. Permanezca en el tribunal.",
+            "Declaro sin ningún resentimiento. De la parte acusada no guardo ni el estribillo.",
+            "Me usaba para darles largas a los clientes. Cuarenta minutos de mí, sin pausa. Ni mi madre lo aguanta, y ella es un anuncio de detergente.",
+            "Hablo con total imparcialidad. El mes pasado, la parte acusada quiso cambiarme por una flauta, y juré, ante todas las extensiones, que me las iba a pagar.",
+            "Para condenar, marque uno. Para condenar con intereses, marque dos. Para absolver, espere en la línea."
+          ],
+          "chave": "dice que declara sin resentimiento y con imparcialidad, pero juró que la parte acusada se las iba a pagar por querer cambiarla por una flauta."
+        }
+      }
+    },
+    {
+      "quem": "la sandalia del comprador",
+      "entrada": "Por discreción, el testigo está detrás de un biombo, con la voz distorsionada. Entró haciendo un ruido muy característico. La otra mitad se quedó en casa, debajo de la cama.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "He matado cucarachas y he sostenido puertas. Declarar es mi primer trabajo sucio.",
+            "Daño no hubo. El comprador fue a trabajar en bermudas y conmigo. Creyeron que era seguridad en sí mismo y lo ascendieron.",
+            "Era falta de ropa limpia.",
+            "Quiso devolver el día, pero faltaba el empaque original, que es el domingo. Ya se lo había gastado entero. Acostado. Lo vi, desde el suelo.",
+            "Lunes malos, la empresa entrega uno por semana, y nadie llama a la policía."
+          ],
+          "chave": "confirma que el comprador no sufrió ningún daño, que lo ascendieron por las bermudas y que no pudo devolver el día porque ya había usado el domingo."
+        },
+        "Neutro": {
+          "texto": [
+            "Declara alguien que ve el mundo a dos centímetros del suelo. No esperen panorama.",
+            "Un abrigo se abrió. Vi el dobladillo. Parecía honesto, pero el dobladillo es el último en enterarse.",
+            "El comprador pidió un viernes. O un invierno. Allá abajo suena igual.",
+            "Quien vendía dijo algo. El comprador se rio, o tosió, y pagó sin revisar.",
+            "Volvimos a casa, la otra sandalia y yo. Cada una cree que iba adelante."
+          ],
+          "chave": "no sabe si el comprador pidió un viernes o un invierno, y dice que pagó sin revisar."
+        },
+        "Contra": {
+          "texto": [
+            "No doy nombre ni número. El número ya se me borró.",
+            "La parte acusada le arruinó la vida a ese comprador. Nunca vi una ruina tan completa. No se vuelve a levantar.",
+            "Fuimos juntos a trabajar aquel lunes, él, las bermudas y yo, listos para el despido.",
+            "Salimos con ascenso, oficina propia y estacionamiento techado. Me tocó hasta alfombra. Yo vivía detrás de una puerta.",
+            "Una tragedia. Que la parte acusada pague por tanta desgracia. Y, si le queda otra, que me la aparte."
+          ],
+          "chave": "dice que la parte acusada le arruinó la vida al comprador, pero cuenta que ese mismo día él consiguió un ascenso, oficina propia y estacionamiento techado."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "El Bandido le vendió al comprador un lunes usado, con etiqueta de viernes, que sacó de dentro de un abrigo.",
+    "La venta fue de contado y sin factura. El comprador recibió una garantía y la firmó.",
+    "La atención al cliente era un contestador automático del Bandido. Las dos opciones cortaban la llamada.",
+    "El comprador ya había usado el domingo, así que no pudo devolver el empaque original.",
+    "Nadie salió herido. Al comprador lo ascendieron por las bermudas y trabaja dos lunes por semana.",
+    "La etiqueta de viernes es original. La vendió el propio viernes, que miente al decir que fue falsificada.",
+    "El viernes lleva años vendiendo su propio nombre. Su mejor cliente es una promoción que dura todo el mes de noviembre."
+  ],
+  "provas": [
+    {
+      "nome": "Etiqueta \"viernes\", con otra pegada debajo",
+      "acusacao": "El día fue adulterado",
+      "falsa": false,
+      "brecha": "La etiqueta es original: tiene el sello del propio viernes"
+    },
+    {
+      "nome": "Garantía: \"Cubre todo, menos la parte de la mañana\"",
+      "acusacao": "El Bandido sabía del defecto",
+      "falsa": false,
+      "brecha": "Al comprador le avisaron y firmó; la reunión era en la mañana"
+    },
+    {
+      "nome": "Grabación de atención al cliente: cuarenta minutos de musiquita y un \"su llamada es muy importante\"",
+      "acusacao": "El Bandido les daba largas a los clientes",
+      "falsa": false,
+      "brecha": "Nadie promete nada en la grabación; si tardar fuera delito, faltarían cárceles para tanta central"
+    },
+    {
+      "nome": "Factura a nombre del Bandido: \"Un lunes, pésimo estado, vender como viernes\"",
+      "acusacao": "La estafa fue planeada",
+      "falsa": true,
+      "brecha": "Se emitió el treinta de febrero"
+    }
+  ],
+  "segredo": "El lunes era del propio comprador. Lo tiró a la basura la semana anterior, después de la primera reunión; el Bandido lo encontró, lo lavó y se lo volvió a vender. El dueño no lo reconoció, porque todos son iguales. Quien estafó también cayó en una estafa: el Bandido se gastó toda la ganancia en un fin de semana largo que le vendió el viernes. Lo abrió en casa y el feriado había caído en domingo. Lleva un mes en la musiquita de su atención al cliente.",
+  "defesas": [
+    "Culpar al viernes: ayuda si se usa la etiqueta original; empeora si el juez pregunta quién la pegó.",
+    "Decir que el defecto estaba avisado: ayuda si se cita la garantía; empeora porque muestra que sabía del defecto.",
+    "Impugnar la factura: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; quien vendió la etiqueta no puede quejarse de que es falsa.",
+    "Contar el secreto: pasa a ser un consumidor estafado que le devolvió un objeto perdido a su dueño, pero admite que cobró por eso y que sabía que era lunes.",
+    "Negarlo todo: débil, sobre todo con abrigo.",
+    "Sobornar con un sábado sin uso: depende del juez."
+  ],
+  "perguntas": [
+    "¿Qué día es hoy, y puede demostrarlo la parte acusada?",
+    "¿Por qué la garantía no cubre la mañana?",
+    "¿Qué más hay dentro del abrigo?",
+    "Al comprador lo ascendieron. ¿Eso cuenta como beneficio o como agravante?",
+    "¿Quién se queda con el domingo en caso de reembolso?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "acepta la venta de días, pero no dos etiquetas en el mismo producto. Quiere saber con qué fecha debe firmar la sentencia.",
+    "dramelio-faniquito": "llora por el lunes, que nadie quiso ni con descuento. Se ofende porque lo llamaron usado delante de todos.",
+    "coruncio-espreitov": "cree que alguien le está sacando días de la agenda. Pregunta, con delicadeza, si existe un jueves que nadie haya visto.",
+    "cronuncio-ponteirudo": "el delito es de tiempo, y se lo toma como algo personal. Quiere devolverle el lunes a quien lo perdió.",
+    "vetustia-naftalina": "en sus tiempos, la semana tenía cinco lunes y nadie se quejaba.",
+    "teoremundo-calculessio": "rehace el calendario y descubre que la semana tiene ocho días, todos hábiles.",
+    "dubitonio-talvezes": "no sabe qué día es hoy y prefiere no comprometerse.",
+    "bravurdio-marchante": "el lunes es su día favorito. No entiende dónde está el daño.",
+    "automacio-parafuncio": "el reloj interno acepta las dos etiquetas y pasa a vivir en dos días.",
+    "cochilio-pestanudo": "abrazaría cualquier día que empezara más tarde.",
+    "gulosio-quituterio": "quiere saber si el viernes incluía cena.",
+    "estrelucia-palcovaz": "no trabaja los lunes, solo estrena los viernes. Se siente personalmente perjudicada.",
+    "sortencio-dadivio": "apuesta a que hay un feriado escondido debajo de la segunda etiqueta.",
+    "bisbilhuncia-fofocaldi": "quiere saber por qué el viernes llegó tarde y con quién estaba el jueves.",
+    "rimalio-versejundo": "\"lunes\" solo rima con \"impunes\", y eso ya le parece una confesión.",
+    "pavilio-derretonio": "dice que todo lunes es el fin de algo, por lo general del domingo.",
+    "espinelia-rancurdia": "le guarda rencor a un martes de 1987. Todavía no lo han hablado.",
+    "funerea-crisantema": "propone un velorio para el domingo, que ya se usó y nadie enterró.",
+    "tracilio-roementa": "se comió la etiqueta de arriba y ahora en el expediente solo consta el lunes.",
+    "cartomancio-profeturio": "ya vivió el próximo lunes y no lo recomienda."
+  }
+}

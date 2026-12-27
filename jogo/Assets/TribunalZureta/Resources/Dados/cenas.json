@@ -12,7 +12,7 @@
   "03-cheiro-padaria": {
     "testemunha": "respira",
     "objeto": "treme",
-    "vida": "sobe"
+    "vida": "cai"
   },
   "04-segunda-usada": {
     "testemunha": "danca",
@@ -82,7 +82,7 @@
   "17-susto-reflexo": {
     "testemunha": "danca",
     "objeto": "treme",
-    "vida": "sobe"
+    "vida": "cai"
   },
   "18-eco-opiniao": {
     "testemunha": "respira",

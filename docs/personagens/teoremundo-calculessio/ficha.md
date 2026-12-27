@@ -1,0 +1,22 @@
+# Teoremundo Calculéssio: exato e sempre errado
+
+- Personalidade: prova tudo com contas, e nenhuma fecha. Tem absoluta certeza de cada resultado, mesmo quando são dois.
+- Nível inicial: 5
+- Aparência: humano. Testa enorme, tufos brancos, óculos redondos, lápis na orelha e ábaco. Embaralhado, os olhos viram espirais.
+- Expressões: `calmo`, `iluminado`, `embaralhado`, `sentenca`
+- Idade: sessenta e tantos; ele diz setenta e nove, arredondando.
+- Voz: clara e didática, de professor. Sob pressão, recita números cada vez mais agudos.
+- Bordão de abertura: "Os fatos são dois. Portanto, são três."
+- Bordão de sentença: "Somei tudo. Sobrou o senhor."
+- O que o faz quebrar as regras: uma conta que não fecha. Muda o fato para salvar o número.
+- O que o traz de volta: prova forte com número dentro.
+- Bajulação: indiferente, a não ser que elogiem o raciocínio.
+- Suborno: calcula o valor, erra o troco e anexa a conta ao processo.
+- Tédio: aproveita para contar as tábuas do teto.
+- Desvio favorito: ignorar provas que estragam a conta.
+- Improviso: aceita estatística, porcentagem e qualquer "nove em cada dez".
+- Na Pena Suprema: dá nota à desculpa, sempre com vírgula.
+- Falas de exemplo:
+  - Calmo: "Interessante. O senhor é inocente em quarenta por cento, e isso não chega a um braço."
+  - Irritado: "Dois e dois são cinco, e não admito que a realidade discorde!"
+  - Sentença: "Condenado, com margem de erro de uma pessoa."

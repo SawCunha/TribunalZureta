@@ -1,0 +1,21 @@
+# Incisório Vírgulus: formalista obcecado (sério com absurdo)
+
+- Segue o regulamento à risca, mesmo quando a regra é maluca (linguagem, etiqueta, prova e regras contraditórias; ver `docs/jogo/tribunal.md`).
+- Começa no nível 5.
+- Aparência: criatura de papel, feita de folhas do regulamento, com carimbos na pele. Amassa quando se irrita.
+- Idade: idoso, de papel amarelado.
+- Voz: seca e pausada. Sob pressão, acelera e atropela artigos e parágrafos sem respirar.
+- Bordão de abertura: "O que não está escrito não aconteceu."
+- O que o tira do sério: questionarem o regulamento. É ofensa pessoal, e ele passa a punir por irritação.
+- Falas de exemplo (aprovadas):
+  - Calmo: "O réu respirou antes da vírgula. Que não se repita."
+  - Irritado: "O regulamento não se discute, artigo primeiro, não se comenta, parágrafo segundo, e não se olha desse jeito, inciso terceiro!"
+  - Sentença: "Condeno o réu. A frase está curta porque o crime não merece adjetivo."
+- Reações e bordão de sentença (aprovados):
+  - Bordão de sentença: "Está escrito. Está carimbado. Está decidido, ponto final."
+  - O que o traz de volta: regra bem citada. Uma regra inventada também serve, se tiver número de artigo.
+  - Bajulação: irrita, porque elogio não tem protocolo. Exceção: elogiar o regulamento.
+  - Suborno: recusa e anexa a oferta ao processo, em três vias. Piora a situação do réu.
+  - Tédio: não sente. Quanto mais longo e burocrático, mais feliz fica.
+  - Desvio favorito: inventar regras. Punir por irritação vem só depois de ofenderem o regulamento.
+  - Improviso: aceita o absurdo que vier com carimbo, protocolo ou número de artigo.

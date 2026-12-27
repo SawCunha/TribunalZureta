@@ -1,0 +1,211 @@
+{
+  "crime": "usar un paraguas sin autorización de la lluvia",
+  "penaMinima": "pedirle permiso a cada gota",
+  "penaMaxima": "ser el paraguas de un paraguas",
+  "penaSuprema": false,
+  "narracao": [
+    "Para abrir un paraguas, basta con pedirle autorización a la lluvia. Es sencillo. Formulario por triplicado, foto reciente y treinta días húmedos de espera.",
+    "Ayer, a las tres de la tarde, llovía en horario de oficina. En la puerta de una dependencia pública, alguien abrió un paraguas sin un solo sello.",
+    "Se cayó el sistema. La lluvia, no.",
+    "Dos mil gotas perdieron su lugar en el suelo. Un aguacero fue devuelto por falta de documentos. Un charco, ya aprobado, volvió a la etapa de análisis.",
+    "La bromelia de la recepción esperaba esa agua desde marzo. Es de plástico, pero su solicitud estaba en regla.",
+    "Toda la fila vio quién fue. Nadie intervino, para no perder el lugar.",
+    "Una gota se ofreció a declarar en nombre de las demás. Llegó en un vaso, con un poder firmado por todas. Se borroneó."
+  ],
+  "testemunha": "la gota",
+  "depoimento": [
+    "Su Señoría, represento a dos mil gotas. No vinieron porque se evaporaron. Yo soy la que tiene puesto fijo.",
+    "Pasé ocho meses en una nube, con el número en la mano. Cuando me llamaron, era para cambiarme de nube.",
+    "Dicen que la lluvia es desorganizada. Mentira. Toda gotera tiene hora asignada. Solo que no le avisamos al inquilino.",
+    "Dicen que perjudicamos el tránsito. El tránsito nunca presentó una queja. La presentó, pero se mojó.",
+    "Esa tarde, la parte acusada me detuvo en pleno aire. Una humillación. Nunca llegué al suelo.",
+    "Desde el suelo vi cómo se iba sin presentar un solo papel.",
+    "Quedo a la espera de la indemnización. Y de un trapo."
+  ],
+  "brecha": "dice que nunca llegó al suelo, pero vio la huida desde el suelo.",
+  "ocultas": [
+    {
+      "quem": "el tapete de la entrada",
+      "entrada": "Pusieron a un testigo detrás de un biombo, con la voz distorsionada. Los tres alguaciles que lo trajeron se limpiaron los pies en él sin darse cuenta. El testigo agradeció la visita.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Lo mío es el zapato. Las caras solo las conozco de oídas.",
+            "La parte acusada intentó pedir la autorización. Pasó sobre mí con el formulario en la mano y la esperanza en los pies.",
+            "Pero la ventanilla de la lluvia abre los días de sol. En los días de sol, nadie la busca. El índice de satisfacción es altísimo.",
+            "El formulario quedó por la mitad. Ahí adentro, eso ya se considera obra terminada.",
+            "Llevo once años en la entrada. Todavía no me dicen que pase."
+          ],
+          "chave": "confirma que la parte acusada intentó pedir la autorización, pero la ventanilla de la lluvia solo abre los días de sol, y el formulario quedó por la mitad."
+        },
+        "Neutro": {
+          "texto": [
+            "Ayer me pisaron cuatrocientas veces. Voy a intentar ordenarlas por rencor.",
+            "A las tres pasó un zapato mojado. Enseguida, otro, muy parecido. Sospecho que andan juntos.",
+            "Oí un chasquido allá arriba. Era un paraguas abriéndose, o la espalda de alguien que renunciaba a la fila.",
+            "En esa oficina he visto entrar a mucha gente. Salir, todavía espero.",
+            "Si la parte acusada quiere que la reconozca, que me pise. Todos terminan pisándome."
+          ],
+          "chave": "solo vio zapatos mojados, no sabe si el chasquido era un paraguas abriéndose y no reconoce a la parte acusada."
+        },
+        "Contra": {
+          "texto": [
+            "Les doy la bienvenida a todos. Hasta hoy, nadie contestó.",
+            "La parte acusada abrió el paraguas justo encima de mí y desvió la lluvia entera. No me cayó ni una gota. Pasé la tarde seco, en una sequía que no le deseo a nadie.",
+            "También quiero dejar constancia de que quedé empapado. Hicieron falta dos empleados para exprimirme. Salió un balde, y el balde ya sacó número.",
+            "La parte acusada pisó el bien y pisó el venidos.",
+            "Exijo respeto, Su Señoría. O, como mínimo, suela limpia."
+          ],
+          "chave": "dice que no le cayó ni una gota y que pasó la tarde seco, pero también dice que quedó empapado y que le sacaron un balde de agua."
+        }
+      }
+    },
+    {
+      "quem": "el bolígrafo encadenado al mostrador",
+      "entrada": "Bajo reserva, con biombo y voz distorsionada, declara otro testigo. Vino atado con una cadenita. El mostrador vino también, porque nadie encontró la llave.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "En ese mostrador escribí de todo. Principalmente, la fecha equivocada.",
+            "Hablan de una autorización falsa. La parte acusada nunca presentó ninguna. Ni falsa ni verdadera. En ese edificio, eso ya cuenta como transparencia.",
+            "Quien falsifica necesita un bolígrafo, Su Señoría. El único soy yo, y solo escribo los jueves.",
+            "Vi el cruce. Fueron doce pasos con el paraguas, y llegó con la ropa empapada. Si desvió lluvia, la desvió hacia adentro de la camisa.",
+            "A la salida, revisen los bolsillos. Siempre intentan darme una vida mejor."
+          ],
+          "chave": "confirma que la parte acusada nunca presentó una autorización falsa y que llegó empapada al otro lado, después de doce pasos."
+        },
+        "Neutro": {
+          "texto": [
+            "Anoté todo lo que pasó ayer. La tinta solo salió en la última palabra. La palabra es atentamente.",
+            "A las tres de la tarde oí una tela que se abría en la puerta. Un paraguas, o el pantalón del señor de adelante. Se fue caminando de espaldas a la pared.",
+            "¿Que si la parte acusada estuvo conmigo? Todos estuvieron. Me muerden, se rascan la oreja y después me piden precisión.",
+            "Tenía la letra temblorosa. Ahí, hasta la pared firma con miedo.",
+            "En cuanto a la culpa, hay una casilla en el formulario. Nunca vi a nadie llegar hasta ella."
+          ],
+          "chave": "oyó una tela que se abría, pero no sabe si era un paraguas o un pantalón que se rompía, y no recuerda a la parte acusada."
+        },
+        "Contra": {
+          "texto": [
+            "Vivo con correa. Dicen que es por mi seguridad.",
+            "La parte acusada se les adelantó a treinta personas para abrir ese paraguas en la puerta. Treinta. Una de ellas sacó número soltera y ya es abuela.",
+            "Fue una tarde tranquila. La sala estaba vacía. No apareció nadie más que la parte acusada.",
+            "Las treinta personas estaban indignadas. Una quiso quejarse por escrito, pero le fallé.",
+            "Castiguen. Yo firmo abajo, en cuanto alguien me sacuda."
+          ],
+          "chave": "dice que la parte acusada se les adelantó a treinta personas, pero también dice que la sala estaba vacía y que no apareció nadie más."
+        }
+      }
+    },
+    {
+      "quem": "el gallo de la veleta",
+      "entrada": "El testigo de turno está detrás del biombo, con la voz distorsionada. Hubo que apagar el ventilador de la sala. Con el ventilador encendido, cambiaba de versión.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Nadie quiere mi opinión. Solo me preguntan hacia qué lado.",
+            "Veo la lluvia antes que todos. Es la ventaja de dormir a la intemperie y ser de lata.",
+            "La gota que dice que la detuvieron pasó a mi lado cuando bajaba. Cayó directo al suelo, lejos del paraguas. La parte acusada no la tocó.",
+            "A la parte acusada no le acertó ni de lejos. A la indemnización, en pleno centro.",
+            "Lo digo mirando al norte, por mi libre y espontánea brisa."
+          ],
+          "chave": "confirma que la gota cayó directo al suelo, lejos del paraguas, y que la parte acusada no la detuvo."
+        },
+        "Neutro": {
+          "texto": [
+            "Adelanto que estoy de acuerdo con todos los presentes.",
+            "A las tres de la tarde soplaba del este, y la parte acusada me pareció criminal. A las tres y cinco cambió el viento. Qué injusticia están cometiendo con esa persona.",
+            "Quién abrió el paraguas, no lo sé. Yo estaba de espaldas, con mucha convicción.",
+            "Hace cuarenta años que la ciudad me consulta antes de salir. Y sale sin abrigo.",
+            "Mantengo mi palabra hasta la próxima ráfaga."
+          ],
+          "chave": "cambia de opinión según el viento y estaba de espaldas, así que no sabe quién abrió el paraguas."
+        },
+        "Contra": {
+          "texto": [
+            "Ocupo un cargo alto. No fue por mérito. Me atornillaron.",
+            "Ayer, a las tres, llovía tanto que no me veía ni el pico. Desapareció la calle. Desapareció el edificio. Llegué a pensar en un ascenso.",
+            "Fue entonces cuando vi a la parte acusada allá abajo, abriendo el paraguas. Hasta leí la etiqueta: no planchar.",
+            "Desafió al cielo. Me lo tomé como algo personal. Yo vivo ahí.",
+            "Por ahora, es culpable. Si cambia el viento, les aviso."
+          ],
+          "chave": "dice que llovía tanto que no se veía ni el pico y que la calle desapareció, pero afirma que vio a la parte acusada en la calle y que hasta leyó la etiqueta del paraguas."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "Ayer, a las tres de la tarde, el Bandido abrió un paraguas en la puerta de la oficina pública, sin autorización de la lluvia. Toda la fila lo vio.",
+    "Intentó pedir la autorización, pero la ventanilla de la lluvia solo abre los días de sol. El formulario quedó por la mitad.",
+    "Dio doce pasos, cruzó la calle y llegó empapado al otro lado.",
+    "Llevaba una carpeta, que llegó seca. No dijo qué había adentro.",
+    "El paraguas desvió dos mil gotas, un aguacero y un charco. Nadie salió herido, y la bromelia es de plástico.",
+    "La gota cayó directo al suelo, lejos del paraguas. En la declaración, miente al decir que la detuvieron, para pedir una indemnización.",
+    "El Bandido nunca tuvo autorización y nunca presentó una falsa.",
+    "La gota no habla; vino en un vaso y trajo la declaración por escrito."
+  ],
+  "provas": [
+    {
+      "nome": "Paraguas con el sello \"RECIBIDO\" en el mango",
+      "acusacao": "El objeto del delito se usó en la oficina",
+      "falsa": false,
+      "brecha": "Si fue recibido, alguien de adentro lo aceptó"
+    },
+    {
+      "nome": "Formulario por la mitad; en la casilla \"motivo\" dice \"mire hacia arriba\"",
+      "acusacao": "El Bandido sabía que necesitaba autorización",
+      "falsa": false,
+      "brecha": "Intentó pedirla; es la ventanilla la que solo abre los días de sol"
+    },
+    {
+      "nome": "Notificación de la lluvia por triplicado; solo se lee \"plazo: anteayer\"",
+      "acusacao": "Le avisaron al Bandido y no hizo caso",
+      "falsa": false,
+      "brecha": "La entregaron ayer, ya vencida"
+    },
+    {
+      "nome": "Autorización con la firma de la lluvia, encontrada en la acera",
+      "acusacao": "El Bandido falsificó el documento",
+      "falsa": true,
+      "brecha": "La firma está seca y legible. La lluvia nunca logró ninguna de las dos cosas"
+    }
+  ],
+  "segredo": "Quien no tenía autorización era la lluvia. Su licencia venció hace siete años, y la solicitud de renovación está detenida desde entonces en el cajón del Bandido, que trabaja en esa oficina. Estaba debajo de una galleta. El sello del mango es de un colega, que sella todo lo que pasa. Ayer, por fin, llevaba el papel a sellar al otro lado de la calle, y el paraguas era para la carpeta. Si se mojaba, serían otros siete años. La lluvia, tan autoritaria, depende de un sello suyo para caer.",
+  "defesas": [
+    "Culpar a la lluvia: ayuda si se cita la notificación que nació vencida; empeora si la gota se pone a llorar.",
+    "Decir que ni siquiera se protegió: ayuda, porque llegó empapado; empeora si el juez pregunta qué cubría el paraguas.",
+    "Impugnar la autorización: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; o la detuvieron en el aire, o estaba en el suelo.",
+    "Contar el secreto: una lluvia irregular no autoriza a nadie, pero el retraso de siete años es del Bandido.",
+    "Negarlo todo: débil, porque toda la fila lo vio y sigue ahí.",
+    "Sobornar con un lugar al principio de la fila: depende del juez."
+  ],
+  "perguntas": [
+    "¿Qué había en la carpeta?",
+    "¿Por qué se mojó la parte acusada y la carpeta no?",
+    "¿Quién selló el mango del paraguas?",
+    "¿Qué día de sol pensaba la parte acusada pedir la autorización?",
+    "¿Ya le informaron a la bromelia que es de plástico?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "está de fiesta: por fin un delito de verdad. Pero la tercera copia no es fiel a la segunda, y eso no lo deja pasar.",
+    "dramelio-faniquito": "trata a la gota de prima, llora por las que se evaporaron y se ofende por lo del trapo.",
+    "coruncio-espreitov": "cree que las goteras golpean en clave. Ofrece, con delicadeza, un camino más corto hacia el sello.",
+    "cronuncio-ponteirudo": "treinta días húmedos de espera por un sello. Quiere ver el reloj de esa oficina.",
+    "vetustia-naftalina": "en sus tiempos, uno se mojaba y daba las gracias.",
+    "teoremundo-calculessio": "cuenta dos mil gotas, una por una, y vuelve a empezar porque una se movió.",
+    "dubitonio-talvezes": "abrir o cerrar el paraguas es una decisión enorme, y respeta a quien pudo tomarla.",
+    "bravurdio-marchante": "abrir un paraguas sin orden es romper la formación.",
+    "automacio-parafuncio": "el agua le da pánico. Mantiene a la parte acusada y a la gota a dos metros del enchufe.",
+    "cochilio-pestanudo": "el sonido de la lluvia lo tumba en nueve segundos. Pide que la describan en silencio.",
+    "gulosio-quituterio": "en las oficinas públicas siempre hay una galleta olvidada en un cajón. Quiere saber si alguien revisó.",
+    "estrelucia-palcovaz": "un paraguas abierto entre el público le tapa la vista. Pena máxima.",
+    "sortencio-dadivio": "apuesta a que llueve antes del final. Le cae mal perder contra el clima.",
+    "bisbilhuncia-fofocaldi": "quiere saber qué comentaba la fila mientras fingía no ver.",
+    "rimalio-versejundo": "paraguas solo rima con enaguas, y no piensa meter unas enaguas en la sentencia.",
+    "pavilio-derretonio": "una gota basta para acabar con él. Interroga a la testigo desde lejos.",
+    "espinelia-rancurdia": "un cactus no necesita agua, pero se fija en quién nunca le ofreció.",
+    "funerea-crisantema": "lamenta las gotas que se quedaron sin suelo, cada una por su nombre.",
+    "tracilio-roementa": "el formulario mojado dejó de estar crujiente. Lo trata como adulteración de pruebas.",
+    "cartomancio-profeturio": "avisa que la ventanilla abrirá un día de sol, y que la parte acusada estará de vacaciones."
+  }
+}

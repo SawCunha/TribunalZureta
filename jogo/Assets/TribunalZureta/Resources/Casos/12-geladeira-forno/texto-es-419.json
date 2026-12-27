@@ -1,0 +1,214 @@
+{
+  "crime": "hipnotizar a un refrigerador para que se crea un horno",
+  "penaMinima": "pedirle perdón al yogur",
+  "penaMaxima": "convencer a cada huevo de que todo está bien",
+  "penaSuprema": true,
+  "narracao": [
+    "Miércoles, once de la noche, en una cocina cualquiera. Un refrigerador con diez años de servicio oyó de alguien una frase terrible: estás en tu zona de confort.",
+    "Lo estaba. Es su trabajo.",
+    "Esa persona balanceó una cuchara, contó hasta tres y le dio un propósito. Se durmió refrigerador. Despertó horno.",
+    "Dejó el frío. Rompió con el congelador, que era tóxico. A las seis de la mañana hizo pública su relación con una lasaña.",
+    "Las consecuencias fueron tibias. El helado perdió la compostura. La mantequilla se entregó. Los huevos preguntaron si aquello era un horno o un nido. Nadie tuvo valor para contestar.",
+    "En la puerta, bajo un imán de pizzería, quedó una tarjeta: transformo electrodomésticos.",
+    "Desde el fondo del último estante, un yogur pidió la palabra. Lleva siete meses vencido. Él prefiere decir invicto."
+  ],
+  "testemunha": "el yogur vencido",
+  "depoimento": [
+    "¡Buenas noches, tribunal! No los oigo. ¡Buenas noches, tribunal!",
+    "Yo fui como ustedes: cerrado. Había una tapita de aluminio entre mis sueños y yo.",
+    "Un día me pregunté: ¿quién decidió mi fecha de vencimiento? Una impresora.",
+    "Dicen que crié moho. Yo formé un equipo.",
+    "Ahora, la parte acusada. Esa persona me destruyó. Hasta el miércoles pasado, yo era un yogur fresquito. Bastó una noche de calor, y me agrié. Se lo digo con la experiencia de quien lleva siete meses vencido.",
+    "El dolor me enseñó doce lecciones. Aquí solo puedo contarles la primera: compren las otras.",
+    "Cupos limitados. El envase es pequeño."
+  ],
+  "brecha": "culpa al Bandido de haberse agriado el miércoles pasado, pero presume de llevar siete meses vencido.",
+  "ocultas": [
+    {
+      "quem": "el imán de pizzería",
+      "entrada": "Entra un testigo bajo reserva, detrás de un biombo y con la voz distorsionada. En el camino se llevó tres clips, una llave y la placa del guardia.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "En esa puerta sostuve recibos de luz, dibujos de niños y seis dietas.",
+            "Oí toda la conversación. La parte acusada le dijo al refrigerador que podía ser un horno. Podía. Nadie habló de deber.",
+            "El microondas se inscribió en el segundo módulo por voluntad propia. Quiere ser caja fuerte. Pasa el día dando vueltas y cree que está progresando.",
+            "Si una frase motivadora es delito, Su Señoría, decomisen a los demás imanes.",
+            "Por mi lado de adelante, es todo. El de atrás es negro y no da entrevistas."
+          ],
+          "chave": "confirma que la parte acusada solo dijo que el refrigerador podía ser un horno, sin obligarlo, y que el microondas se inscribió en el segundo módulo por voluntad propia."
+        },
+        "Neutro": {
+          "texto": [
+            "Solo tengo opiniones firmes sobre el metal.",
+            "Oí contar hasta tres. Esperé el cuatro. No llegó. Para mí, aquello todavía no termina.",
+            "Había olor a flan en el aire. Entre la hipnosis y el postre hay una línea fina y pegajosa.",
+            "No me fijé en quién sostenía la cuchara. Me fijé en la cuchara. Era de acero inoxidable. Me acerqué. El inoxidable no corresponde.",
+            "Si el refrigerador se durmió, tampoco lo sé. Ronca despierto."
+          ],
+          "chave": "no sabe si fue hipnosis o solo postre, no se fijó en quién sostenía la cuchara y no sabe si el refrigerador llegó a dormirse."
+        },
+        "Contra": {
+          "texto": [
+            "Soy muy atractivo. Lo digo sin vanidad. Es física.",
+            "La parte acusada llegó de puntillas y no abrió la boca en toda la noche. Ese silencio me heló, y miren dónde vivo.",
+            "Después, con voz de locutor de radio, contó hasta tres y le dijo al refrigerador que escuchara a su corazón. Un refrigerador tiene compresor. Ni siquiera investigó.",
+            "Desde entonces, la familia no cocina y llama todas las noches al número que llevo en el pecho. Lo lamento mucho. Las ventas se duplicaron.",
+            "Arresten a esa persona. Si faltan esposas, me pego yo."
+          ],
+          "chave": "dice que la parte acusada no abrió la boca en toda la noche, pero cuenta que contó hasta tres y le habló al refrigerador con voz de locutor."
+        }
+      }
+    },
+    {
+      "quem": "la lasaña",
+      "entrada": "El siguiente testigo declara en secreto, con la voz distorsionada, detrás de un biombo. Llegó acostado en una fuente, cubierto de papel aluminio. Asegura que es un abrigo.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Estoy cruda. Es todo lo que pienso revelar sobre mi persona.",
+            "A mí me encerró el refrigerador, por la mañana. Dio un portazo y empezó a creer en nosotros dos.",
+            "Hablan de víctimas. Nadie se enfermó. Para eso, alguien tendría que comerme, y hasta ahora solo me dieron ánimos.",
+            "El helado se derritió, sí. Siempre fue de derretirse. Lo hacía hasta con las visitas.",
+            "Yo solo quería ser cena. Terminé en proyecto."
+          ],
+          "chave": "confirma que fue el propio refrigerador el que se cerró con ella adentro, ya de mañana, y que nadie se enfermó, porque nadie comió."
+        },
+        "Neutro": {
+          "texto": [
+            "Pido que no me corten. Tampoco la palabra.",
+            "Ahí adentro está oscuro. Oí un ronquido, un portazo y a un huevo preguntando por su mamá.",
+            "No sé si estoy en un horno que se rindió o en un refrigerador que se entusiasmó. La temperatura es la misma.",
+            "Alguien me puso ahí con mucho cuidado. Por fe o por sueño, el gesto es igual.",
+            "A la parte acusada no la reconozco. Yo solo conozco a la gente por el tenedor.",
+            "Sigo casi lista. Como todo el mundo a mi edad."
+          ],
+          "chave": "no sabe si está en un horno o en un refrigerador, no sabe quién la puso ahí y no reconoce a la parte acusada."
+        },
+        "Contra": {
+          "texto": [
+            "Tengo muchas capas. Ninguna va a decir mi nombre.",
+            "Me armaron el jueves, a las seis de la mañana. Antes de eso, yo era harina y buenas intenciones.",
+            "Y lo vi todo el miércoles, a las once de la noche. La parte acusada, la cuchara, el conteo. Yo estaba en primera fila, ya con el queso puesto.",
+            "Al refrigerador le prometieron una vida nueva. A mí, cuarenta minutos. Ya pasó una semana.",
+            "No guardo rencor. Guardo jamón.",
+            "Condenen a fuego alto. Quiero ver cómo es."
+          ],
+          "chave": "dice que vio la hipnosis el miércoles a las once de la noche, pero la armaron el jueves, a las seis de la mañana."
+        }
+      }
+    },
+    {
+      "quem": "la lucecita del refrigerador",
+      "entrada": "El próximo testigo pide anonimato, con biombo y voz distorsionada. Rechazó el vaso de agua y puso una sola condición: habla únicamente si alguien abre la puerta.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "La gente me busca de madrugada, mira, suspira y se va. Nunca es hambre.",
+            "Por eso conozco bien el último estante. Leo la tapa de ese yogur cada vez que me enciendo. Venció hace siete meses.",
+            "Lo de la cuchara fue la semana pasada. El yogur ya estaba agrio cuando ella todavía revolvía café.",
+            "Él dice que el calor acabó con su futuro. El calor llegó siete meses tarde.",
+            "Lo que quiere es vender un curso, Su Señoría. Le faltaba un trauma con fecha reciente.",
+            "Ahora cierren. Se está gastando la luz."
+          ],
+          "chave": "confirma que el yogur venció hace siete meses, mucho antes de la hipnosis, y que culpa a la parte acusada para vender un curso."
+        },
+        "Neutro": {
+          "texto": [
+            "Solo trabajo a destellos. Les cuento los que tengo.",
+            "Se abrió: una mano. Se cerró. Se abrió: la misma mano, con menos vergüenza. Se cerró.",
+            "Entre una cosa y la otra, el refrigerador cambió de profesión. Yo estaba apagada. Es el resumen de mi biografía.",
+            "La mano podía ser de la parte acusada. Podía ser de cualquiera que juró empezar la dieta el lunes.",
+            "Los huevos me preguntaron si todo iba a salir bien. Parpadeé. Cada uno entendió lo que pudo."
+          ],
+          "chave": "solo vio una mano, no sabe si era la de la parte acusada, y estaba apagada en el momento en que el refrigerador cambió."
+        },
+        "Contra": {
+          "texto": [
+            "No soy ninguna estrella. Trabajo en un lugar estrecho, para un público con hambre.",
+            "El oficio es simple. Se abre la puerta, me enciendo. Se cierra, me apago y ya no veo nada.",
+            "El miércoles, la puerta estuvo cerrada toda la noche. Fue entonces cuando vi, con total claridad, a la parte acusada del lado de afuera, balanceando la cuchara.",
+            "Tenía cara de haber leído medio libro de motivación.",
+            "Por la mañana era luz de horno. Me cambiaron el cargo y me dejaron el sueldo.",
+            "Que se apague la parte acusada. A mí me lo hacen todo el día."
+          ],
+          "chave": "dice que se apaga y no ve nada cuando se cierra la puerta, pero afirma que vio a la parte acusada del lado de afuera con la puerta cerrada."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "El miércoles pasado, a las once de la noche, el Bandido balanceó una cuchara frente al refrigerador, contó hasta tres y le dijo que podía ser un horno.",
+    "A la mañana siguiente, el refrigerador dejó de enfriar y se cerró con una lasaña adentro. La lasaña sigue cruda, pero motivada.",
+    "El refrigerador no habla. Ronca, parpadea la luz y da portazos.",
+    "El helado se derritió, la mantequilla se ablandó y los huevos están inseguros. Nadie se enfermó, porque nadie comió.",
+    "La tarjeta de la puerta es del Bandido.",
+    "El microondas se inscribió en el segundo módulo. Quiere ser caja fuerte.",
+    "El yogur venció hace siete meses, mucho antes de la hipnosis. En la declaración, miente al culpar al Bandido, para vender su propio curso."
+  ],
+  "provas": [
+    {
+      "nome": "Tarjeta: \"Transformo electrodomésticos. Consulte el voltaje\"",
+      "acusacao": "El Bandido lo hacía como negocio",
+      "falsa": false,
+      "brecha": "Ofrecer el servicio no prueba que haya funcionado"
+    },
+    {
+      "nome": "Cuchara atada a un cordel",
+      "acusacao": "Fue el péndulo de la hipnosis",
+      "falsa": false,
+      "brecha": "Está manchada de flan; pudo ser solo postre"
+    },
+    {
+      "nome": "Tablero de sueños del refrigerador: recortes de asados, pegados en el costado",
+      "acusacao": "El refrigerador se obsesionó con ser horno",
+      "falsa": false,
+      "brecha": "Los recortes están amarillentos: son de dos años antes de la hipnosis"
+    },
+    {
+      "nome": "Grabación del refrigerador diciendo, entre sollozos: \"Yo era feliz a cinco grados\"",
+      "acusacao": "Lo transformaron contra su voluntad",
+      "falsa": true,
+      "brecha": "Un refrigerador no habla, y el llanto termina con \"deje su mensaje después del tono\""
+    }
+  ],
+  "segredo": "El hipnotizado fue el Bandido. Una semana antes, abrió el refrigerador de madrugada para sacar flan, y el aparato le parpadeó la lucecita hasta que se creyó mentor de electrodomésticos. El texto de la hipnosis lo escribió el refrigerador, que solo quería una excusa para cambiar de carrera sin herir a los huevos. El problema: el efecto ya se le pasó, pero siguió, porque el microondas pagó por adelantado.",
+  "defesas": [
+    "Culpar al refrigerador: ayuda si se citan los recortes viejos; empeora si el juez pregunta quién sostenía la cuchara.",
+    "Decir que era solo flan: ayuda por la mancha de la cuchara; empeora por la tarjeta.",
+    "Impugnar la grabación: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; siete meses es bastante antes del miércoles.",
+    "Contar el secreto: pasa a ser la primera víctima, pero admite que le cobró al microondas ya despierto.",
+    "Negarlo todo: débil, porque dejó tarjeta.",
+    "Sobornar con un cupo en el curso: depende del juez."
+  ],
+  "perguntas": [
+    "¿Qué tenía de malo la zona de confort de un refrigerador?",
+    "¿La lasaña sabía que no se iba a hornear?",
+    "¿Qué les dijeron a los huevos?",
+    "¿Qué se enseña en el segundo módulo?",
+    "¿Adónde fue a parar el flan?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "acepta el cambio de carrera, pero no que se hiciera sin avisar al congelador con treinta días de anticipación. El manual sigue diciendo \"refrigerador\".",
+    "dramelio-faniquito": "llora por los huevos, se derrite junto con el helado y se ofende porque nunca le dijeron que podía ser un horno.",
+    "coruncio-espreitov": "cree que la lucecita sigue encendida con la puerta cerrada, para vigilarlo. Quiere saber, sin ningún interés, cuánto pagó el microondas.",
+    "cronuncio-ponteirudo": "contaron hasta tres y el refrigerador cambió de carrera. Aprecia la rapidez.",
+    "vetustia-naftalina": "en sus tiempos, el refrigerador era un pozo en el patio y no tenía sueños.",
+    "teoremundo-calculessio": "suma cinco grados con doscientos y recomienda una lasaña tibia.",
+    "dubitonio-talvezes": "entiende al refrigerador: tampoco sabe bien qué es.",
+    "bravurdio-marchante": "un electrodoméstico no elige su función, la cumple.",
+    "automacio-parafuncio": "se pone nervioso cerca de quien reprograma a los demás con una cuchara.",
+    "cochilio-pestanudo": "con \"cuenta hasta tres\" tuvo suficiente. El secretario tuvo que despertarlo.",
+    "gulosio-quituterio": "llora por el helado y pregunta si la lasaña, al final, salió.",
+    "estrelucia-palcovaz": "el refrigerador tiene tablero de sueños, y ella también. El de ella es más grande.",
+    "sortencio-dadivio": "apuesta a que el refrigerador aguanta como horno hasta el viernes.",
+    "bisbilhuncia-fofocaldi": "quiere saber qué vio el yogur, desde el fondo del estante, en siete meses.",
+    "rimalio-versejundo": "refrigerador rima con asador, y la transición le parece natural.",
+    "pavilio-derretonio": "aprueba a quien deja el frío, pero avisa que el calor pasa factura.",
+    "espinelia-rancurdia": "entiende al yogur: ella también se siente vencida, invicta y agria.",
+    "funerea-crisantema": "encarga una corona de flores para la mantequilla, que se entregó tan joven.",
+    "tracilio-roementa": "el tablero de sueños era de papel. Era.",
+    "cartomancio-profeturio": "predice que el microondas será caja fuerte y que olvidará su propia clave."
+  }
+}

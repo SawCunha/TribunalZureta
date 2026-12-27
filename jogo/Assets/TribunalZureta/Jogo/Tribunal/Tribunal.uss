@@ -8,26 +8,56 @@
 
 .aviso-da-sala {
     position: absolute;
-    left: 40px;
-    top: 962px;
-    width: 1560px;
-    height: 88px;
+    left: 200px;
+    top: 146px;
+    width: 540px;
+    height: 92px;
     margin: 0;
-    padding: 0 34px;
-    border-width: 7px;
-    border-radius: 26px;
+    padding: 0 24px;
+    border-width: 6px;
+    border-radius: 22px;
     border-color: var(--tinta);
     background-color: var(--creme);
     color: var(--tinta);
     -unity-font-definition: var(--fonte-texto);
     -unity-text-align: middle-left;
-    font-size: 32px;
+    font-size: 25px;
+    white-space: normal;
 }
 
 .tribunal-voltar {
     position: absolute;
     left: 1630px;
-    top: 962px;
+    top: 950px;
     width: 250px;
     margin: 0;
+}
+
+/* Em cima do balcão, que já tapa o pé do palanque e da mesa. */
+.tribunal-acoes {
+    position: absolute;
+    left: 30px;
+    top: 914px;
+    width: 1580px;
+    height: 156px;
+}
+
+/* Na faixa que o livro aberto deixa livre. */
+.infracao {
+    position: absolute;
+    left: 310px;
+    top: 10px;
+    width: 1300px;
+    height: 66px;
+    margin: 0;
+    padding: 0;
+    border-width: 6px;
+    border-radius: 22px;
+    border-color: var(--tinta);
+    background-color: var(--perigo);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-center;
+    font-size: 34px;
+    display: none;
 }

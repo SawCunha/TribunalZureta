@@ -47,6 +47,9 @@ namespace TribunalZureta
 
         public void VestirCaso(string casoId, string peca) => Vestir($"Casos/{casoId}/{peca}", $"Casos/{casoId}/{peca}-piscando");
 
+        /// <param name="expressao">Uma das que existem na pasta dele, em Resources/Personagens.</param>
+        public void VestirPersonagem(string id, string expressao) => Vestir($"Personagens/{id}/{expressao}", $"Personagens/{id}/{expressao}-fala");
+
         public void Mexer(float t) => Animacao.Mexer(_corpo, _movimento, t);
 
         /// <summary>Pisca a cada 3,7 s e, de vez em quando, duas vezes seguidas.</summary>

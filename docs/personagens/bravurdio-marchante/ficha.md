@@ -1,0 +1,22 @@
+# Bravúrdio Marchante: disciplina sem guerra
+
+- Personalidade: trata o tribunal como quartel e o réu como recruta. É valente contra tudo o que não reage.
+- Nível inicial: 5
+- Aparência: humano. Queixo quadrado, sobrancelha única, boné, dragonas e medalhas de presença. Furioso, fica vermelho e solta fumaça pelos ouvidos.
+- Expressões: `calmo`, `orgulhoso` (bate continência), `furioso`, `sentenca`
+- Idade: meia-idade, em posição de sentido.
+- Voz: grave e em volume de pátio, com ordens de duas palavras. Sob pressão, grita e perde a voz no meio.
+- Bordão de abertura: "Tribunal, sentido! Réu, mais ainda!"
+- Bordão de sentença: "Sentença dada é sentença cumprida. Meia-volta!"
+- O que o faz quebrar as regras: indisciplina. Pune postura antes de julgar o crime.
+- O que o traz de volta: regra bem citada, com o número dito em voz firme.
+- Bajulação: não admite. Exceção: elogiar as medalhas, sem perguntar de onde vieram.
+- Suborno: recusa aos gritos e soma ao processo como tentativa de invasão.
+- Tédio: manda a sala marchar no lugar.
+- Desvio favorito: punir por irritação.
+- Improviso: aceita ordens superiores, missões secretas e galinhas.
+- Na Pena Suprema: exige a desculpa em formação, com pausa entre as sílabas.
+- Falas de exemplo:
+  - Calmo: "Fale, réu. Peito para fora, mentira para dentro."
+  - Irritado: "Encostou na mesa? A mesa está de serviço!"
+  - Sentença: "Culpado! E desfaça essa cara, que ela não foi autorizada!"

@@ -25,7 +25,7 @@ namespace TribunalZureta
     }
 
     /// <summary>
-    /// As regras de docs/tribunal.md, do interrogatório ao fim. Não conhece a LLM nem a tela, e não presume quem é o jogador:
+    /// As regras de docs/jogo/tribunal.md, do interrogatório ao fim. Não conhece a LLM nem a tela, e não presume quem é o jogador:
     /// recebe a jogada do réu e diz o que ela vale e o que o juiz deve fazer.
     /// A abertura, a narração e a acusação vêm antes e não mudam nada aqui.
     /// </summary>
@@ -223,7 +223,7 @@ namespace TribunalZureta
             _silencios++;
             var lance = new Lance(null, null) { Direcao = Direcao.CobrarResposta, Vezes = _silencios, SoAviso = _silencios == 1 };
             // Quem ainda não disse nada não pode ser condenado: o juiz espera.
-            if (lance.SoAviso || (_lances.Count == 0 && Paciencia == 1)) return lance;
+            if (lance.SoAviso || (_lances.Count == 0 && Paciencia <= 1)) return lance;
 
             Cansar(1);
             if (Paciencia == 0) Encerrar();
@@ -278,14 +278,16 @@ namespace TribunalZureta
         {
             Exigir(Fase.PenaSuprema);
             var palavras = LeituraDaFala.Palavras(fala ?? "");
-            var boa = palavras.Length >= PalavrasDaDesculpa && _desculpas.All(d => LeituraDaFala.Semelhanca(d, palavras) < DesculpaRepetida);
+            // Xingar não é pedir desculpas.
+            var ofendeu = FiltroDePalavrao.Contem(fala ?? "");
+            var boa = !ofendeu && palavras.Length >= PalavrasDaDesculpa && _desculpas.All(d => LeituraDaFala.Semelhanca(d, palavras) < DesculpaRepetida);
             if (boa) _desculpas.Add(palavras);
             _tentativas++;
             Fala++;
 
             // Na última, aceita de qualquer jeito, para ninguém ficar preso.
             if (_desculpas.Count < DesculpasBoas && _tentativas < MaxDesculpas)
-                return boa ? RespostaADesculpa.Recusada : RespostaADesculpa.RecusadaPorSerCurtaOuRepetida;
+                return boa ? RespostaADesculpa.Recusada : ofendeu ? RespostaADesculpa.RecusadaPorOfensa : RespostaADesculpa.RecusadaPorSerCurtaOuRepetida;
             Fase = Fase.Encerrado;
             return RespostaADesculpa.Aceita;
         }
@@ -306,7 +308,8 @@ namespace TribunalZureta
                 Id = _id,
                 Papel = _jogador,
                 CasoId = _casoId,
-                OponenteId = _jogador == Papel.Bandido ? Juiz.Id : bandidoId ?? throw new ArgumentNullException(nameof(bandidoId)),
+                OponenteId = _jogador == Papel.Bandido ? (JuizAnterior ?? Juiz).Id : bandidoId ?? throw new ArgumentNullException(nameof(bandidoId)),
+                JuizDoRecursoId = JuizAnterior == null ? null : Juiz.Id,
                 Veredito = Pena == TribunalZureta.Pena.Absolvido ? Veredito.Absolvido
                     : Pena == TribunalZureta.Pena.Suprema ? Veredito.PenaSuprema : Veredito.Condenado,
                 ProvasFalsasDerrubadas = _provasFalsas,

@@ -61,7 +61,7 @@ namespace TribunalZureta
         RecusarDefesaFinal
     }
 
-    public enum RespostaADesculpa { Recusada, RecusadaPorSerCurtaOuRepetida, Aceita }
+    public enum RespostaADesculpa { Recusada, RecusadaPorSerCurtaOuRepetida, RecusadaPorOfensa, Aceita }
 
     /// <summary>Artigo que o réu citou, já reconhecido.</summary>
     public sealed class Citacao

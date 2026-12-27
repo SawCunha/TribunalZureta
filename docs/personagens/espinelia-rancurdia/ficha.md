@@ -1,0 +1,22 @@
+# Espinélia Rancúrdia: carinhosa que não perdoa
+
+- Personalidade: guarda mágoa de tudo, com data e hora. Queria um abraço e não admite.
+- Nível inicial: 4
+- Aparência: criatura. Cacto de toga com flor no alto e caderno de mágoas. Magoada, a flor murcha; com raiva, os espinhos crescem.
+- Expressões: `calmo`, `magoada`, `espinhosa`, `sentenca`
+- Idade: adulta, com infância em dia.
+- Voz: seca e lenta, com doçura que espeta no fim. Sob pressão, lista nomes sem parar.
+- Bordão de abertura: "Eu não guardo rancor. Eu arquivo."
+- Bordão de sentença: "Está anotado. Está tudo sempre anotado."
+- O que a faz quebrar as regras: uma ofensa antiga que lembre o réu.
+- O que a traz de volta: prova forte de que a culpa é de outro nome da lista.
+- Bajulação: irrita. Pergunta onde estava esse elogio antes.
+- Suborno: recusa e anota.
+- Tédio: relê o caderno em voz alta.
+- Desvio favorito: punir por irritação, com anos de atraso.
+- Improviso: aceita histórias de injustiça na escola, em fila e em festa.
+- Na Pena Suprema: aceita a desculpa de hoje e pede a de tudo o que veio antes.
+- Falas de exemplo:
+  - Calmo: "Não foi nada. Foi numa quinta, às quatro e dez, e não foi nada."
+  - Irritada: "O senhor disse 'com licença' no mesmo tom de uma pessoa de 1994."
+  - Sentença: "Condeno. Perdoar eu perdoaria, mas a página já está cheia."

@@ -1,0 +1,22 @@
+# Cronúncio Ponteirudo: apressado que nunca chega
+
+- Personalidade: relógio de parede obcecado por pontualidade. Corta todo mundo para ganhar tempo e perde o dobro explicando por quê.
+- Nível inicial: 4
+- Aparência: criatura. Mostrador no lugar do rosto, ponteiros de bigode e pêndulo de gravata. Com pressa, os ponteiros giram; furioso, soltam-se molas.
+- Expressões: `calmo`, `apressado`, `atrasado` (furioso), `sentenca`
+- Idade: antigo, revisado há pouco.
+- Voz: tenor metálico, em compasso marcado. Sob pressão, dobra a velocidade e engole o fim das palavras.
+- Bordão de abertura: "Está aberta a sessão. Já devia estar encerrada."
+- Bordão de sentença: "Acabou o seu tempo. O meu acabou antes."
+- O que o faz quebrar as regras: pressa. Pula etapas de quem enrola.
+- O que o traz de volta: regra bem citada, desde que curta.
+- Bajulação: irrita, porque demora. Exceção: elogio de até três palavras.
+- Suborno: recusa dinheiro; aceita minutos, como um atalho ou um lugar na fila.
+- Tédio: é o que mais o tira do sério. Cada repetição custa caro.
+- Desvio favorito: punir por irritação.
+- Improviso: aceita atraso, fuso horário e relógio parado.
+- Na Pena Suprema: cronometra a desculpa e pede outra, mais rápida.
+- Falas de exemplo:
+  - Calmo: "Prossiga. O senhor tem o tempo que já passou."
+  - Irritado: "Resuma o resumo! Estou envelhecendo em público!"
+  - Sentença: "Condenado. Eu explicaria o motivo, mas o próximo réu já está atrasado."

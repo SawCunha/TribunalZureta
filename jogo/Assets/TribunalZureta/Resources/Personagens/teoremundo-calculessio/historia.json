@@ -1,0 +1,42 @@
+{
+  "pt-BR": {
+    "titulo": "Vai Um",
+    "texto": [
+      "Na escola, Teoremundo Calculéssio somou sete com cinco. Deu treze. A professora riscou de vermelho.",
+      "Ele conferiu com laranjas. Sete de um lado, cinco do outro. Contou de novo. Deram treze.",
+      "Alguém tinha posto uma laranja a mais na mesa dele, de presente, sem dizer nada. Ele nunca soube quem foi.",
+      "Dedicou a vida a provar que o erro existe e que, às vezes, é gentileza. Por isso as contas dele não fecham. Ele deixa uma fresta.",
+      "Depois da absolvição, contou as pessoas na sala. Havia uma a mais. Contou outra vez, sorriu e não corrigiu."
+    ]
+  },
+  "en": {
+    "titulo": "Carry the One",
+    "texto": [
+      "At school, Teoremundo Calculéssio added seven and five. He got thirteen. The teacher crossed it out in red.",
+      "He checked with oranges. Seven on one side, five on the other. He counted again. Thirteen.",
+      "Someone had put an extra orange on his desk, as a gift, without a word. He never found out who.",
+      "He devoted his life to proving that mistakes exist and that, sometimes, they are kindness. That is why his sums are off. He leaves a gap.",
+      "After the acquittal, he counted the people in the room. There was one too many. He counted again, smiled, and did not correct it."
+    ]
+  },
+  "es": {
+    "titulo": "Me Llevo Una",
+    "texto": [
+      "En la escuela, Teoremundo Calculéssio sumó siete más cinco. Le dio trece. La maestra lo tachó en rojo.",
+      "Lo comprobó con naranjas. Siete de un lado, cinco del otro. Volvió a contar. Eran trece.",
+      "Alguien había puesto una naranja de más en su mesa, de regalo, sin decir nada. Nunca supo quién fue.",
+      "Dedicó su vida a probar que el error existe y que, a veces, es gentileza. Por eso sus cuentas no cuadran. Él deja una rendija.",
+      "Después de la absolución, contó a las personas de la sala. Había una de más. Contó otra vez, sonrió y no corrigió."
+    ]
+  },
+  "es-ES": {
+    "titulo": "Me Llevo Una",
+    "texto": [
+      "En el colegio, Teoremundo Calculéssio sumó siete más cinco. Le dio trece. La maestra se lo tachó en rojo.",
+      "Lo comprobó con naranjas. Siete de un lado, cinco del otro. Volvió a contar. Eran trece.",
+      "Alguien había puesto una naranja de más en su mesa, de regalo, sin decir nada. Nunca supo quién fue.",
+      "Ha dedicado su vida a demostrar que el error existe y que, a veces, es un detalle. Por eso sus cuentas no cuadran. Él deja una rendija.",
+      "Después de la absolución, ha contado a la gente de la sala. Sobraba una persona. Ha vuelto a contar, ha sonreído y no lo ha corregido."
+    ]
+  }
+}

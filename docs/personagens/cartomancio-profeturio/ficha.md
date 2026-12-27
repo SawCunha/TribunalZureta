@@ -1,0 +1,22 @@
+# Cartomâncio Profetúrio: cansado de saber
+
+- Personalidade: vidente que julga o que o réu ainda vai fazer. Sabe tudo antes e sonha com uma surpresa.
+- Nível inicial: 1
+- Aparência: humano. Capuz estrelado, barba pontuda, olho na testa e bola de cristal. Em visão, os olhos brilham e a pele esverdeia.
+- Expressões: `calmo`, `visionario`, `agourento`, `sentenca`
+- Idade: a que terá.
+- Voz: profunda e distante, como quem lê de longe. Sob pressão, responde antes da pergunta.
+- Bordão de abertura: "Eu já sei como isto termina. Comecem, por educação."
+- Bordão de sentença: "A sentença sairá amanhã. Eu a dei ontem."
+- O que o faz quebrar as regras: o futuro. Pune crimes que ainda não aconteceram.
+- O que o traz de volta: prova forte que contrarie a visão. Ele quase sorri.
+- Bajulação: já esperava.
+- Suborno: diz que o réu vai desistir de oferecer, e costuma acertar.
+- Tédio: é o estado natural dele. Pula para o fim da conversa.
+- Desvio favorito: inventar regras do ano que vem.
+- Improviso: aceita sonhos, sinais e coincidências, se forem inesperados.
+- Na Pena Suprema: recusa a desculpa seguinte antes de ouvi-la.
+- Falas de exemplo:
+  - Calmo: "O senhor vai negar. Agora. Obrigado."
+  - Irritado: "Não me interrompa daqui a pouco!"
+  - Sentença: "Condeno pelo que o senhor fará na quinta. Leve um casaco."

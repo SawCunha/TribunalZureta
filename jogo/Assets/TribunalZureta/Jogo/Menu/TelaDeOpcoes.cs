@@ -11,7 +11,7 @@ namespace TribunalZureta
         private readonly VisualElement _raiz;
         private readonly Action _aoMudarVolume;
         private readonly Action _aoMudarIdioma;
-        private readonly Seletor _resposta, _microfone, _saida;
+        private readonly Seletor _resposta, _palavrao, _microfone, _saida;
         private bool _trocandoSaida;
         private IReadOnlyList<string> _microfones = Array.Empty<string>();
         private IReadOnlyList<DispositivoDeSom> _saidas = Array.Empty<DispositivoDeSom>();
@@ -39,6 +39,12 @@ namespace TribunalZureta
             _resposta.Mudou += i =>
             {
                 Opcoes.Resposta = (FormaDeResposta)i;
+                _aoMudarVolume();
+            };
+            _palavrao = raiz.Q<Seletor>("palavrao");
+            _palavrao.Mudou += i =>
+            {
+                Opcoes.PalavraoLivre = i == 1;
                 _aoMudarVolume();
             };
             _microfone = raiz.Q<Seletor>("microfone");
@@ -99,6 +105,7 @@ namespace TribunalZureta
         public void Traduzir()
         {
             _resposta.Definir(new[] { Textos.De("opcoes.resposta.voz"), Textos.De("opcoes.resposta.texto") }, (int)Opcoes.Resposta);
+            _palavrao.Definir(new[] { Textos.De("opcoes.palavrao.bloqueado"), Textos.De("opcoes.palavrao.livre") }, Opcoes.PalavraoLivre ? 1 : 0);
             foreach (var nome in new[] { "volume-musica", "volume-efeitos", "volume-voz" }) MostrarVolume(nome);
             MostrarAparelhos();
         }

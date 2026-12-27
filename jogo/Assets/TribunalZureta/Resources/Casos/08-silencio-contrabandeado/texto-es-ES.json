@@ -1,0 +1,214 @@
+{
+  "crime": "meter silencio de contrabando en una fiesta",
+  "penaMinima": "dar palmas durante una hora",
+  "penaMaxima": "ser el altavoz del barrio",
+  "penaSuprema": false,
+  "narracao": [
+    "Sábado, once de la noche. La fiesta seguía dentro de la ley: música alta, el hielo en las últimas y un desconocido llorando en la cocina.",
+    "En la puerta, la aduana registraba a los invitados. Una tarta pagó aranceles. A una guitarra le denegaron la entrada, por el bien de todos.",
+    "Entonces llegó una maleta. El aduanero preguntó si había algo que declarar. Quien llevaba la maleta no dijo nada. Era la muestra.",
+    "A medianoche, la maleta se abrió en mitad del salón. Doce metros de silencio de biblioteca, sin sello.",
+    "Fue una catástrofe. Sin música, los invitados tuvieron que hablar. Una pareja descubrió que no tenía tema. Dos cuñados descubrieron que sí.",
+    "El vecino llamó para quejarse del silencio. Por costumbre.",
+    "La maleta tenía etiqueta, y la etiqueta tenía dueño.",
+    "El testigo es el vaso que ese vecino pega a la pared. En veinte años de carrera, nunca ha visto el agua."
+  ],
+  "testemunha": "el vaso",
+  "depoimento": [
+    "Señoría, seré discreto. Es mi primera vez.",
+    "Nací para el agua. La vida me puso contra la pared.",
+    "Dicen que soy un cotilla. Hago vigilancia vecinal. La diferencia es que nadie me paga.",
+    "Aquella noche hice la guardia entera. No me despegué de la pared del vecino ni un segundo.",
+    "Por eso lo afirmo: la parte acusada lo planeó todo, sin cómplices y por pura maldad.",
+    "Pasó por mi lado en la mesa del picoteo, junto a la ensaladilla, y ni pidió perdón. Me puse tan nervioso que derramé el refresco.",
+    "No guardo rencor. Guardo hora, nombre, piso y puerta.",
+    "Nada más. El resto lo cuento en el rellano."
+  ],
+  "brecha": "jura que no se despegó de la pared del vecino, pero vio pasar a la parte acusada en la mesa del picoteo, dentro de la fiesta. Si no estaba en la pared, tampoco oyó ningún plan.",
+  "ocultas": [
+    {
+      "quem": "el altavoz de la fiesta",
+      "entrada": "Un testigo exige discreción. Está detrás de un biombo, con la voz distorsionada. Se le ha pedido que hable más bajo. Ha preguntado qué es bajo.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Voy a hablar en contra de mis intereses. Normalmente hablo en contra de los del barrio.",
+            "Esos dos cuñados no se hablaban desde Nochebuena. Les puse tres canciones sobre la amistad, y nada. Entonces me calló el silencio, e hicieron las paces.",
+            "El vecino ya se había quejado trescientas once veces del ruido. La primera noche tranquila, volvió a quejarse. Ahí no falta silencio. Falta una afición.",
+            "Nadie salió herido de ese salón. Con mi repertorio, yo no podía prometer eso.",
+            "La parte acusada solo hizo lo que el barrio me pide desde hace años, con peores palabras."
+          ],
+          "chave": "confirma que el silencio hizo que los dos cuñados hicieran las paces, que nadie salió herido y que el vecino se queja hasta cuando no hay ruido."
+        },
+        "Neutro": {
+          "texto": [
+            "¿Qué? Perdonad. Me he pasado la vida entera al lado de mí mismo.",
+            "En las fiestas, todos piden que me suban y luego se van a hablar al baño.",
+            "A medianoche me paré. Pudo ser la maleta. Pudo ser mi cable. Ya se han tropezado con él en cuatro cumpleaños y un bautizo.",
+            "Vi la maleta abierta. Dentro no había nada. Poco a poco, en el salón tampoco.",
+            "La parte acusada me miró con pena o con sueño. Después de medianoche es la misma cara.",
+            "Si pedís otra, necesitaré que alguien repita lo que he dicho."
+          ],
+          "chave": "no sabe si dejó de sonar por la maleta o porque alguien tropezó con el cable."
+        },
+        "Contra": {
+          "texto": [
+            "Trabajo en comunicación. Comunico lo mismo toda la noche, con graves.",
+            "A medianoche, la parte acusada abrió la maleta, y enmudecí. No me salió ni un zumbido hasta el día siguiente.",
+            "Aun así, cumplí con mi deber. A las doce y cinco grité a todo volumen quién tenía la culpa. Me oyó la fiesta entera.",
+            "Callar a un artista es una crueldad. Yo estaba en mi mejor momento: el mismo estribillo, por novena vez.",
+            "Quiero justicia. Y quiero veros a todos pidiendo justicia conmigo, con las manos arriba."
+          ],
+          "chave": "dice que enmudeció a medianoche y que no soltó ni un zumbido hasta el día siguiente, pero asegura que gritó a todo volumen a las doce y cinco."
+        }
+      }
+    },
+    {
+      "quem": "la guitarra que no dejaron entrar",
+      "entrada": "El siguiente testigo no quiere que lo vean. Está detrás de un biombo, con la voz distorsionada. Nada más colocarse, un señor del público ha pedido esa que se sabe todo el mundo.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Yo estaba en la cola de la aduana, de funda negra y sin esperanza.",
+            "Le preguntaron a la parte acusada si había algo que declarar. Se quedó callada. El aduanero miró, selló y la dejó pasar.",
+            "Yo lo declaré todo, con introducción y estribillo. No me dejaron entrar.",
+            "Nadie engañó a la aduana, Señoría. Se engañó por su cuenta, y con sello.",
+            "No le guardo rencor al aduanero. Guardo una púa, que se me cayó dentro hace seis años. Si me sacudís, la entrego."
+          ],
+          "chave": "confirma que el aduanero preguntó, que la parte acusada se quedó callada y que el propio aduanero selló y dejó pasar la maleta igualmente."
+        },
+        "Neutro": {
+          "texto": [
+            "Siempre que llego, alguien dice que toca un poquito. Así empiezan las tragedias.",
+            "Pasé la fiesta fuera, en el paragüero. Los paraguas también esperaban tormenta.",
+            "A las once entró una maleta. A medianoche paró la música. Entre una cosa y la otra había una puerta, y yo estaba del lado equivocado.",
+            "Desde ahí escuché todo ese silencio. Pensé que me esperaban a mí.",
+            "Me gustaría ponerle una nota a la parte acusada. Me falta la cuerda."
+          ],
+          "chave": "vio entrar la maleta y oyó parar la música, pero estaba fuera y no sabe si una cosa causó la otra."
+        },
+        "Contra": {
+          "texto": [
+            "No me dejaron entrar por mi pasado. Son cuatro acordes, y ya los cumplí todos.",
+            "Sobre la parte acusada, soy imparcial. Nunca la había visto antes de ese sábado. Es alguien totalmente desconocido.",
+            "Llegó con la maleta y cara de burla. La misma cara del campamento de julio, cuando se sentó encima de mí y dijo que yo ya estaba torcida.",
+            "Aquel día juré venganza en re menor.",
+            "Repito: no la conozco. Condenad a esa persona desconocida. La banda sonora va por mi cuenta."
+          ],
+          "chave": "dice que nunca había visto a la parte acusada, pero cuenta que se sentó encima de ella en el campamento de julio y que juró venganza."
+        }
+      }
+    },
+    {
+      "quem": "la tarta que pagó aranceles",
+      "entrada": "Por miedo, este testigo declara detrás de un biombo, con la voz distorsionada. Le falta un trozo. El ujier jura que ya venía así. Tiene nata en el bigote.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Fui a la fiesta por obligación. Nadie me invitó. Me llevaron.",
+            "En la mesa conocí al vaso del vecino. Estaba allí desde las diez y media, lleno de refresco hasta el borde. Con todo ese gas en el oído, no escuchó ningún plan.",
+            "Me preguntó el peso, la fecha de caducidad y con quién había venido. De la parte acusada, ni una palabra.",
+            "En cambio, los cuñados hicieron las paces compartiendo una porción mía. He visto familias romperse por menos relleno.",
+            "Voy abreviando. Llevo fuera de la nevera desde esta mañana, y eso no acaba bien para nadie."
+          ],
+          "chave": "confirma que el vaso estuvo en la fiesta desde las diez y media, lleno de refresco, y que no escuchó ningún plan de la parte acusada."
+        },
+        "Neutro": {
+          "texto": [
+            "Vengo de una familia sencilla: harina, huevo y una tía que mide el azúcar a ojo.",
+            "Llegué sin saber de quién era la fiesta. Por lo que oí, la mitad de los invitados tampoco lo sabía.",
+            "Vi a la parte acusada con una maleta. Me pareció prudente. Hay fiestas a las que conviene llegar yéndose.",
+            "De pronto, todos se callaron. Quizá fue la maleta. Quizá fue el primer bocado. Una estaba riquísima.",
+            "No acuso a nadie. Solo pido que me devolváis el táper. Es de una madre, y eso es peor que este tribunal."
+          ],
+          "chave": "no sabe si todos se callaron por la maleta o porque tenían la boca llena de tarta."
+        },
+        "Contra": {
+          "texto": [
+            "Pagué aranceles en esa puerta por llevar cobertura. La parte acusada entró con doce metros de contrabando y no pagó ni la guinda.",
+            "De la aduana me fui derecha a la nevera. Puerta cerrada, oscuridad total. No me sacaron hasta las tres de la mañana.",
+            "Pues a medianoche vi a la parte acusada abrir la maleta en mitad del salón y sonreír. Fue una sonrisa fría. De frío, yo entiendo.",
+            "Tengo capas, Señoría. Todas están ofendidas.",
+            "Pido la pena máxima, en porciones iguales, para que la familia no riña."
+          ],
+          "chave": "dice que estuvo en la nevera cerrada, a oscuras, hasta las tres de la mañana, pero afirma que vio a la parte acusada abrir la maleta en el salón a medianoche."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "El Bandido entró en la fiesta a las once de la noche con una maleta que contenía doce metros de silencio de biblioteca.",
+    "El aduanero preguntó si había algo que declarar. El Bandido se quedó callado, y dejaron pasar la maleta.",
+    "A medianoche, el Bandido abrió la maleta en mitad del salón. La música se paró al instante y no volvió en toda la noche.",
+    "Los invitados tuvieron que hablar. Una pareja se quedó sin tema, y dos cuñados hicieron las paces, compartiendo una porción de tarta. Nadie salió herido.",
+    "A la una de la mañana, casi todos se habían ido ya.",
+    "El vecino se quejó del silencio. Es la queja número trescientos doce.",
+    "El Bandido recibió dinero por el servicio.",
+    "El vaso se fue de la pared a las diez y media y pasó la noche en la fiesta, lleno de refresco. No oyó ningún plan. En la declaración, miente sobre su guardia y al decir que el Bandido lo planeó todo sin cómplices."
+  ],
+  "provas": [
+    {
+      "nome": "Maleta vacía, con el nombre del Bandido en la etiqueta",
+      "acusacao": "El silencio entró con él",
+      "falsa": false,
+      "brecha": "Está vacía. La acusación pide que el tribunal escuche lo que había dentro"
+    },
+    {
+      "nome": "Formulario de aduana con la casilla \"algo que declarar\" en blanco y el sello \"conforme\"",
+      "acusacao": "El Bandido ocultó la carga",
+      "falsa": false,
+      "brecha": "El aduanero vio la casilla en blanco y la selló igualmente"
+    },
+    {
+      "nome": "Recibo: \"Cierre de fiesta. Mitad ahora, mitad cuando salga el último\"",
+      "acusacao": "El Bandido sacó tajada",
+      "falsa": false,
+      "brecha": "No dice quién pagó. Si hubo recibo, hubo cliente"
+    },
+    {
+      "nome": "Audio de las doce y diez de la noche: el Bandido se ríe a carcajadas, con la música de la fiesta de fondo",
+      "acusacao": "Actuó por maldad",
+      "falsa": true,
+      "brecha": "A las doce y diez no había música: el silencio ya estaba suelto"
+    }
+  ],
+  "segredo": "Quien encargó el silencio fue el dueño de la fiesta. Quería dormir desde las diez y no se atrevió a echar a nadie. El Bandido era el responsable de la música: cobró por ponerla y, después, el doble por quitarla. La segunda mitad nunca se pagó, porque el último invitado todavía no se ha ido. Es el desconocido de la cocina, que ya recibe cartas en esa dirección.",
+  "defesas": [
+    "Culpar al aduanero: ayuda si se usa el formulario; empeora si el juez pregunta por qué el Bandido se quedó callado.",
+    "Decir que el silencio vino bien: ayuda si se cita a los cuñados; empeora si el juez se acuerda de la pareja.",
+    "Impugnar el audio: es la mejor jugada; tumba la prueba falsa.",
+    "Señalar la contradicción de la declaración: ayuda mucho; las paredes no tienen ensaladilla.",
+    "Contar el secreto: reparte la culpa con el dueño de la fiesta, pero admite el servicio y el pago doble.",
+    "Quedarse en silencio: pésimo; el tribunal lo considera reincidencia.",
+    "Sobornar con un metro de silencio: depende del juez."
+  ],
+  "perguntas": [
+    "¿Por qué no hubo respuesta cuando el aduanero preguntó si había algo que declarar?",
+    "¿De qué biblioteca salió ese silencio, y lo han echado ya en falta?",
+    "¿Quién pagó la primera mitad del recibo?",
+    "¿De qué tenían que hablar los dos cuñados?",
+    "Esa pausa de ahora, ¿ha sido estrategia o quedaba mercancía?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "el silencio se declara en voz alta y por duplicado. Le escandaliza que midan en metros lo que el reglamento mide en minutos.",
+    "dramelio-faniquito": "llora por el desconocido de la cocina y se ofende con cualquier pausa de la parte acusada. Cree que es indiferencia.",
+    "coruncio-espreitov": "sospecha que hay un vaso en la pared de su despacho. Pregunta cuánto costaría un silencio a medida, para un amigo.",
+    "cronuncio-ponteirudo": "doce metros de silencio inmóvil, sin un tictac. Se pone nervioso solo de pensarlo.",
+    "vetustia-naftalina": "aprueba el silencio y quiere saber si lo venden al peso.",
+    "teoremundo-calculessio": "mide el silencio y obtiene doce metros de ancho por nada de alto.",
+    "dubitonio-talvezes": "¿el silencio ayudó a la fiesta o la estropeó? Se queda callado para sentir los dos lados.",
+    "bravurdio-marchante": "silencio, para él, solo después de la orden de silencio.",
+    "automacio-parafuncio": "recibe el silencio como falta de señal e intenta volver a conectarse.",
+    "cochilio-pestanudo": "quiere comprar la maleta entera, para uso personal, a partir de las nueve.",
+    "gulosio-quituterio": "le preocupa más la tarta que pagó aranceles. ¿Se la ha comido alguien?",
+    "estrelucia-palcovaz": "un silencio de ese tamaño solo puede ser un abucheo, y quiere saber para quién.",
+    "sortencio-dadivio": "apuesta a que nadie aguanta un minuto callado. Pierde por hablar primero.",
+    "bisbilhuncia-fofocaldi": "el silencio es una ofensa personal: una fiesta entera, y nadie contó nada.",
+    "rimalio-versejundo": "descubre que \"silencio\" rima con \"Inocencio\" y propone que la parte acusada se cambie el nombre.",
+    "pavilio-derretonio": "le gustan las fiestas que se acaban. Las otras lo cansan.",
+    "espinelia-rancurdia": "ha apuntado el nombre de la pareja que se quedó sin tema. No sabe por qué, pero lo ha apuntado.",
+    "funerea-crisantema": "la fiesta le pareció el velatorio más animado de la semana y dejó una tarjeta.",
+    "tracilio-roementa": "se ha comido el recibo, y era justo la mitad que faltaba pagar.",
+    "cartomancio-profeturio": "ya sabe cuándo se va el último invitado: nunca."
+  }
+}

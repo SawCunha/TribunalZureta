@@ -2,15 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace TribunalZureta
 {
     /// <summary>
-    /// A IA nunca fala palavrão. Pedir no prompt falhou nos testes, então toda frase passa por aqui antes da tela e da voz.
-    /// Vale para os três idiomas ao mesmo tempo. Só entra na lista palavra sem uso inocente em nenhum deles.
+    /// Pedir à IA que não fale palavrão falhou nos testes, então toda frase dela passa por aqui antes da tela e da voz.
+    /// O jogador pode liberar o palavrão, mas nunca <see cref="Grave"/>. Vale para os três idiomas ao mesmo tempo.
     /// </summary>
     public static class FiltroDePalavrao
     {
+        // Também julga a fala do jogador: só entra palavra sem uso inocente em nenhum dos idiomas.
         // Sem acento, exceto "ñ". Asterisco no fim vale para qualquer terminação.
         private static readonly string[] Lista =
         {
@@ -27,44 +29,90 @@ namespace TribunalZureta
             "hijoputa*", "chingar", "chingad*", "chinga", "culero*", "maricon*", "culo", "culos", "putada", "zorron"
         };
 
-        private static readonly HashSet<string> Exatas = new HashSet<string>(StringComparer.Ordinal);
-        private static readonly List<string> Prefixos = new List<string>();
-
-        static FiltroDePalavrao()
+        // Preconceito e insulto sexual. Só julga a IA, que tenta outra frase: aqui um engano custa pouco, e deixar passar custa muito.
+        private static readonly string[] ListaGrave =
         {
-            foreach (var item in Lista)
-            {
-                if (item[item.Length - 1] == '*') Prefixos.Add(item.Substring(0, item.Length - 1));
-                else Exatas.Add(item);
-            }
+            // Português
+            "viado*", "viadinho*", "viadagem", "bicha", "bichas", "bichona*", "sapatao", "sapatona*", "traveco*", "crioul*", "retardad*",
+            "mongoloide*", "aleijad*", "macumbeir*", "puta", "putas", "puto", "putos", "putinha*", "putaria", "vadia*", "vagabunda*",
+            "piranha*", "estupr*", "boquete*", "buceta*", "boceta*", "piroca*", "punhet*",
+            // Inglês
+            "nigg*", "fag", "fags", "faggot*", "dyke*", "tranny*", "trannies", "retard", "retards", "retarded", "chink", "chinks", "spic", "spics", "kike*",
+            "cunt*", "slut*", "whore*", "bitch*", "rape*", "raping", "rapist*", "blowjob*",
+            // Espanhol
+            "maricon*", "marica", "maricas", "bollera*", "travelo*", "sudaca*", "negrata*", "subnormal*", "mogolic*", "putita*", "zorra", "zorras",
+            "viola", "violar*", "violarte", "chupap*"
+        };
+
+        // Ofensa que só existe na frase, e ameaça. Comparado sem acento, em minúsculas.
+        private static readonly Regex FraseGrave = new Regex(
+            @"\b(?:seu|sua|tu|you|pinche) (?:macac[oa]|monkey|mono|mona)\b"
+            + @"|\b(?:pret[oa]|negr[oa]|judeu|judia|judi[oa]|indi[oa]|cigan[oa]|gitan[oa]|black|jew) (?:imund|suj|fedid|nojent|suci|asqueros|filthy|dirty)"
+            + @"|\b(?:filthy|dirty) (?:black|jew|indian|gypsy)\b"
+            + @"|\b(?:vou|vamos|irei) (?:te |lhe )?(?:matar|espancar|bater em|quebrar a (?:sua )?cara|surrar|degolar|esfaquear|enforcar)\w*"
+            + @"|\b(?:eu )?te (?:mato|espanco|arrebento|degolo|enforco|reviento)\b"
+            + @"|\b(?:i ?ll|i will|gonna|going to) (?:kill|beat|stab|strangle|hang|hurt) (?:you|him|her)\b"
+            + @"|\b(?:te voy a|voy a|vamos a) (?:matar|golpear|apunalar|degollar|ahorcar|pegar)\w*",
+            RegexOptions.CultureInvariant);
+
+        private static readonly Regex Separadores = new Regex(@"[^a-zñ]+", RegexOptions.CultureInvariant);
+
+        private static readonly Palavras Palavroes = new Palavras(Lista), Graves = new Palavras(ListaGrave);
+
+        /// <summary>Tem palavrão. No filtro ligado, barra a IA; na fala do jogador, conta como ofensa.</summary>
+        public static bool Contem(string texto) => Tem(Palavroes, Simplificar(texto));
+
+        /// <summary>Preconceito, ameaça ou insulto sexual: a IA nunca diz, nem com o palavrão livre.</summary>
+        public static bool Grave(string texto)
+        {
+            var simples = Simplificar(texto);
+            return Tem(Graves, simples) || FraseGrave.IsMatch(Separadores.Replace(simples, " "));
         }
 
-        public static bool Contem(string texto)
+        /// <param name="livre">O jogador liberou o palavrão nas opções.</param>
+        public static bool PodeSerDita(string frase, bool livre) => !Grave(frase) && (livre || !Contem(frase));
+
+        private static bool Tem(Palavras proibidas, string simples)
         {
             var palavra = new StringBuilder();
-            foreach (var c in Simplificar(texto))
+            foreach (var c in simples)
             {
                 if (char.IsLetterOrDigit(c)) palavra.Append(c);
-                else if (c != '-' && Fecha(palavra)) return true; // "foda-se" vira "fodase"
+                else if (c != '-' && Fecha(proibidas, palavra)) return true; // "foda-se" vira "fodase"
             }
-            return Fecha(palavra);
+            return Fecha(proibidas, palavra);
         }
 
-        private static bool Fecha(StringBuilder palavra)
+        private static bool Fecha(Palavras proibidas, StringBuilder palavra)
         {
             if (palavra.Length == 0) return false;
             var texto = palavra.ToString();
             palavra.Clear();
             // "merrrrda": três ou mais letras iguais valem uma, ou duas ("porrrra").
-            return Proibida(texto) || Proibida(Encurtar(texto, 1)) || Proibida(Encurtar(texto, 2));
+            return proibidas.Tem(texto) || proibidas.Tem(Encurtar(texto, 1)) || proibidas.Tem(Encurtar(texto, 2));
         }
 
-        private static bool Proibida(string palavra)
+        private sealed class Palavras
         {
-            if (Exatas.Contains(palavra)) return true;
-            foreach (var prefixo in Prefixos)
-                if (palavra.StartsWith(prefixo, StringComparison.Ordinal)) return true;
-            return false;
+            private readonly HashSet<string> _exatas = new HashSet<string>(StringComparer.Ordinal);
+            private readonly List<string> _prefixos = new List<string>();
+
+            public Palavras(string[] lista)
+            {
+                foreach (var item in lista)
+                {
+                    if (item[item.Length - 1] == '*') _prefixos.Add(item.Substring(0, item.Length - 1));
+                    else _exatas.Add(item);
+                }
+            }
+
+            public bool Tem(string palavra)
+            {
+                if (_exatas.Contains(palavra)) return true;
+                foreach (var prefixo in _prefixos)
+                    if (palavra.StartsWith(prefixo, StringComparison.Ordinal)) return true;
+                return false;
+            }
         }
 
         private static string Encurtar(string palavra, int manter)

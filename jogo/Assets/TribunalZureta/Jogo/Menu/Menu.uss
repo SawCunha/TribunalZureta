@@ -193,6 +193,22 @@
     padding: 34px 56px;
 }
 
+/* São nove linhas: mais baixas que nas outras placas, para caber na tela. */
+.placa--opcoes .volume,
+.placa--opcoes .seletor,
+.placa--opcoes .linha-abrir {
+    height: 72px;
+    margin-bottom: 4px;
+}
+
+.placa--opcoes .volume-valor {
+    bottom: 4px;
+}
+
+.placa--opcoes .seletor--longo .seletor-valor {
+    max-height: 60px;
+}
+
 .linha {
     width: 100%;
 }
@@ -338,8 +354,200 @@
     background-color: var(--creme);
 }
 
+/* Linha de opções que abre outra placa. */
+.linha-abrir {
+    width: 100%;
+    height: 80px;
+    margin: 0 0 6px 0;
+    padding: 0 32px 0 28px;
+    border-width: 6px;
+    border-radius: 26px;
+    border-color: rgba(31, 10, 28, 0);
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-left;
+    font-size: 40px;
+    transition-property: background-color;
+    transition-duration: 120ms;
+}
+
+.linha-abrir:hover,
+.linha-abrir:focus {
+    border-color: var(--tinta);
+    background-color: var(--menta);
+}
+
+.linha-abrir:active {
+    background-color: var(--ouro);
+}
+
+.linha-abrir-seta {
+    position: absolute;
+    right: 32px;
+    top: 0;
+    bottom: 8px;
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-text-align: middle-right;
+    font-size: 56px;
+}
+
 .opcoes-voltar {
     margin-top: 18px;
+}
+
+.placa--botoes {
+    width: 1240px;
+    padding: 28px 56px;
+}
+
+.placa--botoes .placa-titulo {
+    margin: 0;
+}
+
+.botoes-colunas {
+    width: 100%;
+    height: 44px;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.botoes-coluna {
+    width: 320px;
+    margin: 0 0 0 16px;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 32px;
+}
+
+.botoes-coluna--sem {
+    -unity-font-definition: var(--fonte-texto);
+    font-size: 28px;
+}
+
+.botoes-linhas {
+    width: 100%;
+}
+
+.acao {
+    height: 90px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.acao-simbolo {
+    width: 72px;
+    height: 72px;
+    margin: 0 22px 0 8px;
+    flex-shrink: 0;
+}
+
+.acao-nome {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-left;
+    font-size: 40px;
+}
+
+.campo {
+    width: 320px;
+    height: 84px;
+    margin: 0 0 0 16px;
+    padding: 0;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-width: 6px;
+    border-radius: 26px;
+    border-color: rgba(31, 10, 28, 0);
+    background-color: rgba(0, 0, 0, 0);
+    transition-property: background-color;
+    transition-duration: 120ms;
+}
+
+.campo:hover,
+.campo:focus {
+    border-color: var(--tinta);
+    background-color: var(--menta);
+}
+
+.campo.campo--espera {
+    border-color: var(--tinta);
+    background-color: var(--ouro);
+}
+
+.campo--sem .tecla {
+    opacity: 0.55;
+}
+
+/* O desenho estica só no meio, para caber "R" e "Page Down". */
+.tecla {
+    min-width: 64px;
+    height: 64px;
+    margin: 0;
+    padding: 0 20px 10px 20px;
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 34px;
+}
+
+.tecla--teclado {
+    color: var(--tinta);
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Acoes/Arte/tecla.svg");
+    -unity-slice-left: 14;
+    -unity-slice-right: 14;
+    -unity-slice-top: 14;
+    -unity-slice-bottom: 20;
+}
+
+.tecla--controle {
+    color: var(--creme);
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Acoes/Arte/botao-controle.svg");
+    -unity-slice-left: 23;
+    -unity-slice-right: 23;
+    -unity-slice-top: 23;
+    -unity-slice-bottom: 24;
+}
+
+.tecla--longa {
+    font-size: 26px;
+}
+
+.campo--espera .tecla {
+    width: 100%;
+    padding: 0 8px;
+    color: var(--tinta);
+    background-image: none;
+    white-space: normal;
+    font-size: 25px;
+}
+
+.botoes-dica {
+    width: 100%;
+    height: 46px;
+    margin: 6px 0 12px 0;
+    padding: 0;
+    border-radius: 16px;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-center;
+    font-size: 28px;
+}
+
+.botoes-dica--alerta {
+    background-color: var(--perigo);
+}
+
+.botoes-restaurar {
+    width: 500px;
 }
 
 .placa--conquistas {

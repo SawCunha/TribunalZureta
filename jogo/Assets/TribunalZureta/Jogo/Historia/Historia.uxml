@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Historia.uss" />
+    <ui:VisualElement name="historia-fundo" class="historia-fundo">
+        <ui:VisualElement name="historia-folha" class="historia-folha" picking-mode="Ignore">
+            <ui:Label name="historia-titulo" class="historia-titulo" picking-mode="Ignore" />
+            <ui:VisualElement name="historia-texto" class="historia-texto" picking-mode="Ignore" />
+            <ui:Button name="historia-voltar" text="#menu.voltar" class="botao historia-voltar" />
+        </ui:VisualElement>
+        <ui:VisualElement name="historia-retrato" class="historia-retrato" picking-mode="Ignore">
+            <ui:VisualElement class="historia-moldura" picking-mode="Ignore" />
+            <ui:VisualElement class="historia-tela" picking-mode="Ignore">
+                <ui:VisualElement name="historia-juiz" class="historia-juiz" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="historia-placa" picking-mode="Ignore">
+                <ui:Label name="historia-nome" class="historia-nome" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

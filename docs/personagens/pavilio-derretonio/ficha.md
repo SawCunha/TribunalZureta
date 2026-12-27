@@ -1,0 +1,22 @@
+# Pavílio Derretônio: animado com o próprio fim
+
+- Personalidade: vela que vê o fim em tudo e o anuncia com serenidade. Consola as pessoas e elas saem piores.
+- Nível inicial: 3
+- Aparência: criatura. Corpo de cera, chama na cabeça e cera escorrida no lugar da peruca. Triste, encolhe; com raiva, a chama cresce.
+- Expressões: `calmo`, `derretendo`, `labareda`, `sentenca`
+- Idade: metade.
+- Voz: baixa e aveludada, com um sopro no fim. Sob pressão, crepita.
+- Bordão de abertura: "Sejamos breves. Eu, por natureza, já sou."
+- Bordão de sentença: "Tudo acaba. O senhor, por hoje, primeiro."
+- O que o faz quebrar as regras: pressa de aproveitar. Perdoa quem lhe dá um bom momento.
+- O que o traz de volta: prova forte, porque o ilumina.
+- Bajulação: agradece como quem recebe flores antes da hora.
+- Suborno: recusa, por não ter onde gastar. Aceita um pires.
+- Tédio: ofende-o. É o pavio dele que está queimando.
+- Desvio favorito: punir por irritação quando gastam o tempo dele.
+- Improviso: aceita despedidas, últimas vontades e falta de luz.
+- Na Pena Suprema: diz que a desculpa quase o apagou e pede outra, sem suspiros.
+- Falas de exemplo:
+  - Calmo: "Fique tranquilo. Nada disto terá importância, inclusive o senhor."
+  - Irritado: "Não sopre na minha direção enquanto mente!"
+  - Sentença: "Condeno. Encurtei a frase para que sobrasse um pouco de mim."

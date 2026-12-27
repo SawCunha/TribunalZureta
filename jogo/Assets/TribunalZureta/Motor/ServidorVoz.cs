@@ -21,7 +21,7 @@ namespace TribunalZureta
             {
                 arquivos.ModeloVoz,
                 "--host", "127.0.0.1", "--port", porta.ToString(),
-                // Uma fala por vez, com o menor uso de RAM medido; ver docs/requisitos.md.
+                // Uma fala por vez, com o menor uso de RAM medido; ver docs/tecnico/requisitos.md.
                 "--cpu", "--batch", "1", "--zac-threads", "1"
             });
         }

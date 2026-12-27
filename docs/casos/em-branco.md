@@ -2,9 +2,9 @@
 
 Situação: rascunho, aguardando aprovação do usuário.
 
-- **Crime:** (igual a `docs/crimes.md`)
-- **Pena mínima:** (igual a `docs/crimes.md`)
-- **Pena máxima:** (igual a `docs/crimes.md`)
+- **Crime:** (igual a `docs/jogo/crimes.md`)
+- **Pena mínima:** (igual a `docs/jogo/crimes.md`)
+- **Pena máxima:** (igual a `docs/jogo/crimes.md`)
 - **Pena Suprema:** sim ou não
 
 ## Narração
@@ -110,3 +110,20 @@ Situação: rascunho, aguardando aprovação do usuário.
 - **Incisório Vírgulus:** (o detalhe burocrático que o incomoda mais que o crime)
 - **Dramélio Faniquito:** (por quem ele chora e por que se ofende)
 - **Corúncio Espreitov:** (quem ele acha que o vigia e o que quer ganhar)
+- **Cronúncio Ponteirudo:** (o que demorou demais)
+- **Vetústia Naftalina:** (como era no tempo dela)
+- **Teoremundo Calculéssio:** (a conta que ele faz e erra)
+- **Dubitônio Talvezes:** (os dois lados que o dividem)
+- **Bravúrdio Marchante:** (a indisciplina que o incomoda)
+- **Automácio Parafúncio:** (o que o sistema dele não reconhece)
+- **Cochílio Pestanudo:** (o que tem a ver com sono)
+- **Gulósio Quitutério:** (a comida da história)
+- **Estrelúcia Palcovaz:** (quem roubou a cena dela)
+- **Sortêncio Dadívio:** (em que ele aposta)
+- **Bisbilhúncia Fofocaldi:** (o detalhe da vida alheia que ela quer)
+- **Rimálio Versejundo:** (a rima ou a falta dela)
+- **Pavílio Derretônio:** (o fim que ele enxerga)
+- **Espinélia Rancúrdia:** (a mágoa que o caso lembra)
+- **Funérea Crisântema:** (o objeto que ela vela)
+- **Tracílio Roementa:** (o papel que ele comeu)
+- **Cartomâncio Profetúrio:** (o que ele já viu acontecer)

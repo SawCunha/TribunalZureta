@@ -11,7 +11,24 @@
   "juizes": [
     { "id": "incisorio-virgulus", "nivel": 5, "paciencia": 12, "chanceDeCitar": 0.7, "formalista": true },
     { "id": "dramelio-faniquito", "nivel": 3, "paciencia": 10, "chanceDeCitar": 0.25 },
-    { "id": "coruncio-espreitov", "nivel": 2, "paciencia": 9, "chanceDeCitar": 0.25, "paranoico": true }
+    { "id": "coruncio-espreitov", "nivel": 2, "paciencia": 9, "chanceDeCitar": 0.25, "paranoico": true },
+    { "id": "cronuncio-ponteirudo", "nivel": 4, "paciencia": 8, "chanceDeCitar": 0.4 },
+    { "id": "vetustia-naftalina", "nivel": 4, "paciencia": 11, "chanceDeCitar": 0.6 },
+    { "id": "teoremundo-calculessio", "nivel": 5, "paciencia": 12, "chanceDeCitar": 0.6 },
+    { "id": "dubitonio-talvezes", "nivel": 3, "paciencia": 13, "chanceDeCitar": 0.3 },
+    { "id": "bravurdio-marchante", "nivel": 5, "paciencia": 8, "chanceDeCitar": 0.6 },
+    { "id": "automacio-parafuncio", "nivel": 4, "paciencia": 11, "chanceDeCitar": 0.6, "formalista": true },
+    { "id": "cochilio-pestanudo", "nivel": 2, "paciencia": 12, "chanceDeCitar": 0.15 },
+    { "id": "gulosio-quituterio", "nivel": 2, "paciencia": 10, "chanceDeCitar": 0.2 },
+    { "id": "estrelucia-palcovaz", "nivel": 2, "paciencia": 9, "chanceDeCitar": 0.15 },
+    { "id": "sortencio-dadivio", "nivel": 1, "paciencia": 10, "chanceDeCitar": 0.1 },
+    { "id": "bisbilhuncia-fofocaldi", "nivel": 2, "paciencia": 12, "chanceDeCitar": 0.2 },
+    { "id": "rimalio-versejundo", "nivel": 3, "paciencia": 10, "chanceDeCitar": 0.3 },
+    { "id": "pavilio-derretonio", "nivel": 3, "paciencia": 9, "chanceDeCitar": 0.3 },
+    { "id": "espinelia-rancurdia", "nivel": 4, "paciencia": 8, "chanceDeCitar": 0.5 },
+    { "id": "funerea-crisantema", "nivel": 4, "paciencia": 13, "chanceDeCitar": 0.4 },
+    { "id": "tracilio-roementa", "nivel": 1, "paciencia": 9, "chanceDeCitar": 0.1 },
+    { "id": "cartomancio-profeturio", "nivel": 1, "paciencia": 11, "chanceDeCitar": 0.15 }
   ],
   "casosComPenaSuprema": [
     "02-pombo-aluguel", "04-segunda-usada", "07-sofa-velocidade", "10-ultima-letra",

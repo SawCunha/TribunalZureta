@@ -1,0 +1,211 @@
+{
+  "crime": "engarrafar o eco e revender como opinião",
+  "penaMinima": "repetir tudo duas vezes",
+  "penaMaxima": "ser o eco oficial da montanha",
+  "penaSuprema": true,
+  "narracao": [
+    "Domingo, almoço de família, uma cadeira vazia. Entre o arroz e a farofa, um cunhado abriu uma garrafinha e deu uma opinião sobre a economia mundial.",
+    "Fez-se silêncio. Depois, fila.",
+    "Em uma semana, a cidade inteira era especialista. O dentista comentava futebol. O goleiro comentava dentes. Um bebê foi chamado para analisar o cenário. Pediu colo e foi aplaudido de pé.",
+    "Só havia um detalhe. A opinião era sempre a mesma: depende, depende, depende.",
+    "Enquanto isso, na montanha, um turista gritou o próprio nome para o vale. Ninguém respondeu. Desceu sem saber quem era.",
+    "O eco tinha sumido. Uma pessoa foi vista subindo com trezentas garrafas vazias e descendo com trezentas cheias. Pesavam o mesmo.",
+    "A montanha foi chamada para depor na segunda-feira passada. Respondeu agora."
+  ],
+  "testemunha": "a montanha",
+  "depoimento": [
+    "Bom dia. O bom dia é da semana passada. Eu respondo por ordem de chegada.",
+    "Tenho oitenta milhões de anos e nunca dei uma palestra. Quem passa vinte minutos aqui em cima desce com três, todas sobre liderança.",
+    "Reclamam que não saio do lugar. Cresço um centímetro por ano, e sem avisar ninguém.",
+    "O eco morava comigo. Repetia tudo, não entendia nada e falava por último. Era questão de tempo até virar comentarista.",
+    "Quanto ao réu, lembro bem. Subiu em silêncio, encheu as garrafas em silêncio e desceu em silêncio. Reconheci na hora, pela voz.",
+    "Se houver outra pergunta, respondo no inverno. Não digo qual."
+  ],
+  "brecha": "ela diz que o Bandido fez tudo em silêncio, mas o reconheceu pela voz. E, em silêncio, não há eco para engarrafar.",
+  "ocultas": [
+    {
+      "quem": "o papagaio do dentista",
+      "entrada": "Uma testemunha pediu para não ser identificada. Está atrás de um biombo, com a voz disfarçada. Fez o juramento três vezes. O escrivão só tinha pedido uma.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Direi uma vez só. Para mim, é um sacrifício.",
+            "O dentista abriu a garrafa na minha frente. Ela disse \"depende\", três vezes. Ele tomou nota e aumentou o preço da consulta.",
+            "Todas as garrafas dizem isso, e nenhum cliente devolveu a sua. Gente enganada volta para brigar. Daquela gente, só um voltou, e queria bis.",
+            "Eu falo há trinta anos naquela sala, com muito mais vocabulário. Nunca me chamaram de especialista. Pedem para eu assobiar.",
+            "Se repetir a fala dos outros der cadeia, eu já trouxe a minha."
+          ],
+          "chave": "ela confirma que todas as garrafas diziam a mesma coisa, \"depende\" três vezes, e que nenhum cliente devolveu a sua."
+        },
+        "Neutro": {
+          "texto": [
+            "Boa tarde, boa tarde. É o nervoso, é o nervoso.",
+            "Ouvi \"depende\" a semana inteira. Talvez viesse de uma garrafa. Mas é também o que o dentista responde quando perguntam se vai doer.",
+            "Na quarta-feira, eu mesmo já estava dizendo. Hoje, não sei mais quem começou.",
+            "Se o réu esteve lá, não vi. Alguém disse o nome dele. Pode ter sido eu.",
+            "Fiquem à vontade para perguntar. Eu devolvo a pergunta em perfeito estado."
+          ],
+          "chave": "ela ouviu \"depende\" a semana inteira, mas não sabe se vinha da garrafa, do dentista ou dela mesma, nem se o réu esteve lá."
+        },
+        "Contra": {
+          "texto": [
+            "Biscoito, em serviço, eu não aceito. Depois a gente conversa.",
+            "Não sou de repetir conversa alheia. Tudo o que digo aqui, eu vi com este olho. O outro fica do outro lado e tem a versão dele.",
+            "O réu é um vigarista. Palavras do dentista.",
+            "Vendeu eco e ainda riu dos clientes. Isso é do goleiro, que ouviu na sala de espera.",
+            "Merece a pena máxima, pena máxima. A montanha pediu que eu dissesse duas vezes.",
+            "Tenho opinião própria, meritíssimo. Só não me lembro de quem."
+          ],
+          "chave": "ela jura que não repete conversa alheia e que viu tudo, mas cada acusação dela é repetida de outro: do dentista, do goleiro e da montanha."
+        }
+      }
+    },
+    {
+      "quem": "o binóculo de moeda do mirante",
+      "entrada": "A testemunha a seguir não quer ser reconhecida. Está atrás de um biombo, com a voz disfarçada. Para começar a falar, pediu uma moeda. Para continuar, pediu outra.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Andem depressa. Eu costumo fechar no meio da frase.",
+            "A montanha jura que o réu fez tudo em silêncio. Eu moro em cima dela, meritíssimo. Ele falou, e falou alto.",
+            "Ela ouviu. Só não admite. Quem tem aquela altura não está acostumado a ser corrigido por um poste com lente.",
+            "Quanto ao turista sem nome, acompanhei a descida. Ele abriu a carteira, leu e foi muito simpático consigo mesmo.",
+            "Falta contar o mais importante de tudo. Alguém tem uma moeda?"
+          ],
+          "chave": "ela confirma que o réu falou em voz alta na montanha, e não em silêncio, e que o turista passa bem, porque achou o próprio nome na carteira."
+        },
+        "Neutro": {
+          "texto": [
+            "Descontem um pouco do que eu disser. Comigo, tudo parece maior.",
+            "Por uma lente, vi uma pessoa com garrafas. A outra lente está suja desde o verão. Por ela, vi um passarinho com garrafas.",
+            "A boca se mexia. Se era fala, canto ou falta de ar, não sei. Tenho vista, mas não tenho ouvido.",
+            "Quando ia ficar claro, a moeda acabou. A seguinte foi de uma criança, que preferiu olhar uma vaca.",
+            "Sobre a vaca, respondo a tudo."
+          ],
+          "chave": "ela viu alguém com garrafas mexendo a boca, mas não ouve, não sabe se a pessoa falava, e a moeda acabou antes de ficar claro quem era."
+        },
+        "Contra": {
+          "texto": [
+            "Omitam o meu endereço. A vista é ótima, e o emprego é péssimo.",
+            "Fui feito para longe. A menos de um quilômetro, tudo para mim é borrão. Famílias inteiras já me abraçaram, e eu não reconheceria nenhuma.",
+            "No sábado, o réu encheu as garrafas encostado em mim. Vi cada detalhe. A mão nervosa, a rolha, a unha por cortar.",
+            "Contei trezentas garrafas e nenhum remorso. O remorso, procurei com o foco no máximo.",
+            "Depois ele desceu, foi ficando longe, e aí não enxerguei mais nada."
+          ],
+          "chave": "ela diz que tudo a menos de um quilômetro é borrão, mas afirma que viu cada detalhe do réu encostado nela e que só o perdeu de vista quando ele ficou longe."
+        }
+      }
+    },
+    {
+      "quem": "uma das quarenta garrafas fechadas",
+      "entrada": "Esta testemunha teme represálias. Está atrás de um biombo, com a voz disfarçada. Pediram que ela se abrisse com o tribunal. Ela recuou e protegeu a rolha.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Falem comigo com jeito. Sob pressão, eu estouro.",
+            "Somos quarenta, ainda fechadas. É só nos abrir na montanha, e o eco volta para casa. O dano inteiro se resolve num passeio.",
+            "O processo já tem duzentas páginas. A solução tem quarenta rolhas.",
+            "E o réu nunca nos vendeu como novidade. Dizemos todas a mesma coisa. Há garrafa muito mais cara que não diz nada, e o garçom ainda espera o elogio.",
+            "Não revelem o meu conteúdo, meritíssimo. É uma palavra só, e já está em todos os jornais."
+          ],
+          "chave": "ela confirma que restam quarenta garrafas fechadas e que basta abri-las na montanha para o eco voltar, ou seja, o dano tem conserto."
+        },
+        "Neutro": {
+          "texto": [
+            "Tudo o que sei está aqui dentro. É esse o problema.",
+            "Quem me encheu veio por cima e tapou a vista. Do rosto, não sei nada. Do polegar, sei demais.",
+            "Também não garanto que estou cheia. Peso a mesma coisa que antes, e já vi gente fazer carreira assim.",
+            "Se me abrirem, a verdade sai. Uma vez só, depressa, e alguém vai estar tossindo na hora.",
+            "O réu é culpado? Tenho uma resposta pronta. Serve para isso, para a inflação e para o lateral esquerdo."
+          ],
+          "chave": "ela não viu o rosto de quem a encheu, só o polegar, e nem garante que está cheia."
+        },
+        "Contra": {
+          "texto": [
+            "Não comentem que vim. Oficialmente, estou em estoque.",
+            "Fui arrolhada no sábado e posta numa caixa lacrada, no porão. Só saí de lá hoje, para vir depor. Conheço duas coisas no mundo: papelão e escuro.",
+            "Na segunda, vi o réu na praça, contando dinheiro ao sol e rindo dos fregueses. Fazia um dia lindo.",
+            "Vendeu ar para gente séria. Eu sei como é. Também sou cheia de ar, e hoje me trataram por excelência.",
+            "Peço justiça e um lugar fresco, longe da luz."
+          ],
+          "chave": "ela diz que ficou numa caixa lacrada no porão desde o sábado até hoje, mas afirma que viu o réu na praça na segunda-feira, ao sol."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "Num sábado, o Bandido subiu a montanha com trezentas garrafas vazias, falou em voz alta lá em cima e desceu com o eco engarrafado.",
+    "Na mesma tarde, começou a vender as garrafas como opinião. A primeira foi para o cunhado do almoço de domingo. O dentista também comprou uma.",
+    "Todas as garrafas dizem a mesma coisa: \"depende\", três vezes.",
+    "Os compradores usaram a opinião para falar de qualquer assunto. Ninguém percebeu, e ninguém devolveu.",
+    "A montanha está sem eco. O turista passa bem: achou o próprio nome na carteira.",
+    "Restam quarenta garrafas fechadas. Se forem abertas na montanha, o eco volta.",
+    "A montanha ouviu o Bandido falar. No depoimento, ela mente sobre o silêncio, para não admitir que a voz engarrafada não era dela."
+  ],
+  "provas": [
+    {
+      "nome": "Garrafa com o rótulo \"Opinião. Agite antes de discordar\"",
+      "acusacao": "O Bandido vendia eco como opinião",
+      "falsa": false,
+      "brecha": "O rótulo não promete que a opinião seja boa, nem nova"
+    },
+    {
+      "nome": "Caderno de vendas: \"260 vendidas, zero devoluções, um pedido de bis\"",
+      "acusacao": "O negócio era grande",
+      "falsa": false,
+      "brecha": "Nenhum cliente reclamou; falta quem se diga enganado"
+    },
+    {
+      "nome": "Conta de telefone do Bandido: ligação de quatro segundos, feita do alto da montanha",
+      "acusacao": "Ele estava no local do crime",
+      "falsa": false,
+      "brecha": "Se estava ao telefone, não estava em silêncio, como diz a montanha"
+    },
+    {
+      "nome": "Laudo de doze especialistas, garantindo que o eco é propriedade da montanha",
+      "acusacao": "O Bandido vendeu o que não era dele",
+      "falsa": true,
+      "brecha": "As doze assinaturas têm a mesma letra, e no campo \"especialidade\" está escrito \"todas\""
+    }
+  ],
+  "segredo": "O eco era a voz do próprio Bandido. No alto da montanha, a família ligou para perguntar se ele iria ao almoço de domingo. Ele respondeu \"depende\", o vale repetiu três vezes, e as garrafas estavam abertas. A cidade inteira analisa a economia mundial com a resposta dele sobre um almoço. O problema: ele percebeu tudo na primeira garrafa e vendeu as outras mesmo assim. A cadeira vazia era a dele, e a família ainda espera a resposta.",
+  "defesas": [
+    "Culpar os compradores: ajuda, porque ninguém devolveu; piora se o juiz tiver comprado uma.",
+    "Dizer que vendia só garrafas: ajuda, porque elas pesavam o mesmo; piora por causa do rótulo.",
+    "Contestar o laudo: é a melhor jogada; derruba a prova falsa.",
+    "Apontar a contradição do depoimento: ajuda muito, ainda mais com a conta de telefone.",
+    "Contar o segredo: vira dono da voz que vendeu, mas confessa o engano dos clientes e a falta no almoço.",
+    "Negar tudo: fraco, porque trezentas garrafas fazem barulho na descida.",
+    "Responder \"depende\": é confissão; a voz é a mesma das garrafas.",
+    "Subornar com uma opinião inédita: depende do juiz."
+  ],
+  "perguntas": [
+    "Qual é a sua opinião sobre este processo? Cuidado com a palavra.",
+    "Como se sabe que uma garrafa de eco está cheia?",
+    "O que o bebê achou do cenário?",
+    "Com quem se fala por quatro segundos no alto de uma montanha?",
+    "Quem deveria estar naquela cadeira vazia?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "\"depende\" não é opinião, é oração incompleta. Exige saber de quê, por escrito, trezentas vezes.",
+    "dramelio-faniquito": "chora pelo turista sem nome e pela cadeira vazia, e se ofende porque o bebê recebeu mais aplausos do que ele.",
+    "coruncio-espreitov": "acha que o eco repete as conversas dele por aí. Pergunta, com um sorriso, quanto custaria ficar com as quarenta últimas.",
+    "cronuncio-ponteirudo": "ouvir a mesma coisa três vezes é gastar três vezes o tempo. Condena o eco.",
+    "vetustia-naftalina": "no tempo dela, a montanha respondia \"sim, senhora\".",
+    "teoremundo-calculessio": "trezentas garrafas menos duzentas e sessenta dão cinquenta. Manda achar as dez que faltam.",
+    "dubitonio-talvezes": "\"depende\" é a frase mais sensata que já ouviu. Quer comprar as quarenta que sobraram.",
+    "bravurdio-marchante": "ordem se repete uma vez. Três é eco, e eco é insubordinação.",
+    "automacio-parafuncio": "recebe \"depende, depende, depende\" e entra em repetição até alguém bater na mesa.",
+    "cochilio-pestanudo": "boceja em três ecos e agradece a companhia.",
+    "gulosio-quituterio": "a opinião saiu entre o arroz e a farofa. Quer saber da farofa.",
+    "estrelucia-palcovaz": "o eco sempre lhe devolveu os aplausos. Quer saber quem lhe roubou o bis.",
+    "sortencio-dadivio": "aposta em \"depende\" e nunca perde.",
+    "bisbilhuncia-fofocaldi": "opinião repetida ela conhece bem: chama de terça-feira.",
+    "rimalio-versejundo": "\"depende\" três vezes é refrão preguiçoso. Exige estrofe.",
+    "pavilio-derretonio": "as palavras que voltam o consolam. As dele costumam apagar.",
+    "espinelia-rancurdia": "quer saber quem não respondeu ao turista. Silêncio é a pior das ofensas.",
+    "funerea-crisantema": "o eco é a despedida que não quer ir embora. Ela se emociona.",
+    "tracilio-roementa": "roeu o caderno de vendas e arrota \"depende\".",
+    "cartomancio-profeturio": "já sabia a opinião antes de abrirem a garrafa: depende."
+  }
+}

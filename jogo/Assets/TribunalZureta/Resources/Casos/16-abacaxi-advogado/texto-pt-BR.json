@@ -1,0 +1,210 @@
+{
+  "crime": "criar um abacaxi com diploma falso de advogado",
+  "penaMinima": "pagar o cursinho do abacaxi",
+  "penaMaxima": "ser defendido só por ele, para sempre",
+  "penaSuprema": true,
+  "narracao": [
+    "Foi neste mesmo fórum. Sexta-feira, cinco da tarde. Entrou um abacaxi de terno, pediu a palavra e falou por quarenta minutos. Ninguém entendeu nada. Por isso, ninguém desconfiou.",
+    "Ganhou a primeira causa por cansaço. Na segunda, defendeu uma cebola, e o júri chorou. Na terceira, representou os dois lados do mesmo divórcio. Venceu a si próprio e cobrou de ambos.",
+    "A carreira ia bem, até que um estagiário leu o diploma. Ninguém nunca tinha lido um.",
+    "Estava escrito bacharel em Direto, sem o i. O carimbo era uma batata. A batata já está colaborando com a justiça.",
+    "Dezenove clientes querem o dinheiro de volta. O abacaxi explicou que isso seria outra causa.",
+    "Diploma não dá em árvore. Abacaxi também não. Alguém plantou os dois.",
+    "O abacaxi entregou o depoimento em três vias. Já recorreu da segunda."
+  ],
+  "testemunha": "o abacaxi",
+  "depoimento": [
+    "Excelência, data vênia, nada do que eu disser poderá ser compreendido. É a praxe.",
+    "Sou filho da terra, em sentido estrito. Estudei à noite, na fruteira. A banana largou o curso no primeiro semestre. Casca fina.",
+    "Alegam que meu diploma é falso. O dos meus colegas é verdadeiro, e olhe a situação do país.",
+    "Alegam que enrolei clientes. Enrolar, qualquer um enrola. Eu protocolo.",
+    "Quanto ao réu, nunca vi essa pessoa. Não sei quem é, não sei onde mora, e ela me regava muito mal.",
+    "Nestes termos, peço deferimento, a palavra final e uma sala sem hortelã."
+  ],
+  "brecha": "ele jura que nunca viu o Bandido, mas reclama de como era regado por ele.",
+  "ocultas": [
+    {
+      "quem": "a batata do carimbo",
+      "entrada": "Por acordo com a justiça, esta testemunha depõe atrás de um biombo, com a voz disfarçada. Chegou num saco de rede. Os colegas de saco preferiram o silêncio.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Tenho muitos olhos. Todos viram a mesma coisa.",
+            "O abacaxi estudou. Estava matriculado e assistia às aulas da fruteira, com a câmera ligada. Por causa dele, meia dúzia de tomates sabe direito romano.",
+            "E nunca perdeu uma causa. Nenhum juiz se rendeu ao meu carimbo. Eu vi o meu carimbo.",
+            "Procuram um grande falsário, meritíssimo. Um grande falsário não vai à feira buscar o material.",
+            "É tudo. Quero voltar para debaixo da terra, que lá se conversa melhor."
+          ],
+          "chave": "ela confirma que o abacaxi estava matriculado, assistia às aulas da fruteira com a câmera ligada e nunca perdeu uma causa."
+        },
+        "Neutro": {
+          "texto": [
+            "Nasci enterrada. De lei, entendo pouco. De ficar por baixo, entendo tudo.",
+            "Alguém me pegou, me passou na tinta e me apertou com força. Achei que era a receita.",
+            "Não li o papel. Eu estava de cara nele. Dessa distância, diploma e convite de festa junina são iguais.",
+            "A mão era firme e cheirava a alho. Isso inocenta pouca gente.",
+            "Só sei que alguém, naquela noite, jantou sem acompanhamento."
+          ],
+          "chave": "ela não sabe o que carimbou, se era diploma ou convite de festa junina, nem de quem era a mão."
+        },
+        "Contra": {
+          "texto": [
+            "Colaboro por vontade própria. A panela no fogo foi só um detalhe da conversa.",
+            "O réu comandava uma fábrica de diplomas. Toda noite, durante meses, eu carimbava uma pilha. Dentista, engenheiro, capitão de navio.",
+            "Ele me cortou ao meio para isso. Desde então, sou uma pessoa dividida.",
+            "Guardo cada detalhe, porque só encostei em papel uma vez na vida. Um diploma, uma carimbada, e me devolveram ao cesto.",
+            "Prendam o réu depressa. Já estou brotando."
+          ],
+          "chave": "ela diz que carimbou pilhas de diplomas durante meses, mas também diz que só encostou em papel uma vez na vida."
+        }
+      }
+    },
+    {
+      "quem": "o estagiário do fórum",
+      "entrada": "A testemunha pediu sigilo. Ela mesma buscou o biombo, montou o biombo e entrou atrás dele, já com a voz disfarçada. Antes, serviu o café.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "O meu nome não consta nos autos. Nem na folha de pagamento.",
+            "Arquivei todas as causas daquele abacaxi. Nunca perdeu nenhuma. Um doutor daqui perdeu três e o caminho da sala.",
+            "Ninguém foi preso por culpa dele. A cebola foi absolvida e refez a vida num refogado.",
+            "Dezenove clientes querem o dinheiro de volta. A vitória, nenhum quis devolver.",
+            "Estudo há seis anos, e ainda não me deixam falar. Ele é uma fruta e nunca foi interrompido."
+          ],
+          "chave": "ela confirma que o abacaxi nunca perdeu uma causa, que ninguém foi preso por culpa dele e que a cebola foi absolvida."
+        },
+        "Neutro": {
+          "texto": [
+            "Estou aqui para aprender. Já sei trocar o galão de água.",
+            "Li aquele diploma. Faltava uma letra. Avisei três pessoas. A primeira me pediu um café. A segunda, com açúcar. A terceira era o abacaxi, que pediu prazo.",
+            "Quem fez o papel, não sei. Não estava assinado por ninguém que admita.",
+            "O abacaxi me pareceu competente. Mas achei isso de todos, na primeira semana.",
+            "Não condeno nem absolvo. Não me deram a senha do sistema."
+          ],
+          "chave": "ela leu o diploma e viu que faltava uma letra, mas não sabe quem fez o papel."
+        },
+        "Contra": {
+          "texto": [
+            "Prefiro o anonimato. É também o meu cargo.",
+            "Não saio deste prédio há dois anos. Nem para almoçar. Soube do verão por um processo.",
+            "E toda manhã, às sete, eu passava pelo quintal do réu e via o abacaxi tomando aula de mentira. Fica do outro lado da cidade. É um bom passeio.",
+            "O réu regava com uma mão e falsificava com a outra. Aqui, ninguém usa as duas.",
+            "Acuso com total segurança. Se der errado, a culpa é minha. Está no contrato."
+          ],
+          "chave": "ela diz que não sai do prédio do fórum há dois anos, mas conta que toda manhã passava pelo quintal do réu, do outro lado da cidade."
+        }
+      }
+    },
+    {
+      "quem": "a impressora do réu",
+      "entrada": "Com biombo, voz disfarçada e muita má vontade, chega outra testemunha. Às nove, ela disse que estava pronta. Começou ao meio-dia, depois de dois tapas.",
+      "versoes": {
+        "Favor": {
+          "texto": [
+            "Moro naquela casa, embaixo de uma pilha de roupa. Só me visitam em caso de prazo.",
+            "O abacaxi jura que nunca viu o réu. Foi plantado por ele, regado por ele e criado naquele quintal. Dá para ver da minha tomada.",
+            "Bastou um terno, e a fruta esqueceu o quintal. Já vi isso acontecer com gente.",
+            "Se ele mente sobre quem o regou, imaginem sobre o resto.",
+            "Era só isso. Acabou o papel, e a minha boa vontade usava o mesmo cartucho."
+          ],
+          "chave": "ela confirma que o réu plantou, regou e criou o abacaxi no quintal, e que o abacaxi mente quando jura que nunca o viu."
+        },
+        "Neutro": {
+          "texto": [
+            "Recebi muitas ordens naquela noite. Ignorei quase todas. As outras, fiz em dobro.",
+            "Saiu uma folha. Ou era o diploma, ou aquela página em branco com uma linha no rodapé. Essa sai sempre.",
+            "Não leio o que imprimo. Se lesse, já teria pedido demissão.",
+            "Alguém apertou o mesmo botão onze vezes. Isso não identifica o réu. Isso identifica a humanidade.",
+            "O meu laudo é o de costume: erro desconhecido."
+          ],
+          "chave": "ela não sabe se a folha que imprimiu era o diploma nem quem apertou o botão."
+        },
+        "Contra": {
+          "texto": [
+            "Vou falar, mas só frente. No verso, eu engasgo.",
+            "O diploma saiu de mim no mês passado, quentinho, com brasão e moldura. O réu assistiu a tudo sorrindo.",
+            "Usar logo a mim, que não imprimo uma folha há três anos. Nem uma. Falta o amarelo. O texto é todo preto, mas falta o amarelo.",
+            "Fiz o que pude para impedir. Pisquei uma luz que ninguém sabe o que significa.",
+            "Condenem o réu. Se não funcionar, desliguem e condenem de novo."
+          ],
+          "chave": "ela diz que imprimiu o diploma no mês passado, mas também diz que não imprime uma folha há três anos, porque falta o amarelo."
+        }
+      }
+    }
+  ],
+  "fatos": [
+    "O Bandido plantou, regou e criou o abacaxi no quintal de casa.",
+    "O diploma pendurado no escritório do abacaxi é falso: o Bandido o imprimiu em casa e carimbou com uma batata.",
+    "O abacaxi foi matriculado numa faculdade a distância e assistiu às aulas da fruteira, com a câmera ligada.",
+    "O abacaxi nunca perdeu uma causa. Num divórcio, defendeu os dois lados.",
+    "Dezenove clientes pedem o dinheiro de volta. Ninguém foi preso por culpa dele; a cebola foi absolvida.",
+    "O abacaxi conhece muito bem o Bandido. No depoimento, ele mente para não ser ligado ao diploma.",
+    "O abacaxi assina com uma mancha de suco e nunca escreveu uma frase fácil de entender."
+  ],
+  "provas": [
+    {
+      "nome": "Diploma de \"bacharel em Direto\", com carimbo de batata",
+      "acusacao": "O título do abacaxi é falso",
+      "falsa": false,
+      "brecha": "A data é de três meses depois da primeira causa: ele já ganhava sem esse papel"
+    },
+    {
+      "nome": "Recibo de adubo do Bandido, com a observação \"para fins acadêmicos\"",
+      "acusacao": "O Bandido investiu na carreira do abacaxi",
+      "falsa": false,
+      "brecha": "Adubar planta não é crime, e o adubo não passou na prova por ele"
+    },
+    {
+      "nome": "Histórico da faculdade a distância: nota dez em tudo e o elogio \"aluno sério, não pisca\"",
+      "acusacao": "Matricularam uma fruta, e ninguém percebeu",
+      "falsa": false,
+      "brecha": "As mensalidades estão pagas, e as notas são verdadeiras"
+    },
+    {
+      "nome": "Contrato de sociedade entre o Bandido e o abacaxi, com lucro meio a meio",
+      "acusacao": "O Bandido ficava com parte dos honorários",
+      "falsa": true,
+      "brecha": "Está em português claro, que o abacaxi nunca usou, e a assinatura não tem suco"
+    }
+  ],
+  "segredo": "O abacaxi é advogado de verdade: formou-se em primeiro lugar. Na festa de formatura, ele pingou no próprio diploma, e a faculdade cobrou pela segunda via mais do que pelo curso inteiro. O Bandido imprimiu uma em casa. Fez isso por culpa: era colega de turma do abacaxi, passou cinco anos colando dele e, mesmo assim, foi reprovado. Quem não tem diploma nenhum é o Bandido.",
+  "defesas": [
+    "Culpar o abacaxi: ajuda, porque quem cobrou dos dois lados foi ele; piora se o juiz perguntar quem o plantou.",
+    "Dizer que era só jardinagem: ajuda com o recibo de adubo; piora com os \"fins acadêmicos\".",
+    "Contestar o contrato de sociedade: é a melhor jogada; derruba a prova falsa.",
+    "Apontar a contradição do depoimento: ajuda muito; ninguém é mal regado por um desconhecido.",
+    "Usar a data do diploma: ajuda; abre a dúvida sobre haver um diploma anterior.",
+    "Contar o segredo: salva a honra do abacaxi, mas confessa a impressão, a batata e a cola.",
+    "Negar tudo: fraco, porque a batata está colaborando.",
+    "Subornar com honorários: depende do juiz."
+  ],
+  "perguntas": [
+    "Em que momento alguém olha para uma fruteira e vê um jurista?",
+    "O que a batata sabe?",
+    "Quem ganhou o divórcio?",
+    "O abacaxi fez estágio ou só amadureceu?",
+    "Se o abacaxi defendeu os dois lados, com quem ele almoçou no dia da audiência?"
+  ],
+  "ganchos": {
+    "incisorio-virgulus": "a fruta não o incomoda; a falta do \"i\", sim. Trata o diploma como ofensa pessoal e admira as três vias.",
+    "dramelio-faniquito": "chora de novo pela cebola e se ofende porque o abacaxi não o convidou para a formatura.",
+    "coruncio-espreitov": "acha que a coroa do abacaxi é uma antena. Pergunta com doçura se ele defenderia, em sigilo, \"um amigo de toga\".",
+    "cronuncio-ponteirudo": "quarenta minutos de alegação. Se for igual hoje, ele adianta a sentença.",
+    "vetustia-naftalina": "no tempo dela, fruta não estudava, amadurecia.",
+    "teoremundo-calculessio": "corrige o histórico do abacaxi e troca o dez por onze.",
+    "dubitonio-talvezes": "o abacaxi defendeu os dois lados do divórcio. É o seu maior ídolo.",
+    "bravurdio-marchante": "quer o abacaxi de cabelo cortado, como manda o figurino.",
+    "automacio-parafuncio": "procura \"Direto\" no dicionário, acha uma linha reta e aceita o diploma.",
+    "cochilio-pestanudo": "quarenta minutos de latim e ninguém o acordou: considera o abacaxi um grande advogado.",
+    "gulosio-quituterio": "pede que tragam o abacaxi gelado, em rodelas, para ser ouvido.",
+    "estrelucia-palcovaz": "um abacaxi de coroa entrou no tribunal sem pedir licença à verdadeira diva.",
+    "sortencio-dadivio": "aposta num júri de frutas e quer que decidam na banana.",
+    "bisbilhuncia-fofocaldi": "quer saber quem são os dezenove clientes e o que a cebola contou.",
+    "rimalio-versejundo": "o abacaxi fala sem rima, sem ritmo e sem pausa. Isso, sim, é crime.",
+    "pavilio-derretonio": "admira quem amadurece e respeita quem apodrece com dignidade.",
+    "espinelia-rancurdia": "reconhece no abacaxi alguém espinhoso e injustiçado. Quase sorri.",
+    "funerea-crisantema": "prepara o discurso de despedida da carreira do abacaxi, com frutas da estação.",
+    "tracilio-roementa": "o diploma tinha gosto de batata. Confirma o carimbo e a falta do \"i\".",
+    "cartomancio-profeturio": "viu o abacaxi na suprema corte e sugere que o réu seja gentil."
+  }
+}

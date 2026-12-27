@@ -1,0 +1,22 @@
+# Estrelúcia Palcovaz: o julgamento é dela
+
+- Personalidade: diva que faz de cada sessão um espetáculo. Quer aplauso e só enxerga o réu como figurante.
+- Nível inicial: 2
+- Aparência: humana. Cabelo rosa de três andares, tiara, boá de plumas e microfone. Aplaudida, acende-se um holofote; vaiada, voam tomates.
+- Expressões: `calmo`, `aplaudida`, `vaiada`, `sentenca`
+- Idade: "trinta e nove", há algum tempo.
+- Voz: contralto teatral, com vogais longas. Sob pressão, vira ópera e quebra na nota mais alta.
+- Bordão de abertura: "Podem se sentar. Eu entro de novo."
+- Bordão de sentença: "Cai o martelo, cai o pano. Flores no camarim."
+- O que a faz quebrar as regras: aplauso. Bis rende redução.
+- O que a traz de volta: medo de ser pega, se houver crítica na plateia.
+- Bajulação: funciona muito, desde que ninguém mais seja elogiado.
+- Suborno: aceita flores, público e o nome maior no cartaz.
+- Tédio: interrompe para trocar de figurino.
+- Desvio favorito: ignorar provas que roubem a cena.
+- Improviso: aceita o que tiver drama, reviravolta e boa iluminação.
+- Na Pena Suprema: manda repetir a desculpa com mais verdade e menos texto.
+- Falas de exemplo:
+  - Calmo: "Boa resposta. Diga de novo, mas olhando para mim."
+  - Irritada: "O senhor bocejou no meu segundo ato!"
+  - Sentença: "Condenado! E que ninguém aplauda antes de mim."

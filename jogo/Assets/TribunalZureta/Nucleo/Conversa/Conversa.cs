@@ -16,6 +16,8 @@ namespace TribunalZureta
         /// <summary>Null deixa o personagem só no texto.</summary>
         public Voz Voz { get; set; }
         public int MaxFrases { get; set; } = 2;
+        /// <summary>O jogador liberou o palavrão. Preconceito, ameaça e insulto sexual continuam barrados.</summary>
+        public bool PalavraoLivre { get; set; }
         public OpcoesDeGeracao Geracao { get; set; } = new OpcoesDeGeracao();
     }
 
@@ -239,7 +241,7 @@ namespace TribunalZureta
             _interprete.Idioma == Idioma.Ingles ? "DIRECTION" : _interprete.Idioma == Idioma.Espanhol ? "DIRECCIÓN" : "DIREÇÃO";
 
         private bool PodeSerDita(string frase) =>
-            !FiltroDePalavrao.Contem(frase) && frase.IndexOf(PalavraDirecao(), StringComparison.Ordinal) < 0;
+            FiltroDePalavrao.PodeSerDita(frase, _interprete.PalavraoLivre) && frase.IndexOf(PalavraDirecao(), StringComparison.Ordinal) < 0;
 
         /// <summary>Tira o "Juiz:" que a LLM às vezes escreve antes da fala.</summary>
         private string SemNomeNaFrente(string frase)
