@@ -1,4 +1,9 @@
-# Unity: o que é da pasta jogo/ está em jogo/.gitignore
+# O que é só da Unity está em jogo/.gitignore
+
+# Jogo compilado, se for gerado na raiz
+/[Bb]uild/
+/[Bb]uilds/
+/dist/
 
 # Python
 __pycache__/
@@ -8,6 +13,16 @@ __pycache__/
 # .NET (scripts/motor)
 /scripts/**/bin/
 /scripts/**/obj/
+
+# Temporários
+/[Tt]emp/
+/tmp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.~lock.*
 
 # Configuração local e segredos
 .env

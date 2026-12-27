@@ -1,12 +1,33 @@
-/Library/
-/Temp/
-/Obj/
-/Logs/
-/Build/
-/Builds/
-/UserSettings/
+# Pastas que a Unity recria sozinha
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/.utmp/
+
+# Jogo compilado
+/[Bb]uild/
+/[Bb]uilds/
+*_BurstDebugInformation_DoNotShip/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# Capturas de memória, gravações e travamentos
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Cc]odeCoverage/
+/mono_crash.*
+/sysinfo.txt
+
+# Projeto gerado para o editor de código
 /.vscode/
+/.vs/
+/.idea/
 /*.csproj
 /*.slnx
 /*.sln
+*.csproj.user
+
+# Resultados de testes
 /test-results*.xml
+/TestResults*.xml
