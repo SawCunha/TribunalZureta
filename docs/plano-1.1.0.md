@@ -28,6 +28,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | 13 | Ata do julgamento, para guardar e compartilhar | P2 | Proposta |
 | 14 | Vozes nativas em inglês e espanhol | P2 | Plano anterior |
 | 15 | Testar o som e o microfone dentro do jogo | P0 | Usuário |
+| 16 | VSync | P1 | Usuário |
 
 ## Falta decisão do usuário
 
@@ -39,6 +40,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | D4 | O que o Microfônio diz antes do depoimento (item 2)? | O texto proposto no item 2 |
 | D5 | O estado atual vira a versão 1.0.0? | Sim: marcar `v1.0.0` no `main` antes de juntar esta branch |
 | D6 | O registro da partida (item 4) vem ligado? | Não: opção desligada, e o arquivo nunca sai do PC |
+| D7 | O que o VSync faz em monitor que não é múltiplo de 60 Hz (item 16)? | Seguir o divisor mais perto de 60 |
 
 Os itens 1 a 5 e o 15 não dependem de D1, D2 nem D3 e podem começar já.
 
@@ -359,7 +361,7 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - [ ] `Nucleo/Conversa/`: `MedidorDeEntrada`, em C# puro, com nível, pico e a classificação da tabela (nulo, baixo, bom, estourando). Os limites ficam como constantes e são ajustados com microfone de verdade
 - [ ] Uma `IEscuta` que mede, guarda até 5 segundos e repassa o som à escuta do `Ouvido`, se houver. Assim `CapturaDeMicrofone` é usada sem mudança, e o teste passa pelo mesmo caminho da partida
 - [ ] `Jogo/Menu/TesteDeSom.cs`: a placa, usada pelo menu e pelo tribunal; botões, foco por teclado e controle, e Esc para fechar
-- [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções já tem 10 linhas; conferir se a 11ª cabe
+- [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções tem 9 linhas e já é justa em 1080p; com esta e a do VSync (item 16) serão 11, então as linhas precisam ficar mais baixas (hoje, 72 px). `MenuInicialTestes` e `TelaDeBotoesTestes` contam as linhas e mudam junto
 - [ ] Volume da voz: `MotorDoJogo` só o aplica em `LigarAsync`. Aplicar também quando muda nas Opções, senão o teste sai no volume antigo
 - [ ] Transcrição ao vivo na placa, trocando o texto só quando `Parcial` muda
 - [ ] Na partida, legenda "Você: …" assim que o microfone abre
@@ -371,6 +373,37 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - Com microfone de verdade, a primeira palavra aparece em até 1 segundo, na placa e na partida
 - Testes PlayMode, com captura falsa: a transcrição muda durante a fala, sem microfone, IA carregando, e fechar a placa no meio da gravação solta o aparelho
 - Funciona com microfone de verdade no Linux e no Windows (item 11). Este PC não tem microfone: até lá, a parte de gravar fica **não testada**
+
+## 16. VSync
+**P1. [Usuário]:** "quero que adicione VSync também".
+
+**Hoje.** `RitmoDeQuadros.cs` desliga o VSync e limita a 60 quadros, para não gastar a GPU que a LLM usa. Sem VSync, a imagem pode aparecer cortada em movimento, como nas cortinas e na câmera da abertura.
+
+**Cuidado.** Com o VSync ligado, a Unity ignora o limite de 60 e segue o monitor: 144 Hz viraria 144 quadros. Por isso, o jogo mostra um quadro a cada N atualizações, com `vSyncCount` = Hz ÷ 60, arredondado, entre 1 e 4.
+
+| Monitor | N | Quadros por segundo |
+|---|---|---|
+| 60 Hz | 1 | 60 |
+| 75 Hz | 1 | 75 |
+| 120 Hz | 2 | 60 |
+| 144 Hz | 2 | 72 |
+| 165 Hz | 3 | 55 |
+| 240 Hz | 4 | 60 |
+
+Isso muda a decisão de "60 quadros fixos" nos monitores que não são múltiplos de 60 (D7).
+
+**Como fica.** Opção "VSync" nas Opções, ligada por padrão. Desligada, vale o limite de 60 de hoje.
+
+**Tarefas**
+- [ ] `RitmoDeQuadros.cs`: conta do N numa função testável; aplicar ao abrir, ao mudar a opção e quando o jogo troca de monitor
+- [ ] `Opcoes.cs`, `Menu.uxml` e `TelaDeOpcoes.cs`: a opção, com texto nos idiomas
+- [ ] Se a taxa do monitor não puder ser lida, deixar o VSync desligado e manter o limite de 60
+- [ ] `RitmoDeQuadrosTestes`: hoje exige `vSyncCount` 0; passar a testar ligado, desligado e a tabela acima
+- [ ] Atualizar a decisão em `docs/tecnico/padroes-codigo.md` (seção 9) e no `CLAUDE.md`
+
+**Pronto quando**
+- Num monitor de 60 Hz, a abertura passa sem cortes na imagem
+- A resposta da LLM não fica mais lenta com o VSync ligado: comparar o tempo por fala com ele ligado e desligado
 
 ---
 
@@ -397,7 +430,7 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 1. Correções | 1, 2, 3, 15 | O Microfônio aparece, anuncia o depoimento, elogio é elogio, e dá para testar som e microfone |
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7, depois de D1 a D3 | O simulador passa nos critérios e o usuário joga de novo |
-| 4. Clareza | 8, 9, 10 | Três pessoas jogam e as metas são atingidas |
+| 4. Clareza | 8, 9, 10, 16 | Três pessoas jogam e as metas são atingidas |
 | 5. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
 | Se sobrar | 13, 14 | |
 
