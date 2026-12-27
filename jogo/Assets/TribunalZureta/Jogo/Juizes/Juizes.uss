@@ -1,0 +1,174 @@
+/* Usa o livro de Regulamento.uss; aqui ficam só as páginas. */
+.juizes-cabecalho {
+    position: absolute;
+    left: 92px;
+    top: 66px;
+    width: 280px;
+    height: 70px;
+    margin: 0;
+    padding: 0;
+    color: var(--vinho);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-left;
+    font-size: 54px;
+}
+
+.juizes-total {
+    position: absolute;
+    left: 352px;
+    top: 72px;
+    width: 300px;
+    height: 60px;
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-right;
+    font-size: 30px;
+}
+
+.juizes-rostos {
+    position: absolute;
+    left: 93px;
+    top: 154px;
+    width: 558px;
+    height: 444px;
+}
+
+.juiz {
+    position: absolute;
+    width: 102px;
+    height: 102px;
+    overflow: hidden;
+    border-width: 6px;
+    border-radius: 22px;
+    border-color: var(--tinta);
+    background-color: var(--creme-escuro);
+    transition-property: scale, background-color;
+    transition-duration: 100ms;
+}
+
+.juiz--escolhido {
+    background-color: var(--ouro);
+}
+
+.juiz:hover,
+.juiz:focus {
+    background-color: var(--menta);
+    scale: 1.1;
+}
+
+/* A cabeça ocupa a metade de cima do desenho de corpo (1000 x 1100). */
+.juiz-rosto {
+    position: absolute;
+    left: -11px;
+    top: -3px;
+    width: 112px;
+    height: 123px;
+}
+
+.juiz--oculto .juiz-rosto VisualElement {
+    -unity-background-image-tint-color: rgb(31, 10, 28);
+}
+
+.juiz-lacre {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 40px;
+    height: 40px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Regulamento/Arte/lacre.svg");
+}
+
+.juiz--vencido .juiz-lacre {
+    display: none;
+}
+
+.juizes-nome {
+    position: absolute;
+    left: 92px;
+    top: 622px;
+    width: 560px;
+    height: 64px;
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 40px;
+}
+
+.juizes-placar {
+    position: absolute;
+    left: 92px;
+    top: 700px;
+    width: 560px;
+    height: 84px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.juizes-conta {
+    width: 270px;
+    height: 84px;
+    margin: 0;
+    padding: 0;
+    border-width: 6px;
+    border-radius: 24px;
+    border-color: var(--tinta);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 34px;
+}
+
+.juizes-conta--vitorias {
+    background-color: var(--menta);
+}
+
+.juizes-conta--derrotas {
+    background-color: var(--perigo);
+}
+
+.juizes-pagina {
+    position: absolute;
+    left: 76px;
+    top: 70px;
+    width: 584px;
+    height: 636px;
+}
+
+.juizes-pagina--lacrada {
+    align-items: center;
+    justify-content: center;
+}
+
+.juizes-titulo {
+    height: 62px;
+    margin: 0 0 10px 0;
+    padding: 0;
+    color: var(--vinho);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 33px;
+}
+
+.juizes-paragrafo {
+    margin: 0 0 8px 0;
+    padding: 0;
+    white-space: normal;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    font-size: 26px;
+}
+
+.juizes-aviso {
+    width: 480px;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-center;
+    font-size: 34px;
+}

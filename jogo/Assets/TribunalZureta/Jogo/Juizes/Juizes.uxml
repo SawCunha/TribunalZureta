@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="../Regulamento/Regulamento.uss" />
+    <ui:Style src="Juizes.uss" />
+    <ui:VisualElement name="livro-fundo" class="livro-fundo">
+        <ui:VisualElement name="livro" class="livro" picking-mode="Ignore">
+            <ui:VisualElement name="livro-direita" class="livro-metade livro-metade--direita">
+                <ui:VisualElement class="livro-aberto livro-aberto--direita" picking-mode="Ignore" />
+                <ui:VisualElement name="juizes-pagina" class="juizes-pagina" picking-mode="Ignore">
+                    <ui:Label name="juizes-titulo" class="juizes-titulo" picking-mode="Ignore" />
+                    <ui:VisualElement name="juizes-historia" picking-mode="Ignore" />
+                    <ui:VisualElement name="juizes-lacre" class="artigo-lacre" picking-mode="Ignore" />
+                    <ui:Label name="juizes-aviso" class="juizes-aviso" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Button name="juizes-voltar" text="#menu.voltar" class="botao livro-voltar" />
+            </ui:VisualElement>
+            <ui:VisualElement name="livro-esquerda" class="livro-metade livro-metade--esquerda">
+                <ui:VisualElement class="livro-aberto" picking-mode="Ignore" />
+                <ui:Label text="#juizes.titulo" class="juizes-cabecalho" picking-mode="Ignore" />
+                <ui:Label name="juizes-total" class="juizes-total" picking-mode="Ignore" />
+                <ui:VisualElement name="juizes-rostos" class="juizes-rostos" picking-mode="Ignore" />
+                <ui:Label name="juizes-nome" class="juizes-nome" picking-mode="Ignore" />
+                <ui:VisualElement name="juizes-placar" class="juizes-placar" picking-mode="Ignore">
+                    <ui:Label name="juizes-vitorias" class="juizes-conta juizes-conta--vitorias" picking-mode="Ignore" />
+                    <ui:Label name="juizes-derrotas" class="juizes-conta juizes-conta--derrotas" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="folha" class="folha" picking-mode="Ignore" />
+            <ui:VisualElement name="livro-capa" class="livro-capa" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

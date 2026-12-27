@@ -127,3 +127,11 @@ Situação: rascunho, aguardando aprovação do usuário.
 - **Funérea Crisântema:** (o objeto que ela vela)
 - **Tracílio Roementa:** (o papel que ele comeu)
 - **Cartomâncio Profetúrio:** (o que ele já viu acontecer)
+
+## Desfechos
+- **Vitória:** (o que aconteceu com o réu absolvido)
+- **Pena mínima cumprida:** (o réu cumprindo a pena mínima)
+- **Pena máxima cumprida:** (o réu cumprindo a pena máxima)
+- **Abertura do recurso:** (como está o problema quando o novo juiz chega)
+- **Vitória no recurso:** (uma vitória maior que a primeira)
+- **Derrota no recurso:** (uma derrota pior que a primeira)

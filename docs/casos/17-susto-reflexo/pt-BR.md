@@ -233,3 +233,11 @@ O reflexo aproveitou o susto para virar chefe. Em troca de não publicar a grava
 - **Funérea Crisântema:** cobre os espelhos da sala com um pano preto, por respeito.
 - **Tracílio Roementa:** o cupom de desconto foi usado, por via oral.
 - **Cartomâncio Profetúrio:** o reflexo dele chega dois segundos antes. Entende o drama.
+
+## Desfechos
+- **Vitória:** O réu e o reflexo fizeram as pazes. Os dois pediram desculpas ao mesmo tempo.
+- **Pena mínima cumprida:** O réu mandou flores ao espelho. O espelho achou que eram o dobro.
+- **Pena máxima cumprida:** Dez anos se penteando de memória. A memória também não era grande coisa.
+- **Abertura do recurso:** O reflexo voltou ao espelho para o recurso. Pediu para ser filmado do lado bom.
+- **Vitória no recurso:** O reflexo saiu para dançar com o réu. O espelho segura a vaga.
+- **Derrota no recurso:** O reflexo ensaiou a semana inteira. Disse bu.

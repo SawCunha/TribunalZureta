@@ -228,3 +228,11 @@ O Bandido se vestiu no escuro na quarta-feira e saiu com uma meia de cada par. A
 - **Funérea Crisântema:** confunde o casamento com despedida e oferece flores ao calcanhar do tio.
 - **Tracílio Roementa:** é uma traça diante de uma avó de lã. Pede que a afastem dele, por ética.
 - **Cartomâncio Profetúrio:** viu o divórcio: será por causa de um chinelo.
+
+## Desfechos
+- **Vitória:** O casamento vale. As meias partiram em lua de mel, para a secadora.
+- **Pena mínima cumprida:** O réu paga a terapia das meias. A primeira sessão foi inteira sobre o sapato.
+- **Pena máxima cumprida:** O réu é padrinho da gaveta inteira. São quarenta casamentos por sábado, e todos têm discurso.
+- **Abertura do recurso:** As meias esperam a decisão de mãos dadas. O cartório voltou a anotar a pendência.
+- **Vitória no recurso:** Nasceram três. Nenhuma combina, e a família nunca esteve tão bonita.
+- **Derrota no recurso:** O réu foi posto numa meia sem par. O pé esquerdo não quis visitar.

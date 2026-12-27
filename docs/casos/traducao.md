@@ -58,6 +58,12 @@ O jogo lê o arquivo, então os títulos são exatos. A ordem das seções é a 
 | `## Caminhos de defesa` | `## Lines of defense` | `## Caminos de defensa` |
 | `## Perguntas do juiz` | `## Judge's questions` | `## Preguntas del juez` |
 | `## Ganchos por juiz` | `## Hooks by judge` | `## Ganchos por juez` |
+| `## Desfechos` | `## Endings` | `## Desenlaces` |
+| `**Vitória:**` | `**Victory:**` | `**Victoria:**` |
+| `**Pena mínima cumprida:**`, `máxima` | `**Minimum sentence served:**`, `Maximum` | `**Pena mínima cumplida:**`, `máxima` |
+| `**Abertura do recurso:**` | `**Appeal opening:**` | `**Apertura de la apelación:**` |
+| `**Vitória no recurso:**` | `**Victory on appeal:**` | `**Victoria en la apelación:**` |
+| `**Derrota no recurso:**` | `**Defeat on appeal:**` | `**Derrota en la apelación:**` |
 
 Conferir: `python3 scripts/gerar-casos.py --conferir en 01 02`. O comando não grava nada.
 

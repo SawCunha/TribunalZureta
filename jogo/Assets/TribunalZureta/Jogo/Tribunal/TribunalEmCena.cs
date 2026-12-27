@@ -1,21 +1,31 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TribunalZureta
 {
-    /// <summary>O tribunal do caso escolhido, vivo mas ainda sem julgamento: cenário, testemunha, objeto do crime e o personagem da IA.</summary>
+    /// <summary>O tribunal do caso escolhido: cenário, testemunha, objeto do crime e o personagem da IA.</summary>
     public sealed class TribunalEmCena : TelaDeCena
     {
-        private const float EntradaDaTestemunha = 0.6f, EntradaDoObjeto = 0.9f, EntradaDoJuiz = 1.3f, PrimeiraMartelada = 2f, SegundaMartelada = 2.35f;
+        private const float EntradaDaTestemunha = 0.6f, EntradaDoObjeto = 0.9f, EntradaDoJuiz = 1.3f, PrimeiraMartelada = 2f, EntreMarteladas = 0.35f;
         private const float GiroDoMartelo = 96f; // igual a Posicoes.uss
         private const int ArtigoDaConsulta = 55; // proíbe ler o regulamento durante o julgamento
+
+        [SerializeField] private AudioClip somDaAbertura, somDeVitoria, somDeDerrota;
 
         private VisualElement _sala, _lugarDaTestemunha, _lugarDoObjeto, _lugarDoJuiz, _martelo, _cortinaEsq, _cortinaDir;
         private Boneco _testemunha, _objeto, _juiz;
         private PecinhasDoCenario _vida;
         private int _marteladas;
+        private float _primeiraMartelada, _entrouATestemunha, _entrouOObjeto, _entrouOJuiz;
+        private CenaDoCaso _dados;
+        private AberturaDoTribunal _abertura;
+        private QuadroDoDesfecho _desfecho;
+        private string _juizNaCena;
+        private JulgamentoEmCena _julgamento;
         private VisualElement _comandos, _infracao;
         private LivroDoRegulamento _livro;
         private Focusable _antesDoLivro;
@@ -27,6 +37,8 @@ namespace TribunalZureta
         /// <summary>Ações rápidas do jogador. Só as que alguém liga funcionam.</summary>
         public BarraDeAcoes Acoes { get; private set; }
 
+        public bool LivroAberto => _livro.Aberto;
+
         /// <summary>Enquanto for verdade, o personagem da IA abre e fecha a boca.</summary>
         public bool Falando { get; set; }
 
@@ -36,10 +48,17 @@ namespace TribunalZureta
             // Sem escolha, por exemplo ao abrir a cena direto no editor, mostra o primeiro de cada.
             Partida.CasoId ??= catalogo.Casos[0].Id;
             Partida.OponenteId ??= catalogo.Personagens.First(p => p.Papel != Partida.Papel).Id;
-            var cena = CenaDoCaso.LerTodas(ServicoPerfil.LerTexto("Dados/cenas"))[Partida.CasoId];
+            var cena = _dados = CenaDoCaso.LerTodas(ServicoPerfil.LerTexto("Dados/cenas"))[Partida.CasoId];
             _marteladas = 0;
+            _primeiraMartelada = PrimeiraMartelada;
+            _entrouATestemunha = EntradaDaTestemunha;
+            _entrouOObjeto = EntradaDoObjeto;
+            _entrouOJuiz = EntradaDoJuiz;
+            _juizNaCena = Partida.OponenteId;
 
             _sala = Tela.Q("sala");
+            _abertura = new AberturaDoTribunal(Tela);
+            _desfecho = new QuadroDoDesfecho(Tela);
             _martelo = Tela.Q("martelo");
             _cortinaEsq = Tela.Q("cortina-esq");
             _cortinaDir = Tela.Q("cortina-dir");
@@ -75,11 +94,119 @@ namespace TribunalZureta
             Acoes = new BarraDeAcoes(Tela.Q("acoes"), LigarFoco, voltar);
             Acoes.Ligar(AcaoRapida.Artigos, AlternarLivro);
             FocarSemSom(Acoes.Primeira ?? voltar);
+
+            if (_julgamento != null) Destroy(_julgamento.gameObject); // a tela foi recriada
+            _julgamento = null;
+            var depoimento = Partida.Depoimento;
+            Partida.Depoimento = null;
+            if (depoimento == null) return;
+            AbaixarMusica(0.25f);
+            _julgamento = new GameObject("julgamento").AddComponent<JulgamentoEmCena>();
+            _julgamento.Comecar(this, depoimento, LigarFoco);
+        }
+
+        /// <summary>Mostra o tribunal do caso de perto, antes de a sessão começar.</summary>
+        /// <param name="juizDoRecurso">Quem assume na segunda instância. Null na primeira.</param>
+        /// <param name="ritmo">Multiplica a duração; com 0, não há abertura.</param>
+        internal Task AbrirSessaoAsync(string juizDoRecurso, string numero, string nome, string linha, float ritmo)
+        {
+            var acabou = new TaskCompletionSource<bool>();
+            if (juizDoRecurso == null) Comecar();
+            else PorTrasDaCortina(() =>
+            {
+                _juizNaCena = juizDoRecurso;
+                Expressar("calmo");
+                _entrouOJuiz = Relogio;
+                Comecar();
+            });
+            return acabou.Task;
+
+            void Comecar()
+            {
+                if (ritmo <= 0f)
+                {
+                    acabou.TrySetResult(true);
+                    return;
+                }
+                var quadros = juizDoRecurso == null ? _dados.Abertura : _dados.Recurso;
+                Recolher(true);
+                Tocar(somDaAbertura);
+                _abertura.Comecar(quadros, numero, nome, linha, Relogio, ritmo, () =>
+                {
+                    Recolher(false);
+                    acabou.TrySetResult(true);
+                });
+                // Cada um entra quando a câmera chega nele, e o juiz, por último.
+                _entrouOJuiz = _abertura.Chegada(quadros.Count) + 0.2f;
+                for (var i = 0; i < quadros.Count; i++)
+                {
+                    var chega = _abertura.Chegada(i) + 0.35f;
+                    if (quadros[i].Peca == Peca.Juiz) _entrouOJuiz = chega;
+                    else if (juizDoRecurso != null) continue; // já estão na sala
+                    else if (quadros[i].Peca == Peca.Testemunha) _entrouATestemunha = chega;
+                    else if (quadros[i].Peca == Peca.Objeto) _entrouOObjeto = chega;
+                }
+                _marteladas = 0;
+                _primeiraMartelada = _abertura.Chegada(quadros.Count) + 1f;
+            }
+        }
+
+        internal void PularAbertura()
+        {
+            if (!_abertura.Aberta) return;
+            _abertura.Pular(Relogio);
+            _entrouATestemunha = Mathf.Min(_entrouATestemunha, Relogio);
+            _entrouOObjeto = Mathf.Min(_entrouOObjeto, Relogio);
+            _entrouOJuiz = Mathf.Min(_entrouOJuiz, Relogio + 0.2f);
+            _primeiraMartelada = Mathf.Min(_primeiraMartelada, Relogio + 1f);
+        }
+
+        /// <summary>Troca o tribunal pela cena do que aconteceu depois da sentença.</summary>
+        /// <param name="nome">Um dos desfechos de <see cref="CenaDoCaso"/>.</param>
+        internal Task MostrarDesfechoAsync(string nome, bool noRecurso)
+        {
+            var suprema = nome == CenaDoCaso.Suprema;
+            var venceu = nome == CenaDoCaso.Vitoria || nome == CenaDoCaso.VitoriaNoRecurso;
+            var camadas = suprema ? CenaDoCaso.LerCamadas(ServicoPerfil.LerTexto("Dados/pena-suprema")) : _dados.Desfechos[nome];
+            var mostrou = new TaskCompletionSource<bool>();
+            Recolher(true);
+            PorTrasDaCortina(() =>
+            {
+                _desfecho.Mostrar(camadas, Partida.CasoId, suprema ? "Comum/Desfecho/suprema" : $"Casos/{Partida.CasoId}/desfecho-{nome}", _juizNaCena, venceu, noRecurso, Relogio);
+                Tocar(venceu ? somDeVitoria : somDeDerrota);
+                mostrou.TrySetResult(true);
+            });
+            return mostrou.Task;
+        }
+
+        /// <summary>Tira da frente a barra de ações e Voltar, enquanto uma cena passa.</summary>
+        private void Recolher(bool recolhidos)
+        {
+            _comandos.Mover(0f, recolhidos ? 240f : 0f);
+            Bloquear(recolhidos);
+        }
+
+        public void BaterMartelo()
+        {
+            _marteladas = 0;
+            _primeiraMartelada = Relogio + 0.35f;
+        }
+
+        internal void Selecionar(Focusable alvo) => FocarSemSom(alvo);
+        internal void Confirmou() => TocarConfirmar();
+        internal void SairParaSelecao() => IrPara(Partida.CenaSelecao);
+
+        /// <summary>Com uma placa na frente, nada atrás dela recebe seleção nem botão rápido.</summary>
+        internal void Bloquear(bool bloqueado)
+        {
+            _comandos.SetEnabled(!bloqueado);
+            if (bloqueado) Acoes.Suspender();
+            else Acoes.Retomar();
         }
 
         /// <param name="expressao">Uma das que existem para ele em Resources/Personagens, como "calmo" ou "sentenca".</param>
         public void Expressar(string expressao) =>
-            _juiz.VestirPersonagem(Partida.OponenteId, expressao);
+            _juiz.VestirPersonagem(_juizNaCena, expressao);
 
         protected override void AoCancelar()
         {
@@ -89,6 +216,7 @@ namespace TribunalZureta
                 _livro.Fechar();
                 return;
             }
+            if (_julgamento != null && _julgamento.Cancelar()) return;
             TocarVoltar();
             IrPara(Partida.CenaSelecao);
         }
@@ -131,10 +259,10 @@ namespace TribunalZureta
 
         protected override void Animar(float relogio, float segundos)
         {
-            var chegou = Animacao.Mola(Animacao.Parte(relogio, EntradaDaTestemunha, 0.45f));
+            var chegou = Animacao.Mola(Animacao.Parte(relogio, _entrouATestemunha, 0.45f));
             _lugarDaTestemunha.Mover(0f, 420f * (1f - chegou));
-            _lugarDoObjeto.Mover(0f, -760f * (1f - Animacao.Quique(Animacao.Parte(relogio, EntradaDoObjeto, 0.7f))));
-            _lugarDoJuiz.Mover(0f, 345f * (1f - Animacao.Mola(Animacao.Parte(relogio, EntradaDoJuiz, 0.5f))));
+            _lugarDoObjeto.Mover(0f, -760f * (1f - Animacao.Quique(Animacao.Parte(relogio, _entrouOObjeto, 0.7f))));
+            _lugarDoJuiz.Mover(0f, 345f * (1f - Animacao.Mola(Animacao.Parte(relogio, _entrouOJuiz, 0.5f))));
 
             _testemunha.Mexer(relogio);
             _testemunha.Piscar(relogio);
@@ -145,7 +273,9 @@ namespace TribunalZureta
             _vida.Animar(relogio);
             _cortinaEsq.Escalar(1f + 0.02f * Mathf.Sin(relogio * 0.9f), 1f);
             _cortinaDir.Escalar(1f + 0.02f * Mathf.Sin(relogio * 0.9f + 1.4f), 1f);
-            Martelar(relogio);
+            _abertura.Animar(relogio);
+            _abertura.Filmar(_sala, Martelar(relogio));
+            _desfecho.Animar(relogio);
 
             _livro.Animar(segundos);
             if (_livro.Aberto)
@@ -158,18 +288,19 @@ namespace TribunalZureta
         }
 
         // Levanta devagar, bate de uma vez, e a sala sente. Só para cima, e pouco: o balcão sobra 5 px embaixo da tela.
-        private void Martelar(float relogio)
+        // Devolve o quanto a sala treme.
+        private float Martelar(float relogio)
         {
-            var angulo = Mathf.Max(Levantado(relogio, PrimeiraMartelada), Levantado(relogio, SegundaMartelada));
+            var angulo = Mathf.Max(Levantado(relogio, _primeiraMartelada), Levantado(relogio, _primeiraMartelada + EntreMarteladas));
             _martelo.Girar(GiroDoMartelo - 42f * angulo);
-            var batida = _marteladas == 0 ? PrimeiraMartelada : SegundaMartelada;
+            var batida = _primeiraMartelada + (_marteladas == 0 ? 0f : EntreMarteladas);
             if (_marteladas < 2 && relogio >= batida)
             {
                 _marteladas++;
                 TocarConfirmar();
             }
-            var desde = _marteladas == 0 ? 1f : relogio - (_marteladas == 1 ? PrimeiraMartelada : SegundaMartelada);
-            _sala.Mover(0f, desde < 0.25f ? -5f * (1f - desde * 4f) * Mathf.Abs(Mathf.Cos(desde * 60f)) : 0f);
+            var desde = _marteladas == 0 ? 1f : relogio - _primeiraMartelada - (_marteladas == 1 ? 0f : EntreMarteladas);
+            return desde < 0.25f ? -5f * (1f - desde * 4f) * Mathf.Abs(Mathf.Cos(desde * 60f)) : 0f;
         }
 
         private static float Levantado(float relogio, float batida)

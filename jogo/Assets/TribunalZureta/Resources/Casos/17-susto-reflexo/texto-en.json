@@ -210,5 +210,13 @@
     "funerea-crisantema": "covers the mirrors in the courtroom with black cloth, out of respect.",
     "tracilio-roementa": "the discount code has been redeemed, orally.",
     "cartomancio-profeturio": "his reflection arrives two seconds early. He understands the situation."
+  },
+  "desfechos": {
+    "vitoria": "The defendant and the reflection made up. They both apologized at the same time.",
+    "minima": "The defendant sent flowers to the mirror. The mirror counted twice as many.",
+    "maxima": "Ten years of combing from memory. The memory wasn't great either.",
+    "recurso": "The reflection went back into the mirror for the appeal. It asked to be filmed from its good side.",
+    "vitoria-recurso": "The reflection stepped out to dance with the defendant. The mirror is holding its place.",
+    "derrota-recurso": "The reflection rehearsed all week. It said boo."
   }
 }

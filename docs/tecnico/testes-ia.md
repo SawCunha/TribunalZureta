@@ -26,6 +26,13 @@ Caso do pombo, em português, mesmo roteiro de réu para os três juízes. Pouca
 - **Duração:** 76 s em português, 90 s em inglês e 87 s em espanhol. Passa do limite de 1 minuto do guia.
 - **Idiomas da voz:** `pt_br`, `en_us` e `es`. Não há código para escolher o país do espanhol; o sotaque depende da voz de referência, que precisa ser nativa.
 
+## Vozes dos juízes (provisórias, aprovadas pelo usuário em 27/12/2026)
+- `python3 scripts/testes-ia/testar-vozes-juizes.py` grava os 20 juízes e a testemunha e monta uma página única em `~/.local/share/tribunal-zureta/amostras/juizes/vozes.html`. Só regrava o que mudou.
+- As vozes ficam em `Resources/Dados/atores.json`, o mesmo que o jogo usa: Leonor ou Thiago com os controles de gênero, idade, altura e textura do ZONOS3 em `tom`, e o que muda sob pressão em `pressao`. Mudou os controles? Meça a altura de novo, com `AlturaFixa` 0 no comando `falar` de `scripts/motor`.
+- Cada juiz tem uma `altura` no tom normal e outra sob pressão, usada como `alturaFixa`: sem ela, o volume variava 13 dB entre as frases do mesmo juiz; com ela, 1,4 dB. Pedido do usuário: a fala normal varia pouco; gritos e sussurros ficam na hora certa.
+- Frase embolada é refeita com outra semente, até 3 vezes; o jogo não faz isso.
+- Sussurro forte com voz macia pode sair mudo (`delivery.whisper` 1,4 com `texture.soft` 3).
+
 ## Como repetir
 - `python3 scripts/testes-ia/testar-juizes.py saida.md [--modelo ARQUIVO.gguf]`
 - `python3 scripts/testes-ia/testar-jogadas.py`

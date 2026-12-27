@@ -228,3 +228,11 @@ El bostezo era verdadero. Lo falso era el interés, que el Bandido mantiene desd
 - **Funérea Crisântema:** oficia una misa por las dieciocho horas perdidas en esa sala.
 - **Tracílio Roementa:** el justificante ha desaparecido de la carpeta. Sabía a sala de espera.
 - **Cartomâncio Profetúrio:** sabe la fecha de la próxima reunión y se niega a decirla, por piedad.
+
+## Desenlaces
+- **Victoria:** El acusado durmió esa misma noche. El sueño fue declarado auténtico.
+- **Pena mínima cumplida:** El acusado bostezó ante la almohada. La almohada le bostezó de vuelta, pero eso no cuenta.
+- **Pena máxima cumplida:** El bostezo está abierto desde marzo. Ya tiene telaraña y un puntal.
+- **Apertura de la apelación:** La sala entera bostezó en el descanso. Los peritos pidieron interrogar a todos.
+- **Victoria en la apelación:** Trofeo Mandíbula de Oro. El discurso fue largo, y el público bostezó de verdad.
+- **Derrota en la apelación:** El sueño del acusado quedó suspendido. Los despertadores se turnan, para descansar.

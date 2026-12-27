@@ -229,3 +229,11 @@ While digging the garden bed, the Defendant found the scarecrow's order book. La
 - **Funérea Crisântema:** holds a moment of silence for the sixth button, which never came up.
 - **Tracílio Roementa:** it is the most appetizing evidence of his career. The left sleeve is still intact, for now.
 - **Cartomâncio Profetúrio:** has already seen next year's harvest, and takes the chance to order pajamas.
+
+## Endings
+- **Victory:** The defendant left wearing their own harvest. The inspector asked for the soil's recipe.
+- **Minimum sentence served:** The defendant declared the sleeves. The right one is being audited.
+- **Maximum sentence served:** The defendant waters the suit every day. For now, it fits the scarecrow.
+- **Appeal opening:** A collar sprouted during recess. The defense denies it.
+- **Victory on appeal:** Garden Fashion Week. The scarecrow walked the runway standing still, to a standing ovation.
+- **Defeat on appeal:** The defendant planted the receipt. Up came the carbon copies.

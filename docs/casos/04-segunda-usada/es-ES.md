@@ -227,3 +227,11 @@ El lunes era del propio comprador. Lo tiró a la basura la semana anterior, desp
 - **Funérea Crisântema:** propone un velatorio para el domingo, que ya se ha gastado y nadie ha enterrado.
 - **Tracílio Roementa:** se ha comido la etiqueta de arriba y ahora en autos solo consta el lunes.
 - **Cartomâncio Profetúrio:** ya ha vivido el próximo lunes y no lo recomienda.
+
+## Desenlaces
+- **Victoria:** El acusado salió directo al viernes. El lunes se quedó a pagar la cuenta.
+- **Pena mínima cumplida:** El acusado reembolsó un domingo. Vino usado, con sofá y arrepentimiento.
+- **Pena máxima cumplida:** Siete lunes seguidos. El tercero preguntó qué tal el fin de semana.
+- **Apertura de la apelación:** La apelación quedó para un lunes. Nadie quiso firmar.
+- **Victoria en la apelación:** El acusado se subió a la ola de la semana y bajó el viernes. El miércoles quedó mojado.
+- **Derrota en la apelación:** Le encadenaron el lunes al pie. El lunes tampoco está contento.

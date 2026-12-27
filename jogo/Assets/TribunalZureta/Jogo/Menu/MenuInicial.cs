@@ -33,7 +33,7 @@ namespace TribunalZureta
         private AvisosDaAbertura _avisos;
         private float _ultimoPulo = -1f;
 
-        private VisualElement _botoes, _aviso, _opcoes, _botoesDaPartida, _conquistas, _perfis, _apagar, _abertura, _raios, _martelo;
+        private VisualElement _botoes, _aviso, _opcoes, _botoesDaPartida, _conquistas, _status, _perfis, _apagar, _abertura, _raios, _martelo;
         private readonly VisualElement[] _letras = new VisualElement[6];
         private readonly VisualElement[] _vultos = new VisualElement[3];
         private readonly Stack<(VisualElement placa, Focusable origem)> _placas = new Stack<(VisualElement, Focusable)>();
@@ -41,6 +41,8 @@ namespace TribunalZureta
         private int _slotParaApagar;
         private TelaDePerfis _listaDePerfis;
         private LivroDoRegulamento _livro;
+        private LivroDosJuizes _juizes;
+        private TelaDeStatus _carreira;
         private Cortina _cortina;
         private bool _saindo;
         private TelaDeOpcoes _controlesDeOpcoes;
@@ -120,6 +122,7 @@ namespace TribunalZureta
             _opcoes = Tela.Q("tela-opcoes");
             _botoesDaPartida = Tela.Q("tela-botoes");
             _conquistas = Tela.Q("tela-conquistas");
+            _status = Tela.Q("tela-status");
             _perfis = Tela.Q("tela-perfis");
             _apagar = Tela.Q("tela-apagar");
             _placas.Clear();
@@ -139,7 +142,10 @@ namespace TribunalZureta
             _listaDePerfis = new TelaDePerfis(_perfis, AbrirPerfil, PedirParaApagar);
             Tela.Q<Button>("conquistas").clicked += AbrirConquistas;
             Tela.Q<Button>("opcoes").clicked += AbrirOpcoes;
-            Tela.Q<Button>("artigos").clicked += AbrirLivro;
+            LigarAtalho("artigos", "regulamento.titulo", AbrirLivro);
+            LigarAtalho("juizes", "menu.juizes", AbrirJuizes);
+            LigarAtalho("status", "menu.status", AbrirStatus);
+            Tela.Q<Button>("status-voltar").clicked += FecharPlaca;
             Tela.Q<Button>("sair").clicked += Sair;
             Tela.Q<Button>("voltar").clicked += FecharPlaca;
             Tela.Q<Button>("opcoes-voltar").clicked += FecharPlaca;
@@ -150,12 +156,14 @@ namespace TribunalZureta
             Traduzir();
             _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma);
             _listaDeConquistas = new TelaDeConquistas(_conquistas, LigarFoco);
+            _carreira = new TelaDeStatus(_status, LigarFoco);
 
             // O mouse move a seleção: há sempre um único botão destacado, para mouse, teclado e controle.
             Tela.Query<Button>().ForEach(LigarFoco);
             Tela.Query<SliderInt>().ForEach(LigarFoco);
             Tela.Query<Seletor>().ForEach(LigarFoco);
-            _livro = new LivroDoRegulamento(Tela.Q("regulamento"), LigarFocoDoLivro, FecharLivro);
+            _livro = new LivroDoRegulamento(Tela.Q("regulamento"), LigarFocoDoLivro, () => FecharLivro("artigos"));
+            _juizes = new LivroDosJuizes(Tela.Q("livro-dos-juizes"), LigarFocoDoLivro, () => FecharLivro("juizes"));
 
             Tela.RegisterCallback<KeyDownEvent>(_ => Pular(), TrickleDown.TrickleDown);
             Tela.RegisterCallback<PointerDownEvent>(e =>
@@ -203,6 +211,7 @@ namespace TribunalZureta
             var segundos = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             _cortina.Atualizar(segundos);
             _livro.Animar(segundos);
+            _juizes.Animar(segundos);
             _escolhaDeBotoes.Atualizar();
             _relogio += Time.unscaledDeltaTime;
             AcertarRelogio();
@@ -464,22 +473,45 @@ namespace TribunalZureta
 
         private void AbrirConquistas()
         {
-            var primeira = _listaDeConquistas.Mostrar(ServicoPerfil.Atual ?? ServicoPerfil.Abrir(Opcoes.UltimoPerfil));
+            var primeira = _listaDeConquistas.Mostrar(PerfilEmUso);
             AbrirPlaca(_conquistas, Tela.Q<Button>("conquistas"), primeira);
         }
 
-        private void AbrirLivro()
+        private void AbrirStatus() => AbrirPlaca(_status, Tela.Q<Button>("status"), _carreira.Mostrar(PerfilEmUso));
+
+        private void AbrirLivro() => AbrirLivro(_livro.Abrir(PerfilEmUso));
+        private void AbrirJuizes() => AbrirLivro(_juizes.Abrir(PerfilEmUso));
+
+        private void AbrirLivro(Focusable primeiro)
         {
             _efeitos.PlayOneShot(somDeConfirmar);
-            FocarSemSom(_livro.Abrir(ServicoPerfil.Atual ?? ServicoPerfil.Abrir(Opcoes.UltimoPerfil)));
+            FocarSemSom(primeiro);
             _botoes.SetEnabled(false);
         }
 
-        private void FecharLivro()
+        private void FecharLivro(string origem)
         {
             _efeitos.PlayOneShot(somDeVoltar);
             _botoes.SetEnabled(true);
-            FocarSemSom(Tela.Q<Button>("artigos"));
+            FocarSemSom(Tela.Q<Button>(origem));
+        }
+
+        /// <summary>O save aberto por último, para quem olha o progresso antes de apertar Jogar.</summary>
+        private static Perfil PerfilEmUso => ServicoPerfil.Atual ?? ServicoPerfil.Abrir(Opcoes.UltimoPerfil);
+
+        // Botão só com desenho: o nome aparece ao lado enquanto ele está selecionado.
+        private void LigarAtalho(string nome, string chave, System.Action abrir)
+        {
+            var botao = Tela.Q<Button>(nome);
+            var rotulo = Tela.Q<Label>("atalho-nome");
+            botao.clicked += abrir;
+            botao.RegisterCallback<FocusEvent>(_ =>
+            {
+                rotulo.text = Textos.De(chave);
+                rotulo.style.top = botao.layout.center.y - 28f;
+                rotulo.style.display = DisplayStyle.Flex;
+            });
+            botao.RegisterCallback<BlurEvent>(_ => rotulo.style.display = DisplayStyle.None);
         }
 
         // Só a placa de cima recebe comandos; fechar devolve a seleção para onde ela estava.
@@ -510,6 +542,7 @@ namespace TribunalZureta
         {
             if (!AberturaTerminou) TerminarAbertura();
             else if (_livro.Aberto) _livro.Fechar();
+            else if (_juizes.Aberto) _juizes.Fechar();
             else if (!_saindo && !_escolhaDeBotoes.CancelarEspera()) FecharPlaca();
         }
 

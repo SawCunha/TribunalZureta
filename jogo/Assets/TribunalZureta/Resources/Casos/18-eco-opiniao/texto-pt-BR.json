@@ -207,5 +207,13 @@
     "funerea-crisantema": "o eco é a despedida que não quer ir embora. Ela se emociona.",
     "tracilio-roementa": "roeu o caderno de vendas e arrota \"depende\".",
     "cartomancio-profeturio": "já sabia a opinião antes de abrirem a garrafa: depende."
+  },
+  "desfechos": {
+    "vitoria": "O réu abriu a garrafa. A montanha voltou a repetir tudo, agora com opinião própria.",
+    "minima": "O réu repete tudo duas vezes. O réu repete tudo duas vezes.",
+    "maxima": "O réu é o eco oficial da montanha. Um turista gritou oi, e ele teve de responder até o Natal.",
+    "recurso": "A montanha já respondeu à sentença anterior. A resposta deve chegar na semana que vem.",
+    "vitoria-recurso": "Turnê esgotada. O réu canta, a serra repete, e ninguém paga direitos.",
+    "derrota-recurso": "O réu foi engarrafado. Na mesa do almoço, já concordam com ele."
   }
 }

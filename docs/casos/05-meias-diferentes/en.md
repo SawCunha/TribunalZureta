@@ -228,3 +228,11 @@ The Defendant got dressed in the dark on Wednesday and went out wearing one sock
 - **Funérea Crisântema:** mistakes the wedding for a farewell and offers flowers to the uncle's heel.
 - **Tracílio Roementa:** is a moth in the presence of a wool grandmother. He asks to be kept away from her, for ethical reasons.
 - **Cartomâncio Profetúrio:** has seen the divorce: a sandal will come between them.
+
+## Endings
+- **Victory:** The marriage stands. The socks left on their honeymoon, to the dryer.
+- **Minimum sentence served:** The defendant pays for the socks' therapy. The first session was all about the shoe.
+- **Maximum sentence served:** The defendant stands up at every wedding in the drawer. Forty each Saturday, and every one has speeches.
+- **Appeal opening:** The socks await the ruling hand in hand. The clerk has flagged the missing hands again.
+- **Victory on appeal:** They had three. None of them match, and the family has never looked better.
+- **Defeat on appeal:** The defendant was put inside a sock with no pair. The left foot declined to visit.

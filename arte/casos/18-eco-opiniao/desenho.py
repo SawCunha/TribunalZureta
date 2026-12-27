@@ -5,6 +5,8 @@ import moveis
 
 CORES = "#7D7FC0", "#F5B25E"   # parede e destaque
 MOVIMENTOS = ("respira", "pulsa", "atravessa")   # testemunha, objeto e trajeto da pecinha
+ABERTURA = ("objeto", (675, 390, 2.8), (1455, 255, 2.1), "testemunha")   # por onde a câmera passa: (x, y, zoom) no tribunal, ou uma peça
+ABERTURA_DO_RECURSO = ((370, 250, 2.2), "testemunha", "juiz")
 
 
 def testemunha():          # sem voz, trouxe a resposta em pedra, uma semana depois

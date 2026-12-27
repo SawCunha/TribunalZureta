@@ -210,5 +210,13 @@
     "funerea-crisantema": "considerou a festa o velório mais animado da semana e deixou um cartão.",
     "tracilio-roementa": "roeu o recibo, e era justamente a metade que faltava pagar.",
     "cartomancio-profeturio": "já sabe quando o último convidado sai: nunca."
+  },
+  "desfechos": {
+    "vitoria": "O réu saiu com os doze metros de silêncio na mala. Ninguém ouviu.",
+    "minima": "Uma hora de palmas. No fim, pediram bis.",
+    "maxima": "O réu é a caixa de som do bairro. O botão de desligar foi arquivado.",
+    "recurso": "O tribunal pediu silêncio. A defesa pediu que constasse como prova.",
+    "vitoria-recurso": "O silêncio foi legalizado. O réu vende a metro, e a fila não dá um pio.",
+    "derrota-recurso": "A festa se mudou para a casa do réu. O copo levou outro copo."
   }
 }

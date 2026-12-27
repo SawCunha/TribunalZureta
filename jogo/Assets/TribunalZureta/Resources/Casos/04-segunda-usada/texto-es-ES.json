@@ -206,5 +206,13 @@
     "funerea-crisantema": "propone un velatorio para el domingo, que ya se ha gastado y nadie ha enterrado.",
     "tracilio-roementa": "se ha comido la etiqueta de arriba y ahora en autos solo consta el lunes.",
     "cartomancio-profeturio": "ya ha vivido el próximo lunes y no lo recomienda."
+  },
+  "desfechos": {
+    "vitoria": "El acusado salió directo al viernes. El lunes se quedó a pagar la cuenta.",
+    "minima": "El acusado reembolsó un domingo. Vino usado, con sofá y arrepentimiento.",
+    "maxima": "Siete lunes seguidos. El tercero preguntó qué tal el fin de semana.",
+    "recurso": "La apelación quedó para un lunes. Nadie quiso firmar.",
+    "vitoria-recurso": "El acusado se subió a la ola de la semana y bajó el viernes. El miércoles quedó mojado.",
+    "derrota-recurso": "Le encadenaron el lunes al pie. El lunes tampoco está contento."
   }
 }

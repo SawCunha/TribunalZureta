@@ -95,6 +95,14 @@ Situação: rascunho, aguardando aprovação do usuário.
 | Mentira do depoimento | Precisa descobrir | Não | Sim |
 | Segredo e caminhos de defesa | Só o segredo | Só se o jogador contar | Sim |
 
+## Desfechos
+Cada caso termina com seis frases do narrador, na seção "Desfechos". Cada uma aparece com uma cena desenhada em `arte/casos/<id>/desfecho.py`, menos a abertura do recurso, que aparece com a câmera no tribunal.
+
+- Uma ou duas frases curtas, com a piada no fim.
+- A frase completa o desenho, em vez de descrevê-lo.
+- Na pena, mostrar o réu já cumprindo o que `docs/jogo/crimes.md` manda.
+- No recurso, a piada anda um passo: não repetir a da primeira instância.
+
 ## Conferir antes de aprovar
 - [ ] A narração, lida em voz alta, dura no máximo cerca de 80 segundos
 - [ ] Nenhuma prova contradiz os fatos, a não ser a falsa

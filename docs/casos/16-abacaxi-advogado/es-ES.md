@@ -226,3 +226,11 @@ La piña es abogada de verdad: fue la primera de su promoción. En la fiesta de 
 - **Funérea Crisântema:** prepara el discurso de despedida de la carrera de la piña, con frutas de temporada.
 - **Tracílio Roementa:** el título sabía a patata. Confirma el sello y la ese de más.
 - **Cartomâncio Profetúrio:** ha visto a la piña en el Tribunal Supremo y aconseja tratarla con cariño.
+
+## Desenlaces
+- **Victoria:** El acusado quedó absuelto a pesar de la defensa. La piña ya mandó la cuenta.
+- **Pena mínima cumplida:** El acusado paga la academia de la piña. La primera clase fue sobre qué es una abogada.
+- **Pena máxima cumplida:** La piña defiende al acusado para siempre. Ya ha logrado que siempre sea más largo.
+- **Apertura de la apelación:** La piña estudió en el descanso. Trajo un código. Postal.
+- **Victoria en la apelación:** El acusado y la piña abrieron un bufete en la playa. Atienden al natural o con menta.
+- **Derrota en la apelación:** La piña pidió refuerzos. Vino el mercado entero, y nadie aprobó el examen.

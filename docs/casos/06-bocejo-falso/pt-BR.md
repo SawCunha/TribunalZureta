@@ -228,3 +228,11 @@ O bocejo era verdadeiro. Falso era o interesse, que o Bandido mantém há seis a
 - **Funérea Crisântema:** celebra a missa das dezoito horas perdidas naquela sala.
 - **Tracílio Roementa:** o atestado sumiu da pasta. Tinha gosto de clínica.
 - **Cartomâncio Profetúrio:** sabe a data da próxima reunião e recusa-se a dizer, por piedade.
+
+## Desfechos
+- **Vitória:** O réu dormiu na mesma noite. O sono foi declarado autêntico.
+- **Pena mínima cumprida:** O réu bocejou diante do travesseiro. O travesseiro bocejou de volta, mas isso não conta.
+- **Pena máxima cumprida:** O bocejo está aberto desde março. Já tem teia e uma escora.
+- **Abertura do recurso:** O plenário inteiro bocejou no intervalo. A perícia pediu para ouvir todos.
+- **Vitória no recurso:** Troféu Mandíbula de Ouro. O agradecimento foi longo, e a plateia bocejou de verdade.
+- **Derrota no recurso:** O sono do réu foi suspenso. Os despertadores se revezam, para descansar.

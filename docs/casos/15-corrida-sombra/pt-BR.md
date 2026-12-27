@@ -228,3 +228,11 @@ O Bandido nem sabia da corrida: estava atrasado para o ônibus. Quem se inscreve
 - **Funérea Crisântema:** trata a sombra que sumiu como falecida e se espanta ao vê-la no chão, passando bem.
 - **Tracílio Roementa:** a ficha de inscrição está incompleta desde a hora do lanche.
 - **Cartomâncio Profetúrio:** já conhece o vencedor da revanche e adianta que chove.
+
+## Desfechos
+- **Vitória:** Empate técnico. O réu e a sombra dividem o pódio, e ela ocupa mais espaço.
+- **Pena mínima cumprida:** O réu entregou a medalha à sombra. Ela nem suou.
+- **Pena máxima cumprida:** O réu segue a sombra por um ano. Ao meio-dia, os dois descansam.
+- **Abertura do recurso:** A sombra treinou durante o intervalo. O réu só ficou parado, e ela também.
+- **Vitória no recurso:** A sombra carregou o réu na volta olímpica. Disse que já estava acostumada a ir junto.
+- **Derrota no recurso:** A sombra chamou as primas. Todas chegaram na frente.

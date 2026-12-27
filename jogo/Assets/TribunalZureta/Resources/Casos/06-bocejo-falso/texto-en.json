@@ -207,5 +207,13 @@
     "funerea-crisantema": "holds a memorial service for the eighteen hours lost in that room.",
     "tracilio-roementa": "the doctor's note has gone missing from the file. It tasted like a waiting room.",
     "cartomancio-profeturio": "knows the date of the next meeting and refuses to say it, out of mercy."
+  },
+  "desfechos": {
+    "vitoria": "The defendant slept that same night. The sleep was ruled authentic.",
+    "minima": "The defendant yawned before the pillow. The pillow yawned back, but that doesn't count.",
+    "maxima": "The yawn has been open since March. It already has a cobweb and a brace.",
+    "recurso": "The entire courtroom yawned during recess. The experts want to question everyone.",
+    "vitoria-recurso": "The Golden Jaw Award. The speech was long, and the audience yawned for real.",
+    "derrota-recurso": "The defendant's sleep has been suspended. The alarm clocks take turns, so they can rest."
   }
 }

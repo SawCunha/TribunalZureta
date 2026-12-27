@@ -207,5 +207,13 @@
     "funerea-crisantema": "celebra a missa das dezoito horas perdidas naquela sala.",
     "tracilio-roementa": "o atestado sumiu da pasta. Tinha gosto de clínica.",
     "cartomancio-profeturio": "sabe a data da próxima reunião e recusa-se a dizer, por piedade."
+  },
+  "desfechos": {
+    "vitoria": "O réu dormiu na mesma noite. O sono foi declarado autêntico.",
+    "minima": "O réu bocejou diante do travesseiro. O travesseiro bocejou de volta, mas isso não conta.",
+    "maxima": "O bocejo está aberto desde março. Já tem teia e uma escora.",
+    "recurso": "O plenário inteiro bocejou no intervalo. A perícia pediu para ouvir todos.",
+    "vitoria-recurso": "Troféu Mandíbula de Ouro. O agradecimento foi longo, e a plateia bocejou de verdade.",
+    "derrota-recurso": "O sono do réu foi suspenso. Os despertadores se revezam, para descansar."
   }
 }

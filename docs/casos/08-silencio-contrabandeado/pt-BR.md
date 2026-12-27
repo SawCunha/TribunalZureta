@@ -234,3 +234,11 @@ Quem encomendou o silêncio foi o dono da festa. Queria dormir desde as dez e n�
 - **Funérea Crisântema:** considerou a festa o velório mais animado da semana e deixou um cartão.
 - **Tracílio Roementa:** roeu o recibo, e era justamente a metade que faltava pagar.
 - **Cartomâncio Profetúrio:** já sabe quando o último convidado sai: nunca.
+
+## Desfechos
+- **Vitória:** O réu saiu com os doze metros de silêncio na mala. Ninguém ouviu.
+- **Pena mínima cumprida:** Uma hora de palmas. No fim, pediram bis.
+- **Pena máxima cumprida:** O réu é a caixa de som do bairro. O botão de desligar foi arquivado.
+- **Abertura do recurso:** O tribunal pediu silêncio. A defesa pediu que constasse como prova.
+- **Vitória no recurso:** O silêncio foi legalizado. O réu vende a metro, e a fila não dá um pio.
+- **Derrota no recurso:** A festa se mudou para a casa do réu. O copo levou outro copo.

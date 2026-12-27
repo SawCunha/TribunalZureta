@@ -230,3 +230,11 @@ It was a driving test, and the instructor is the sofa. It has its own pedal unde
 - **Funérea Crisântema:** mourns the three cushions from the license, which passed so softly.
 - **Tracílio Roementa:** vintage upholstery is his specialty. He requests a sample of the sofa, on a fork.
 - **Cartomâncio Profetúrio:** has seen the sofa in the neighbor's garage, next year, with tinted windows.
+
+## Endings
+- **Victory:** The defendant crossed the living room in first place. They were racing alone, but it was close.
+- **Minimum sentence served:** Three cushions off the license. The sofa is still comfortable. The defendant is not.
+- **Maximum sentence served:** The defendant now travels by footstool only. A snail asked to pass.
+- **Appeal opening:** The sofa was towed to the higher court. It was left on the rug.
+- **Victory on appeal:** There is no speed limit in the sky. The coffee table is still looking for one.
+- **Defeat on appeal:** The sofa was impounded, with a padlock. The tow truck is the defendant.

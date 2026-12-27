@@ -232,3 +232,11 @@ O primeiro elogio foi sincero e saiu sem querer. O semáforo gostou e passou a f
 - **Funérea Crisântema:** dá os pêsames ao caminhão de gelo, que chegou em outro estado.
 - **Tracílio Roementa:** comeu o relatório de trânsito e agora só responde por cores.
 - **Cartomâncio Profetúrio:** adianta que o semáforo abrirá um escritório de consultoria.
+
+## Desfechos
+- **Vitória:** Não era suborno: era amor. O trânsito parou para ver, e continua parado.
+- **Pena mínima cumprida:** O réu elogiou uma placa de graça. A placa pediu que fosse por escrito.
+- **Pena máxima cumprida:** O réu trabalha como luz amarela. Três segundos por vez, e ninguém respeita.
+- **Abertura do recurso:** O semáforo passou o intervalo se olhando na poça. Está vermelho até agora.
+- **Vitória no recurso:** Onda verde na cidade inteira. Ninguém sabe para onde ir, mas vai rápido.
+- **Derrota no recurso:** O réu elogiou um semáforo só. Os outros souberam.

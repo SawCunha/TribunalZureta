@@ -232,3 +232,11 @@ El primer piropo fue sincero y se le escapó. Al semáforo le gustó y empezó a
 - **Funérea Crisântema:** le da el pésame al camión de hielo, que llegó en otro estado.
 - **Tracílio Roementa:** se ha comido el informe de tráfico y ahora solo responde con colores.
 - **Cartomâncio Profetúrio:** adelanta que el semáforo abrirá una consultoría.
+
+## Desenlaces
+- **Victoria:** No era soborno: era amor. El tráfico se detuvo a mirar, y sigue detenido.
+- **Pena mínima cumplida:** El acusado piropeó gratis a una señal. La señal lo pidió por escrito.
+- **Pena máxima cumplida:** El acusado trabaja como luz ámbar. Tres segundos por turno, y nadie la respeta.
+- **Apertura de la apelación:** El semáforo pasó el descanso mirándose en un charco. Sigue rojo.
+- **Victoria en la apelación:** Ola verde en toda la ciudad. Nadie sabe adónde ir, pero va rápido.
+- **Derrota en la apelación:** El acusado piropeó a un solo semáforo. Los demás se enteraron.

@@ -207,5 +207,13 @@
     "funerea-crisantema": "confunde la boda con una despedida y le ofrece flores al talón del tío.",
     "tracilio-roementa": "es una polilla frente a una abuela de lana. Pide que la alejen de él, por ética.",
     "cartomancio-profeturio": "vio el divorcio: será por culpa de una sandalia."
+  },
+  "desfechos": {
+    "vitoria": "El matrimonio vale. Los calcetines se fueron de luna de miel, a la secadora.",
+    "minima": "El acusado paga la terapia de los calcetines. La primera sesión fue toda sobre el zapato.",
+    "maxima": "El acusado es padrino de todo el cajón. Son cuarenta bodas por sábado, y todas con discurso.",
+    "recurso": "Los calcetines esperan la decisión tomados de la mano. El registro volvió a anotar que no tienen manos.",
+    "vitoria-recurso": "Nacieron tres. Ninguno combina, y la familia nunca se vio mejor.",
+    "derrota-recurso": "Metieron al acusado en un calcetín sin par. El pie izquierdo no quiso visitarlo."
   }
 }

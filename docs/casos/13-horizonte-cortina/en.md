@@ -230,3 +230,11 @@ There was no horizon behind the curtain. It had gone on vacation: it bought a pa
 - **Funérea Crisântema:** treats the beige curtain as a shroud in poor taste and offers a black one.
 - **Tracílio Roementa:** a curtain is fabric, and he is a moth. He asks to examine the hem in private.
 - **Cartomâncio Profetúrio:** has seen what is behind the curtain and asks the defendant not to spoil the surprise.
+
+## Endings
+- **Victory:** The defendant opened the curtain. There was the sea. One tourist asked for the curtain back.
+- **Minimum sentence served:** The defendant washed the curtain. Two miles of it, by hand. Half of it shrank.
+- **Maximum sentence served:** The defendant holds the horizon in place. If they sneeze, the ship runs aground.
+- **Appeal opening:** The curtain is still closed. The ship asked if it will be much longer.
+- **Victory on appeal:** The defendant sailed to the horizon to check on it. The horizon stepped back, to be polite.
+- **Defeat on appeal:** The overlook was one curtain short. The defendant was the right height.

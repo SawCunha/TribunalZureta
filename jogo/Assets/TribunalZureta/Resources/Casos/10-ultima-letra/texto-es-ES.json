@@ -205,5 +205,13 @@
     "funerea-crisantema": "reza por la letra ausente y por la ene, tumbada antes de tiempo.",
     "tracilio-roementa": "confiesa que se comió un trozo del alfabeto, pero fue otro.",
     "cartomancio-profeturio": "sabe qué letra desaparece la semana que viene y evita usarla."
+  },
+  "desfechos": {
+    "vitoria": "La última letra volvió por voluntad propia. La i griega ya había medido su lugar.",
+    "minima": "Le pidieron cien zorros. Por los nervios, le salieron cebras.",
+    "maxima": "El acusado ahora lleva el nombre de la víctima. Al pasar lista, siempre es el último.",
+    "recurso": "La apelación se puso en la fila. Detrás de la última letra, naturalmente.",
+    "vitoria-recurso": "La última letra llevó al acusado en triunfo. Fue la primera vez que abrió un desfile.",
+    "derrota-recurso": "Después de la última letra abrieron un lugar más. Es el del acusado."
   }
 }

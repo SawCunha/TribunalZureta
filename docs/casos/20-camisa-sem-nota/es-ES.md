@@ -229,3 +229,11 @@ Al cavar el bancal, el Bandido encontró el cuaderno de encargos del espantapáj
 - **Funérea Crisântema:** ha pedido un minuto de silencio por el sexto botón, que no prendió.
 - **Tracílio Roementa:** es la prueba más apetitosa de su carrera. La manga izquierda sigue entera, por ahora.
 - **Cartomâncio Profetúrio:** ya ha visto la próxima cosecha y aprovecha para encargar un pijama.
+
+## Desenlaces
+- **Victoria:** El acusado salió vestido con su propia cosecha. El inspector pidió la receta de la tierra.
+- **Pena mínima cumplida:** El acusado declaró las mangas. La derecha quedó bajo revisión.
+- **Pena máxima cumplida:** El acusado riega el traje todos los días. Por ahora, le queda al espantapájaros.
+- **Apertura de la apelación:** Durante el descanso brotó un cuello. La defensa lo niega.
+- **Victoria en la apelación:** Semana de la moda del huerto. El espantapájaros desfiló quieto y lo aplaudieron de pie.
+- **Derrota en la apelación:** El acusado plantó la factura. Nacieron las copias.

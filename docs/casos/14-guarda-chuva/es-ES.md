@@ -228,3 +228,11 @@ Quien no tenía autorización era la lluvia. Su licencia caducó hace siete año
 - **Funérea Crisântema:** lamenta las gotas que se quedaron sin suelo, cada una por su nombre.
 - **Tracílio Roementa:** el formulario mojado ha perdido el crujiente. Lo trata como adulteración de pruebas.
 - **Cartomâncio Profetúrio:** avisa que la ventanilla abrirá un día de sol, y que la parte acusada estará de vacaciones.
+
+## Desenlaces
+- **Victoria:** La lluvia autorizó. El acusado lo celebró en el charco, con el paraguas abierto y los pies mojados.
+- **Pena mínima cumplida:** El acusado le pide permiso a cada gota. La tercera no se lo dio.
+- **Pena máxima cumplida:** El acusado es el paraguas de un paraguas. El paraguas dice que tiene goteras.
+- **Apertura de la apelación:** La lluvia fue citada para la apelación. Mandó decir que viene por la tarde.
+- **Victoria en la apelación:** La lluvia pidió disculpas, en siete colores. El acusado las aceptó todas.
+- **Derrota en la apelación:** La autorización salió. Vale solo por la parte de dentro.

@@ -247,7 +247,7 @@ namespace TribunalZureta
             if (Saindo) return;
             Partida.CasoId = _fotos[_escolhida].Caso.Id;
             Partida.OponenteId = _juizes.Escolhido.Id;
-            Partida.Testemunha = Testemunha.Sortear(new System.Random());
+            Partida.Depoimento = _perfil.SortearDepoimento(Partida.CasoId, new System.Random());
             TocarConfirmar();
             IrPara(Partida.CenaTribunal);
         }

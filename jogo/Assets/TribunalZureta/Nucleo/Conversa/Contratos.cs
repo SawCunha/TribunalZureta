@@ -56,13 +56,17 @@ namespace TribunalZureta
         /// <param name="arquivo">Caminho do arquivo ".embedding.npy" com o timbre.</param>
         /// <param name="tom">Controles do ZONOS3, como "emotions.angry"; null é o tom neutro.</param>
         /// <param name="disfarcada">Esconde de quem é a voz; ver <see cref="DisfarceDeVoz"/>. É a voz das testemunhas.</param>
-        public Voz(string arquivo, Idioma idioma, IReadOnlyDictionary<string, float> tom = null, int semente = 7, bool disfarcada = false)
+        /// <param name="alturaFixa">Altura da voz em Hz. Prende altura, volume e ritmo, ao custo de a frase começar depois: só para textos prontos.</param>
+        /// <param name="aoVivo">Para a conversa: aproveita o volume e o ritmo presos, mas fala enquanto gera e não refaz a frase que fugiu da altura.</param>
+        public Voz(string arquivo, Idioma idioma, IReadOnlyDictionary<string, float> tom = null, int semente = 7, bool disfarcada = false, float? alturaFixa = null, bool aoVivo = false)
         {
             Arquivo = arquivo ?? throw new ArgumentNullException(nameof(arquivo));
             Idioma = idioma;
             Tom = tom;
             Semente = semente;
             Disfarcada = disfarcada;
+            AlturaFixa = alturaFixa;
+            AoVivo = aoVivo;
         }
 
         public string Arquivo { get; }
@@ -70,9 +74,14 @@ namespace TribunalZureta
         public IReadOnlyDictionary<string, float> Tom { get; }
         public int Semente { get; }
         public bool Disfarcada { get; }
+        public float? AlturaFixa { get; }
+        public bool AoVivo { get; }
 
         /// <summary>O mesmo personagem em outro tom: bravo, sob pressão, irônico...</summary>
-        public Voz Com(IReadOnlyDictionary<string, float> tom) => new Voz(Arquivo, Idioma, tom, Semente, Disfarcada);
+        public Voz Com(IReadOnlyDictionary<string, float> tom) => new Voz(Arquivo, Idioma, tom, Semente, Disfarcada, AlturaFixa, AoVivo);
+
+        /// <summary>Outra tomada da mesma voz.</summary>
+        internal Voz ComSemente(int semente) => new Voz(Arquivo, Idioma, Tom, semente, Disfarcada, AlturaFixa, AoVivo);
     }
 
     /// <summary>Texto para fala (TTS). Entrega áudio mono em <see cref="TaxaDeAmostragem"/>.</summary>

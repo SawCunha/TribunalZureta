@@ -207,5 +207,13 @@
     "funerea-crisantema": "lamenta las gotas que se quedaron sin suelo, cada una por su nombre.",
     "tracilio-roementa": "el formulario mojado ha perdido el crujiente. Lo trata como adulteración de pruebas.",
     "cartomancio-profeturio": "avisa que la ventanilla abrirá un día de sol, y que la parte acusada estará de vacaciones."
+  },
+  "desfechos": {
+    "vitoria": "La lluvia autorizó. El acusado lo celebró en el charco, con el paraguas abierto y los pies mojados.",
+    "minima": "El acusado le pide permiso a cada gota. La tercera no se lo dio.",
+    "maxima": "El acusado es el paraguas de un paraguas. El paraguas dice que tiene goteras.",
+    "recurso": "La lluvia fue citada para la apelación. Mandó decir que viene por la tarde.",
+    "vitoria-recurso": "La lluvia pidió disculpas, en siete colores. El acusado las aceptó todas.",
+    "derrota-recurso": "La autorización salió. Vale solo por la parte de dentro."
   }
 }

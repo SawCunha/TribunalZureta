@@ -230,3 +230,11 @@ Aquello era el examen práctico de la autoescuela, y el profesor es el sofá. Ti
 - **Funérea Crisântema:** lamenta los tres cojines del carné, que partieron tan suaves.
 - **Tracílio Roementa:** la tapicería antigua es su especialidad. Pide una degustación del sofá, con tenedor.
 - **Cartomâncio Profetúrio:** ha visto el sofá en el garaje del vecino, el año que viene, con lunas tintadas.
+
+## Desenlaces
+- **Victoria:** El acusado cruzó el salón en primer lugar. Corría solo, pero fue por poco.
+- **Pena mínima cumplida:** Tres cojines menos en el carné. El sofá sigue cómodo. El acusado, no.
+- **Pena máxima cumplida:** El acusado ahora solo se mueve en taburete. Un caracol pidió paso.
+- **Apertura de la apelación:** La grúa llevó el sofá a la segunda instancia. Lo dejó sobre la alfombra.
+- **Victoria en la apelación:** En el cielo no hay límite de velocidad. La mesa de centro aún lo está buscando.
+- **Derrota en la apelación:** El sofá quedó confiscado, con candado. La grúa es el acusado.

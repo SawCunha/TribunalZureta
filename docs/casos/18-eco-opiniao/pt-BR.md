@@ -228,3 +228,11 @@ O eco era a voz do próprio Bandido. No alto da montanha, a família ligou para 
 - **Funérea Crisântema:** o eco é a despedida que não quer ir embora. Ela se emociona.
 - **Tracílio Roementa:** roeu o caderno de vendas e arrota "depende".
 - **Cartomâncio Profetúrio:** já sabia a opinião antes de abrirem a garrafa: depende.
+
+## Desfechos
+- **Vitória:** O réu abriu a garrafa. A montanha voltou a repetir tudo, agora com opinião própria.
+- **Pena mínima cumprida:** O réu repete tudo duas vezes. O réu repete tudo duas vezes.
+- **Pena máxima cumprida:** O réu é o eco oficial da montanha. Um turista gritou oi, e ele teve de responder até o Natal.
+- **Abertura do recurso:** A montanha já respondeu à sentença anterior. A resposta deve chegar na semana que vem.
+- **Vitória no recurso:** Turnê esgotada. O réu canta, a serra repete, e ninguém paga direitos.
+- **Derrota no recurso:** O réu foi engarrafado. Na mesa do almoço, já concordam com ele.

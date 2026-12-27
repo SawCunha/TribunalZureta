@@ -11,6 +11,16 @@ namespace TribunalZureta.Testes
 {
     public class SelecaoDeCasosTestes
     {
+        /// <summary>Fica acordando para sempre: aqui só interessa chegar ao tribunal, sem abrir os modelos.</summary>
+        private sealed class MotorQueNaoLiga : IMotorDaPartida
+        {
+            public System.Threading.Tasks.Task LigarAsync(Idioma idioma, System.Threading.CancellationToken cancelar) => System.Threading.Tasks.Task.Delay(-1, cancelar);
+            public ILinguagem Llm => null;
+            public Locutor Locutor => null;
+            public IReconhecimentoDeVoz Ouvido => null;
+            public float Nivel => 0f;
+        }
+
         private string _pasta, _idiomaDoJogador;
         private IReadOnlyList<Caso> _casos;
         private TelaDeCena _cena;
@@ -27,6 +37,8 @@ namespace TribunalZureta.Testes
             Partida.JaViuAbertura = true;
             _casos = ServicoPerfil.LerCatalogo().Casos;
             ServicoPerfil.Abrir(1);
+            JulgamentoEmCena.CriarMotor = _ => new MotorQueNaoLiga();
+            JulgamentoEmCena.Leitura = 0f;
             yield break;
         }
 
@@ -38,6 +50,9 @@ namespace TribunalZureta.Testes
             ServicoPerfil.Apagar(1, out _);
             ServicoPerfil.Pasta = null;
             Partida.CasoId = Partida.OponenteId = null;
+            Partida.Depoimento = null;
+            JulgamentoEmCena.CriarMotor = null;
+            JulgamentoEmCena.Leitura = 1f;
             System.IO.Directory.Delete(_pasta, true);
         }
 
@@ -171,6 +186,9 @@ namespace TribunalZureta.Testes
             yield return Mover(NavigationMoveEvent.Direction.Right);
             Assert.AreSame(Botao("voltar"), Foco);
 
+            yield return Confirmar();
+            Assert.AreEqual("Sair do julgamento?", Texto("papel-titulo"));
+            Botao("escolha-1").Focus();
             yield return Confirmar();
             yield return Esperar<SelecaoDeCasos>();
             yield return null;

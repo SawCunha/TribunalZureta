@@ -208,5 +208,13 @@
     "funerea-crisantema": "guarda un minuto de silencio por el sexto botón, que no prendió.",
     "tracilio-roementa": "es la prueba más apetitosa de su carrera. La manga izquierda sigue entera, por ahora.",
     "cartomancio-profeturio": "ya vio la próxima cosecha y aprovecha para encargar un pijama."
+  },
+  "desfechos": {
+    "vitoria": "El acusado salió vestido con su propia cosecha. El inspector pidió la receta de la tierra.",
+    "minima": "El acusado declaró las mangas. La derecha quedó bajo revisión.",
+    "maxima": "El acusado riega el traje todos los días. Por ahora, le queda al espantapájaros.",
+    "recurso": "Durante el receso brotó un cuello. La defensa lo niega.",
+    "vitoria-recurso": "Semana de la moda de la huerta. El espantapájaros desfiló quieto y lo aplaudieron de pie.",
+    "derrota-recurso": "El acusado plantó la factura. Nacieron las copias."
   }
 }

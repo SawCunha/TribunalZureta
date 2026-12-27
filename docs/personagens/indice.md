@@ -47,7 +47,7 @@ Prévia com todas em `arte/personagens/previa.svg` e só com o rosto calmo em `p
 
 **Bordão:** cada juiz tem o seu, dito só ao abrir a sessão e ao dar a sentença.
 
-**Falta nos três primeiros:** gravação de voz autorizada e teste do tom sob pressão no ZONOS3-Mini.
+**Falta nos três primeiros:** gravação de voz autorizada.
 
 ## Os 20 juízes
 Cada um tem uma pasta aqui, com a ficha.
@@ -81,7 +81,8 @@ Nomes, fichas, histórias e caso de cada um aprovados pelo usuário em 27/12/202
 - **Números de cada um** (nível, paciência, chance de citar artigo): `Resources/Dados/regras-do-tribunal.json`.
 - **História**, contada na primeira absolvição: `Resources/Personagens/<id>/historia.json`, nos três idiomas.
 - **O que interessa a ele em cada caso:** seção "Ganchos por juiz" em `docs/casos/`.
-- **Desenho:** `arte/personagens/<id>/desenho.py`. Ainda falta a voz de todos.
+- **Desenho:** `arte/personagens/<id>/desenho.py`.
+- **Voz**, provisória e aprovada pelo usuário em 27/12/2026: `Resources/Dados/atores.json`, com o tom normal e o de sob pressão.
 
 | Clima | Juízes |
 |---|---|
@@ -92,6 +93,7 @@ Nomes, fichas, histórias e caso de cada um aprovados pelo usuário em 27/12/202
 ### Falta
 - [x] Fichas, histórias e juiz de cada caso aprovados pelo usuário
 - [x] Desenhos dos 17, ganchos e versões em inglês e espanhol aprovados pelo usuário
-- [ ] Testar cada um na Maritaca, com o caso do pombo
-- [ ] Voz de cada um, com gravação autorizada
+- [ ] Testar os outros 17 na Maritaca, com o caso do pombo
+- [x] Voz provisória dos 20, aprovada pelo usuário e ligada ao jogo
+- [ ] Voz definitiva de cada um, com gravação autorizada
 - [ ] Bordões e falas em inglês e espanhol (as histórias já estão nos três idiomas)

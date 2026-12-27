@@ -228,3 +228,11 @@ The one without a permit was the rain. Its license expired seven years ago, and 
 - **Funérea Crisântema:** mourns the drops that never found their ground, each one by name.
 - **Tracílio Roementa:** the wet form lost its crunch. He treats it as tampering with evidence.
 - **Cartomâncio Profetúrio:** warns that the window will open on a sunny day, and that the defendant will be on vacation.
+
+## Endings
+- **Victory:** The rain gave its permission. The defendant celebrated in a puddle, umbrella open, feet soaked.
+- **Minimum sentence served:** The defendant says excuse me to every drop. The third one said no.
+- **Maximum sentence served:** The defendant is an umbrella's umbrella. The umbrella says they leak.
+- **Appeal opening:** The rain was summoned for the appeal. It sent word that it will come in the afternoon.
+- **Victory on appeal:** The rain apologized, in seven colors. The defendant accepted all of them.
+- **Defeat on appeal:** The permit came through. It is valid on the inside only.

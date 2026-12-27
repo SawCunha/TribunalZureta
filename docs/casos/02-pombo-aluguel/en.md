@@ -242,3 +242,11 @@ The Defendant only taught the pigeon to count to ten. The pigeon learned the res
 - **Funérea Crisântema:** orders flowers for the engagement, which she had already given up for dead.
 - **Tracílio Roementa:** the lease is in the case file, except for the crumbs clause, which was crunchy.
 - **Cartomâncio Profetúrio:** already knows the pigeon will buy the courthouse, and treats the Defendant as a future neighbor.
+
+## Endings
+- **Victory:** The contract was torn up. The pigeon picked up the pieces and charged for the cleanup.
+- **Minimum sentence served:** The defendant paid the pigeon one month's rent. The pigeon counted the grains twice.
+- **Maximum sentence served:** The defendant now lives in the pigeon loft as a houseguest. The pigeon drops by on Fridays, to remind them.
+- **Appeal opening:** The pigeon raised the rent during recess. The defendant's bench is now included.
+- **Victory on appeal:** The contract was turned inside out. The pigeon is now the tenant, and complains about the damp.
+- **Defeat on appeal:** Word got around the square. Four more pigeons came, all with contracts.

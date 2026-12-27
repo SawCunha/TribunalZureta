@@ -225,3 +225,11 @@ The letter asked to disappear: it wanted a vacation. In the alphabet, vacations 
 - **Funérea Crisântema:** prays for the absent letter and for the N, laid to rest before its time.
 - **Tracílio Roementa:** confesses that he did eat a piece of the alphabet, but it was a different one.
 - **Cartomâncio Profetúrio:** knows which letter disappears next week and is avoiding it.
+
+## Endings
+- **Victory:** The last letter came back of its own free will. The letter Y had already measured its spot.
+- **Minimum sentence served:** They asked for the word one hundred times. The defendant delivered the herd.
+- **Maximum sentence served:** The defendant now bears the victim's name. At roll call, they are always last.
+- **Appeal opening:** The appeal got in line. Behind the last letter, naturally.
+- **Victory on appeal:** The last letter carried the defendant in triumph. It was its first time leading a parade.
+- **Defeat on appeal:** They opened one more spot after the last letter. It is the defendant's.

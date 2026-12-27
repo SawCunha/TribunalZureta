@@ -242,3 +242,11 @@ O Bandido só ensinou o pombo a contar até dez. O resto o pombo aprendeu sozinh
 - **Funérea Crisântema:** encomenda flores para o noivado, que ela já dava por encerrado.
 - **Tracílio Roementa:** o contrato está nos autos, menos a cláusula das migalhas, que estava crocante.
 - **Cartomâncio Profetúrio:** já sabe que o pombo comprará o tribunal, e trata o réu como futuro vizinho.
+
+## Desfechos
+- **Vitória:** O contrato foi rasgado. O pombo recolheu os pedaços e cobrou a coleta.
+- **Pena mínima cumprida:** O réu pagou um mês ao pombo. O pombo contou os grãos duas vezes.
+- **Pena máxima cumprida:** O réu mora de favor no pombal. O pombo passa às sextas, para lembrar que é de favor.
+- **Abertura do recurso:** O pombo reajustou o aluguel durante o intervalo. O banco dos réus já está incluído.
+- **Vitória no recurso:** O contrato virou do avesso. O pombo agora é inquilino, e reclama da umidade.
+- **Derrota no recurso:** A notícia correu a praça. Vieram mais quatro pombos, todos com contrato.

@@ -208,5 +208,13 @@
     "funerea-crisantema": "trata la cortina beige como una mortaja de mal gusto y ofrece una negra.",
     "tracilio-roementa": "la cortina es de tela, y él es una polilla. Pide examinar el dobladillo a solas.",
     "cartomancio-profeturio": "ya vio lo que hay detrás de la cortina y pide que no le arruinen la sorpresa."
+  },
+  "desfechos": {
+    "vitoria": "El acusado abrió la cortina. Ahí estaba el mar. Un turista pidió la cortina de vuelta.",
+    "minima": "El acusado lavó la cortina. Cuatro kilómetros, a mano. Se encogieron dos.",
+    "maxima": "El acusado sostiene el horizonte en su lugar. Si estornuda, el barco encalla.",
+    "recurso": "La cortina sigue cerrada. El barco preguntó si falta mucho.",
+    "vitoria-recurso": "El acusado navegó hasta el horizonte para comprobarlo. El horizonte retrocedió, por educación.",
+    "derrota-recurso": "Al mirador le faltaba una cortina. El acusado tenía la altura justa."
   }
 }

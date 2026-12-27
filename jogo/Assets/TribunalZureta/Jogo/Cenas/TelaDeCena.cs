@@ -82,9 +82,24 @@ namespace TribunalZureta
             _cortina.Fechar(() => SceneManager.LoadSceneAsync(cena));
         }
 
+        /// <summary>Fecha a cortina, muda a tela por trás dela e abre de novo.</summary>
+        protected void PorTrasDaCortina(System.Action mudar)
+        {
+            if (Saindo) return;
+            _cortina.Fechar(() =>
+            {
+                mudar();
+                _cortina.Abrir();
+            });
+        }
+
+        /// <summary>Abaixa a música para a voz ser entendida; 1 volta ao volume do jogador.</summary>
+        protected void AbaixarMusica(float parte) => _musica.volume = Opcoes.Ganho(Opcoes.VolumeMusica) * parte;
+
         protected void TocarFoco() => _efeitos.PlayOneShot(somDeFoco);
         protected void TocarConfirmar() => _efeitos.PlayOneShot(somDeConfirmar);
         protected void TocarVoltar() => _efeitos.PlayOneShot(somDeVoltar);
+        protected void Tocar(AudioClip som) { if (som != null) _efeitos.PlayOneShot(som); }
 
         /// <param name="mouseEscolhe">Passar o mouse já seleciona. Desligue onde a seleção troca o que a tela mostra.</param>
         protected void LigarFoco(VisualElement alvo, bool mouseEscolhe = true)

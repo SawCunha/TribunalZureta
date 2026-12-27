@@ -238,3 +238,11 @@ La nube tiene noventa y un años: la plaza le correspondía por derecho. La tarj
 - **Funérea Crisântema:** le da el pésame al coche de atrás, que partió pronto y estaba bien aparcado.
 - **Tracílio Roementa:** la multa mojada está demasiado blanda para su gusto; pide una copia seca, para la merienda.
 - **Cartomâncio Profetúrio:** ya vio la próxima infracción de la nube: doble fila, en marzo.
+
+## Desenlaces
+- **Victoria:** El acusado se fue como llegó: en nube. El cono perdió el caso y la plaza.
+- **Pena mínima cumplida:** El acusado le pidió disculpas al cielo. El cielo ha quedado en llamarle.
+- **Pena máxima cumplida:** El acusado lleva once días soplando la nube. Ya ha avanzado cuatro metros. Dos fueron de regreso.
+- **Apertura de la apelación:** La nube sigue en la plaza. El señor de ochenta años sigue dando la vuelta.
+- **Victoria en la apelación:** La plaza ahora es de la nube, con credencial y corona. La foto ya no coincide.
+- **Derrota en la apelación:** La nube aceptó irse. Con el acusado. Solo llueve sobre él.

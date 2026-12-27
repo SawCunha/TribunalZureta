@@ -437,6 +437,10 @@ namespace TribunalZureta.Testes
                 Assert.AreEqual(jogar, Botao("jogar").text);
                 Assert.AreEqual(musica, _menu.Tela.Q<SliderInt>("volume-musica").label);
                 Assert.AreEqual(voz, resposta.Valor);
+                var feitoCom = _menu.Tela.Q<Label>("feito-com");
+                StringAssert.Contains("80%", feitoCom.text);
+                Assert.Greater(feitoCom.worldBound.width, 100f);
+                Assert.Less(feitoCom.worldBound.xMax, _menu.Tela.Q("versao").worldBound.xMin, "A frase bate na versão.");
                 _menu.Tela.Query<TextElement>().ForEach(t => Assert.IsFalse(t.text.StartsWith("#") || t.text.StartsWith("menu.") || t.text.StartsWith("opcoes.") || t.text.StartsWith("conquista") || t.text.StartsWith("perfis."), t.text));
             }
 
@@ -547,13 +551,157 @@ namespace TribunalZureta.Testes
             Assert.AreSame(Botao("jogar"), Foco);
         }
 
+        private static ResultadoJulgamento Julgado(Caso caso, Veredito veredito, string recurso = null) => new ResultadoJulgamento
+        {
+            Papel = Papel.Bandido, Veredito = veredito, CasoId = caso.Id, OponenteId = caso.Juiz, JuizDoRecursoId = recurso
+        };
+
+        private string Escrito(string nome) => _menu.Tela.Q<Label>(nome).text;
+        private bool Visivel(string nome) => _menu.Tela.Q(nome).resolvedStyle.display == DisplayStyle.Flex;
+
+        [UnityTest]
+        public IEnumerator Juizes_AHistoriaSoAbreDepoisDeUmaVitoria()
+        {
+            var casos = ServicoPerfil.LerCatalogo().Casos;
+            var perfil = ServicoPerfil.Abrir(1);
+            perfil.RegistrarJulgamento(Julgado(casos[0], Veredito.Condenado));
+            perfil.RegistrarJulgamento(Julgado(casos[0], Veredito.Absolvido));
+            perfil.RegistrarJulgamento(Julgado(casos[1], Veredito.Condenado));
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.8f);
+
+            // Sem mouse: do botão Conquistas, à direita.
+            Botao("conquistas").Focus();
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Right);
+            yield return null;
+            Assert.AreSame(Botao("juizes"), Foco);
+            Assert.AreEqual("Juízes e histórias", Escrito("atalho-nome"));
+            Confirmar(FocoAtual);
+            yield return new WaitForSecondsRealtime(1.2f);
+            Assert.AreEqual("juiz-" + casos[0].Juiz, FocoAtual.name);
+            Assert.IsFalse(Botao("jogar").enabledInHierarchy);
+            Assert.AreEqual("Histórias: 1 de 20", Escrito("juizes-total"));
+            Assert.AreEqual("Ganhou: 1", Escrito("juizes-vitorias"));
+            Assert.AreEqual("Perdeu: 1", Escrito("juizes-derrotas"));
+            Assert.AreEqual(5, _menu.Tela.Q("juizes-historia").childCount);
+            Assert.IsFalse(Visivel("juizes-lacre"));
+
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Right);
+            yield return new WaitForSecondsRealtime(0.5f);
+            Assert.AreEqual("Incisório Vírgulus", Escrito("juizes-nome"));
+            Assert.AreEqual("Ganhou: 0", Escrito("juizes-vitorias"));
+            Assert.AreEqual("Perdeu: 1", Escrito("juizes-derrotas"));
+            Assert.AreEqual(0, _menu.Tela.Q("juizes-historia").childCount, "A história apareceu sem vitória.");
+            Assert.AreEqual("Vença Incisório Vírgulus ao menos uma vez para ler esta história.", Escrito("juizes-aviso"));
+
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Right);
+            yield return null;
+            Assert.AreEqual("Quem será?", Escrito("juizes-nome"), "O juiz de um caso fechado é surpresa.");
+
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Down);
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Down);
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Down);
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Down);
+            Assert.AreSame(Botao("juizes-voltar"), Foco);
+            Cancelar(FocoAtual);
+            yield return null;
+            Assert.AreSame(Botao("juizes"), Foco);
+        }
+
+        [UnityTest]
+        public IEnumerator Juizes_TodasAsHistoriasCabemNaPagina()
+        {
+            var perfil = ServicoPerfil.Abrir(1);
+            foreach (var caso in ServicoPerfil.LerCatalogo().Casos) perfil.RegistrarJulgamento(Julgado(caso, Veredito.Absolvido));
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.8f);
+            foreach (var idioma in Textos.Idiomas)
+            {
+                Opcoes.Idioma = idioma;
+                yield return Apertar("juizes");
+                yield return new WaitForSecondsRealtime(1f);
+                foreach (var caso in perfil.Casos)
+                {
+                    _menu.Tela.Q("juiz-" + caso.Juiz).Focus();
+                    yield return null;
+                    yield return null;
+                    var historia = _menu.Tela.Q("juizes-historia");
+                    Assert.AreEqual(5, historia.childCount);
+                    Assert.LessOrEqual(historia[4].worldBound.yMax, Botao("juizes-voltar").worldBound.yMin, $"{idioma} {caso.Juiz}");
+                    var titulo = _menu.Tela.Q<Label>("juizes-titulo");
+                    var nome = _menu.Tela.Q<Label>("juizes-nome");
+                    foreach (var linha in new[] { titulo, nome })
+                        Assert.LessOrEqual(linha.MeasureTextSize(linha.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x, linha.layout.width, $"{idioma}: {linha.text}");
+                }
+                Cancelar(FocoAtual);
+                yield return null;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator Status_MostraComoEstaEComoFoi()
+        {
+            var casos = ServicoPerfil.LerCatalogo().Casos;
+            var perfil = ServicoPerfil.Abrir(1);
+            for (var i = 0; i < 7; i++) perfil.RegistrarJulgamento(Julgado(casos[0], i == 0 ? Veredito.PenaSuprema : Veredito.Condenado));
+            perfil.RegistrarJulgamento(Julgado(casos[0], Veredito.Absolvido, casos[4].Juiz));
+            perfil.Descobrir(3);
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.8f);
+
+            Botao("opcoes").Focus();
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Right);
+            yield return null;
+            Assert.AreSame(Botao("status"), Foco);
+            yield return Apertar("status");
+            Assert.IsTrue(Aberta("tela-status"));
+            string Valor(string nome) => _menu.Tela.Q(nome).Q<Label>(className: "status-valor").text;
+            Assert.AreEqual("8", Valor("status-julgamentos"));
+            Assert.AreEqual("1", Valor("status-absolvicoes"));
+            Assert.AreEqual("7", Valor("status-condenacoes"));
+            Assert.AreEqual("1", Valor("status-supremas"));
+            Assert.AreEqual("1 de 20", Valor("status-casos"));
+            Assert.AreEqual("0 de 20", Valor("status-juizes"));
+            Assert.AreEqual("1 de 69", Valor("status-artigos"));
+
+            var linhas = _menu.Tela.Q("status-linhas");
+            Assert.AreEqual(6, linhas.childCount);
+            Assert.AreEqual("Absolvido", linhas[0].Q<Label>(className: "status-veredito").text, "O mais novo vem primeiro.");
+            StringAssert.Contains("recurso com Vetústia", linhas[0].Q<Label>(className: "status-juiz").text);
+            Assert.AreEqual("status-lista", FocoAtual.name);
+            for (var i = 0; i < 2; i++) { Mover(FocoAtual, NavigationMoveEvent.Direction.Down); yield return null; }
+            Assert.AreEqual("status-lista", FocoAtual.name);
+            Assert.AreEqual("Pena Suprema", linhas[5].Q<Label>(className: "status-veredito").text);
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Down);
+            yield return null;
+            Assert.AreSame(Botao("status-voltar"), Foco);
+            var palco = _menu.Tela.Q("palco").worldBound;
+            var placa = _menu.Tela.Q(className: "placa--status").worldBound;
+            Assert.IsTrue(placa.yMin >= palco.yMin && placa.yMax <= palco.yMax, placa.ToString());
+            Cancelar(FocoAtual);
+            yield return null;
+            yield return null;
+            Assert.AreSame(Botao("status"), Foco);
+        }
+
+        [UnityTest]
+        public IEnumerator Status_SaveNovo_ConvidaAJogar()
+        {
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.8f);
+            yield return Apertar("status");
+            Assert.AreSame(Botao("status-voltar"), Foco);
+            Assert.AreEqual("Nenhum julgamento ainda. O primeiro espera em Jogar.", Escrito("status-nota"));
+            Assert.IsFalse(Existe(1), "Só olhar criou um save.");
+        }
+
         [UnityTest]
         public IEnumerator Pecas_TemTamanhoEFicamDentroDaTela()
         {
             _menu.TerminarAbertura();
             yield return new WaitForSecondsRealtime(0.8f);
             var palco = _menu.Tela.Q("palco").worldBound;
-            foreach (var nome in new[] { "tribunal", "zureta-0", "zureta-5", "martelo", "jogar", "artigos", "sair", "versao" })
+            foreach (var nome in new[] { "tribunal", "zureta-0", "zureta-5", "martelo", "jogar", "artigos", "juizes", "status", "sair", "versao" })
             {
                 var area = _menu.Tela.Q(nome).worldBound;
                 Assert.Greater(area.width, 10, nome);

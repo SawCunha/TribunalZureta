@@ -16,10 +16,12 @@ namespace TribunalZureta
         /// <summary>Na ordem de <see cref="Idiomas"/>, cada um escrito na própria língua.</summary>
         public static string[] NomesDosIdiomas => new[] { "Português", "English", "Español (Latinoamérica)", "Español (España)" };
 
-        public static string De(string chave)
+        public static string De(string chave) => De(chave, Opcoes.Idioma);
+
+        public static string De(string chave, string idioma)
         {
             _tabela ??= TabelaDeTextos.Ler(ServicoPerfil.LerTexto("Dados/textos"));
-            return _tabela.De(chave, Opcoes.Idioma);
+            return _tabela.De(chave, idioma);
         }
 
         // Formato fixo por idioma: não depende das culturas instaladas no sistema.

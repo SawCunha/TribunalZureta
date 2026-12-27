@@ -228,3 +228,11 @@ El Bandido se vistió a oscuras el miércoles y salió con un calcetín de cada 
 - **Funérea Crisântema:** confunde la boda con una despedida y le ofrece flores al talón del tío.
 - **Tracílio Roementa:** es una polilla frente a una abuela de lana. Pide que la alejen de él, por ética.
 - **Cartomâncio Profetúrio:** ha visto el divorcio: será por culpa de una chancla.
+
+## Desenlaces
+- **Victoria:** El matrimonio vale. Los calcetines se fueron de luna de miel, a la secadora.
+- **Pena mínima cumplida:** El acusado paga la terapia de los calcetines. La primera sesión fue toda sobre el zapato.
+- **Pena máxima cumplida:** El acusado es padrino de todo el cajón. Son cuarenta bodas por sábado, y todas con discurso.
+- **Apertura de la apelación:** Los calcetines esperan la decisión tomados de la mano. El registro volvió a anotar que no tienen manos.
+- **Victoria en la apelación:** Nacieron tres. Ninguno combina, y la familia nunca se vio mejor.
+- **Derrota en la apelación:** Metieron al acusado en un calcetín sin par. El pie izquierdo no quiso visitarlo.

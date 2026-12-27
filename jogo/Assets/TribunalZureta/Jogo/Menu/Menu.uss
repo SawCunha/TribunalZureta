@@ -51,36 +51,64 @@
     bottom: 0;
 }
 
-/* Só o livro, ao lado de Jogar. */
-.botao-artigos {
+/* Só o desenho, ao lado de Jogar, Conquistas e Opções; o nome aparece na seleção. */
+.atalho {
     position: absolute;
     left: 462px;
-    top: -14px;
     width: 134px;
-    height: 118px;
+    height: 104px;
     margin: 0;
     padding: 0;
     border-width: 7px;
     border-radius: 30px;
     border-color: rgba(0, 0, 0, 0);
     background-color: rgba(0, 0, 0, 0);
-    background-image: url("project://database/Assets/TribunalZureta/Jogo/Regulamento/Arte/livrinho.svg");
     -unity-background-scale-mode: scale-to-fit;
     transition-property: scale, rotate, background-color;
     transition-duration: 120ms;
 }
 
-.botao-artigos:hover,
-.botao-artigos:focus {
+.atalho:hover,
+.atalho:focus {
     border-color: var(--tinta);
     background-color: var(--menta);
     scale: 1.1;
     rotate: 4deg;
 }
 
-.botao-artigos:active {
+.atalho:active {
     background-color: var(--ouro);
     scale: 0.97;
+}
+
+.atalho--artigos {
+    top: -8px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Regulamento/Arte/livrinho.svg");
+}
+
+.atalho--juizes {
+    top: 94px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/livro-dos-juizes.svg");
+}
+
+.atalho--status {
+    top: 196px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/status.svg");
+}
+
+.atalho-nome {
+    position: absolute;
+    left: 612px;
+    height: 56px;
+    margin: 0;
+    padding: 0 20px;
+    border-radius: 18px;
+    background-color: var(--tinta);
+    color: var(--creme);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 30px;
+    display: none;
 }
 
 .botao {
@@ -136,6 +164,11 @@
     color: var(--creme);
     -unity-font-definition: var(--fonte-texto);
     font-size: 20px;
+}
+
+.versao--esquerda {
+    left: 40px;
+    right: auto;
 }
 
 .aviso {
@@ -674,6 +707,240 @@
     height: 100%;
     border-radius: 8px;
     background-color: var(--ouro);
+}
+
+.placa--status {
+    width: 1660px;
+    padding: 22px 50px;
+}
+
+.placa--status .placa-titulo {
+    margin: 0;
+}
+
+.status-colunas {
+    width: 100%;
+    height: 706px;
+    margin-bottom: 12px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.status-coluna--numeros {
+    width: 600px;
+}
+
+.status-coluna--historico {
+    width: 900px;
+}
+
+.status-cabecalho {
+    height: 50px;
+    margin: 0 0 6px 0;
+    padding: 0;
+    color: var(--vinho);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-left;
+    font-size: 36px;
+}
+
+.status-quadros {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.status-quadro {
+    width: 292px;
+    height: 106px;
+    margin-bottom: 14px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    background-color: var(--tinta);
+}
+
+.status-quadro .status-valor {
+    color: var(--ouro);
+    font-size: 46px;
+}
+
+.status-quadro .status-rotulo {
+    color: var(--creme);
+    font-size: 26px;
+}
+
+.status-valor {
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 27px;
+}
+
+.status-rotulo {
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    font-size: 28px;
+}
+
+.status-meta {
+    height: 70px;
+}
+
+.status-par {
+    height: 38px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.status-barra {
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    padding: 4px;
+}
+
+.status-lista {
+    width: 100%;
+    height: 588px;
+    padding: 6px;
+    flex-direction: row;
+    border-width: 6px;
+    border-radius: 26px;
+    border-color: rgba(31, 10, 28, 0);
+    background-color: rgba(217, 185, 138, 0.35);
+}
+
+.status-lista:focus {
+    border-color: var(--tinta);
+    background-color: var(--menta);
+}
+
+.status-linhas {
+    flex-grow: 1;
+}
+
+.status-linha {
+    height: 86px;
+    margin-bottom: 8px;
+    padding: 0 20px 0 12px;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 18px;
+    background-color: var(--creme);
+}
+
+.status-simbolo {
+    width: 64px;
+    height: 64px;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.status-simbolo--absolvido {
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/absolvido.svg");
+}
+
+.status-simbolo--condenado {
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/condenado.svg");
+}
+
+.status-simbolo--suprema {
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/suprema.svg");
+}
+
+.status-textos {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.status-fim {
+    flex-shrink: 0;
+    align-items: flex-end;
+}
+
+.status-caso,
+.status-veredito {
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 29px;
+}
+
+.status-juiz {
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    font-size: 24px;
+}
+
+.status-trilho {
+    width: 44px;
+    margin-left: 10px;
+    align-items: center;
+}
+
+.status-curso {
+    width: 16px;
+    margin: 8px 0;
+    flex-grow: 1;
+    border-radius: 8px;
+    background-color: var(--creme-escuro);
+}
+
+.status-marca {
+    position: absolute;
+    left: 0;
+    width: 16px;
+    min-height: 24px;
+    border-radius: 8px;
+    background-color: var(--tinta);
+}
+
+.status-seta {
+    width: 40px;
+    height: 40px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Historia/Arte/seta.svg");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.status-seta--acima {
+    rotate: -90deg;
+}
+
+.status-seta--abaixo {
+    rotate: 90deg;
+}
+
+.status-seta--fim {
+    opacity: 0.35;
+}
+
+.status-nota {
+    height: 50px;
+    margin: 6px 0 0 0;
+    padding: 0;
+    white-space: normal;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-center;
+    font-size: 26px;
+}
+
+.status-nota--vazio {
+    position: absolute;
+    left: 100px;
+    right: 100px;
+    top: 260px;
+    height: 160px;
+    font-size: 36px;
 }
 
 .placa--perfis {

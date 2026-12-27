@@ -8,7 +8,7 @@ namespace TribunalZureta
 {
     /// <summary>Dono do motor de IA na cena: liga no carregamento e garante que nenhum servidor fique aberto depois do jogo.</summary>
     [RequireComponent(typeof(SaidaDeVoz))]
-    public sealed class MotorDoJogo : MonoBehaviour
+    public sealed class MotorDoJogo : MonoBehaviour, IMotorDaPartida
     {
         private SaidaDeVoz _saida;
 
@@ -17,6 +17,10 @@ namespace TribunalZureta
 
         /// <summary>Quem lê a narração. Null se a voz falhou.</summary>
         public Locutor Locutor { get; private set; }
+
+        public ILinguagem Llm => Motor?.Llm;
+        public IReconhecimentoDeVoz Ouvido => Motor?.Ouvido;
+        public float Nivel => _saida.Nivel;
 
         /// <summary>Leva alguns segundos: chame na tela de carregamento. Trocar de idioma é só chamar de novo.</summary>
         /// <param name="idioma">Das opções: <c>Idiomas.DoCodigo(Opcoes.Idioma)</c>.</param>

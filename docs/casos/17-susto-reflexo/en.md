@@ -233,3 +233,11 @@ The reflection used the scare to become the boss. In exchange for not posting th
 - **Funérea Crisântema:** covers the mirrors in the courtroom with black cloth, out of respect.
 - **Tracílio Roementa:** the discount code has been redeemed, orally.
 - **Cartomâncio Profetúrio:** his reflection arrives two seconds early. He understands the situation.
+
+## Endings
+- **Victory:** The defendant and the reflection made up. They both apologized at the same time.
+- **Minimum sentence served:** The defendant sent flowers to the mirror. The mirror counted twice as many.
+- **Maximum sentence served:** Ten years of combing from memory. The memory wasn't great either.
+- **Appeal opening:** The reflection went back into the mirror for the appeal. It asked to be filmed from its good side.
+- **Victory on appeal:** The reflection stepped out to dance with the defendant. The mirror is holding its place.
+- **Defeat on appeal:** The reflection rehearsed all week. It said boo.

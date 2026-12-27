@@ -206,5 +206,13 @@
     "funerea-crisantema": "prepara el discurso de despedida de la carrera de la piña, con frutas de temporada.",
     "tracilio-roementa": "el título sabía a patata. Confirma el sello y la ese de más.",
     "cartomancio-profeturio": "ha visto a la piña en el Tribunal Supremo y aconseja tratarla con cariño."
+  },
+  "desfechos": {
+    "vitoria": "El acusado quedó absuelto a pesar de la defensa. La piña ya mandó la cuenta.",
+    "minima": "El acusado paga la academia de la piña. La primera clase fue sobre qué es una abogada.",
+    "maxima": "La piña defiende al acusado para siempre. Ya ha logrado que siempre sea más largo.",
+    "recurso": "La piña estudió en el descanso. Trajo un código. Postal.",
+    "vitoria-recurso": "El acusado y la piña abrieron un bufete en la playa. Atienden al natural o con menta.",
+    "derrota-recurso": "La piña pidió refuerzos. Vino el mercado entero, y nadie aprobó el examen."
   }
 }

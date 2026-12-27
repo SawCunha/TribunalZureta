@@ -232,3 +232,11 @@ The first compliment was sincere and slipped out. The traffic light liked it, an
 - **Funérea Crisântema:** offers her condolences to the ice truck's cargo, which arrived in a different state.
 - **Tracílio Roementa:** ate the traffic report and now only answers in colors.
 - **Cartomâncio Profetúrio:** can reveal that the traffic light will open a consulting firm.
+
+## Endings
+- **Victory:** It wasn't a bribe: it was love. Traffic stopped to watch, and it is still stopped.
+- **Minimum sentence served:** The defendant complimented a road sign for free. The sign asked for it in writing.
+- **Maximum sentence served:** The defendant works as a yellow light. Three seconds at a time, and nobody respects it.
+- **Appeal opening:** The traffic light spent recess admiring itself in a puddle. It is still red.
+- **Victory on appeal:** Green lights all over the city. Nobody knows where to go, but they're going fast.
+- **Defeat on appeal:** The defendant complimented just one traffic light. The others found out.

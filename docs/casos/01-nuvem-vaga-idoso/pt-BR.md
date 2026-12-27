@@ -238,3 +238,11 @@ A nuvem tem noventa e um anos: a vaga era dela por direito. A credencial nunca s
 - **Funérea Crisântema:** apresenta condolências ao carro de trás, que partiu cedo e estava regular.
 - **Tracílio Roementa:** a multa molhada está mole demais para o gosto dele; pede uma cópia seca, para o lanche.
 - **Cartomâncio Profetúrio:** já viu a próxima infração da nuvem: fila dupla, em março.
+
+## Desfechos
+- **Vitória:** O réu foi embora como veio: de nuvem. O cone perdeu a causa e a vaga.
+- **Pena mínima cumprida:** O réu pediu desculpas ao céu. O céu ficou de dar um retorno.
+- **Pena máxima cumprida:** O réu sopra a nuvem há onze dias. Ela já andou quatro metros. Dois foram de volta.
+- **Abertura do recurso:** A nuvem continua na vaga. O senhor de oitenta anos continua dando a volta.
+- **Vitória no recurso:** A vaga agora é da nuvem, com credencial e coroa. A foto já não confere.
+- **Derrota no recurso:** A nuvem aceitou ir embora. Com o réu. Chove só nele.

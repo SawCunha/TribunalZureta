@@ -226,3 +226,11 @@ The pineapple is a real attorney: it graduated first in its class. At the gradua
 - **Funérea Crisântema:** is preparing a eulogy for the pineapple's career, with seasonal fruit.
 - **Tracílio Roementa:** the diploma tasted of potato. He confirms the seal, and the "N."
 - **Cartomâncio Profetúrio:** has seen the pineapple on the highest court in the land, and suggests that the defendant be nice.
+
+## Endings
+- **Victory:** The defendant was acquitted in spite of the defense. The pineapple has already sent the bill.
+- **Minimum sentence served:** The defendant pays for the pineapple's prep course. Lesson one was what a lawyer is.
+- **Maximum sentence served:** The pineapple represents the defendant forever. It has already managed to extend forever.
+- **Appeal opening:** The pineapple studied during recess. It brought a code. A zip code.
+- **Victory on appeal:** The defendant and the pineapple opened a firm on the beach. They serve clients plain or with mint.
+- **Defeat on appeal:** The pineapple called for backup. The whole fruit stand came, and nobody passed the bar.

@@ -210,5 +210,13 @@
     "funerea-crisantema": "acha a gargalhada de uma falta de respeito linda e pede bis, baixinho.",
     "tracilio-roementa": "comeu a cópia do discurso e entendeu a estátua.",
     "cartomancio-profeturio": "ouviu a gargalhada uma semana antes e não entendeu a graça até hoje."
+  },
+  "desfechos": {
+    "vitoria": "A estátua retirou a queixa. Ainda está rindo, e a cidade cobra ingresso.",
+    "minima": "O réu contou uma piada séria à estátua. Ela riu do terno.",
+    "maxima": "O réu ficou no lugar dela. A estátua mandou um postal: praia, sem pombo.",
+    "recurso": "A estátua tentou ficar séria para o recurso. Durou o que se viu.",
+    "vitoria-recurso": "O réu ganhou uma estátua. Ela também tem cócegas.",
+    "derrota-recurso": "Pena por pena. O pombo doou as dele, com autógrafo."
   }
 }

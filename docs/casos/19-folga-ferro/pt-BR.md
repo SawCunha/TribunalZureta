@@ -230,3 +230,11 @@ O ferro usou a folga para fazer bico de sanduicheira na cozinha. Para não perde
 - **Funérea Crisântema:** homenageia a folga, que durou tão pouco, com uma flor de plástico.
 - **Tracílio Roementa:** a camisa passada está tentadora. Pede que a prova fique longe da bancada.
 - **Cartomâncio Profetúrio:** viu o ferro abrir uma lanchonete e já sabe o prato do dia.
+
+## Desfechos
+- **Vitória:** Folga coletiva. O réu descansa, o ferro descansa, e a camisa que se vire.
+- **Pena mínima cumprida:** O réu deu bom-dia ao ferro, com café na cama. O ferro só respondeu depois das dez.
+- **Pena máxima cumprida:** O réu tira as férias do ferro no lugar dele: na prateleira, desligado. O ferro mandou foto.
+- **Abertura do recurso:** A greve continua no intervalo. A torradeira segura o cartaz com os dois pães.
+- **Vitória no recurso:** Rede para dois, por decisão judicial. O fio ficou em casa.
+- **Derrota no recurso:** O réu passa a roupa da cidade inteira. Com a mão. O ferro acompanha pelo cartão-postal.

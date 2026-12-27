@@ -67,6 +67,11 @@ namespace TribunalZureta
         /// <summary>Id do juiz → o que interessa a ele neste caso.</summary>
         public Dictionary<string, string> Ganchos { get; set; }
 
+        /// <summary>O que o narrador conta em cada desfecho, com os nomes de <see cref="CenaDoCaso"/>.</summary>
+        public Dictionary<string, string> Desfechos { get; set; }
+        /// <summary>A frase da abertura da segunda instância.</summary>
+        public string AberturaDoRecurso => Desfechos["recurso"];
+
         /// <summary>Caminho em Resources. Nas opções do jogo, "es" é o espanhol da América Latina.</summary>
         public static string Caminho(string casoId, string idioma) => $"Casos/{casoId}/texto-{(idioma == "es" ? "es-419" : idioma)}";
 

@@ -235,3 +235,11 @@ The one who got hypnotized was the Defendant. A week earlier, they opened the re
 - **Funérea Crisântema:** orders a wreath for the butter, which let itself go so young.
 - **Tracílio Roementa:** the vision board was made of paper. Was.
 - **Cartomâncio Profetúrio:** foresees that the microwave will become a safe, and forget its own combination.
+
+## Endings
+- **Victory:** The refrigerator had a calling. The lasagna came out just right, and the defendant came out free.
+- **Minimum sentence served:** The defendant apologized to the yogurt. It accepted, and has announced a talk about it.
+- **Maximum sentence served:** The defendant comforts the eggs, one by one. The seventh asked a hard question.
+- **Appeal opening:** The refrigerator held steady at four hundred degrees during recess. The yogurt is asking for shade.
+- **Victory on appeal:** The restaurant opened with five stars. The critic is past his date, but demanding.
+- **Defeat on appeal:** The defendant looked at the spoon by accident. They are now a toaster.

@@ -230,3 +230,11 @@ No había horizonte detrás de la cortina. Se había ido de vacaciones: cogió u
 - **Funérea Crisântema:** trata la cortina beis como una mortaja de mal gusto y ofrece una negra.
 - **Tracílio Roementa:** la cortina es de tela, y él es una polilla. Pide examinar el dobladillo a solas.
 - **Cartomâncio Profetúrio:** ya ha visto lo que hay detrás de la cortina y pide que no le revienten la sorpresa.
+
+## Desenlaces
+- **Victoria:** El acusado abrió la cortina. Ahí estaba el mar. Un turista pidió la cortina de vuelta.
+- **Pena mínima cumplida:** El acusado lavó la cortina. Cuatro kilómetros, a mano. Se encogieron dos.
+- **Pena máxima cumplida:** El acusado sujeta el horizonte en su sitio. Si estornuda, el barco encalla.
+- **Apertura de la apelación:** La cortina sigue cerrada. El barco preguntó si falta mucho.
+- **Victoria en la apelación:** El acusado navegó hasta el horizonte para comprobarlo. El horizonte retrocedió, por educación.
+- **Derrota en la apelación:** Al mirador le faltaba una cortina. El acusado tenía la altura justa.

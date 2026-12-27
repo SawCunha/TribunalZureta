@@ -235,3 +235,11 @@ Quem foi hipnotizado foi o Bandido. Uma semana antes, ele abriu a geladeira de m
 - **Funérea Crisântema:** encomenda uma coroa de flores para a manteiga, que se entregou tão jovem.
 - **Tracílio Roementa:** o quadro dos sonhos era de papel. Era.
 - **Cartomâncio Profetúrio:** prevê que o micro-ondas será cofre e que esquecerá a própria senha.
+
+## Desfechos
+- **Vitória:** A geladeira tinha vocação. A lasanha saiu no ponto, e o réu também.
+- **Pena mínima cumprida:** O réu pediu perdão ao iogurte. O iogurte aceitou e já anunciou uma palestra sobre isso.
+- **Pena máxima cumprida:** O réu consola os ovos, um por um. O sétimo fez uma pergunta difícil.
+- **Abertura do recurso:** A geladeira se manteve a duzentos graus durante o intervalo. O iogurte pede uma sombra.
+- **Vitória no recurso:** O restaurante abriu com cinco estrelas. O crítico está vencido, mas é exigente.
+- **Derrota no recurso:** O réu olhou para a colher sem querer. Agora é torradeira.

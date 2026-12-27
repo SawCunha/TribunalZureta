@@ -233,3 +233,11 @@ El reflejo aprovechó el susto para hacerse jefe. A cambio de no publicar la gra
 - **Funérea Crisântema:** ha tapado los espejos de la sala con un paño negro, por respeto.
 - **Tracílio Roementa:** el código de descuento ya está canjeado, por vía oral.
 - **Cartomâncio Profetúrio:** su reflejo llega dos segundos antes. Entiende el drama.
+
+## Desenlaces
+- **Victoria:** El acusado y el reflejo hicieron las paces. Los dos pidieron disculpas al mismo tiempo.
+- **Pena mínima cumplida:** El acusado le mandó flores al espejo. El espejo contó el doble.
+- **Pena máxima cumplida:** Diez años peinándose de memoria. La memoria tampoco era gran cosa.
+- **Apertura de la apelación:** El reflejo volvió al espejo para la apelación. Pidió que lo grabaran de su lado bueno.
+- **Victoria en la apelación:** El reflejo salió a bailar con el acusado. El espejo le guarda el lugar.
+- **Derrota en la apelación:** El reflejo ensayó toda la semana. Dijo bu.

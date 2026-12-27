@@ -207,5 +207,13 @@
     "funerea-crisantema": "pide un minuto de silencio por el olor, con todos aguantando la respiración.",
     "tracilio-roementa": "se ha comido la carta de olores. Declara que el olor no corresponde al papel.",
     "cartomancio-profeturio": "ha previsto la tostada quemada de mañana y pide a la parte acusada que apague el fuego."
+  },
+  "desfechos": {
+    "vitoria": "El olor fue declarado libre. El acusado salió flotando detrás de él, sin tocar el suelo.",
+    "minima": "El acusado devolvió el olor en un tarro. Olfateó por última vez. Después, otra más.",
+    "maxima": "Cien años de pan imaginario. El primero ya se enfrió.",
+    "recurso": "Durante el descanso salió una horneada. El juez anterior no volvió más.",
+    "vitoria-recurso": "La nariz del acusado ahora es patrimonio de la panadería. El pan del día anterior durmió durante la coronación.",
+    "derrota-recurso": "El pan está a un palmo. La pinza, a cero."
   }
 }

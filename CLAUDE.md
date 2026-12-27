@@ -18,7 +18,7 @@ Voz e texto são duas entradas para a mesma conversa: a LLM sempre recebe texto.
 
 ## Estado atual
 
-O projeto Unity (6000.7.1f1) fica em `jogo/`. Já existem a base de save, progressão e conquistas (`docs/jogo/progressao.md`) e a cena `Assets/Scenes/Menu.unity`, com a abertura, o menu inicial, os saves, as conquistas e as opções. O save leva a `Selecao.unity` (mural de casos, escolha do juiz e livro do regulamento) e ela a `Tribunal.unity`, animada mas ainda sem julgamento.
+O projeto Unity (6000.7.1f1) fica em `jogo/`. Já existem a base de save, progressão e conquistas (`docs/jogo/progressao.md`) e a cena `Assets/Scenes/Menu.unity`, com a abertura, o menu inicial, os saves, as conquistas e as opções. O save leva a `Selecao.unity` (mural de casos, escolha do juiz e livro do regulamento) e ela a `Tribunal.unity`, onde a partida acontece (`Jogo/Tribunal/JulgamentoEmCena.cs`), por enquanto só em português.
 
 Cenas depois do menu herdam de `Jogo/Cenas/TelaDeCena.cs` (som, seleção, cortina e relógio) e passam dados por `Partida`. Animação: contas em `Animacao.cs`, personagens com `Boneco`, sempre com `translate`, `scale` e `rotate`.
 
@@ -30,8 +30,9 @@ Arte e som do menu são gerados por script; edite o script, não o arquivo expor
 - `arte/abertura/`: `gerar_svg.py` (logo e cenário) e depois `animar_abertura.py` (vídeo, pelo AniCraft)
 - `arte/acoes/gerar_acoes.py`: símbolos e teclas da barra de ações rápidas, copiados para `Resources/Acoes/` e `Jogo/Acoes/Arte/`
 - `arte/conquistas/gerar_conquistas.py`: um símbolo por conquista, com o id dela, copiado para `Resources/Conquistas/`
-- `arte/casos/gerar_casos.py`: mural de seleção e tribunal de cada caso (`previa` como argumento monta as telas em `<id>/previa.png`, com o Chrome). Cada caso tem `<id>/desenho.py` (testemunha, objeto, cenário, pecinha, cores e movimentos) e `<id>/svg/`; em `comum/` ficam os móveis e o mural (`moveis.py`), o livro do regulamento (`livro.py`) e o que mais de um caso usa (`pecas.py`). Também gera os `Posicoes.uss` das duas cenas e `Resources/Dados/cenas.json`. Copia para `Resources/Casos/<id>/` e as pastas `Arte/` de `Jogo/Tribunal/`, `Jogo/Selecao/` e `Jogo/Regulamento/`. Sem letras de texto nos desenhos, por causa dos idiomas
+- `arte/casos/gerar_casos.py`: mural de seleção e tribunal de cada caso (`previa` como argumento monta as telas em `<id>/previa.png`, com o Chrome). Cada caso tem `<id>/desenho.py` (testemunha, objeto, cenário, pecinha, cores, movimentos e câmera das aberturas), `<id>/desfecho.py` (as cenas de vitória e derrota; `desfechos NN` como argumento monta as prévias) e `<id>/svg/`; em `comum/` ficam os móveis e o mural (`moveis.py`), o livro do regulamento (`livro.py`) e o que mais de um caso usa (`pecas.py`). Também gera os `Posicoes.uss` das duas cenas e `Resources/Dados/cenas.json`. Copia para `Resources/Casos/<id>/` e as pastas `Arte/` de `Jogo/Tribunal/`, `Jogo/Selecao/` e `Jogo/Regulamento/`. Sem letras de texto nos desenhos, por causa dos idiomas
 - `arte/personagens/gerar_personagens.py --unity`: Narrador e juízes, copiados para `Resources/Personagens/<id>/` como `<expressao>.svg` (boca fechada) e `<expressao>-fala.svg` (boca aberta). Cada um tem `<id>/desenho.py` e `<id>/svg/`; as peças de todos ficam em `comum/`
+- `arte/menu/gerar_menu.py`: atalhos do menu (livro dos juízes e status) e símbolos dos vereditos, copiados para `Jogo/Menu/Arte/`
 - `arte/historia/gerar_historia.py`: retrato e folha da história do juiz, copiados para `Jogo/Historia/Arte/`
 - `arte/comum/traco.py`: cores e formas usadas por vários desses scripts
 - `arte/som/gerar_som.py`: música e efeitos, pelo SoundCraft. Os tempos do som da abertura seguem os quadros do vídeo, e o martelo do menu segue as batidas da música (112 por minuto, também em `MenuInicial.cs`)
@@ -54,6 +55,8 @@ Testes, a partir da raiz do repositório e com o editor fechado neste projeto (c
 unity test jogo --mode EditMode --output /tmp/edit.xml
 unity test jogo --mode EditMode --filter Andamento_ParaNaMeta --output /tmp/edit.xml  # um único teste
 ```
+
+Os testes PlayMode rodam mudos, por causa de `TestesPlay/Comum/SemSom.cs`; não ligue o som neles.
 
 Antes de escrever código, leia `docs/tecnico/padroes-codigo.md` (padrões de C#/Unity e desempenho).
 

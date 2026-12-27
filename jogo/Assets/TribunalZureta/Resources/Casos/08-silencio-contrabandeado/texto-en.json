@@ -210,5 +210,13 @@
     "funerea-crisantema": "considered the party the liveliest wake of the week and left a card.",
     "tracilio-roementa": "gnawed on the receipt, and it happened to be the half that was still owed.",
     "cartomancio-profeturio": "already knows when the last guest will leave: never."
+  },
+  "desfechos": {
+    "vitoria": "The defendant left with twelve yards of silence in the suitcase. Nobody heard.",
+    "minima": "One hour of clapping. At the end, they asked for an encore.",
+    "maxima": "The defendant is the neighborhood loudspeaker. The off switch has been filed away.",
+    "recurso": "The court asked for silence. The defense asked to have it entered as evidence.",
+    "vitoria-recurso": "Silence is now legal. The defendant sells it by the yard, and the line doesn't make a peep.",
+    "derrota-recurso": "The party moved to the defendant's place. The glass brought another glass."
   }
 }

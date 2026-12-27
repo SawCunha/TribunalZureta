@@ -234,3 +234,11 @@ The one who ordered the silence was the host. He had wanted to go to bed since t
 - **Funérea Crisântema:** considered the party the liveliest wake of the week and left a card.
 - **Tracílio Roementa:** gnawed on the receipt, and it happened to be the half that was still owed.
 - **Cartomâncio Profetúrio:** already knows when the last guest will leave: never.
+
+## Endings
+- **Victory:** The defendant left with twelve yards of silence in the suitcase. Nobody heard.
+- **Minimum sentence served:** One hour of clapping. At the end, they asked for an encore.
+- **Maximum sentence served:** The defendant is the neighborhood loudspeaker. The off switch has been filed away.
+- **Appeal opening:** The court asked for silence. The defense asked to have it entered as evidence.
+- **Victory on appeal:** Silence is now legal. The defendant sells it by the yard, and the line doesn't make a peep.
+- **Defeat on appeal:** The party moved to the defendant's place. The glass brought another glass.

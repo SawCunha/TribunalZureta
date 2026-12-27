@@ -212,5 +212,13 @@
     "funerea-crisantema": "apresenta condolências ao carro de trás, que partiu cedo e estava regular.",
     "tracilio-roementa": "a multa molhada está mole demais para o gosto dele; pede uma cópia seca, para o lanche.",
     "cartomancio-profeturio": "já viu a próxima infração da nuvem: fila dupla, em março."
+  },
+  "desfechos": {
+    "vitoria": "O réu foi embora como veio: de nuvem. O cone perdeu a causa e a vaga.",
+    "minima": "O réu pediu desculpas ao céu. O céu ficou de dar um retorno.",
+    "maxima": "O réu sopra a nuvem há onze dias. Ela já andou quatro metros. Dois foram de volta.",
+    "recurso": "A nuvem continua na vaga. O senhor de oitenta anos continua dando a volta.",
+    "vitoria-recurso": "A vaga agora é da nuvem, com credencial e coroa. A foto já não confere.",
+    "derrota-recurso": "A nuvem aceitou ir embora. Com o réu. Chove só nele."
   }
 }

@@ -210,5 +210,13 @@
     "funerea-crisantema": "encomenda uma coroa de flores para a manteiga, que se entregou tão jovem.",
     "tracilio-roementa": "o quadro dos sonhos era de papel. Era.",
     "cartomancio-profeturio": "prevê que o micro-ondas será cofre e que esquecerá a própria senha."
+  },
+  "desfechos": {
+    "vitoria": "A geladeira tinha vocação. A lasanha saiu no ponto, e o réu também.",
+    "minima": "O réu pediu perdão ao iogurte. O iogurte aceitou e já anunciou uma palestra sobre isso.",
+    "maxima": "O réu consola os ovos, um por um. O sétimo fez uma pergunta difícil.",
+    "recurso": "A geladeira se manteve a duzentos graus durante o intervalo. O iogurte pede uma sombra.",
+    "vitoria-recurso": "O restaurante abriu com cinco estrelas. O crítico está vencido, mas é exigente.",
+    "derrota-recurso": "O réu olhou para a colher sem querer. Agora é torradeira."
   }
 }

@@ -5,6 +5,8 @@ import moveis
 
 CORES = "#9C6A6A", "#EDB84C"   # parede e destaque
 MOVIMENTOS = ("respira", "danca", "cai")   # testemunha, objeto e trajeto da pecinha
+ABERTURA = ((450, 190, 2.4), "testemunha", (1530, 240, 2.2), "objeto")   # por onde a câmera passa: (x, y, zoom) no tribunal, ou uma peça
+ABERTURA_DO_RECURSO = ((1236, 260, 2.8), "testemunha", "juiz")
 PALPEBRA_DA_TESTEMUNHA = OURO
 PALPEBRA_DO_OBJETO = "#C99355"
 

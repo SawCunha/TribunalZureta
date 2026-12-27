@@ -227,3 +227,11 @@ The Monday belonged to the buyer himself. He threw it out the week before, right
 - **Funérea Crisântema:** proposes a wake for Sunday, which was used up and never buried.
 - **Tracílio Roementa:** ate the top label, and now only the Monday is on the record.
 - **Cartomâncio Profetúrio:** has already lived through next Monday and does not recommend it.
+
+## Endings
+- **Victory:** The defendant went straight into Friday. Monday stayed behind to settle the bill.
+- **Minimum sentence served:** The defendant refunded one Sunday. It came used, with a couch and regrets.
+- **Maximum sentence served:** Seven Mondays in a row. The third one asked how the weekend was.
+- **Appeal opening:** The appeal was set for a Monday. Nobody would sign for it.
+- **Victory on appeal:** The defendant caught the wave of the week and got off on Friday. Wednesday got wet.
+- **Defeat on appeal:** Monday was chained to the defendant's foot. Monday isn't happy either.

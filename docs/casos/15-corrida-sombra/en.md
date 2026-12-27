@@ -228,3 +228,11 @@ The Defendant did not even know there was a race: they were late for the bus. Th
 - **Funérea Crisântema:** mourns the vanished shadow as dearly departed and is startled to see it on the ground, doing fine.
 - **Tracílio Roementa:** the entry form has been incomplete since snack time.
 - **Cartomâncio Profetúrio:** already knows who wins the rematch, and mentions that it rains.
+
+## Endings
+- **Victory:** A technical draw. The defendant and the shadow share the podium, and it takes up more room.
+- **Minimum sentence served:** The defendant handed over the medal. The shadow didn't even sweat.
+- **Maximum sentence served:** The defendant follows the shadow for a year. At noon, they both rest.
+- **Appeal opening:** The shadow trained during recess. The defendant just stood there, and so did it.
+- **Victory on appeal:** The shadow carried the defendant on the victory lap. It said it was used to tagging along.
+- **Defeat on appeal:** The shadow called its cousins. They all finished first.

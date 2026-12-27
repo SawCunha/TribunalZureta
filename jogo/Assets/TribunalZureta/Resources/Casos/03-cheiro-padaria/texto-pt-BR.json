@@ -207,5 +207,13 @@
     "funerea-crisantema": "pede um minuto de silêncio pelo cheiro, com todos prendendo a respiração.",
     "tracilio-roementa": "o cardápio de cheiros foi devorado. Declara que o cheiro não corresponde ao papel.",
     "cartomancio-profeturio": "previu a torrada queimada de amanhã e pede que o réu desligue o fogo."
+  },
+  "desfechos": {
+    "vitoria": "O cheiro foi declarado livre. O réu saiu flutuando atrás dele, sem tocar no chão.",
+    "minima": "O réu devolveu o cheiro num pote. Fungou pela última vez. Depois, mais uma.",
+    "maxima": "Cem anos de pão imaginário. O primeiro já esfriou.",
+    "recurso": "Durante o intervalo, assaram uma fornada. O juiz anterior não voltou mais.",
+    "vitoria-recurso": "O nariz do réu virou patrimônio da padaria. O pão dormido não acordou para a coroação.",
+    "derrota-recurso": "O pão está a um palmo. O prendedor, a zero."
   }
 }

@@ -234,3 +234,11 @@ O Bandido escreveu o discurso da cerimônia. Era para ser sério. A estátua, qu
 - **Funérea Crisântema:** acha a gargalhada de uma falta de respeito linda e pede bis, baixinho.
 - **Tracílio Roementa:** comeu a cópia do discurso e entendeu a estátua.
 - **Cartomâncio Profetúrio:** ouviu a gargalhada uma semana antes e não entendeu a graça até hoje.
+
+## Desfechos
+- **Vitória:** A estátua retirou a queixa. Ainda está rindo, e a cidade cobra ingresso.
+- **Pena mínima cumprida:** O réu contou uma piada séria à estátua. Ela riu do terno.
+- **Pena máxima cumprida:** O réu ficou no lugar dela. A estátua mandou um postal: praia, sem pombo.
+- **Abertura do recurso:** A estátua tentou ficar séria para o recurso. Durou o que se viu.
+- **Vitória no recurso:** O réu ganhou uma estátua. Ela também tem cócegas.
+- **Derrota no recurso:** Pena por pena. O pombo doou as dele, com autógrafo.

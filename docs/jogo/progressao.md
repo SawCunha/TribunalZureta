@@ -13,7 +13,7 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 conquistas e a
 - A gravação usa arquivo temporário e guarda o save anterior em `.bak`. Se o principal estragar, o jogo usa o `.bak`.
 - Arquivo estragado é guardado com final `.corrompido-*`, nunca apagado.
 - Save de uma versão mais nova do jogo não é aberto nem sobrescrito.
-- O save guarda também os artigos descobertos e, por caso, os depoimentos ocultos já ouvidos (versão 3) e se foi vencido (versão 4).
+- O save guarda também os artigos descobertos e, por caso, os depoimentos ocultos já ouvidos (versão 3), se foi vencido (versão 4) e cada julgamento terminado, com data, caso, juiz, recurso e veredito (versão 5, `Perfil.Historico`). Os julgamentos de saves antigos continuam só nos totais.
 - Mudou o formato? Suba `DadosPerfil.VersaoAtual`, crie a migração em `Migracoes` e guarde um save da versão antiga em `Testes/Fixtures/`.
 - Trocar `companyName` ou `productName` na Unity muda a pasta e "some" com os saves. Decidir antes de lançar.
 
@@ -51,14 +51,21 @@ Nomes aprovados pelo usuário em 27/12/2026. Nas raras, vale ter o resultado ao 
 - Jogar abre os 3 saves: novo jogo, continuar ou apagar. Apagar pede confirmação, com a seleção em "Manter".
 - Olhar a lista nunca altera arquivos. Save danificado aparece com "Começar de novo", que guarda os arquivos ruins à parte; save de versão mais nova só pode ser apagado.
 
+## Juízes e histórias
+Livro aberto pelo atalho ao lado de Conquistas (`Jogo/Juizes/LivroDosJuizes.cs`), com os dados do último save usado. Pedido do usuário em 27/12/2026.
+- À esquerda, os 20 juízes na ordem dos casos e quantas vezes o jogador ganhou e perdeu para o escolhido.
+- À direita, a história dele. **Só abre depois de vencer esse juiz ao menos uma vez.** Absolvição no recurso conta como derrota para o primeiro juiz.
+- Juiz de caso ainda fechado aparece como silhueta, sem nome.
+
+## Status
+Placa aberta pelo atalho ao lado de Opções (`Jogo/Menu/TelaDeStatus.cs`). "Como está" traz os totais e o andamento de casos, juízes, artigos e conquistas; "Como foi", cada julgamento, do mais novo para o mais antigo.
+
 ## Opções
 Volume da música, dos efeitos e da voz, saída de som, microfone, idioma, responder por voz ou texto, palavrão (bloqueado ou livre) e botões da partida. Valem para todos os perfis e ficam nas preferências do computador, não no save. Na primeira vez, o idioma segue o do sistema; se não for português nem espanhol, inglês.
 
 **Botões da partida:** cada uma das 6 ações rápidas (falar, escrever, artigos, provas, depoimento e segredo) tem uma tecla e um botão de controle, que o jogador troca. Botão ocupado troca de lugar com o outro; os que movem, confirmam e voltam são fixos. O código fica em `Jogo/Acoes/`.
 
 ## Falta
-- Tela de resultado. Se `ResumoProgresso.HistoriaLiberada` não for null, ela abre a história do juiz: `QuadroDaHistoria.Abrir(personagem)`, com `Historia.uxml` na tela
-- Salvar no meio de um julgamento, quando o julgamento existir
-- Ligar as opções de voz, microfone (`Microfones.ParaGravar()`) e "responder por" ao julgamento, quando ele existir
+- Salvar no meio de um julgamento
 - Testar a saída de som no Windows: a Unity não permite escolher o aparelho, então lá o jogo abre a tela de som do sistema
 - Conquistas para quem joga como Juiz

@@ -71,6 +71,9 @@ namespace TribunalZureta
             }
         }
 
+        /// <summary>Voz do juiz nas próximas falas, como a de quem está sob pressão; null é a de sempre.</summary>
+        public Voz Tom { get; set; }
+
         /// <summary>Uma fala do réu, do reconhecimento à resposta do juiz.</summary>
         /// <param name="aoJulgar">Chamado quando o efeito já vale e o juiz ainda não respondeu: hora de atualizar a tela e a expressão dele.</param>
         public async Task<Lance> ResponderAsync(string fala, Action<Lance> aoJulgar, Action<string> aoFalar, CancellationToken cancelar)
@@ -145,6 +148,7 @@ namespace TribunalZureta
         private void Sentar()
         {
             var id = Julgamento.Juiz.Id;
+            Tom = null;
             Juiz = _fichaDe(id);
             _interprete = new Interprete { Nome = Juiz.Nome, Papel = Papel.Juiz, Idioma = _idioma, PalavraoLivre = _palavraoLivre, Voz = _vozDe?.Invoke(id) };
             AtualizarInstrucoes();
@@ -163,7 +167,7 @@ namespace TribunalZureta
         private async Task<Resposta> DizerAsync(string fala, string direcao, Action<string> aoFalar, CancellationToken cancelar)
         {
             AtualizarInstrucoes();
-            var resposta = await _conversa.ResponderAsync(fala, direcao, null, aoFalar, cancelar);
+            var resposta = await _conversa.ResponderAsync(fala, direcao, Tom, aoFalar, cancelar);
             if (resposta.Texto.Length == 0)
             {
                 // Nada passou no filtro: o juiz diz algo pronto, para a partida não parar.

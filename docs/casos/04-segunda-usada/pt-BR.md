@@ -227,3 +227,11 @@ A segunda-feira era do próprio comprador. Ele a jogou fora na semana anterior, 
 - **Funérea Crisântema:** propõe um velório para o domingo, que já foi usado e ninguém enterrou.
 - **Tracílio Roementa:** comeu a etiqueta de cima e agora só a segunda-feira consta nos autos.
 - **Cartomâncio Profetúrio:** já viveu a próxima segunda e não recomenda.
+
+## Desfechos
+- **Vitória:** O réu saiu direto para a sexta. A segunda ficou para fechar a conta.
+- **Pena mínima cumprida:** O réu reembolsou um domingo. Veio usado, com sofá e arrependimento.
+- **Pena máxima cumprida:** Sete segundas seguidas. A terceira perguntou como foi o fim de semana.
+- **Abertura do recurso:** O recurso foi marcado para segunda. Ninguém quis assinar.
+- **Vitória no recurso:** O réu pegou a onda da semana e só desceu na sexta. A quarta-feira ficou molhada.
+- **Derrota no recurso:** A segunda foi presa ao pé do réu. Ela também não está feliz.

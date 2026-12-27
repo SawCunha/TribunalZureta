@@ -228,3 +228,11 @@ The echo was the Defendant's own voice. At the top of the mountain, their family
 - **Funérea Crisântema:** an echo is a goodbye that does not want to leave. She is moved.
 - **Tracílio Roementa:** nibbled through the sales ledger and burps "it depends."
 - **Cartomâncio Profetúrio:** knew the opinion before they opened the bottle: it depends.
+
+## Endings
+- **Victory:** The defendant opened the bottle. The mountain is repeating everything again, now with views of its own.
+- **Minimum sentence served:** The defendant says everything twice. The defendant says everything twice.
+- **Maximum sentence served:** The defendant is the mountain's official echo. A tourist yelled hello, and they had to answer until Christmas.
+- **Appeal opening:** The mountain has already replied to the first verdict. The reply should arrive next week.
+- **Victory on appeal:** Sold-out tour. The defendant sings, the mountains repeat, and nobody pays royalties.
+- **Defeat on appeal:** The defendant was bottled. At the lunch table, they already agree with them.

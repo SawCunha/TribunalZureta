@@ -5,6 +5,8 @@ import moveis
 
 CORES = "#6FAE7E", "#D98A4A"   # parede e destaque
 MOVIMENTOS = ("respira", "treme", "atravessa")   # testemunha, objeto e trajeto da pecinha
+ABERTURA = ("objeto", (620, 230, 2.3), (1330, 270, 2.4), "testemunha")   # por onde a câmera passa: (x, y, zoom) no tribunal, ou uma peça
+ABERTURA_DO_RECURSO = ((1620, 280, 2.6), "testemunha", "juiz")
 milho = forma("M-20 34 Q-32 -14 0 -40 Q32 -14 20 34 Z", OURO, 7) + linha("M-14 -4 H14 M-18 14 H18 M0 -30 V30", 4, OURO_ESC) + forma("M-30 38 Q-30 4 0 38 Q30 4 30 38 Q0 56 -30 38 Z", MENTA_ESC, 6)
 
 

@@ -209,5 +209,13 @@
     "funerea-crisantema": "offers her condolences to the ice truck's cargo, which arrived in a different state.",
     "tracilio-roementa": "ate the traffic report and now only answers in colors.",
     "cartomancio-profeturio": "can reveal that the traffic light will open a consulting firm."
+  },
+  "desfechos": {
+    "vitoria": "It wasn't a bribe: it was love. Traffic stopped to watch, and it is still stopped.",
+    "minima": "The defendant complimented a road sign for free. The sign asked for it in writing.",
+    "maxima": "The defendant works as a yellow light. Three seconds at a time, and nobody respects it.",
+    "recurso": "The traffic light spent recess admiring itself in a puddle. It is still red.",
+    "vitoria-recurso": "Green lights all over the city. Nobody knows where to go, but they're going fast.",
+    "derrota-recurso": "The defendant complimented just one traffic light. The others found out."
   }
 }

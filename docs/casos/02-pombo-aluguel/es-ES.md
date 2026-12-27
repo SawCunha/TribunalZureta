@@ -242,3 +242,11 @@ El Bandido solo le enseñó a la paloma a contar hasta diez. Lo demás lo aprend
 - **Funérea Crisântema:** encarga flores para el compromiso, que ella ya daba por terminado.
 - **Tracílio Roementa:** el contrato consta en autos, menos la cláusula de las migajas, que estaba crujiente.
 - **Cartomâncio Profetúrio:** ya sabe que la paloma comprará el tribunal, y trata a la parte acusada como a una futura vecina.
+
+## Desenlaces
+- **Victoria:** El contrato quedó hecho pedazos. La paloma los recogió y cobró la limpieza.
+- **Pena mínima cumplida:** El acusado le pagó un mes a la paloma. La paloma contó los granos dos veces.
+- **Pena máxima cumplida:** El acusado vive de prestado en el palomar. La paloma pasa los viernes, para recordarle que es de prestado.
+- **Apertura de la apelación:** La paloma subió el alquiler durante el descanso. El banquillo ya está incluido.
+- **Victoria en la apelación:** El contrato se dio vuelta. La paloma ahora es inquilina, y se queja de la humedad.
+- **Derrota en la apelación:** La noticia corrió por la plaza. Vinieron cuatro palomas más, todas con contrato.

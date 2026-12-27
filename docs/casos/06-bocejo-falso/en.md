@@ -228,3 +228,11 @@ The yawn was real. What was fake was the interest, which the Defendant has kept 
 - **Funérea Crisântema:** holds a memorial service for the eighteen hours lost in that room.
 - **Tracílio Roementa:** the doctor's note has gone missing from the file. It tasted like a waiting room.
 - **Cartomâncio Profetúrio:** knows the date of the next meeting and refuses to say it, out of mercy.
+
+## Endings
+- **Victory:** The defendant slept that same night. The sleep was ruled authentic.
+- **Minimum sentence served:** The defendant yawned before the pillow. The pillow yawned back, but that doesn't count.
+- **Maximum sentence served:** The yawn has been open since March. It already has a cobweb and a brace.
+- **Appeal opening:** The entire courtroom yawned during recess. The experts want to question everyone.
+- **Victory on appeal:** The Golden Jaw Award. The speech was long, and the audience yawned for real.
+- **Defeat on appeal:** The defendant's sleep has been suspended. The alarm clocks take turns, so they can rest.

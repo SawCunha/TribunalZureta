@@ -214,5 +214,13 @@
     "funerea-crisantema": "encomenda flores para o noivado, que ela já dava por encerrado.",
     "tracilio-roementa": "o contrato está nos autos, menos a cláusula das migalhas, que estava crocante.",
     "cartomancio-profeturio": "já sabe que o pombo comprará o tribunal, e trata o réu como futuro vizinho."
+  },
+  "desfechos": {
+    "vitoria": "O contrato foi rasgado. O pombo recolheu os pedaços e cobrou a coleta.",
+    "minima": "O réu pagou um mês ao pombo. O pombo contou os grãos duas vezes.",
+    "maxima": "O réu mora de favor no pombal. O pombo passa às sextas, para lembrar que é de favor.",
+    "recurso": "O pombo reajustou o aluguel durante o intervalo. O banco dos réus já está incluído.",
+    "vitoria-recurso": "O contrato virou do avesso. O pombo agora é inquilino, e reclama da umidade.",
+    "derrota-recurso": "A notícia correu a praça. Vieram mais quatro pombos, todos com contrato."
   }
 }

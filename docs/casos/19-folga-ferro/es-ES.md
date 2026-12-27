@@ -230,3 +230,11 @@ La plancha aprovechó su día libre para sacarse un dinerillo en la cocina: sán
 - **Funérea Crisântema:** le rinde homenaje al día libre, que duró tan poco, con una flor de plástico.
 - **Tracílio Roementa:** la camisa recién planchada está tentadora. Pide que alejen la prueba del estrado.
 - **Cartomâncio Profetúrio:** ha visto a la plancha abrir un bar y ya sabe cuál es el plato del día.
+
+## Desenlaces
+- **Victoria:** Descanso colectivo. El acusado descansa, la plancha descansa, y la camisa que se las arregle.
+- **Pena mínima cumplida:** El acusado le dio los buenos días a la plancha, con café en la cama. Ella respondió después de las diez.
+- **Pena máxima cumplida:** El acusado pasa las vacaciones de la plancha en su lugar: en el estante, desenchufado. Ella mandó una foto.
+- **Apertura de la apelación:** La huelga siguió durante el descanso. La tostadora sostiene el cartel con las dos tostadas.
+- **Victoria en la apelación:** Hamaca para dos, por orden judicial. El cable se quedó en casa.
+- **Derrota en la apelación:** El acusado plancha la ropa de toda la ciudad. Con la mano. La plancha lo sigue por postal.

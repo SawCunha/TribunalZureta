@@ -228,3 +228,11 @@ O cheiro era dele. O Bandido mora em cima da padaria e queima uma torrada toda m
 - **Funérea Crisântema:** pede um minuto de silêncio pelo cheiro, com todos prendendo a respiração.
 - **Tracílio Roementa:** o cardápio de cheiros foi devorado. Declara que o cheiro não corresponde ao papel.
 - **Cartomâncio Profetúrio:** previu a torrada queimada de amanhã e pede que o réu desligue o fogo.
+
+## Desfechos
+- **Vitória:** O cheiro foi declarado livre. O réu saiu flutuando atrás dele, sem tocar no chão.
+- **Pena mínima cumprida:** O réu devolveu o cheiro num pote. Fungou pela última vez. Depois, mais uma.
+- **Pena máxima cumprida:** Cem anos de pão imaginário. O primeiro já esfriou.
+- **Abertura do recurso:** Durante o intervalo, assaram uma fornada. O juiz anterior não voltou mais.
+- **Vitória no recurso:** O nariz do réu virou patrimônio da padaria. O pão dormido não acordou para a coroação.
+- **Derrota no recurso:** O pão está a um palmo. O prendedor, a zero.

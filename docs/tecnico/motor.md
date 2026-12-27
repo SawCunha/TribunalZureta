@@ -15,6 +15,9 @@ Criado e testado em 27/12/2026 com os modelos de verdade, nos três idiomas. Usa
 1. Um objeto com `MotorDoJogo` (traz junto `SaidaDeVoz` e `AudioSource`). Ele não pode ter outro `AudioSource` nem o `AudioListener`.
 2. Na tela de carregamento: `await motor.LigarAsync(Idiomas.DoCodigo(Opcoes.Idioma))`. Leva de 7 a 11 s.
 3. Narração: `motor.Locutor.NarrarAsync(texto, voz, mostrarFrase, cancelar)`.
+   - Para o timbre não mudar de uma frase para outra, a voz do narrador leva `alturaFixa` (em `atores.json`, `altura`, em Hz): o `Locutor` refaz a frase que foge mais de 0,8 semitom e iguala o volume. Medido em 18 frases: a altura variava 6,2 semitons e passou a 1,8; o volume, 11,3 dB e passou a 0,5. Cada frase leva mais tempo para ficar pronta, então só serve para textos prontos. Trocou a voz? Meça a altura nova com `MedidorDeVoz.Altura`.
+   - Personagens: `Ator.CriarVoz` monta a voz a partir de `atores.json`. Sob pressão, `pressao` entra por cima de `tom` e a altura é `alturaSobPressao`; na partida, `SessaoDoTribunal.Tom` troca a voz do juiz irritado.
+   - Na conversa, use `aoVivo: true`: a voz sai enquanto é gerada, sem refazer frases. Medido em 10 falas de 5 juízes: começa em 0,2 a 1,2 s (média 0,4), contra 0,4 a 2,2 s (média 1,4) refazendo; o volume varia 2,7 dB, contra 0,9.
 4. Conversa: `motor.NovaConversa(interprete)` e depois `ResponderAsync(fala, direcao, tom, mostrarFrase, cancelar)`. O `Interprete` diz o papel (Juiz ou Bandido), as instruções e a voz.
 5. Microfone: `var escuta = motor.Motor.Ouvido.Escutar(idioma)`, `microfone.Comecar(escuta)`, `microfone.Parar()` e `await escuta.TerminarAsync(cancelar)`. `escuta.Parcial` mostra o texto durante a fala.
 6. Jogada do réu: `Classificador.EscolherAsync(motor.Motor.Llm, ...)` devolve uma opção da lista.

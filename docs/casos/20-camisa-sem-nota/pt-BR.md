@@ -229,3 +229,11 @@ Ao cavar o canteiro, o Bandido achou o caderno de encomendas do espantalho. Na s
 - **Funérea Crisântema:** faz um minuto de silêncio pelo sexto botão, que não vingou.
 - **Tracílio Roementa:** é a prova mais apetitosa da carreira dele. A manga esquerda ainda está inteira, por enquanto.
 - **Cartomâncio Profetúrio:** já viu a próxima safra e aproveita para encomendar um pijama.
+
+## Desfechos
+- **Vitória:** O réu saiu vestido com a própria colheita. O fiscal pediu a receita da terra.
+- **Pena mínima cumprida:** O réu declarou as mangas. A direita caiu em malha fina.
+- **Pena máxima cumprida:** O réu rega o terno todos os dias. Por enquanto, serve no espantalho.
+- **Abertura do recurso:** Durante o intervalo, brotou uma gola. A defesa nega.
+- **Vitória no recurso:** Semana de moda da horta. O espantalho desfilou parado e foi aplaudido de pé.
+- **Derrota no recurso:** O réu plantou a nota fiscal. Nasceram as outras vias.

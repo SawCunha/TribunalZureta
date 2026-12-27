@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """Desenha o mural de casos e o tribunal de cada caso, e copia para a Unity.
 python3 gerar_casos.py          gera os SVG, posicoes.json e as cópias do jogo
-Cada caso tem a sua pasta, com desenho.py e svg/. O que é de todos fica em comum/.
+Cada caso tem a sua pasta, com desenho.py (o tribunal e a abertura), desfecho.py (as cenas de vitória e derrota) e svg/.
+O que é de todos fica em comum/.
 python3 gerar_casos.py previa   também monta as telas: <id>/previa.png e comum/previa/ (precisa do Google Chrome);
-                                com números de casos (previa 03 07), só as deles"""
+                                com números de casos (previa 03 07), só as deles
+python3 gerar_casos.py desfechos 03   monta os cinco desfechos do caso em <id>/previa-desfechos.png"""
 import importlib.util, json, re, subprocess, sys, tempfile, uuid
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "comum"), str(Path(__file__).resolve().parent / "comum")]
 from traco import *
-from pecas import Tons
+from pecas import Tons, fundo
 from moveis import TRIBUNAL, SELECAO, capa, cortina
 from livro import LIVRO
+from suprema import suprema
 import traco
 
 AQUI = Path(__file__).parent.resolve()
@@ -22,8 +25,8 @@ MENU = JOGO / "Jogo/Menu/Arte"
 IDS = sorted(p.name for p in (RAIZ / "docs/casos").glob("[0-9][0-9]-*"))
 
 
-def carregar(id_):
-    spec = importlib.util.spec_from_file_location("caso_" + id_[:2], AQUI / id_ / "desenho.py")
+def carregar(id_, arquivo="desenho"):
+    spec = importlib.util.spec_from_file_location(f"{arquivo}_{id_[:2]}", AQUI / id_ / f"{arquivo}.py")
     modulo = importlib.util.module_from_spec(spec); spec.loader.exec_module(modulo)
     return modulo
 
@@ -34,6 +37,8 @@ def proprias(caso):
 
 
 CASOS = {id_: carregar(id_) for id_ in IDS}
+FINAIS = {id_: carregar(id_, "desfecho") for id_ in IDS}
+DESFECHOS = ("vitoria", "minima", "maxima", "vitoria_recurso", "derrota_recurso")   # o jogo troca _ por -
 META_SVG = (MENU / "balcao.svg.meta").read_text()
 ESPACO = uuid.UUID("5f0c2b1e-7f0a-4b52-9f5e-3d1a5a8c2e77")  # guid sempre igual para o mesmo caminho
 
@@ -118,6 +123,32 @@ def estilos():
     gravar(JOGO / "Jogo/Selecao/Posicoes.uss", s)
 
 
+def eixo(movimento, corpo):
+    """De onde a camada gira e estica: os pés do primeiro desenho posicionado nela."""
+    m = re.search(r"translate\((-?[\d.]+) (-?[\d.]+)\)", corpo)
+    x, y = (float(m[1]), float(m[2])) if m else (600, 780)
+    return round(min(max(x, 0), 1200)), round(min(max(y, 0), 780)) if movimento in ("pulsa", "pendula") else 780
+
+def camadas(cena, arquivo, unity):
+    """Grava os desenhos de um desfecho e devolve a lista que o jogo lê, de trás para a frente."""
+    lista = []
+    for camada in cena:
+        if len(camada) == 5:
+            lista.append(dict(zip(("peca", "x", "y", "lado", "movimento"), camada)))
+            continue
+        nome = f"{arquivo}-{len(lista) + 1}.svg"
+        svg(nome, 1200, 800, camada[1], unity / nome.rpartition("/")[2])
+        x, y = eixo(*camada)
+        lista.append({"x": x, "y": y, "movimento": camada[0]})
+    return lista
+
+def enquadrar(quadros): return [{"peca": q} if isinstance(q, str) else dict(zip(("x", "y", "zoom"), q)) for q in quadros]
+
+def cena(id_, caso):
+    return {**dict(zip(("testemunha", "objeto", "vida"), caso.MOVIMENTOS)), "abertura": enquadrar(caso.ABERTURA), "recurso": enquadrar(caso.ABERTURA_DO_RECURSO),
+            "desfechos": {nome.replace("_", "-"): camadas(getattr(FINAIS[id_], nome)(), f"{id_}/desfecho-{nome.replace('_', '-')}", JOGO / "Resources/Casos" / id_) for nome in DESFECHOS}}
+
+
 def gerar():
     for pasta, pecas, unity in (("tribunal", TRIBUNAL, "Jogo/Tribunal/Arte"), ("selecao", SELECAO, "Jogo/Selecao/Arte")):
         for nome, (desenho, w, h) in pecas.items():
@@ -132,7 +163,8 @@ def gerar():
             svg(f"{id_}/{nome}.svg", w, h, corpo, JOGO / "Resources/Casos" / id_ / f"{nome}.svg")
     for nome, (w, h, desenho) in LIVRO.items(): svg(f"livro/{nome}.svg", w, h, desenho(), JOGO / (f"Resources/Regulamento/{nome}.svg" if w == h and nome != "lacre" else f"Jogo/Regulamento/Arte/{nome}.svg"))
     svg("cortina.svg", 980, 1080, cortina(), JOGO / "Resources/Comum/cortina.svg")
-    gravar(JOGO / "Resources/Dados/cenas.json", json.dumps({id_: dict(zip(("testemunha", "objeto", "vida"), caso.MOVIMENTOS)) for id_, caso in CASOS.items()}, indent=2) + "\n")
+    gravar(JOGO / "Resources/Dados/cenas.json", json.dumps({id_: cena(id_, caso) for id_, caso in CASOS.items()}, indent=1) + "\n")
+    gravar(JOGO / "Resources/Dados/pena-suprema.json", json.dumps(camadas(suprema(), "desfecho/suprema", JOGO / "Resources/Comum/Desfecho"), indent=1) + "\n")
     estilos()
     gravar(AQUI / "posicoes.json", json.dumps({"tribunal": POS_TRIBUNAL, "selecao": pos_selecao()}, indent=1))
 
@@ -151,6 +183,14 @@ def tela_tribunal(id_):
         if nome in ("cortina-esq", "cortina-dir", "balcao", "martelo"): arq = MENU / f"{'martelo-zureta' if nome == 'martelo' else nome}.svg"
         else: arq = origem(f"{id_ if nome in ('cenario', 'testemunha', 'objeto', *proprias(CASOS[id_])) else 'tribunal'}/{nome}.svg")
         s += peca(arq, p)
+    return s
+
+def tela_desfechos(id_):
+    s = fundo(TINTA)
+    for k, nome in enumerate(DESFECHOS):
+        cena_ = peca(origem(f"{id_}/cenario.svg"), (960, 540, 1920, 1080, 0))
+        dentro = "".join(c[1] if len(c) == 2 else peca(origem(f"{id_}/{c[0]}.svg"), (*c[1:4], c[3], 0)) for c in getattr(FINAIS[id_], nome)())
+        s += f'<svg x="{k % 3 * 640 + 4}" y="{k // 3 * 540 + 90}" width="632" height="356" viewBox="0 0 1920 1080">{cena_}<g transform="translate(360 90)">{dentro}</g></svg>'
     return s
 
 def tela_selecao(abertos, escolhido, condenados=()):
@@ -187,6 +227,8 @@ def fotografar(corpo, png):
 
 if __name__ == "__main__":
     gerar()
+    if "desfechos" in sys.argv:
+        for id_ in [id_ for id_ in IDS if id_[:2] in sys.argv] or IDS: fotografar(tela_desfechos(id_), AQUI / id_ / "previa-desfechos.png")
     if "previa" in sys.argv:
         so = [id_ for id_ in IDS if id_[:2] in sys.argv]   # `previa 03 07` monta só essas
         for id_ in so or IDS: fotografar(tela_tribunal(id_), AQUI / id_ / "previa.png")

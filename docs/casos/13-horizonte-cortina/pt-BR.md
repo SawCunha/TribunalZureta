@@ -230,3 +230,11 @@ Não havia horizonte atrás da cortina. Ele saiu de férias: comprou um pacote n
 - **Funérea Crisântema:** trata a cortina bege como mortalha de mau gosto e oferece uma preta.
 - **Tracílio Roementa:** cortina é tecido, e ele é uma traça. Pede para examinar a bainha a sós.
 - **Cartomâncio Profetúrio:** viu o que há atrás da cortina e pede ao réu que não estrague a surpresa.
+
+## Desfechos
+- **Vitória:** O réu abriu a cortina. Lá estava o mar. Um turista pediu a cortina de volta.
+- **Pena mínima cumprida:** O réu lavou a cortina. Quatro quilômetros, à mão. Encolheu dois.
+- **Pena máxima cumprida:** O réu segura o horizonte no lugar. Se ele espirra, o navio encalha.
+- **Abertura do recurso:** A cortina continua fechada. O navio perguntou se falta muito.
+- **Vitória no recurso:** O réu navegou até o horizonte para conferir. O horizonte recuou, por educação.
+- **Derrota no recurso:** Faltava uma cortina no mirante. O réu tinha a altura certa.

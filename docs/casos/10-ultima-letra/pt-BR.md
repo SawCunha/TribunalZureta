@@ -225,3 +225,11 @@ A letra pediu para sumir: queria férias. No alfabeto, elas saem em ordem alfab�
 - **Funérea Crisântema:** reza pela letra ausente e pelo ene, deitado antes da hora.
 - **Tracílio Roementa:** confessa que comeu um pedaço do alfabeto, mas foi outro.
 - **Cartomâncio Profetúrio:** sabe que letra some na semana que vem e evita usá-la.
+
+## Desfechos
+- **Vitória:** A última letra voltou por vontade própria. O ípsilon já tinha medido a vaga dela.
+- **Pena mínima cumprida:** Pediram a palavra cem vezes. O réu entregou o rebanho.
+- **Pena máxima cumprida:** O réu agora tem o nome da vítima. Nas chamadas, é sempre o último.
+- **Abertura do recurso:** O recurso entrou na fila. Atrás da última letra, naturalmente.
+- **Vitória no recurso:** A última letra carregou o réu em triunfo. Foi a primeira vez que ela abriu um desfile.
+- **Derrota no recurso:** Depois da última letra, abriram mais uma vaga. É a do réu.

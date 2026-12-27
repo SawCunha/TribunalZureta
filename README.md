@@ -2,18 +2,21 @@
 
 Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligência artificial. Você é o Bandido: fale ou digite a sua defesa e tente convencer o juiz de que alugar um pombo não é crime.
 
+**Feito com 80% vozes da cabeça, 19% Claude e 1% Google Search.**
+
 ![O Narrador e os juízes](arte/personagens/previa.png)
 
-> **Em desenvolvimento.** O menu, a seleção de casos e o tribunal animado já funcionam na Unity, mas o julgamento ainda não está ligado à cena. Ele pode ser jogado por texto, no terminal.
+> **Em desenvolvimento.** O julgamento já está ligado à cena na Unity, da narração à sentença, com voz e só em português por enquanto. Falta jogar uma partida inteira com microfone, testar no Windows e ajustar o equilíbrio.
 
 ## Como é o jogo
 
 - **20 casos** absurdos, nunca graves, abertos em sequência.
 - **20 juízes**, cada um com o seu caso, a sua mania e uma história que ele só conta depois de absolver você.
 - **69 artigos** no regulamento, que você descobre e coleciona.
-- **Voz ou texto:** o juiz ouve, responde falando e muda de tom.
+- **Voz ou texto:** o juiz ouve e responde falando. Cada um dos 20 tem a sua voz, e grita ou sussurra quando perde a paciência.
+- **Testemunha oculta:** depõe atrás de um biombo, com a voz disfarçada, e ninguém avisa de que lado ela está.
 - **IA no seu computador:** sem conta, sem API e sem custo por uso.
-- **Idiomas:** português do Brasil, inglês e espanhol (América Latina e Espanha). Parte da tradução ainda está pendente.
+- **Idiomas:** português do Brasil, inglês e espanhol (América Latina e Espanha). Os casos e a interface estão traduzidos; a IA ainda só julga em português.
 
 Na primeira versão, a IA faz só os juízes. Depois, também será possível ser o Juiz e julgar um Bandido feito pela IA.
 
@@ -42,13 +45,21 @@ Depois, instale a Unity **6000.7.1f1** pelo Unity Hub.
 
 ## Experimentar
 
-**Julgamento por texto**, com o caso do pombo:
+**Jogo na Unity:** abra a pasta `jogo/` pelo Unity Hub e rode a cena `Assets/Scenes/Menu.unity`.
+
+**Julgamento por texto**, no terminal, com o caso do pombo:
 
 ```bash
 python3 scripts/testes-ia/jogar.py
 ```
 
-**Jogo na Unity:** abra a pasta `jogo/` pelo Unity Hub e rode a cena `Assets/Scenes/Menu.unity`.
+**Vozes dos juízes e da testemunha**, numa página para ouvir (precisa de `ffmpeg` e do .NET SDK 10; leva alguns minutos na primeira vez):
+
+```bash
+python3 scripts/testes-ia/testar-vozes-juizes.py
+```
+
+As vozes atuais são provisórias; as definitivas dependem de gravações autorizadas.
 
 **Testes**, com o editor fechado:
 

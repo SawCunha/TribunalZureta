@@ -234,3 +234,11 @@ The Defendant wrote the speech for the ceremony. It was supposed to be serious. 
 - **Funérea Crisântema:** finds the laugh beautifully disrespectful and asks, very softly, for an encore.
 - **Tracílio Roementa:** ate the copy of the speech, and sided with the statue.
 - **Cartomâncio Profetúrio:** heard the laugh a week early and still does not get the joke.
+
+## Endings
+- **Victory:** The statue dropped the charges. It is still laughing, and the city is selling tickets.
+- **Minimum sentence served:** The defendant told the statue a serious joke. It laughed at the tie.
+- **Maximum sentence served:** The defendant took its place. The statue sent a postcard: beach, no pigeons.
+- **Appeal opening:** The statue tried to look serious for the appeal. We all saw how long that lasted.
+- **Victory on appeal:** The defendant got a statue of their own. It is ticklish too.
+- **Defeat on appeal:** A feather for a feather. The pigeon donated his, autographed.

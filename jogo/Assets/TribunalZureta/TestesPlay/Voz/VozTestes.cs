@@ -14,6 +14,18 @@ namespace TribunalZureta.Testes
 {
     public class VozTestes
     {
+        /// <summary>Mede o que chega ao AudioListener e apaga em seguida: nada sai na caixa de som.</summary>
+        private sealed class Escuta : MonoBehaviour
+        {
+            public volatile bool Ouviu;
+
+            private void OnAudioFilterRead(float[] amostras, int canais)
+            {
+                foreach (var a in amostras) Ouviu |= Mathf.Abs(a) > 0.1f;
+                Array.Clear(amostras, 0, amostras.Length);
+            }
+        }
+
         private GameObject _objeto;
         private GameObject _ouvinte;
 
@@ -39,8 +51,8 @@ namespace TribunalZureta.Testes
             var principal = Thread.CurrentThread.ManagedThreadId;
             var marcaEm = -1;
             var nivel = 0f;
-            var ouvido = new float[256];
-            var saiuSom = false;
+            var escuta = _ouvinte.AddComponent<Escuta>();
+            _objeto.GetComponent<AudioSource>().ignoreListenerVolume = true; // com o volume zero de SemSom, nada chegaria à escuta
 
             var relogio = Stopwatch.StartNew();
             yield return Esperar(saida.EscreverAsync(som, 0, som.Length, CancellationToken.None));
@@ -49,15 +61,13 @@ namespace TribunalZureta.Testes
             while (!fim.IsCompleted)
             {
                 nivel = Mathf.Max(nivel, saida.Nivel);
-                AudioListener.GetOutputData(ouvido, 0);
-                saiuSom |= ouvido.Any(a => Mathf.Abs(a) > 0.1f);
                 Assert.That(relogio.Elapsed.TotalSeconds, Is.LessThan(5), "o som não terminou");
                 yield return null;
             }
             Assert.That(relogio.Elapsed.TotalSeconds, Is.EqualTo(1).Within(0.3));
             Assert.That(marcaEm, Is.EqualTo(principal));
             Assert.That(nivel, Is.EqualTo(0.35f).Within(0.05f));
-            Assert.That(saiuSom, "nada chegou ao AudioListener");
+            Assert.That(escuta.Ouviu, "nada chegou ao AudioListener");
         }
 
         [UnityTest]

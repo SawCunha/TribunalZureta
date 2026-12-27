@@ -6,12 +6,14 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 using TribunalZureta;
 
 /// <summary>
 /// Motor de IA no terminal.
 ///   dotnet run --project scripts/motor              testa e mede tudo, com os modelos de verdade
 ///   dotnet run --project scripts/motor -- conversar conversa por texto e salva a voz em arquivos .wav
+///   dotnet run --project scripts/motor -- falar lista.json pasta   grava uma lista de falas, sem LLM; ver scripts/testes-ia/testar-vozes-juizes.py
 /// Opções: --idioma pt|en|es
 /// </summary>
 internal static class Program
@@ -27,6 +29,13 @@ internal static class Program
         var idioma = codigo == "en" ? Idioma.Ingles : codigo == "es" ? Idioma.Espanhol : Idioma.Portugues;
 
         var arquivos = new ArquivosDeIA();
+        var f = Array.IndexOf(args, "falar");
+        if (f >= 0)
+        {
+            if (args.Length < f + 3) { Console.Error.WriteLine("Uso: falar lista.json pasta"); return 2; }
+            await Falar(arquivos, idioma, args[f + 1], args[f + 2]);
+            return 0;
+        }
         using (var motor = new MotorDeIA(arquivos, idioma, Controle))
         {
             var inicio = Relogio.Elapsed;
@@ -54,6 +63,70 @@ internal static class Program
             Nome = "Juiz", Papel = Papel.Juiz, Idioma = idioma, Instrucoes = instrucoes,
             Voz = new Voz(arquivos.VozDeTeste("Leonor"), idioma), Geracao = new OpcoesDeGeracao { Semente = 1 }
         };
+    }
+
+    private sealed class Fala
+    {
+        public string Arquivo { get; set; }
+        public string Texto { get; set; }
+        public string Timbre { get; set; }
+        public Dictionary<string, float> Tom { get; set; }
+        public int Semente { get; set; } = 7;
+        public bool Disfarcada { get; set; }
+        /// <summary>Ver Voz.AlturaFixa. Zero só mede a altura natural de cada frase, sem gravar.</summary>
+        public float? AlturaFixa { get; set; }
+        public bool AoVivo { get; set; }
+    }
+
+    /// <summary>Grava cada fala como o jogo falaria, com o que o ouvido entendeu em um .json ao lado; vazio se não saiu som.</summary>
+    private static async Task Falar(ArquivosDeIA arquivos, Idioma idioma, string lista, string pasta)
+    {
+        var falas = JsonConvert.DeserializeObject<List<Fala>>(File.ReadAllText(lista));
+        // Pasta própria: quem usa a mesma encerra os servidores do outro, e aqui rodam vários ao mesmo tempo.
+        var controle = Path.Combine(Controle, "falar-" + Environment.ProcessId);
+        using (var voz = new ServidorVoz(arquivos, controle))
+        using (var ouvido = new ReconhecimentoSherpa(arquivos))
+        {
+            await voz.LigarAsync(CancellationToken.None);
+            var saida = new SaidaEmMemoria();
+            var locutor = new Locutor(voz, saida);
+            foreach (var fala in falas)
+            {
+                var timbre = new Voz(arquivos.VozDeTeste(fala.Timbre), idioma, fala.Tom, fala.Semente, fala.Disfarcada, fala.AlturaFixa, fala.AoVivo);
+                if (fala.AlturaFixa == 0f)
+                {
+                    var alturas = new List<float>();
+                    foreach (var frase in SeparadorDeFrases.Dividir(fala.Texto))
+                    {
+                        var som = new List<float>();
+                        await voz.SintetizarAsync(frase, timbre, (a, n) => { som.AddRange(new ArraySegment<float>(a, 0, n)); return Task.CompletedTask; }, CancellationToken.None);
+                        alturas.Add(MedidorDeVoz.Altura(som.ToArray(), som.Count, voz.TaxaDeAmostragem));
+                    }
+                    File.WriteAllText(Path.Combine(pasta, fala.Arquivo + ".altura.json"), JsonConvert.SerializeObject(alturas));
+                    Console.WriteLine($"{fala.Arquivo}: {string.Join(" ", alturas.Select(a => a.ToString("0")))} Hz");
+                    continue;
+                }
+                saida.Zerar();
+                var inicio = Relogio.Elapsed;
+                var erro = "";
+                try
+                {
+                    await locutor.NarrarAsync(fala.Texto, timbre, null, CancellationToken.None);
+                }
+                catch (FalhaDeMotorException e) { erro = e.Message; }
+                var entendido = "";
+                saida.Salvar(Path.Combine(pasta, fala.Arquivo + ".wav"));
+                if (erro == "")
+                    using (var escuta = ouvido.Escutar(idioma))
+                    {
+                        escuta.Receber(saida.Em16k().Concat(new float[16000]).ToArray());
+                        entendido = await escuta.TerminarAsync(CancellationToken.None);
+                    }
+                File.WriteAllText(Path.Combine(pasta, fala.Arquivo + ".json"), JsonConvert.SerializeObject(new { pedido = fala, entendido }));
+                Console.WriteLine($"{fala.Arquivo} ({saida.Segundos:0.0} s, começou em {(saida.PrimeiroSom - inicio).TotalSeconds:0.00} s): {(erro == "" ? entendido : "ERRO: " + erro)}");
+            }
+        }
+        if (Directory.Exists(controle)) Directory.Delete(controle, true);
     }
 
     private static async Task Conversar(MotorDeIA motor, ArquivosDeIA arquivos)

@@ -226,3 +226,11 @@ O abacaxi é advogado de verdade: formou-se em primeiro lugar. Na festa de forma
 - **Funérea Crisântema:** prepara o discurso de despedida da carreira do abacaxi, com frutas da estação.
 - **Tracílio Roementa:** o diploma tinha gosto de batata. Confirma o carimbo e a falta do "i".
 - **Cartomâncio Profetúrio:** viu o abacaxi na suprema corte e sugere que o réu seja gentil.
+
+## Desfechos
+- **Vitória:** O réu foi absolvido apesar da defesa. O abacaxi já mandou a conta.
+- **Pena mínima cumprida:** O réu paga o cursinho do abacaxi. A primeira aula foi sobre o que é um advogado.
+- **Pena máxima cumprida:** O abacaxi defende o réu para sempre. Já conseguiu aumentar para sempre.
+- **Abertura do recurso:** O abacaxi estudou no intervalo. Trouxe um código. Postal.
+- **Vitória no recurso:** Réu e abacaxi abriram escritório na praia. Atendem ao natural ou com hortelã.
+- **Derrota no recurso:** O abacaxi pediu reforço. Veio a feira inteira, e ninguém passou na prova.

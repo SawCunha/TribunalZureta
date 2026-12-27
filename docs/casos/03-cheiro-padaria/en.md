@@ -228,3 +228,11 @@ The smell belonged to the Defendant. They live above the bakery and burn a piece
 - **Funérea Crisântema:** requests a minute of silence for the smell, with everyone holding their breath.
 - **Tracílio Roementa:** the smell menu has been devoured. He rules that the smell does not correspond to the paper.
 - **Cartomâncio Profetúrio:** foresaw tomorrow's burnt toast and asks the Defendant to turn off the heat.
+
+## Endings
+- **Victory:** The smell was declared free. The defendant floated out after it, feet off the floor.
+- **Minimum sentence served:** The defendant returned the smell in a jar. They took one last sniff. Then another.
+- **Maximum sentence served:** One hundred years of imaginary bread. The first loaf is already cold.
+- **Appeal opening:** A fresh batch came out of the oven during recess. The previous judge never came back.
+- **Victory on appeal:** The defendant's nose is now bakery heritage. The day-old bread slept through the coronation.
+- **Defeat on appeal:** The bread is one inch away. The clothespin is closer.

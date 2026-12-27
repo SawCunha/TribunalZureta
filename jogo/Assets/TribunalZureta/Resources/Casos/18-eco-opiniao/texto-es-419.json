@@ -207,5 +207,13 @@
     "funerea-crisantema": "el eco es la despedida que no quiere irse. Se emociona.",
     "tracilio-roementa": "royó el cuaderno de ventas y eructa \"depende\".",
     "cartomancio-profeturio": "ya sabía la opinión antes de que abrieran la botella: depende."
+  },
+  "desfechos": {
+    "vitoria": "El acusado abrió la botella. La montaña volvió a repetirlo todo, ahora con opinión propia.",
+    "minima": "El acusado lo repite todo dos veces. El acusado lo repite todo dos veces.",
+    "maxima": "El acusado es el eco oficial de la montaña. Un turista gritó hola, y tuvo que responder hasta Navidad.",
+    "recurso": "La montaña ya respondió a la sentencia anterior. La respuesta debe llegar la semana que viene.",
+    "vitoria-recurso": "Gira agotada. El acusado canta, la sierra repite, y nadie paga derechos.",
+    "derrota-recurso": "Embotellaron al acusado. En la mesa del almuerzo ya están de acuerdo con él."
   }
 }

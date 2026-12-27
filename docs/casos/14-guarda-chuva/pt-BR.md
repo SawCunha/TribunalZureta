@@ -228,3 +228,11 @@ Quem não tinha autorização era a chuva. O alvará dela venceu há sete anos, 
 - **Funérea Crisântema:** lamenta as gotas que ficaram sem chão, cada uma pelo nome.
 - **Tracílio Roementa:** o formulário molhado perdeu o crocante. Trata como adulteração de prova.
 - **Cartomâncio Profetúrio:** avisa que o guichê abrirá num dia de sol, e que o réu estará de férias.
+
+## Desfechos
+- **Vitória:** A chuva autorizou. O réu comemorou na poça, com o guarda-chuva aberto e os pés molhados.
+- **Pena mínima cumprida:** O réu pede licença a cada gota. A terceira não deu.
+- **Pena máxima cumprida:** O réu é guarda-chuva de um guarda-chuva. O guarda-chuva diz que ele tem goteira.
+- **Abertura do recurso:** A chuva foi convocada para o recurso. Mandou dizer que vem à tarde.
+- **Vitória no recurso:** A chuva pediu desculpas, em sete cores. O réu aceitou todas.
+- **Derrota no recurso:** A autorização saiu. Vale só do lado de dentro.

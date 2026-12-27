@@ -207,5 +207,13 @@
     "funerea-crisantema": "confunde o casamento com despedida e oferece flores ao calcanhar do tio.",
     "tracilio-roementa": "é uma traça diante de uma avó de lã. Pede que a afastem dele, por ética.",
     "cartomancio-profeturio": "viu o divórcio: será por causa de um chinelo."
+  },
+  "desfechos": {
+    "vitoria": "O casamento vale. As meias partiram em lua de mel, para a secadora.",
+    "minima": "O réu paga a terapia das meias. A primeira sessão foi inteira sobre o sapato.",
+    "maxima": "O réu é padrinho da gaveta inteira. São quarenta casamentos por sábado, e todos têm discurso.",
+    "recurso": "As meias esperam a decisão de mãos dadas. O cartório voltou a anotar a pendência.",
+    "vitoria-recurso": "Nasceram três. Nenhuma combina, e a família nunca esteve tão bonita.",
+    "derrota-recurso": "O réu foi posto numa meia sem par. O pé esquerdo não quis visitar."
   }
 }

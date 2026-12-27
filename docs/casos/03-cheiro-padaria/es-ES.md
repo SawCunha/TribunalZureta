@@ -228,3 +228,11 @@ El olor era suyo. El Bandido vive encima de la panadería y quema una tostada to
 - **Funérea Crisântema:** pide un minuto de silencio por el olor, con todos aguantando la respiración.
 - **Tracílio Roementa:** se ha comido la carta de olores. Declara que el olor no corresponde al papel.
 - **Cartomâncio Profetúrio:** ha previsto la tostada quemada de mañana y pide a la parte acusada que apague el fuego.
+
+## Desenlaces
+- **Victoria:** El olor fue declarado libre. El acusado salió flotando detrás de él, sin tocar el suelo.
+- **Pena mínima cumplida:** El acusado devolvió el olor en un tarro. Olfateó por última vez. Después, otra más.
+- **Pena máxima cumplida:** Cien años de pan imaginario. El primero ya se enfrió.
+- **Apertura de la apelación:** Durante el descanso salió una horneada. El juez anterior no volvió más.
+- **Victoria en la apelación:** La nariz del acusado ahora es patrimonio de la panadería. El pan del día anterior durmió durante la coronación.
+- **Derrota en la apelación:** El pan está a un palmo. La pinza, a cero.

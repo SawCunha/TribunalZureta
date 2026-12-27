@@ -238,3 +238,11 @@ The cloud is ninety-one years old: the space was rightfully hers. The permit nev
 - **Funérea Crisântema:** offers her condolences to the car behind, taken so early, and legally parked.
 - **Tracílio Roementa:** finds the soggy ticket too soft for his taste; he requests a dry copy, for a snack.
 - **Cartomâncio Profetúrio:** has already seen the cloud's next violation: double parking, in March.
+
+## Endings
+- **Victory:** The defendant left the way they came: by cloud. The cone lost the case and the parking space.
+- **Minimum sentence served:** The defendant apologized to the sky. The sky said it would get back to them.
+- **Maximum sentence served:** The defendant has been blowing on the cloud for eleven days. It has moved four yards. Two of them were backward.
+- **Appeal opening:** The cloud is still in the space. The eighty-year-old gentleman is still going around the block.
+- **Victory on appeal:** The space now belongs to the cloud, with a permit and a crown. The photo is already out of date.
+- **Defeat on appeal:** The cloud agreed to leave. With the defendant. It only rains on them.

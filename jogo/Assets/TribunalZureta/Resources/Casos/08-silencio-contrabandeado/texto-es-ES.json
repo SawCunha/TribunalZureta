@@ -210,5 +210,13 @@
     "funerea-crisantema": "la fiesta le pareció el velatorio más animado de la semana y dejó una tarjeta.",
     "tracilio-roementa": "se ha comido el recibo, y era justo la mitad que faltaba pagar.",
     "cartomancio-profeturio": "ya sabe cuándo se va el último invitado: nunca."
+  },
+  "desfechos": {
+    "vitoria": "El acusado se fue con los doce metros de silencio en la maleta. Nadie oyó nada.",
+    "minima": "Una hora de palmas. Al final, pidieron otra.",
+    "maxima": "El acusado es el altavoz del barrio. El botón de apagado fue archivado.",
+    "recurso": "El tribunal pidió silencio. La defensa pidió que constara como prueba.",
+    "vitoria-recurso": "El silencio es legal. El acusado lo vende por metro, y la fila no dice ni pío.",
+    "derrota-recurso": "La fiesta se mudó a la casa del acusado. El vaso trajo a otro vaso."
   }
 }

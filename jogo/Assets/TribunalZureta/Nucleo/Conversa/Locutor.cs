@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -14,6 +15,10 @@ namespace TribunalZureta
         // Em frase curta, a voz às vezes para e depois solta sílabas sem sentido. A fala normal gasta uns 0,07 s por letra.
         private const float PausaDeFim = 0.4f;
         private const float MinimoPorLetra = 0.045f;
+        // Voz de altura fixa: refaz a frase que fugiu mais que isto, em semitons, e iguala o volume de todas.
+        private const float DesvioAceito = 0.8f;
+        private const int Tomadas = 3;
+        private const float VolumeIgual = 0.12f, GanhoMaximo = 4f, Pico = 0.95f;
         private static readonly char[] PausasDaFrase = { ',', ';', ':', '…', '—', '–' };
 
         private readonly ISinteseDeVoz _sintese;
@@ -74,7 +79,7 @@ namespace TribunalZureta
                 await _saida.EscreverAsync(aparador.Amostras, aparador.Inicio, aparador.Prontas, cancelar).ConfigureAwait(false);
             }
 
-            await _sintese.SintetizarAsync(frase, voz, (amostras, quantidade) =>
+            await GerarAsync(frase, voz, (amostras, quantidade) =>
             {
                 disfarce?.Aplicar(amostras, quantidade);
                 aparador.Juntar(amostras, quantidade);
@@ -90,6 +95,44 @@ namespace TribunalZureta
             aparador.Terminar();
             await Enviar().ConfigureAwait(false);
             if (!comecou) throw new FalhaDeMotorException($"A voz não gerou som para: {frase}");
+        }
+
+        private async Task GerarAsync(string frase, Voz voz, Func<float[], int, Task> aoReceber, CancellationToken cancelar)
+        {
+            if (voz.AlturaFixa == null || voz.AoVivo)
+            {
+                await _sintese.SintetizarAsync(frase, voz, aoReceber, cancelar).ConfigureAwait(false);
+                return;
+            }
+
+            var melhor = new float[0];
+            var desvio = float.MaxValue;
+            for (var tomada = 0; tomada < Tomadas && desvio > DesvioAceito; tomada++)
+            {
+                var som = new List<float>();
+                await _sintese.SintetizarAsync(frase, voz.ComSemente(voz.Semente + tomada), (amostras, quantidade) =>
+                {
+                    for (var i = 0; i < quantidade; i++) som.Add(amostras[i]);
+                    return Task.CompletedTask;
+                }, cancelar).ConfigureAwait(false);
+                var pronta = som.ToArray();
+                var fugiu = MedidorDeVoz.Semitons(MedidorDeVoz.Altura(pronta, pronta.Length, _sintese.TaxaDeAmostragem), voz.AlturaFixa.Value);
+                if (melhor.Length > 0 && fugiu >= desvio) continue;
+                melhor = pronta;
+                desvio = fugiu;
+            }
+            Igualar(melhor);
+            await aoReceber(melhor, melhor.Length).ConfigureAwait(false);
+        }
+
+        private static void Igualar(float[] som)
+        {
+            var volume = MedidorDeVoz.Volume(som, som.Length);
+            if (volume <= 0f) return;
+            var pico = 0f;
+            foreach (var amostra in som) pico = Math.Max(pico, Math.Abs(amostra));
+            var ganho = Math.Min(Math.Min(VolumeIgual / volume, GanhoMaximo), Pico / pico);
+            for (var i = 0; i < som.Length; i++) som[i] *= ganho;
         }
 
         // Arredonda: o Mono e o .NET cortam 0,45 × 1000 de formas diferentes.

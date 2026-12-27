@@ -3,6 +3,7 @@
     <ui:Style src="Menu.uss" />
     <ui:Style src="Avisos.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
+    <ui:Template name="Juizes" src="../Juizes/Juizes.uxml" />
     <ui:VisualElement name="tela" class="tela" focusable="true">
         <ui:VisualElement name="palco" class="palco">
             <ui:VisualElement name="raios" picking-mode="Ignore" />
@@ -25,8 +26,12 @@
                 <ui:Button name="conquistas" text="#menu.conquistas" class="botao" />
                 <ui:Button name="opcoes" text="#menu.opcoes" class="botao" />
                 <ui:Button name="sair" text="#menu.sair" class="botao" />
-                <ui:Button name="artigos" class="botao-artigos" />
+                <ui:Button name="artigos" class="atalho atalho--artigos" />
+                <ui:Button name="juizes" class="atalho atalho--juizes" />
+                <ui:Button name="status" class="atalho atalho--status" />
+                <ui:Label name="atalho-nome" class="atalho-nome" picking-mode="Ignore" />
             </ui:VisualElement>
+            <ui:Label name="feito-com" text="#menu.feito-com" class="versao versao--esquerda" picking-mode="Ignore" />
             <ui:Label name="versao" class="versao" picking-mode="Ignore" />
             <ui:VisualElement name="tela-perfis" class="aviso">
                 <ui:VisualElement class="placa placa--perfis">
@@ -113,7 +118,100 @@
                     <ui:Button name="conquistas-voltar" text="#menu.voltar" class="botao botao--menor" />
                 </ui:VisualElement>
             </ui:VisualElement>
+            <ui:VisualElement name="tela-status" class="aviso">
+                <ui:VisualElement class="placa placa--status">
+                    <ui:Label text="#menu.status" class="placa-titulo" />
+                    <ui:Label name="status-save" class="conquistas-total" />
+                    <ui:VisualElement class="status-colunas">
+                        <ui:VisualElement class="status-coluna status-coluna--numeros">
+                            <ui:Label text="#status.como-esta" class="status-cabecalho" />
+                            <ui:VisualElement class="status-quadros">
+                                <ui:VisualElement name="status-julgamentos" class="status-quadro">
+                                    <ui:Label class="status-valor" />
+                                    <ui:Label text="#status.julgamentos" class="status-rotulo" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="status-absolvicoes" class="status-quadro">
+                                    <ui:Label class="status-valor" />
+                                    <ui:Label text="#status.absolvicoes" class="status-rotulo" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="status-condenacoes" class="status-quadro">
+                                    <ui:Label class="status-valor" />
+                                    <ui:Label text="#status.condenacoes" class="status-rotulo" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="status-supremas" class="status-quadro">
+                                    <ui:Label class="status-valor" />
+                                    <ui:Label text="#status.supremas" class="status-rotulo" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement name="status-casos" class="status-meta">
+                                <ui:VisualElement class="status-par">
+                                    <ui:Label text="#status.casos" class="status-rotulo" />
+                                    <ui:Label class="status-valor" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="barra status-barra">
+                                    <ui:VisualElement class="barra-cheia" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement name="status-juizes" class="status-meta">
+                                <ui:VisualElement class="status-par">
+                                    <ui:Label text="#status.juizes" class="status-rotulo" />
+                                    <ui:Label class="status-valor" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="barra status-barra">
+                                    <ui:VisualElement class="barra-cheia" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement name="status-artigos" class="status-meta">
+                                <ui:VisualElement class="status-par">
+                                    <ui:Label text="#status.artigos" class="status-rotulo" />
+                                    <ui:Label class="status-valor" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="barra status-barra">
+                                    <ui:VisualElement class="barra-cheia" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement name="status-conquistas" class="status-meta">
+                                <ui:VisualElement class="status-par">
+                                    <ui:Label text="#status.conquistas" class="status-rotulo" />
+                                    <ui:Label class="status-valor" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="barra status-barra">
+                                    <ui:VisualElement class="barra-cheia" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement name="status-falsas" class="status-par">
+                                <ui:Label text="#status.falsas" class="status-rotulo" />
+                                <ui:Label class="status-valor" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="status-aceitos" class="status-par">
+                                <ui:Label text="#status.aceitos" class="status-rotulo" />
+                                <ui:Label class="status-valor" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="status-recusados" class="status-par">
+                                <ui:Label text="#status.recusados" class="status-rotulo" />
+                                <ui:Label class="status-valor" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="status-coluna status-coluna--historico">
+                            <ui:Label text="#status.como-foi" class="status-cabecalho" />
+                            <ui:VisualElement name="status-lista" class="status-lista">
+                                <ui:VisualElement name="status-linhas" class="status-linhas" picking-mode="Ignore" />
+                                <ui:VisualElement name="status-trilho" class="status-trilho">
+                                    <ui:VisualElement name="status-acima" class="status-seta status-seta--acima" />
+                                    <ui:VisualElement class="status-curso" picking-mode="Ignore">
+                                        <ui:VisualElement name="status-marca" class="status-marca" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:VisualElement name="status-abaixo" class="status-seta status-seta--abaixo" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:Label name="status-nota" class="status-nota" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Button name="status-voltar" text="#menu.voltar" class="botao botao--menor" />
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:Instance template="Regulamento" name="regulamento" class="camada" picking-mode="Ignore" />
+            <ui:Instance template="Juizes" name="livro-dos-juizes" class="camada" picking-mode="Ignore" />
             <ui:VisualElement name="abertura" class="abertura" picking-mode="Ignore">
                 <ui:VisualElement name="avisos" class="camada avisos" picking-mode="Ignore">
                     <ui:VisualElement name="avisos-raios" class="avisos-raios" picking-mode="Ignore" />

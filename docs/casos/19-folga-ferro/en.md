@@ -230,3 +230,11 @@ The iron used its day off to moonlight as a sandwich press in the kitchen. So as
 - **Funérea Crisântema:** honors the day off, which was taken from us so soon, with a plastic flower.
 - **Tracílio Roementa:** the pressed shirt is tempting. He asks that the evidence be kept away from the bench.
 - **Cartomâncio Profetúrio:** has seen the iron open a diner and already knows the special.
+
+## Endings
+- **Victory:** A day off for everyone. The defendant rests, the iron rests, and the shirt can fend for itself.
+- **Minimum sentence served:** The defendant said good morning to the iron, with coffee in bed. The iron didn't answer until ten.
+- **Maximum sentence served:** The defendant takes the iron's vacation in its place: on a shelf, unplugged. The iron sent a photo.
+- **Appeal opening:** The strike went on during recess. The toaster is holding its sign with both slices.
+- **Victory on appeal:** A hammock for two, by court order. The cord stayed home.
+- **Defeat on appeal:** The defendant presses the whole city's laundry. By hand. The iron follows along by postcard.
