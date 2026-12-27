@@ -1,6 +1,6 @@
 # Regulamento do Tribunal Zureta
 
-Situação: aprovado pelo usuário em 27/12/2026. São 69 artigos. Não mudar a numeração: os juízes e os jogadores citam pelo número.
+Situação: aprovado pelo usuário em 27/12/2026. São 69 artigos. As versões em inglês e espanhol, em `textos.json` (`artigo.<número>`), também estão aprovadas. Não mudar a numeração: os juízes e os jogadores citam pelo número.
 
 ## Linguagem
 1. O réu não pode começar frase com "mas". Mas pode pedir autorização.

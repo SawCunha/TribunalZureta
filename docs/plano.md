@@ -87,13 +87,12 @@ Base: pesquisa em documentação oficial e testes no PC de desenvolvimento (Ryze
 - [x] A IA reconhece a jogada sobre a testemunha em 32 de 34 frases, em 14 casos (`python3 scripts/testar-testemunhas.py`)
 - [x] Unity, só as regras: limites da fala, cobrança por silêncio, palavrão do jogador como ofensa e depoimentos vistos no save
 - [ ] Unity: opção de filtro de palavrão com o modo livre (espera a resposta 1, abaixo), e ligar limites e silêncio à tela
-- [ ] Usuário ouvir e aprovar o disfarce da voz
+- [x] Disfarce da voz ouvido e aprovado pelo usuário (altura 0,72, em `DisfarceDeVoz.cs`)
+- [x] Nomes dos casos e os 69 artigos em inglês e espanhol aprovados pelo usuário (`textos.json`)
 
 **Esperando resposta do usuário**
 1. O filtro de palavrão vem ligado, e preconceito fica bloqueado mesmo no livre?
 2. Ler e aprovar os 19 casos em rascunho.
-3. Aprovar os nomes dos casos e os 69 artigos em inglês e espanhol (em `textos.json`, propostas do Claude).
-4. Dizer se o disfarce da voz está bom.
 
 **Próximo:** usuário jogar de novo o protótipo, agora com 34 falas e segunda instância (`python3 scripts/jogar.py`, caso do pombo, 3 juízes) e dizer o que é chato ou injusto; ajustar o equilíbrio (`BALANCO` e `REGRAS_DE_PONTO`, valores ainda chutados); depois, microfone.
 

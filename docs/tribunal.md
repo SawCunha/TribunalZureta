@@ -25,7 +25,7 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 **Depoimento:** alguns casos têm uma testemunha absurda. Se ela não fala, o narrador lê o depoimento no interrogatório.
 
 **Lado da testemunha (decidido pelo usuário em 27/12/2026):** a cada julgamento, o jogo sorteia se a testemunha está a favor, neutra ou contra **o jogador** (`Testemunha.Sortear`, mesma chance para os três; fica em `Partida.Testemunha`).
-- A voz dela é sempre disfarçada, para não ser identificada: `new Voz(..., disfarcada: true)`.
+- A voz dela é sempre disfarçada, para não ser identificada: `new Voz(..., disfarcada: true)`. Som aprovado pelo usuário em 27/12/2026.
 - Decidido pelo usuário: o lado nunca é revelado; o jogador deduz pelo depoimento.
 
 **Improviso (decidido pelo usuário):** em alguns momentos o jogo deixa aberto, e a IA avalia se aceita ou não o que o réu disse, mesmo que seja inventado. A ideia é virar zoeira. Como funciona (aprovado):

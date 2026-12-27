@@ -9,9 +9,6 @@ __pycache__/
 /scripts/**/bin/
 /scripts/**/obj/
 
-# Prévias geradas por arte/casos/gerar_casos.py
-/arte/casos/previa/
-
 # Configuração local e segredos
 .env
 .env.*
