@@ -27,6 +27,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | 12 | Número da versão, novidades e pacote | P0 | Proposta |
 | 13 | Ata do julgamento, para guardar e compartilhar | P2 | Proposta |
 | 14 | Vozes nativas em inglês e espanhol | P2 | Plano anterior |
+| 15 | Testar o som e o microfone dentro do jogo | P0 | Usuário |
 
 ## Falta decisão do usuário
 
@@ -39,7 +40,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | D5 | O estado atual vira a versão 1.0.0? | Sim: marcar `v1.0.0` no `main` antes de juntar esta branch |
 | D6 | O registro da partida (item 4) vem ligado? | Não: opção desligada, e o arquivo nunca sai do PC |
 
-Os itens 1 a 5 não dependem de D1, D2 nem D3 e podem começar já.
+Os itens 1 a 5 e o 15 não dependem de D1, D2 nem D3 e podem começar já.
 
 ## O que a medição mostrou
 
@@ -287,7 +288,7 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 **P0.** Vêm do plano anterior e dependem de equipamento.
 
 - [ ] **Windows:** compilar a voz, gerar o pacote completo, instalar, jogar o caso 1 inteiro e desinstalar. Confirmar que os saves ficam
-- [ ] **Microfone:** 20 falas de pelo menos 2 pessoas, com e sem barulho, comparadas com os 4% de erro das falas sintéticas
+- [ ] **Microfone** (depois do item 15)**:** 20 falas de pelo menos 2 pessoas, com e sem barulho, comparadas com os 4% de erro das falas sintéticas
 - [ ] **8 GB de RAM:** tudo ligado. A conta atual dá de 6,8 a 8,7 GB; se não couber, carregar ouvir e falar um de cada vez, ou subir o mínimo
 - [ ] **Qwen com o jogo aberto em 8 GB de VRAM:** sem o jogo, chegou a 6,6 GB
 - [ ] **Placa AMD** e **controle de verdade**
@@ -316,8 +317,56 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 
 ---
 
+## 15. Testar o som e o microfone
+**P0. [Usuário]:** "quero poder testar o microfone e o áudio na tela do jogo".
+
+**Hoje.** As Opções deixam escolher a saída, o microfone e os volumes, mas não mostram se funcionam:
+- Mudar o volume da voz toca um som de efeito, não uma voz.
+- O microfone só é usado no julgamento. Quem escolheu o aparelho errado descobre na primeira fala, com "Não ouvi nada".
+
+**Como fica.** Um botão "Testar som e microfone" nas Opções abre uma placa com duas partes. **[Proposta]:** a mesma placa abre também no tribunal, quando o jogo não ouviu nada ou não achou microfone, sem gastar a fala nem contar silêncio.
+
+| Parte | O que o jogador faz | O que vê ou ouve |
+|---|---|---|
+| **Som** | Aperta "Ouvir" em Música, Efeitos ou Voz | Um trecho de cada, no volume e na saída escolhidos. Na voz, o Microfônio aparece e fala: "Testando. Se você me ouve, o problema não sou eu." |
+| **Microfone** | Aperta "Gravar" e fala por até 5 segundos | Uma barra que sobe com a voz; depois ouve a própria gravação e lê o que o jogo entendeu |
+
+**Resultado do microfone**
+
+| Situação | Mensagem proposta |
+|---|---|
+| Nenhum aparelho | "Não achei microfone. Dá para jogar escrevendo." |
+| Aparelho não abre | "Este microfone não quis abrir. Escolha outro ou confira a permissão no sistema." |
+| Som quase nulo | "Só ouvi silêncio. Confira se ele não está no mudo." |
+| Som baixo | "Ouvi, mas baixinho. Chegue mais perto." |
+| Som estourando | "Alto demais! Afaste um pouco ou baixe o ganho no sistema." |
+| Tudo certo | "Entendi: “{0}”" |
+
+**Regras**
+- A gravação fica só na memória e é apagada ao fechar a placa. Nada vai para o disco.
+- O microfone só liga entre "Gravar" e o fim da gravação.
+- Música abaixada enquanto grava, para não entrar no microfone.
+- **IA ainda carregando ou com falha:** a barra e a gravação funcionam do mesmo jeito. Só a transcrição e a voz ao vivo esperam, com o aviso "A IA ainda está acordando".
+- Trocar de aparelho na placa vale na hora e fica salvo, como nas Opções.
+
+**Tarefas**
+- [ ] `Nucleo/Conversa/`: `MedidorDeEntrada`, em C# puro, com nível, pico e a classificação da tabela (nulo, baixo, bom, estourando). Os limites ficam como constantes e são ajustados com microfone de verdade
+- [ ] Uma `IEscuta` que mede, guarda até 5 segundos e repassa o som à escuta do `Ouvido`, se houver. Assim `CapturaDeMicrofone` é usada sem mudança, e o teste passa pelo mesmo caminho da partida
+- [ ] `Jogo/Menu/TesteDeSom.cs`: a placa, usada pelo menu e pelo tribunal; botões, foco por teclado e controle, e Esc para fechar
+- [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções já tem 10 linhas; conferir se a 11ª cabe
+- [ ] Volume da voz: `MotorDoJogo` só o aplica em `LigarAsync`. Aplicar também quando muda nas Opções, senão o teste sai no volume antigo
+- [ ] Fala do Microfônio pronta em áudio, por idioma, para o teste não depender da IA
+- [ ] Textos nos idiomas
+
+**Pronto quando**
+- Testes EditMode do medidor, com som nulo, baixo, bom e estourado gerados no código
+- Testes PlayMode, com captura falsa: sem microfone, IA carregando, e fechar a placa no meio da gravação solta o aparelho
+- Funciona com microfone de verdade no Linux e no Windows (item 11). Este PC não tem microfone: até lá, a parte de gravar fica **não testada**
+
+---
+
 ## Teste com pessoas
-Precisa dos itens 1 a 4 prontos.
+Precisa dos itens 1 a 4 e do 15 prontos.
 
 1. **O usuário joga 3 partidas:** caso 1 (nível 3), caso 2 (nível 5) e caso 7 (nível 1), com o registro ligado.
 2. **Três pessoas jogam o caso 1**, sem explicação. Quem observa só anota: onde riram, onde pararam para pensar, onde se perderam e quando perguntaram quanto falta.
@@ -336,7 +385,7 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 
 | Etapa | Itens | Termina quando |
 |---|---|---|
-| 1. Correções | 1, 2, 3 | O Microfônio aparece, anuncia o depoimento, e elogio é elogio |
+| 1. Correções | 1, 2, 3, 15 | O Microfônio aparece, anuncia o depoimento, elogio é elogio, e dá para testar som e microfone |
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7, depois de D1 a D3 | O simulador passa nos critérios e o usuário joga de novo |
 | 4. Clareza | 8, 9, 10 | Três pessoas jogam e as metas são atingidas |
