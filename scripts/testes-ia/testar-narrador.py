@@ -18,8 +18,8 @@ TOM = {"mood.clarity": 1.5, "mood.articulation": 1, "texture.authoritative": 1.5
 PAUSA_FRASE, PAUSA_PARAGRAFO = 0.45, 0.95
 TEXTOS = {
     "pt": ("pt_br", "docs/casos/02-pombo-aluguel/pt-BR.md", ["Leonor"]),
-    "en": ("en_us", "docs/casos/02-pombo-aluguel/en.md", ["Leonor"]),
-    "es": ("es", "docs/casos/02-pombo-aluguel/es-419.md", ["Leonor"]),
+    "en": ("en_us", "docs/casos/02-pombo-aluguel/en.md", ["Savannah"]),
+    "es": ("es", "docs/casos/02-pombo-aluguel/es-419.md", ["Ximena"]),
 }
 
 

@@ -1,6 +1,6 @@
 # Case 17: The Frightened Reflection
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** scaring one's own reflection
 - **Minimum sentence:** send flowers to the mirror
@@ -44,7 +44,7 @@ The mirror does not speak; the narrator reads the letter once, during questionin
 **Loophole:** it swears a reflection only copies and never starts anything, but says the reflection was already making a duck face when the defendant walked in. Who was it copying?
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the bathroom scale
 **Entrance:** One witness will only speak in confidence. It is behind a screen, with a disguised voice. The bailiff stepped on it by accident, and came back not wanting dinner.
@@ -233,3 +233,17 @@ The reflection used the scare to become the boss. In exchange for not posting th
 - **Funérea Crisântema:** covers the mirrors in the courtroom with black cloth, out of respect.
 - **Tracílio Roementa:** the discount code has been redeemed, orally.
 - **Cartomâncio Profetúrio:** his reflection arrives two seconds early. He understands the situation.
+
+## Endings
+- **Victory:** The defendant and the reflection made up. They both apologized at the same time.
+- **Minimum sentence served:** The defendant sent flowers to the mirror. The mirror counted twice as many.
+- **Maximum sentence served:** Ten years of combing from memory. The memory wasn't great either.
+- **Appeal opening:** The reflection went back into the mirror for the appeal. It asked to be filmed from its good side.
+- **Victory on appeal:** The reflection stepped out to dance with the defendant. The mirror is holding its place.
+- **Defeat on appeal:** The reflection rehearsed all week. It said boo.
+
+## Newspaper
+- **Reflection gets a scare and runs off deeper into the mirror:** It was spotted in a bus's rearview.
+- **Cream works too well, and man leaves the bathroom in a diaper:** He went back to exchange the cream and the diaper.
+- **Phone doesn't recognize its owner without a filter and calls the police:** The police asked for the filter too.
+- **Reflection demands a day off, and residents brush their teeth by guesswork:** One of them combed the neighbor.

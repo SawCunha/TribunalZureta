@@ -209,5 +209,31 @@
     "funerea-crisantema": "dá os pêsames ao caminhão de gelo, que chegou em outro estado.",
     "tracilio-roementa": "comeu o relatório de trânsito e agora só responde por cores.",
     "cartomancio-profeturio": "adianta que o semáforo abrirá um escritório de consultoria."
-  }
+  },
+  "desfechos": {
+    "vitoria": "Não era suborno: era amor. O trânsito parou para ver, e continua parado.",
+    "minima": "O réu elogiou uma placa de graça. A placa pediu que fosse por escrito.",
+    "maxima": "O réu trabalha como luz amarela. Três segundos por vez, e ninguém respeita.",
+    "recurso": "O semáforo passou o intervalo se olhando na poça. Está vermelho até agora.",
+    "vitoria-recurso": "Onda verde na cidade inteira. Ninguém sabe para onde ir, mas vai rápido.",
+    "derrota-recurso": "O réu elogiou um semáforo só. Os outros souberam."
+  },
+  "jornal": [
+    {
+      "titulo": "Semáforo ouve elogio, fica todo vermelho e para a cidade",
+      "linha": "Ninguém percebeu que era vergonha."
+    },
+    {
+      "titulo": "Criança sai para festa de sete anos e chega de barba",
+      "linha": "O bolo já tinha virado patrimônio histórico."
+    },
+    {
+      "titulo": "Placa de “Pare” pede que não parem de elogiar",
+      "linha": "O trânsito continua confuso, e ela, maravilhosa."
+    },
+    {
+      "titulo": "Luz amarela é promovida e trabalha três segundos por dia",
+      "linha": "O sindicato achou puxado."
+    }
+  ]
 }

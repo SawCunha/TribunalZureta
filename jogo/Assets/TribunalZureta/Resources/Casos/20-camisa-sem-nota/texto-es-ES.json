@@ -208,5 +208,31 @@
     "funerea-crisantema": "ha pedido un minuto de silencio por el sexto botón, que no prendió.",
     "tracilio-roementa": "es la prueba más apetitosa de su carrera. La manga izquierda sigue entera, por ahora.",
     "cartomancio-profeturio": "ya ha visto la próxima cosecha y aprovecha para encargar un pijama."
-  }
+  },
+  "desfechos": {
+    "vitoria": "El acusado salió vestido con su propia cosecha. El inspector pidió la receta de la tierra.",
+    "minima": "El acusado declaró las mangas. La derecha quedó bajo revisión.",
+    "maxima": "El acusado riega el traje todos los días. Por ahora, le queda al espantapájaros.",
+    "recurso": "Durante el descanso brotó un cuello. La defensa lo niega.",
+    "vitoria-recurso": "Semana de la moda del huerto. El espantapájaros desfiló quieto y lo aplaudieron de pie.",
+    "derrota-recurso": "El acusado plantó la factura. Nacieron las copias."
+  },
+  "jornal": [
+    {
+      "titulo": "Camisa nace en un huerto y la multan antes de abrir el primer botón",
+      "linha": "Lloró a manga suelta."
+    },
+    {
+      "titulo": "Inspector revisa el bolsillo de una planta y halla una oruga con cambio",
+      "linha": "Ella pidió factura."
+    },
+    {
+      "titulo": "Agricultor riega unas bragas y cosecha un tendedero entero",
+      "linha": "La vecina jura que las semillas eran suyas."
+    },
+    {
+      "titulo": "Moda orgánica: camisa con raíces no se va en la segunda cita",
+      "linha": "Ni en la tercera. Prendió en el sofá."
+    }
+  ]
 }

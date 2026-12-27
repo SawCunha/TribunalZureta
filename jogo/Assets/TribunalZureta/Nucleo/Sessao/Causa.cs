@@ -39,6 +39,11 @@ namespace TribunalZureta
         public DepoimentoOculto Oculta { get; }
         private Dictionary<string, string> Valores { get; }
 
+        /// <summary>Textos que mostram as palavras comuns da língua e as do assunto; ver <see cref="PalavrasGastas"/>.</summary>
+        public IEnumerable<string> Assunto => Enumerable.Range(1, Regulamento.Artigos).Select(_artigo)
+            .Concat(Caso.Narracao).Concat(Caso.Depoimento).Concat(Caso.Perguntas).Concat(Caso.Provas.Select(p => p.Nome + " " + p.Acusacao))
+            .Concat(new[] { Caso.Crime, Textos.Instrucoes });
+
         public string Artigo(int numero) => _artigo(numero);
 
         public string Preencher(string modelo, params (string nome, string valor)[] extras)
@@ -52,8 +57,9 @@ namespace TribunalZureta
         /// <summary>O que o juiz sabe. Brechas, prova falsa, segredo e lado da testemunha ficam de fora: ele só sabe quando o jogo conta.</summary>
         /// <param name="depoimentoLido">O narrador já leu o depoimento por escrito.</param>
         /// <param name="ocultaDepos">A testemunha oculta já falou.</param>
+        /// <param name="regras">As que ele inventou nesta partida.</param>
         /// <param name="recurso">Texto da segunda instância, ou null na primeira.</param>
-        public string Instrucoes(FichaDoJuiz juiz, string juizId, bool palavraoLivre, bool depoimentoLido, bool ocultaDepos, string recurso = null)
+        public string Instrucoes(FichaDoJuiz juiz, string juizId, bool palavraoLivre, bool depoimentoLido, bool ocultaDepos, string recurso = null, IReadOnlyList<RegraInventada> regras = null)
         {
             var partes = new List<string>
             {
@@ -65,6 +71,7 @@ namespace TribunalZureta
             if (depoimentoLido) partes.Add(Preencher(Textos.Depoimento, ("texto", string.Join("\n", Caso.Depoimento))));
             if (ocultaDepos && Oculta != null) partes.Add(Preencher(Textos.Oculta, ("texto", string.Join("\n", Caso.Oculta(Oculta).Texto))));
             if (recurso != null) partes.Add(recurso);
+            if (regras?.Count > 0) partes.Add(Preencher(Textos.Regra.Lembrar, ("regras", string.Join("\n", regras.Select(r => "- " + r.Texto)))));
             return string.Join("\n\n", partes);
         }
     }

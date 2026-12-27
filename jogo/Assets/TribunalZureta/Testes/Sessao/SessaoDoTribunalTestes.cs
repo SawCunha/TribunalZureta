@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
 namespace TribunalZureta.Testes
@@ -15,13 +16,18 @@ namespace TribunalZureta.Testes
         /// <summary>Responde às perguntas com gramática pela fila, e às falas do juiz com um texto fixo.</summary>
         private sealed class LlmFalsa : ILinguagem
         {
-            public readonly Queue<string> Escolhas = new Queue<string>();
+            public readonly Queue<string> Escolhas = new Queue<string>(), Regras = new Queue<string>();
             public readonly List<string> Instrucoes = new List<string>(), Pedidos = new List<string>();
             public string Fala = "Prossiga, réu.";
 
             public Task GerarAsync(IReadOnlyList<Mensagem> mensagens, OpcoesDeGeracao opcoes, Func<string, bool> aoReceber, CancellationToken cancelar)
             {
                 var pergunta = opcoes.Gramatica != null;
+                if (!pergunta && opcoes.Avulsa && Regras.Count > 0)
+                {
+                    aoReceber(Regras.Dequeue());
+                    return Task.CompletedTask;
+                }
                 if (!pergunta)
                 {
                     Instrucoes.Add(mensagens[0].Texto);
@@ -101,6 +107,26 @@ namespace TribunalZureta.Testes
             StringAssert.Contains(BrechaDaFalsa(), llm.Ultimo);
         }
 
+        [Test]
+        public void FalasDeCincoMinutos_NaoInchamADirecao()
+        {
+            var llm = new LlmFalsa();
+            var s = Sessao(llm);
+            var maior = 0;
+            for (var i = 0; i < 12 && s.Julgamento.Fase == Fase.Interrogatorio; i++)
+            {
+                // "Qualquer outra coisa", que o juiz aceita: a história passa a ser citada nas respostas seguintes.
+                llm.Escolhas.Enqueue("J");
+                llm.Escolhas.Enqueue("A");
+                var fala = $"História {i}: " + string.Join(" ", Enumerable.Repeat("o pombo jurou inocência", 180));
+                Falar(s, fala);
+                maior = Math.Max(maior, llm.Ultimo.Length - fala.Length);
+            }
+            Assert.Greater(s.Julgamento.HistoriasAceitas.Count, 7);
+            Assert.Less(maior, 5000);
+            StringAssert.Contains($"História {s.Julgamento.HistoriasAceitas.Count - 2}", llm.Ultimo.Substring(llm.Ultimo.IndexOf("aceitou como verdade", StringComparison.Ordinal)));
+        }
+
         private static string BrechaDaFalsa() => Causa(Pombo, null).Caso.Provas.Single(p => p.Falsa).Brecha;
 
         [TestCase("A", 2, "aceita")]
@@ -140,6 +166,29 @@ namespace TribunalZureta.Testes
             llm.Escolhas.Enqueue("C");
             Falar(s, "Sou inocente.");
             Assert.AreEqual(2, s.Julgamento.Fala);
+        }
+
+        [Test]
+        public void PalavraRepetidaPeloJuiz_VaiNaDirecaoComoGasta()
+        {
+            var llm = new LlmFalsa { Fala = "Alguém me traga um balde." };
+            var s = Sessao(llm);
+            foreach (var fala in new[] { "Sou inocente.", "Eu dormia.", "Já acabou?" })
+            {
+                StringAssert.DoesNotContain("balde", llm.Pedidos.LastOrDefault() ?? "");
+                llm.Escolhas.Enqueue("J");
+                llm.Escolhas.Enqueue("C");
+                Falar(s, fala);
+            }
+            StringAssert.Contains("balde", llm.Ultimo);
+            StringAssert.DoesNotContain("{palavras}", llm.Ultimo);
+        }
+
+        [Test]
+        public void LinhasDaFicha_SoAsPedidas()
+        {
+            Assert.IsTrue(Ficha(Dramelio).Linhas("Bajulação").StartsWith("- Bajulação: funciona muito"));
+            Assert.AreEqual(2, Ficha("gulosio-quituterio").Linhas("Bajulação|Suborno").Split('\n').Length);
         }
 
         [Test]
@@ -192,6 +241,172 @@ namespace TribunalZureta.Testes
             StringAssert.Contains(primeiro, llm.Ultimo);
             StringAssert.Contains(resumo, llm.Instrucoes.Last());
             StringAssert.Contains(s.Juiz.Nome, llm.Instrucoes.Last());
+        }
+
+        [Test]
+        public void Guardar_ContinuaAConversaEORecurso()
+        {
+            var llm = new LlmFalsa();
+            SessaoDoTribunal Abrir(DiarioDoJulgamento diario, EstadoDaSessao estado) => new SessaoDoTribunal(Julgamento.Abrir(Regras(), diario), llm, Causa(Pombo, Contra1), Ficha,
+                i => new Conversa(llm, i), Idioma.Portugues, false, null, estado);
+
+            var s = Abrir(new DiarioDoJulgamento { CasoId = Pombo, JuizId = Dramelio, Papel = Papel.Bandido, Depoimento = Contra1.Id, Semente = 4 }, null);
+            Assert.IsNull(s.UltimaFala);
+            llm.Fala = "O pombo já me contou tudo.";
+            llm.Escolhas.Enqueue("J");
+            llm.Escolhas.Enqueue("C");
+            Falar(s, "Eu sou inocente.");
+            var guardada = s.Guardar();
+            Assert.AreEqual(2, guardada.Conversa.Count);
+
+            var outra = Abrir(s.Julgamento.Diario(), guardada);
+            Assert.AreEqual("O pombo já me contou tudo.", outra.UltimaFala);
+            Assert.AreEqual(s.Juiz.Nome, outra.Juiz.Nome);
+            llm.Escolhas.Enqueue("J");
+            llm.Escolhas.Enqueue("C");
+            Falar(outra, "Continuo inocente.");
+            Assert.AreEqual(4, outra.Guardar().Conversa.Count);
+            Assert.AreEqual(2, guardada.Conversa.Count, "O que foi para o save mudou junto com a partida.");
+
+            guardada.Recurso = "O colega condenou o réu.";
+            Abrir(s.Julgamento.Diario(), guardada).AbrirAsync(null, CancellationToken.None).GetAwaiter().GetResult();
+            StringAssert.Contains("O colega condenou o réu.", llm.Instrucoes.Last());
+        }
+
+        /// <summary>Sessão em que todo desvio que pode acontecer acontece.</summary>
+        private static SessaoDoTribunal SessaoTorta(LlmFalsa llm, int semente, double troca, double regra, DiarioDoJulgamento diario = null, EstadoDaSessao estado = null)
+        {
+            var json = JObject.Parse(Texto("Dados/regras-do-tribunal"));
+            json["desvios"]["trocaDeFase"]["chancePorNivel"] = new JArray(Enumerable.Repeat(troca, 5));
+            json["desvios"]["regraInventada"]["chancePorNivel"] = new JArray(Enumerable.Repeat(regra, 5));
+            diario ??= new DiarioDoJulgamento { CasoId = Pombo, JuizId = Dramelio, Papel = Papel.Bandido, Depoimento = Contra1.Id, Semente = semente, Desvios = true };
+            // No jogo a cobrança está desligada, até a LLM errar menos; a regra continua conferida.
+            json["desvios"]["regraInventada"]["cobrancas"] = 2;
+            return new SessaoDoTribunal(Julgamento.Abrir(RegrasDoTribunal.Ler(json.ToString()), diario), llm, Causa(Pombo, Contra1), Ficha, i => new Conversa(llm, i), Idioma.Portugues, false, null, estado);
+        }
+
+        private static void Conversar(SessaoDoTribunal s, LlmFalsa llm, string fala = "Sou inocente.")
+        {
+            llm.Escolhas.Enqueue("J");
+            foreach (var _ in s.Julgamento.RegrasInventadas) llm.Escolhas.Enqueue("C"); // nem usa nem quebra
+            llm.Escolhas.Enqueue("C");
+            Falar(s, fala);
+        }
+
+        private static SessaoDoTribunal AteARegra(LlmFalsa llm)
+        {
+            var s = SessaoTorta(llm, 5, 0, 1);
+            while (!s.Julgamento.PodeInventarRegra) Conversar(s, llm);
+            return s;
+        }
+
+        private static RegraInventada Inventar(SessaoDoTribunal s, List<string> ditas = null) =>
+            s.InventarRegraAsync(f => ditas?.Add(f), CancellationToken.None).GetAwaiter().GetResult();
+
+        [Test]
+        public void RegraInventada_VaiParaODiscurso_AsInstrucoes_EOSave_EDepoisECobradaEUsada()
+        {
+            const string regra = "O réu deve chamar o pombo de doutor.";
+            var llm = new LlmFalsa();
+            var s = AteARegra(llm);
+            foreach (var texto in new[] { "O réu que mentir será condenado.", "Regra: " + regra }) llm.Regras.Enqueue(texto); // a primeira mexe na pena
+            llm.Fala = "Pelo artigo 12, aqui pombo é doutor.";
+            Assert.AreEqual(regra, Inventar(s).Texto);
+            StringAssert.Contains(regra, llm.Ultimo);
+            CollectionAssert.DoesNotContain(s.Julgamento.ArtigosDescobertos, 12, "O número de uma regra inventada não é um artigo.");
+
+            var diario = s.Julgamento.Diario();
+            llm.Fala = "Prossiga, réu.";
+            s = SessaoTorta(llm, 0, 0, 1, diario, s.Guardar());
+            Conversar(s, llm);
+            StringAssert.Contains(regra, llm.Instrucoes.Last());
+            StringAssert.DoesNotContain(regra, llm.Ultimo, "Sem motivo, o juiz não repete a regra.");
+
+            foreach (var letra in new[] { "E", "B" }) llm.Escolhas.Enqueue(letra);
+            var lance = Falar(s, "O pombo fez tudo sozinho.");
+            Assert.AreEqual((1, true), (lance.RegraQuebrada.Numero, lance.SoAviso));
+            StringAssert.Contains("acabou de quebrar", llm.Ultimo);
+
+            foreach (var letra in new[] { "J", "A" }) llm.Escolhas.Enqueue(letra); // o réu lembra a regra, e não é um improviso
+            lance = Falar(s, "O senhor disse que ele é doutor, e doutor pode cobrar.");
+            Assert.AreEqual(Direcao.ReconhecerRegraInventada, lance.Direcao);
+            StringAssert.Contains(regra, llm.Ultimo);
+        }
+
+        [Test]
+        public void RegraQueNaoPresta_NaoEAnunciada_EOJogoSegue()
+        {
+            var llm = new LlmFalsa();
+            var s = AteARegra(llm);
+            foreach (var texto in new[] { "Quem espirrar leva a pena máxima.", "Conforme o artigo 70, o réu deve pular.", "O réu deve falar merda.", "Sim." }) llm.Regras.Enqueue(texto);
+            var pedidos = llm.Pedidos.Count;
+            var ditas = new List<string>();
+            Assert.IsNull(Inventar(s, ditas));
+            Assert.IsEmpty(ditas);
+            Assert.AreEqual(pedidos, llm.Pedidos.Count);
+            Conversar(s, llm);
+        }
+
+        [Test]
+        public void RegraParecidaComAAnterior_NaoServe()
+        {
+            var llm = new LlmFalsa();
+            var s = AteARegra(llm);
+            llm.Regras.Enqueue("O réu deve chamar o pombo de doutor.");
+            Inventar(s);
+            while (!s.Julgamento.PodeInventarRegra) Conversar(s, llm);
+            foreach (var texto in new[] { "O réu deve sempre chamar o pombo de doutor.", "É proibido citar queijo." }) llm.Regras.Enqueue(texto);
+            Assert.AreEqual("É proibido citar queijo.", Inventar(s).Texto);
+        }
+
+        [Test]
+        public void BoaJogada_ValeMais_QueARegraInventada_EConferenciaQueFalhaNaoParaOJogo()
+        {
+            var llm = new LlmFalsa();
+            var s = AteARegra(llm);
+            llm.Regras.Enqueue("O réu deve chamar o pombo de doutor.");
+            Inventar(s);
+            foreach (var letra in new[] { "A", "A" }) llm.Escolhas.Enqueue(letra);
+            Assert.IsTrue(Falar(s, "A foto é uma sacola, doutor.").BoaJogada);
+            foreach (var letra in new[] { "E", "<erro>" }) llm.Escolhas.Enqueue(letra);
+            Assert.IsNull(Falar(s, "Foi o pombo.").RegraQuebrada);
+        }
+
+        [Test]
+        public void TrocaDeFase_OJuizAvisa()
+        {
+            var vistas = new HashSet<TrocaDeFase>();
+            for (var semente = 0; vistas.Count < 3; semente++)
+            {
+                Assert.Less(semente, 100);
+                var llm = new LlmFalsa();
+                var s = SessaoTorta(llm, semente, 1, 0);
+                var j = s.Julgamento;
+                Resposta Dizer(Func<Action<string>, CancellationToken, Task<Resposta>> falar) => falar(null, CancellationToken.None).GetAwaiter().GetResult();
+                Dizer(s.AbrirAsync);
+                if (j.Fase == Fase.DefesaFinal)
+                {
+                    StringAssert.Contains("antes de qualquer pergunta", llm.Ultimo);
+                    Conversar(s, llm);
+                    Dizer(s.ComecarPerguntasAsync);
+                    StringAssert.Contains("só agora começa o interrogatório", llm.Ultimo);
+                }
+                while (j.Fase == Fase.Interrogatorio) Conversar(s, llm);
+                if (j.Fase == Fase.DefesaFinal)
+                {
+                    Assert.AreEqual(TrocaDeFase.CortarPerguntas, j.Troca);
+                    Dizer(s.PedirDefesaFinalAsync);
+                    StringAssert.Contains("pular as perguntas", llm.Ultimo);
+                    Conversar(s, llm);
+                }
+                if (j.DispensouDefesaFinal)
+                {
+                    Dizer(s.DispensarDefesaAsync);
+                    StringAssert.Contains("direto à sentença", llm.Ultimo);
+                }
+                Assert.AreEqual(Fase.Sentenca, j.Fase);
+                vistas.Add(j.Troca.Value);
+            }
         }
     }
 }

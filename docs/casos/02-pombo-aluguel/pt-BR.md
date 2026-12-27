@@ -3,7 +3,7 @@
 Situação: aprovado pelo usuário em 27/12/2026. É a referência de formato e humor para os próximos.
 
 - **Crime:** ensinar um pombo a cobrar aluguel
-- **Pena mínima:** pagar um mês ao pombo
+- **Pena mínima:** devolver um mês de aluguel à praça
 - **Pena máxima:** morar de favor no pombal
 - **Pena Suprema:** sim
 
@@ -27,7 +27,9 @@ Situação: aprovado pelo usuário em 27/12/2026. É a referência de formato e 
 ## Depoimento do pombo
 O pombo não fala; o narrador lê a carta uma vez, durante o interrogatório.
 
-> Meritíssimo, serei breve, porque cobro por linha.
+> Meritíssimo, não vou ao julgamento. Se eu fosse, teria de cobrar a visita.
+>
+> Por escrito, serei breve, porque cobro por linha.
 >
 > Nasci na rua. Comi do chão. Hoje, o chão é meu.
 >
@@ -46,7 +48,7 @@ O pombo não fala; o narrador lê a carta uma vez, durante o interrogatório.
 **Brecha:** ele culpa o réu pela ideia, mas admite que cobra desde filhote. Se o jogador apontar a contradição, o depoimento perde força.
 
 ## Testemunha oculta
-Situação: testemunha 1 aprovada pelo usuário em 27/12/2026; 2 e 3 escritas pelo Claude no mesmo padrão. O jogo sorteia a testemunha e o lado, e não conta quem é nem de que lado está.
+Situação: aprovado pelo usuário em 27/12/2026. O jogo sorteia a testemunha e o lado, e não conta quem é nem de que lado está.
 
 ### Testemunha 1: a estátua da praça
 **Entrada:** Uma testemunha pediu para depor sem ser identificada. Está atrás de um biombo, com a voz disfarçada. Para trazê-la, foram necessários quatro carregadores.
@@ -191,7 +193,7 @@ Situação: testemunha 1 aprovada pelo usuário em 27/12/2026; 2 e 3 escritas pe
 4. Um casal foi despejado na sexta-feira, no meio do pedido de casamento. Ninguém se machucou, e o noivado continua.
 5. A estátua da praça deve cem anos de aluguel atrasado.
 6. O Bandido recebia um punhado de milho por dia.
-7. O pombo não veio ao julgamento; mandou um depoimento por escrito e a conta da tinta.
+7. O pombo não veio ao julgamento, porque cobraria a visita; mandou um depoimento por escrito e a conta da tinta.
 8. O pombo tem doze bancos e já cobrava migalhas antes das aulas. A ideia do aluguel foi dele; no depoimento, ele mente ao culpar o Bandido.
 
 ## Provas
@@ -242,3 +244,17 @@ O Bandido só ensinou o pombo a contar até dez. O resto o pombo aprendeu sozinh
 - **Funérea Crisântema:** encomenda flores para o noivado, que ela já dava por encerrado.
 - **Tracílio Roementa:** o contrato está nos autos, menos a cláusula das migalhas, que estava crocante.
 - **Cartomâncio Profetúrio:** já sabe que o pombo comprará o tribunal, e trata o réu como futuro vizinho.
+
+## Desfechos
+- **Vitória:** O contrato foi rasgado. O pombo recolheu os pedaços e cobrou a coleta.
+- **Pena mínima cumprida:** O réu devolveu um mês de aluguel à praça, grão por grão. Perdeu a conta no onze.
+- **Pena máxima cumprida:** O réu mora de favor no pombal. Dorme em pé, acorda às cinco e ainda não ganhou a chave.
+- **Abertura do recurso:** O pombo reajustou o aluguel durante o intervalo. O banco dos réus já está incluído.
+- **Vitória no recurso:** O contrato virou do avesso. O pombo agora é inquilino, e reclama da umidade.
+- **Derrota no recurso:** A notícia correu a praça. Vieram mais quatro pombos, todos com contrato.
+
+## Jornal
+- **Pombo despeja casal no meio do pedido de casamento:** Cobrou o joelho no chão como área construída.
+- **Estátua fica com o nome sujo, e desta vez não foi o pombo:** Foi sim.
+- **Pombo compra o décimo segundo imóvel e ainda come do chão:** “É assim que se fica rico”, arrulha.
+- **Senhora senta em banco e levanta devendo condomínio:** A taxa de sombra foi cobrada à noite, com juros de lua.

@@ -1,15 +1,8 @@
-# Testa o jogo e gera Linux e Windows. Com uma versão informada, também a lança. Como configurar: docs/tecnico/compilar.md
+# Confere se o jogo passa nos testes e compila para Linux e Windows, sem as IAs. O pacote completo sai no PC: docs/tecnico/compilar.md
 name: Compilar
 
 on:
-  workflow_dispatch:
-    inputs:
-      versao:
-        description: 'Versão a lançar, como 0.1.0. Vazio: só testa e compila'
-        type: string
-  push:
-    branches: [main]
-    paths: ['jogo/**', 'scripts/empacotar.sh', '.github/workflows/compilar.yml']
+  workflow_dispatch: # só pelo botão "Run workflow": o jogo é gerado no PC
 
 permissions:
   contents: read
@@ -27,11 +20,6 @@ jobs:
   preparar:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    permissions:
-      contents: write
-    outputs:
-      versao: ${{ steps.versao.outputs.versao }}
-      commit: ${{ steps.versao.outputs.commit }}
     steps:
       - name: Conferir os secrets
         env:
@@ -43,36 +31,6 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      # O commit da versão vem antes do build, para a tag apontar para o que foi compilado.
-      # Se o build falhar, basta rodar de novo com a mesma versão.
-      - name: Definir a versão
-        id: versao
-        env:
-          VERSAO: ${{ inputs.versao }}
-        run: |
-          if [ -z "$VERSAO" ]; then
-            VERSAO="${GITHUB_SHA::7}"
-          else
-            if [ "$GITHUB_REF" != refs/heads/main ]; then echo "::error::Lance versões a partir da main."; exit 1; fi
-            if ! [[ "$VERSAO" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::Use uma versão como 0.1.0."; exit 1; fi
-            if git ls-remote --exit-code --tags origin "refs/tags/v$VERSAO" > /dev/null; then
-              echo "::error::A versão v$VERSAO já foi lançada."; exit 1
-            fi
-            projeto=jogo/ProjectSettings/ProjectSettings.asset
-            sed -i -E "s/^(  bundleVersion:) .*/\1 $VERSAO/" "$projeto"
-            grep -qxF "  bundleVersion: $VERSAO" "$projeto"
-            if ! git diff --quiet; then
-              git config user.name 'github-actions[bot]'
-              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-              git commit -qam "Versão $VERSAO"
-              git push origin HEAD:main
-            fi
-          fi
-          echo "versao=$VERSAO" >> "$GITHUB_OUTPUT"
-          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
   testar:
     needs: preparar
     runs-on: ubuntu-24.04
@@ -80,7 +38,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.preparar.outputs.commit }}
           persist-credentials: false
 
       - &espaco
@@ -115,7 +72,7 @@ jobs:
           if-no-files-found: ignore
 
   compilar:
-    needs: [preparar, testar]
+    needs: testar
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -130,7 +87,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.preparar.outputs.commit }}
           persist-credentials: false
 
       - *espaco
@@ -152,15 +108,15 @@ jobs:
           buildName: TribunalZureta
           buildsPath: build
           buildMethod: TribunalZureta.Compilacao.Compilador.Compilar
-          customParameters: -versaoDoJogo ${{ needs.preparar.outputs.versao }}
+          customParameters: -versaoDoJogo ${{ github.sha }}
           versioning: None
 
       - name: Empacotar
-        run: bash scripts/empacotar.sh "$SISTEMA" "build/$ALVO" "$VERSAO" dist
+        run: python3 scripts/build.py "$SISTEMA" --sem-ias --compilado "build/$ALVO" --versao "${VERSAO::7}"
         env:
           SISTEMA: ${{ matrix.sistema }}
           ALVO: ${{ matrix.alvo }}
-          VERSAO: ${{ needs.preparar.outputs.versao }}
+          VERSAO: ${{ github.sha }}
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -169,26 +125,3 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
-
-  publicar:
-    if: inputs.versao != ''
-    needs: [preparar, compilar]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: TribunalZureta-*
-          path: dist
-          merge-multiple: true
-
-      - name: Criar a tag e a release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSAO: ${{ needs.preparar.outputs.versao }}
-          COMMIT: ${{ needs.preparar.outputs.commit }}
-        run: |
-          gh release create "v$VERSAO" dist/* --repo "$GITHUB_REPOSITORY" --target "$COMMIT" \
-            --title "Tribunal Zureta $VERSAO" --generate-notes

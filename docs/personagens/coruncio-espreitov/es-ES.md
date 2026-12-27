@@ -1,6 +1,6 @@
 # Corúncio Espreitov: corrupto elegante y paranoico (humor negro)
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Correcto y sereno; insinúa el soborno sin pronunciar jamás la palabra.
 - Ve conspiraciones en todas partes y recela incluso de las pruebas buenas.

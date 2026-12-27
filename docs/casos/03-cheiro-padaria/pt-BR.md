@@ -1,6 +1,6 @@
 # Caso 03: O Cheiro da Padaria
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** roubar o cheiro de uma padaria
 - **Pena mínima:** devolver o cheiro num pote
@@ -42,7 +42,7 @@ O pão não fala; o narrador lê uma vez, durante o interrogatório, o que veio 
 **Brecha:** ele diz que viu tudo às oito, mas só acordou ao meio-dia. Se o jogador apontar isso, o depoimento vira o que é: um sonho.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o guardanapo mastigado
 **Entrada:** Esta testemunha só aceitou depor em sigilo. Está atrás de um biombo, com a voz disfarçada. Faltam alguns pedaços dela. O cliente pede desculpas e a receita.
@@ -228,3 +228,17 @@ O cheiro era dele. O Bandido mora em cima da padaria e queima uma torrada toda m
 - **Funérea Crisântema:** pede um minuto de silêncio pelo cheiro, com todos prendendo a respiração.
 - **Tracílio Roementa:** o cardápio de cheiros foi devorado. Declara que o cheiro não corresponde ao papel.
 - **Cartomâncio Profetúrio:** previu a torrada queimada de amanhã e pede que o réu desligue o fogo.
+
+## Desfechos
+- **Vitória:** O cheiro foi declarado livre. O réu saiu flutuando atrás dele, sem tocar no chão.
+- **Pena mínima cumprida:** O réu devolveu o cheiro num pote. Fungou pela última vez. Depois, mais uma.
+- **Pena máxima cumprida:** Cem anos de pão imaginário. O primeiro já esfriou.
+- **Abertura do recurso:** Durante o intervalo, assaram uma fornada. O juiz anterior não voltou mais.
+- **Vitória no recurso:** O nariz do réu virou patrimônio da padaria. O pão dormido não acordou para a coroação.
+- **Derrota no recurso:** O pão está a um palmo. O prendedor, a zero.
+
+## Jornal
+- **Ladrão leva o cheiro da padaria, e o pão é obrigado a ter gosto:** O pão não estava preparado.
+- **Homem espirra durante a fungada harmonizada e perde a reserva:** O sommelier de cheiro precisou ser amparado.
+- **Cliente elogia o pão e descobre que comeu o guardanapo:** Pediu mais dois para viagem.
+- **Padaria parcela a fungada em dez vezes sem soltar o ar:** Três clientes já ficaram roxos de economia.

@@ -1,6 +1,6 @@
 # Caso 13: El Horizonte Detrás de la Cortina
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** esconder el horizonte detrás de una cortina
 - **Pena mínima:** lavar la cortina
@@ -42,7 +42,7 @@ La puesta de sol no habla; el narrador lee la carta una vez, durante el interrog
 **Grieta:** dice que vio a la parte acusada a mediodía, pero nunca aparece antes de las cinco.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el palo selfi de un turista
 **Entrada:** Un testigo solo ha aceptado declarar desde el anonimato, con biombo y voz distorsionada. Ha entrado plegado. Luego se ha estirado, se ha vuelto hacia el público y ha pedido que se junten más.
@@ -230,3 +230,17 @@ No había horizonte detrás de la cortina. Se había ido de vacaciones: cogió u
 - **Funérea Crisântema:** trata la cortina beis como una mortaja de mal gusto y ofrece una negra.
 - **Tracílio Roementa:** la cortina es de tela, y él es una polilla. Pide examinar el dobladillo a solas.
 - **Cartomâncio Profetúrio:** ya ha visto lo que hay detrás de la cortina y pide que no le revienten la sorpresa.
+
+## Desenlaces
+- **Victoria:** El acusado abrió la cortina. Ahí estaba el mar. Un turista pidió la cortina de vuelta.
+- **Pena mínima cumplida:** El acusado lavó la cortina. Cuatro kilómetros, a mano. Se encogieron dos.
+- **Pena máxima cumplida:** El acusado sujeta el horizonte en su sitio. Si estornuda, el barco encalla.
+- **Apertura de la apelación:** La cortina sigue cerrada. El barco preguntó si falta mucho.
+- **Victoria en la apelación:** El acusado navegó hasta el horizonte para comprobarlo. El horizonte retrocedió, por educación.
+- **Derrota en la apelación:** Al mirador le faltaba una cortina. El acusado tenía la altura justa.
+
+## Periódico
+- **Desaparece el horizonte y los turistas ovacionan una cortina beige:** Pidieron otra. Se volvió a cerrar.
+- **Agencia vende media entrada a quien mire con un solo ojo:** Los piratas pasan gratis y exigen ventanilla.
+- **Barco no encuentra el final del mar y ya le pitó a tres peces:** Uno le pitó de vuelta.
+- **Hombre sube al mirador con una barra de cuatro kilómetros y dice que es equipaje de mano:** Lo era. La mano quedó en otro municipio.

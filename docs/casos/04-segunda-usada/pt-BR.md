@@ -1,6 +1,6 @@
 # Caso 04: A Segunda-Feira Usada
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** vender segunda-feira usada como se fosse sexta
 - **Pena mínima:** reembolsar um domingo
@@ -42,7 +42,7 @@ A sexta-feira chegou atrasada, deixou uma carta e já estava de saída; o narrad
 **Brecha:** ela diz que a etiqueta é falsificada e que jamais venderia o próprio nome, mas na frase seguinte conta que vendeu a etiqueta ao réu.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o despertador do comprador
 **Entrada:** Uma testemunha pediu proteção. Está atrás de um biombo, com a voz disfarçada. O depoimento foi marcado para as nove. Ela começou às seis, e ninguém conseguiu alcançar o botão.
@@ -227,3 +227,17 @@ A segunda-feira era do próprio comprador. Ele a jogou fora na semana anterior, 
 - **Funérea Crisântema:** propõe um velório para o domingo, que já foi usado e ninguém enterrou.
 - **Tracílio Roementa:** comeu a etiqueta de cima e agora só a segunda-feira consta nos autos.
 - **Cartomâncio Profetúrio:** já viveu a próxima segunda e não recomenda.
+
+## Desfechos
+- **Vitória:** O réu saiu direto para a sexta. A segunda ficou para fechar a conta.
+- **Pena mínima cumprida:** O réu reembolsou um domingo. Veio usado, com sofá e arrependimento.
+- **Pena máxima cumprida:** Sete segundas seguidas. A terceira perguntou como foi o fim de semana.
+- **Abertura do recurso:** O recurso foi marcado para segunda. Ninguém quis assinar.
+- **Vitória no recurso:** O réu pegou a onda da semana e só desceu na sexta. A quarta-feira ficou molhada.
+- **Derrota no recurso:** A segunda foi presa ao pé do réu. Ela também não está feliz.
+
+## Jornal
+- **Homem compra sexta-feira, abre em casa e sai uma reunião de dentro:** Ela já veio com ata e bolachinha murcha.
+- **Funcionário vai trabalhar de chinelo por engano e vira diretor:** A empresa agora exige unha feita.
+- **Golpista vende feriado prolongado, e vítima recebe uma terça esticada:** Ela rasgou no meio do expediente.
+- **Cliente digita um para reclamar, dois para desistir e três para chorar:** O três foi o mais elogiado.

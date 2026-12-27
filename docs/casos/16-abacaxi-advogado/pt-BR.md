@@ -1,6 +1,6 @@
 # Caso 16: O Abacaxi Advogado
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** criar um abacaxi com diploma falso de advogado
 - **Pena mínima:** pagar o cursinho do abacaxi
@@ -40,7 +40,7 @@ O abacaxi só abre a boca com honorários adiantados; o narrador lê a petição
 **Brecha:** ele jura que nunca viu o Bandido, mas reclama de como era regado por ele.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a batata do carimbo
 **Entrada:** Por acordo com a justiça, esta testemunha depõe atrás de um biombo, com a voz disfarçada. Chegou num saco de rede. Os colegas de saco preferiram o silêncio.
@@ -226,3 +226,17 @@ O abacaxi é advogado de verdade: formou-se em primeiro lugar. Na festa de forma
 - **Funérea Crisântema:** prepara o discurso de despedida da carreira do abacaxi, com frutas da estação.
 - **Tracílio Roementa:** o diploma tinha gosto de batata. Confirma o carimbo e a falta do "i".
 - **Cartomâncio Profetúrio:** viu o abacaxi na suprema corte e sugere que o réu seja gentil.
+
+## Desfechos
+- **Vitória:** O réu foi absolvido apesar da defesa. O abacaxi já mandou a conta.
+- **Pena mínima cumprida:** O réu paga o cursinho do abacaxi. A primeira aula foi sobre o que é um advogado.
+- **Pena máxima cumprida:** O abacaxi defende o réu para sempre. Já conseguiu aumentar para sempre.
+- **Abertura do recurso:** O abacaxi estudou no intervalo. Trouxe um código. Postal.
+- **Vitória no recurso:** Réu e abacaxi abriram escritório na praia. Atendem ao natural ou com hortelã.
+- **Derrota no recurso:** O abacaxi pediu reforço. Veio a feira inteira, e ninguém passou na prova.
+
+## Jornal
+- **Abacaxi defende cebola, e o júri chora até desidratar:** O juiz pediu soro e uma salada.
+- **Advogado espeta o cliente no abraço e cobra a acupuntura:** O cliente saiu condenado, mas sem dor nas costas.
+- **Abacaxi processa a si mesmo, ganha, perde e manda a conta aos dois:** Os dois se recusam a pagar.
+- **Carimbo falso era uma batata, e a prova foi servida com alecrim:** A perícia repetiu o prato.

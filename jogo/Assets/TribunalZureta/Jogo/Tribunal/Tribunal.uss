@@ -6,6 +6,23 @@
     bottom: 0;
 }
 
+/* Em cima do papel de carta.svg, com o mesmo giro. */
+.carta-da-testemunha {
+    position: absolute;
+    left: 50px;
+    top: 24px;
+    width: 280px;
+    height: 176px;
+    margin: 0;
+    padding: 0;
+    rotate: -3deg;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 38px;
+    white-space: normal;
+}
+
 .aviso-da-sala {
     position: absolute;
     left: 200px;

@@ -1,6 +1,6 @@
 # Case 01: The Cloud in the Parking Space
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** parking a cloud in a senior citizen space
 - **Minimum sentence:** apologize to the sky
@@ -44,7 +44,7 @@ The cone does not speak; the narrator reads the letter once, during questioning.
 **Loophole:** it swears it saw everything and never leaves its post, but the cloud was already there when it got back from coffee. The "back in five minutes" at the end is the same line as the note in the evidence.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the parking meter at the space
 **Entrance:** A witness wishes to testify without being recognized. It is behind a screen, with its voice disguised. It only began to speak after the bailiff put in a quarter. We have fifteen minutes.
@@ -238,3 +238,17 @@ The cloud is ninety-one years old: the space was rightfully hers. The permit nev
 - **Funérea Crisântema:** offers her condolences to the car behind, taken so early, and legally parked.
 - **Tracílio Roementa:** finds the soggy ticket too soft for his taste; he requests a dry copy, for a snack.
 - **Cartomâncio Profetúrio:** has already seen the cloud's next violation: double parking, in March.
+
+## Endings
+- **Victory:** The defendant left the way they came: by cloud. The cone lost the case and the parking space.
+- **Minimum sentence served:** The defendant apologized to the sky. The sky said it would get back to them.
+- **Maximum sentence served:** The defendant has been blowing on the cloud for eleven days. It has moved four yards. Two of them were backward.
+- **Appeal opening:** The cloud is still in the space. The eighty-year-old gentleman is still going around the block.
+- **Victory on appeal:** The space now belongs to the cloud, with a permit and a crown. The photo is already out of date.
+- **Defeat on appeal:** The cloud agreed to leave. With the defendant. It only rains on them.
+
+## Newspaper
+- **Cloud parks in senior spot, says it'll only be a minute:** It's been there three days, raining out of spite.
+- **Tow truck goes for the cloud and hauls off an unrelated car:** The owner was fined for being underneath.
+- **Man, eighty, circles for a spot and turns eighty-one at the wheel:** The cake was delivered at a red light.
+- **Weather forecast: partly parked:** Afternoon chance of scattered towing.

@@ -207,5 +207,31 @@
     "funerea-crisantema": "lamenta as gotas que ficaram sem chão, cada uma pelo nome.",
     "tracilio-roementa": "o formulário molhado perdeu o crocante. Trata como adulteração de prova.",
     "cartomancio-profeturio": "avisa que o guichê abrirá num dia de sol, e que o réu estará de férias."
-  }
+  },
+  "desfechos": {
+    "vitoria": "A chuva autorizou. O réu comemorou na poça, com o guarda-chuva aberto e os pés molhados.",
+    "minima": "O réu pede licença a cada gota. A terceira não deu.",
+    "maxima": "O réu é guarda-chuva de um guarda-chuva. O guarda-chuva diz que ele tem goteira.",
+    "recurso": "A chuva foi convocada para o recurso. Mandou dizer que vem à tarde.",
+    "vitoria-recurso": "A chuva pediu desculpas, em sete cores. O réu aceitou todas.",
+    "derrota-recurso": "A autorização saiu. Vale só do lado de dentro."
+  },
+  "jornal": [
+    {
+      "titulo": "Homem abre guarda-chuva sem carimbo e molha a burocracia inteira",
+      "linha": "O carimbo foi achado boiando, em três vias."
+    },
+    {
+      "titulo": "Poça é reprovada na vistoria por estar molhada",
+      "linha": "Pode recorrer depois de seca."
+    },
+    {
+      "titulo": "Chuva erra o formulário e precisa cair tudo de novo",
+      "linha": "Desta vez, com letra de forma."
+    },
+    {
+      "titulo": "Bromélia de plástico espera água desde março e se diz esperançosa",
+      "linha": "O atendente também é de plástico."
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 # Caso 07: O Sofá a Setenta
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** dirigir um sofá acima da velocidade da sala
 - **Pena mínima:** perder três almofadas na carteira
@@ -40,7 +40,7 @@ A mesa não fala; o narrador lê a carta uma vez, durante o interrogatório.
 **Brecha:** ela diz que só viu um vulto e não distinguiu nada, mas reconhece o réu e descreve até a foto da carteira.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a samambaia da estante
 **Entrada:** Uma testemunha só aceitou depor em sigilo. Está atrás de um biombo, com a voz disfarçada. Pediu meia-sombra e um copo d'água. Despejou o copo em si mesma.
@@ -230,3 +230,17 @@ Aquilo era a prova prática da autoescola, e o instrutor é o sofá. Ele tem ped
 - **Funérea Crisântema:** lamenta as três almofadas da carteira, que partiram tão macias.
 - **Tracílio Roementa:** estofado antigo é a especialidade dele. Pede uma prova do sofá, no garfo.
 - **Cartomâncio Profetúrio:** viu o sofá na garagem do vizinho, no ano que vem, com insulfilm.
+
+## Desfechos
+- **Vitória:** O réu cruzou a sala em primeiro lugar. Corria sozinho, mas foi por pouco.
+- **Pena mínima cumprida:** Menos três almofadas na carteira. O sofá continua confortável. O réu, não.
+- **Pena máxima cumprida:** O réu agora só anda de banquinho. Um caracol pediu passagem.
+- **Abertura do recurso:** O sofá foi guinchado para a segunda instância. Parou em cima do tapete.
+- **Vitória no recurso:** No céu não há limite de velocidade. A mesa de centro procura um até hoje.
+- **Derrota no recurso:** O sofá foi apreendido, com cadeado. O guincho é o réu.
+
+## Jornal
+- **Sofá passa a setenta na sala e arranca o chinelo do avô:** O chinelo foi achado em outro bairro.
+- **Visita que ia embora desde as oito sai voando às dez:** Esqueceu o bolo e a sobrancelha.
+- **Pedágio da cozinha aumenta para dois biscoitos:** Quem pagar com bolacha discute o nome por conta própria.
+- **Poltrona é parada na blitz e se recusa a soprar a almofada:** Cheirava a amendoim de terça-feira.

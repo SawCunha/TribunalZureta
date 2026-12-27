@@ -1,6 +1,6 @@
 # Case 09: What an Elegant Red
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** bribing a traffic light with compliments
 - **Minimum sentence:** compliment a road sign for free
@@ -44,7 +44,7 @@ The crosswalk does not speak; the narrator reads the letter once, during questio
 **Loophole:** it says the defendant has never said one word to it, but it repeats the compliment it heard from them, including the day and the weather. If they compliment even someone without a title, maybe it is good manners, not bribery.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the yellow light, adviser to the traffic light
 **Entrance:** A witness has asked to testify out of sight. It is behind a screen, with its voice disguised. It will be brief. The moment it shows up, everybody speeds up.
@@ -232,3 +232,17 @@ The first compliment was sincere and slipped out. The traffic light liked it, an
 - **Funérea Crisântema:** offers her condolences to the ice truck's cargo, which arrived in a different state.
 - **Tracílio Roementa:** ate the traffic report and now only answers in colors.
 - **Cartomâncio Profetúrio:** can reveal that the traffic light will open a consulting firm.
+
+## Endings
+- **Victory:** It wasn't a bribe: it was love. Traffic stopped to watch, and it is still stopped.
+- **Minimum sentence served:** The defendant complimented a road sign for free. The sign asked for it in writing.
+- **Maximum sentence served:** The defendant works as a yellow light. Three seconds at a time, and nobody respects it.
+- **Appeal opening:** The traffic light spent recess admiring itself in a puddle. It is still red.
+- **Victory on appeal:** Green lights all over the city. Nobody knows where to go, but they're going fast.
+- **Defeat on appeal:** The defendant complimented just one traffic light. The others found out.
+
+## Newspaper
+- **Traffic light gets a compliment, turns bright red and stops the city:** Nobody noticed it was blushing.
+- **Child leaves for a seven-year-old's party and arrives with a beard:** The cake had become a historic landmark.
+- **Stop sign asks people not to stop complimenting it:** Traffic is still confused, and the sign is gorgeous.
+- **Yellow light gets promoted and works three seconds a day:** The union called it grueling.

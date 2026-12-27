@@ -1,6 +1,6 @@
 # Caso 11: Cosquillas al Patrimonio
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** hacerle cosquillas a una estatua
 - **Pena mínima:** contarle un chiste serio a la estatua
@@ -42,7 +42,7 @@ Es la misma paloma del caso 2. No habla; el narrador lee la carta una vez, duran
 **Grieta:** dice que vio subir a la parte acusada antes de la primera risa, pero la risa la despertó. Dormida, no vio nada.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el caballo de bronce de la estatua
 **Entrada:** Un testigo desea mantener el anonimato. Está detrás de un biombo, con la voz distorsionada. Le han ofrecido asiento. Ha respondido que, en cien años, el que se sienta siempre es el otro.
@@ -234,3 +234,17 @@ El Bandido escribió el discurso de la ceremonia. Iba a ser serio. La estatua, q
 - **Funérea Crisântema:** la carcajada le parece una falta de respeto preciosa y pide otra, bajito.
 - **Tracílio Roementa:** se ha comido la copia del discurso y entiende a la estatua.
 - **Cartomâncio Profetúrio:** oyó la carcajada una semana antes y sigue sin verle la gracia.
+
+## Desenlaces
+- **Victoria:** La estatua retiró la denuncia. Todavía se ríe, y la ciudad cobra entrada.
+- **Pena mínima cumplida:** El acusado le contó un chiste serio a la estatua. Ella se rio de la corbata.
+- **Pena máxima cumplida:** El acusado se quedó en su lugar. La estatua mandó una postal: playa, sin palomas.
+- **Apertura de la apelación:** La estatua intentó ponerse seria para la apelación. Duró lo que vimos.
+- **Victoria en la apelación:** El acusado tiene su propia estatua. Ella también tiene cosquillas.
+- **Derrota en la apelación:** Pluma por pluma. La paloma donó las suyas, con autógrafo.
+
+## Periódico
+- **Estatua de bronce suelta una carcajada, tira la espada y casi se cae del caballo:** El caballo se rio por dentro, que es hueco.
+- **Restauran una estatua durante seis años y le cambian la placa:** La anterior decía “ya vuelvo”.
+- **Alumnos descubren que la Historia da risa y los mandan a Geografía:** Allá el relieve tampoco ayuda.
+- **Paloma presta una pluma para el delito y cobra alquiler por la axila:** La estatua pidió recibo entre risa y risa.

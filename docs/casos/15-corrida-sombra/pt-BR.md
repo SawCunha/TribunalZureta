@@ -1,6 +1,6 @@
 # Caso 15: A Corrida Contra a Sombra
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** apostar corrida com a própria sombra e trapacear
 - **Pena mínima:** entregar a medalha à sombra
@@ -42,7 +42,7 @@ O poste não fala; o narrador lê a súmula uma vez, durante o interrogatório.
 **Brecha:** ele jura que a sombra cruzou a linha na frente, mas diz que ela sumiu um metro antes.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o cachorro que estava no poste
 **Entrada:** Depõe em segredo, atrás de um biombo e de voz disfarçada, alguém que deu três voltas na cadeira antes de sentar. O escrivão já foi cheirado.
@@ -228,3 +228,17 @@ O Bandido nem sabia da corrida: estava atrasado para o ônibus. Quem se inscreve
 - **Funérea Crisântema:** trata a sombra que sumiu como falecida e se espanta ao vê-la no chão, passando bem.
 - **Tracílio Roementa:** a ficha de inscrição está incompleta desde a hora do lanche.
 - **Cartomâncio Profetúrio:** já conhece o vencedor da revanche e adianta que chove.
+
+## Desfechos
+- **Vitória:** Empate técnico. O réu e a sombra dividem o pódio, e ela ocupa mais espaço.
+- **Pena mínima cumprida:** O réu entregou a medalha à sombra. Ela nem suou.
+- **Pena máxima cumprida:** O réu segue a sombra por um ano. Ao meio-dia, os dois descansam.
+- **Abertura do recurso:** A sombra treinou durante o intervalo. O réu só ficou parado, e ela também.
+- **Vitória no recurso:** A sombra carregou o réu na volta olímpica. Disse que já estava acostumada a ir junto.
+- **Derrota no recurso:** A sombra chamou as primas. Todas chegaram na frente.
+
+## Jornal
+- **Homem ganha corrida da própria sombra e leva um pisão dela:** Foi no pé, onde ela mora.
+- **Sombra perde corrida e passa a imitar o vencedor por deboche:** Faz tudo igual, só que deitada.
+- **Comentarista narra a sombra por dez minutos e era o poste:** O poste jogou bem, segundo ele.
+- **Patrocinador some junto com a sombra e deixa um boné no lugar:** O boné já deu três entrevistas.

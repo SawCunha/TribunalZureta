@@ -1,6 +1,6 @@
 # Caso 05: As Meias Que Não Eram Par
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** casar duas meias de pares diferentes
 - **Pena mínima:** pagar a terapia das meias
@@ -40,7 +40,7 @@ O pé não fala; o narrador lê a declaração uma vez, durante o interrogatóri
 **Brecha:** ele diz que ficou dormente do começo ao fim, mas descreve a assinatura, a avó e o bolo, que ainda repetiu. Se o jogador apontar a contradição, a acusação de casamento forçado perde força.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o carimbo do cartório
 **Entrada:** A testemunha pediu para não ser reconhecida. Está atrás de um biombo, com a voz disfarçada. Para jurar dizer a verdade, bateu três vezes na mesa. Ficou marcado.
@@ -228,3 +228,17 @@ O Bandido se vestiu no escuro na quarta-feira e saiu com uma meia de cada par. A
 - **Funérea Crisântema:** confunde o casamento com despedida e oferece flores ao calcanhar do tio.
 - **Tracílio Roementa:** é uma traça diante de uma avó de lã. Pede que a afastem dele, por ética.
 - **Cartomâncio Profetúrio:** viu o divórcio: será por causa de um chinelo.
+
+## Desfechos
+- **Vitória:** O casamento vale. As meias partiram em lua de mel, para a secadora.
+- **Pena mínima cumprida:** O réu paga a terapia das meias. A primeira sessão foi inteira sobre o sapato.
+- **Pena máxima cumprida:** O réu é padrinho da gaveta inteira. São quarenta casamentos por sábado, e todos têm discurso.
+- **Abertura do recurso:** As meias esperam a decisão de mãos dadas. O cartório voltou a anotar a pendência.
+- **Vitória no recurso:** Nasceram três. Nenhuma combina, e a família nunca esteve tão bonita.
+- **Derrota no recurso:** O réu foi posto numa meia sem par. O pé esquerdo não quis visitar.
+
+## Jornal
+- **Meia xadrez larga o par e foge com meia de ginástica:** A família sentiu o cheiro de longe.
+- **Avó de lã chora no casamento e encolhe dois números:** Hoje serve de touca para o noivo.
+- **Cartório exige a cópia autenticada do chulé:** O original deve ser apresentado em pote fechado.
+- **Meia solteira vira pano de pó e posta que nunca esteve tão bem:** Escreveu do balde.

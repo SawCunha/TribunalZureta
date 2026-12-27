@@ -1,6 +1,6 @@
 # Caso 14: El Paraguas Clandestino
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** usar un paraguas sin autorización de la lluvia
 - **Pena mínima:** pedirle permiso a cada gota
@@ -42,7 +42,7 @@ La gota no habla; el narrador lee la declaración una vez, durante el interrogat
 **Grieta:** dice que no llegó al suelo, pero vio la huida desde el suelo.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el felpudo de la entrada
 **Entrada:** Han colocado a un testigo detrás de un biombo, con la voz distorsionada. Los tres ujieres que lo han traído se han limpiado los pies en él sin darse cuenta. El testigo ha agradecido la visita.
@@ -228,3 +228,17 @@ Quien no tenía autorización era la lluvia. Su licencia caducó hace siete año
 - **Funérea Crisântema:** lamenta las gotas que se quedaron sin suelo, cada una por su nombre.
 - **Tracílio Roementa:** el formulario mojado ha perdido el crujiente. Lo trata como adulteración de pruebas.
 - **Cartomâncio Profetúrio:** avisa que la ventanilla abrirá un día de sol, y que la parte acusada estará de vacaciones.
+
+## Desenlaces
+- **Victoria:** La lluvia autorizó. El acusado lo celebró en el charco, con el paraguas abierto y los pies mojados.
+- **Pena mínima cumplida:** El acusado le pide permiso a cada gota. La tercera no se lo dio.
+- **Pena máxima cumplida:** El acusado es el paraguas de un paraguas. El paraguas dice que tiene goteras.
+- **Apertura de la apelación:** La lluvia fue citada para la apelación. Mandó decir que viene por la tarde.
+- **Victoria en la apelación:** La lluvia pidió disculpas, en siete colores. El acusado las aceptó todas.
+- **Derrota en la apelación:** La autorización salió. Vale solo por la parte de dentro.
+
+## Periódico
+- **Hombre abre un paraguas sin sello y moja a toda la burocracia:** El sello apareció flotando, por triplicado.
+- **Suspenden a un charco en la inspección por estar mojado:** Puede apelar cuando se seque.
+- **La lluvia llena mal el formulario y tiene que caer toda otra vez:** Ahora, en mayúsculas.
+- **Planta de plástico espera agua desde marzo y mantiene la esperanza:** El empleado también es de plástico.

@@ -5,6 +5,8 @@ import moveis
 
 CORES = "#6FAE7E", "#D98A4A"   # parede e destaque
 MOVIMENTOS = ("respira", "treme", "atravessa")   # testemunha, objeto e trajeto da pecinha
+ABERTURA = ("objeto", (620, 230, 2.3), (1330, 270, 2.4), "testemunha")   # por onde a câmera passa: (x, y, zoom) no tribunal, ou uma peça
+ABERTURA_DO_RECURSO = ((1620, 280, 2.6), "testemunha", "juiz")
 milho = forma("M-20 34 Q-32 -14 0 -40 Q32 -14 20 34 Z", OURO, 7) + linha("M-14 -4 H14 M-18 14 H18 M0 -30 V30", 4, OURO_ESC) + forma("M-30 38 Q-30 4 0 38 Q30 4 30 38 Q0 56 -30 38 Z", MENTA_ESC, 6)
 
 
@@ -13,6 +15,11 @@ def testemunha():             # empresário: gravata, contrato, doze chaves e ne
     return (pombo_base(olhos(202, 140, 28, 38, 0, .2, CINZA_ESC, .34) + forma("M180 170 Q202 156 224 170 L202 206 Z", OURO, 7) + gravata(202, 244, 1.1)
         + linha("M152 100 L184 112 M252 100 L220 112", 9)) + "".join(chave(g) for g in (40, 14, -14, -42)) + circ(62, 250, 17, OURO, 7) + circ(62, 250, 6, CINZA_ESC, 5)
         + papel(292, 244, 88, 112, 3, CREME, 10) + pata(330, 334, .8, CARMIM) + circ(362, 322, 9, TINTA, 0) + circ(372, 338, 4, TINTA, 0))
+
+
+def carta():                  # ele não veio, porque cobraria a visita; o recado é escrito pelo jogo, em cada idioma
+    return (forma("M64 236 L200 148 L336 236 V396 H64 Z", CREME_ESC) + girar(caixa(44, 14, 312, 262, 10, CREME) + pata(312, 222, 1.2, CARMIM) + circ(80, 220, 8, TINTA, 0) + circ(98, 232, 4, TINTA, 0), -3, 200, 145)
+        + forma("M64 236 L200 326 L336 236 V396 H64 Z", CREME) + linha("M64 396 L160 300 M336 396 L240 300", 7, CREME_ESC) + por(milho, 200, 318, .8))
 
 
 def objeto():          # contrato com a pata do dono e o rabisco de quem não leu; o aluguel é em milho

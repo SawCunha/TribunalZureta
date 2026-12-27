@@ -209,5 +209,31 @@
     "funerea-crisantema": "le da el pésame al camión de hielo, que llegó en otro estado.",
     "tracilio-roementa": "se ha comido el informe de tráfico y ahora solo responde con colores.",
     "cartomancio-profeturio": "adelanta que el semáforo abrirá una consultoría."
-  }
+  },
+  "desfechos": {
+    "vitoria": "No era soborno: era amor. El tráfico se detuvo a mirar, y sigue detenido.",
+    "minima": "El acusado piropeó gratis a una señal. La señal lo pidió por escrito.",
+    "maxima": "El acusado trabaja como luz ámbar. Tres segundos por turno, y nadie la respeta.",
+    "recurso": "El semáforo pasó el descanso mirándose en un charco. Sigue rojo.",
+    "vitoria-recurso": "Ola verde en toda la ciudad. Nadie sabe adónde ir, pero va rápido.",
+    "derrota-recurso": "El acusado piropeó a un solo semáforo. Los demás se enteraron."
+  },
+  "jornal": [
+    {
+      "titulo": "Semáforo recibe un piropo, se pone todo rojo y para la ciudad",
+      "linha": "Nadie notó que era vergüenza."
+    },
+    {
+      "titulo": "Niño sale a una fiesta de siete años y llega con barba",
+      "linha": "La tarta ya era patrimonio histórico."
+    },
+    {
+      "titulo": "Señal de “Stop” pide que no paren de elogiarla",
+      "linha": "El tráfico sigue confundido, y ella, divina."
+    },
+    {
+      "titulo": "Ascienden a la luz amarilla y trabaja tres segundos al día",
+      "linha": "Al sindicato le pareció agotador."
+    }
+  ]
 }

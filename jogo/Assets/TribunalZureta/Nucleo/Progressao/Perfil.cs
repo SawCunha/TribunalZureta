@@ -53,6 +53,17 @@ namespace TribunalZureta
 
         public int TotalJulgamentos => _dados.Bandido.Julgamentos + _dados.Juiz.Julgamentos;
 
+        public IReadOnlyList<Caso> Casos => _catalogo.Casos;
+
+        /// <summary>Do mais antigo para o mais novo.</summary>
+        public IReadOnlyList<Registro> Historico => _dados.Historico;
+
+        /// <summary>Contas contra um oponente; zeradas se nunca se enfrentaram.</summary>
+        public Placar PlacarContra(Papel papel, string oponenteId) =>
+            _dados.Do(papel).Oponentes.TryGetValue(oponenteId, out var placar) ? placar : new Placar();
+
+        public Personagem Personagem(string id) => _catalogo.Personagens.FirstOrDefault(p => p.Id == id);
+
         public static Perfil Abrir(RepositorioPerfil repositorio, Catalogo catalogo, int slot, Func<DateTime> agoraUtc = null)
         {
             var perfil = new Perfil(repositorio, catalogo, slot, repositorio.Carregar(slot), agoraUtc ?? (() => DateTime.UtcNow));
@@ -129,12 +140,23 @@ namespace TribunalZureta
             if (ouvidos.Count >= DepoimentoOculto.Todos.Count) ouvidos.Clear();
         }
 
+        /// <summary>O julgamento deixado pela metade neste caso, ou null.</summary>
+        public PartidaSalva Andamento(string casoId) => _dados.Andamentos.TryGetValue(casoId, out var partida) ? partida : null;
+
+        /// <summary>Troca o que havia pela metade neste caso. Chame <see cref="Salvar"/> depois.</summary>
+        public void GuardarAndamento(PartidaSalva partida) => _dados.Andamentos[partida.Diario.CasoId] = partida;
+
+        public void EsquecerAndamento(string casoId) => _dados.Andamentos.Remove(casoId);
+
         public bool Conquistou(string conquistaId) => _dados.Conquistas.ContainsKey(conquistaId);
 
         /// <summary>Quando ganhou, em UTC, ou null.</summary>
         public DateTime? GanhaEm(string conquistaId) =>
-            _dados.Conquistas.TryGetValue(conquistaId, out var data)
-            && DateTime.TryParse(data, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var quando)
+            _dados.Conquistas.TryGetValue(conquistaId, out var data) ? LerData(data) : null;
+
+        /// <summary>Data do save em UTC, ou null se estiver estragada.</summary>
+        public static DateTime? LerData(string data) =>
+            DateTime.TryParse(data, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var quando)
                 ? quando : (DateTime?)null;
 
         /// <summary>Valor atual, limitado à meta, para barras como "3 de 10".</summary>
@@ -160,6 +182,7 @@ namespace TribunalZureta
                 resumo.CasoLiberado = fechados.FirstOrDefault(c => Liberado(c.Id));
             }
 
+            EsquecerAndamento(r.CasoId);
             resumo.Salvo = Salvar(out var erro);
             resumo.ErroAoSalvar = erro;
             return resumo;
@@ -207,6 +230,7 @@ namespace TribunalZureta
             if (r.Papel == Papel.Bandido && absolvido && (r.OponenteId == responsavel || r.JuizDoRecursoId == responsavel)) e.Casos[r.CasoId].Vencido = true;
             // No recurso, o primeiro juiz condenou e o segundo só foi emprestado.
             SomarPlacar(e.Oponentes, r.OponenteId, absolvido && r.JuizDoRecursoId == null);
+            _dados.Historico.Add(new Registro { Data = Agora(), Papel = r.Papel, CasoId = r.CasoId, OponenteId = r.OponenteId, JuizDoRecursoId = r.JuizDoRecursoId, Veredito = r.Veredito });
             _dados.UltimoJulgamentoId = r.Id;
         }
 
@@ -217,11 +241,12 @@ namespace TribunalZureta
             if (absolvido) placar.Absolvicoes++;
         }
 
+        private string Agora() => _agoraUtc().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture);
+
         private List<Conquista> ConcederConquistas()
         {
             var novas = _catalogo.Conquistas.Where(c => !Conquistou(c.Id) && Medir(c) >= c.Meta).ToList();
-            var data = _agoraUtc().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture);
-            foreach (var c in novas) _dados.Conquistas[c.Id] = data;
+            foreach (var c in novas) _dados.Conquistas[c.Id] = Agora();
             return novas;
         }
 

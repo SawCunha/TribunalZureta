@@ -1,6 +1,6 @@
 # Case 18: The Bottled Echo
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** bottling an echo and reselling it as an opinion
 - **Minimum sentence:** say everything twice
@@ -40,7 +40,7 @@ Without the echo, the mountain has no voice; the narrator reads, once, during qu
 **Loophole:** it says the Defendant did everything in silence, but it knew them by their voice. And in silence, there is no echo to bottle.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the dentist's parrot
 **Entrance:** One witness asked not to be identified. It is behind a screen, with a disguised voice. It took the oath three times. The clerk had only asked for one.
@@ -228,3 +228,17 @@ The echo was the Defendant's own voice. At the top of the mountain, their family
 - **Funérea Crisântema:** an echo is a goodbye that does not want to leave. She is moved.
 - **Tracílio Roementa:** nibbled through the sales ledger and burps "it depends."
 - **Cartomâncio Profetúrio:** knew the opinion before they opened the bottle: it depends.
+
+## Endings
+- **Victory:** The defendant opened the bottle. The mountain is repeating everything again, now with views of its own.
+- **Minimum sentence served:** The defendant says everything twice. The defendant says everything twice.
+- **Maximum sentence served:** The defendant is the mountain's official echo. A tourist yelled hello, and they had to answer until Christmas.
+- **Appeal opening:** The mountain has already replied to the first verdict. The reply should arrive next week.
+- **Victory on appeal:** Sold-out tour. The defendant sings, the mountains repeat, and nobody pays royalties.
+- **Defeat on appeal:** The defendant was bottled. At the lunch table, they already agree with them.
+
+## Newspaper
+- **Brother-in-law opens a bottle of opinion at lunch, and the rice asks to be excused:** The gravy stayed, but wouldn't take sides.
+- **Baby comments on the economy, spits up and is hailed as a visionary:** Stocks rose. Diaper stocks.
+- **Tourist shouts his own name at the mountain, and no one confirms it:** He went home as “visitor.”
+- **Dentist comments on soccer with his hand in the goalkeeper's mouth:** It was the only thing the keeper stopped all year.

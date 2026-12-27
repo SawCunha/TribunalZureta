@@ -1,6 +1,6 @@
 # Cochílio Pestanudo: justo mientras duerme
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: da cabezadas a mitad de frase y juzga lo que ha soñado. Despierto, se hace un lío con todo; dormido, suele acertar.
 - Nivel inicial: 2

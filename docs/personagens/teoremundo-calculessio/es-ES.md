@@ -1,6 +1,6 @@
 # Teoremundo Calculéssio: exacto y siempre equivocado
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: lo demuestra todo con cuentas, y no le sale ninguna. Está segurísimo de cada resultado, aunque le salgan dos.
 - Nivel inicial: 5

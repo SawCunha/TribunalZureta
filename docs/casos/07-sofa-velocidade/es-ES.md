@@ -1,6 +1,6 @@
 # Caso 07: El Sofá a Setenta
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** conducir un sofá por encima del límite del salón
 - **Pena mínima:** perder tres cojines del carné
@@ -40,7 +40,7 @@ La mesa no habla; el narrador lee la carta una vez, durante el interrogatorio.
 **Grieta:** dice que solo vio un bulto y que no distinguió nada, pero reconoce a la parte acusada y describe hasta la foto del carné.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el helecho de la estantería
 **Entrada:** Un testigo solo ha aceptado declarar en secreto. Está detrás de un biombo, con la voz distorsionada. Ha pedido semisombra y un vaso de agua. Se lo ha echado por encima.
@@ -230,3 +230,17 @@ Aquello era el examen práctico de la autoescuela, y el profesor es el sofá. Ti
 - **Funérea Crisântema:** lamenta los tres cojines del carné, que partieron tan suaves.
 - **Tracílio Roementa:** la tapicería antigua es su especialidad. Pide una degustación del sofá, con tenedor.
 - **Cartomâncio Profetúrio:** ha visto el sofá en el garaje del vecino, el año que viene, con lunas tintadas.
+
+## Desenlaces
+- **Victoria:** El acusado cruzó el salón en primer lugar. Corría solo, pero fue por poco.
+- **Pena mínima cumplida:** Tres cojines menos en el carné. El sofá sigue cómodo. El acusado, no.
+- **Pena máxima cumplida:** El acusado ahora solo se mueve en taburete. Un caracol pidió paso.
+- **Apertura de la apelación:** La grúa llevó el sofá a la segunda instancia. Lo dejó sobre la alfombra.
+- **Victoria en la apelación:** En el cielo no hay límite de velocidad. La mesa de centro aún lo está buscando.
+- **Derrota en la apelación:** El sofá quedó confiscado, con candado. La grúa es el acusado.
+
+## Periódico
+- **Sofá pasa a setenta por el salón y le arranca la zapatilla al abuelo:** Apareció en otro barrio.
+- **Visita que se iba desde las ocho sale volando a las diez:** Olvidó la tarta y una ceja.
+- **El peaje de la cocina sube a dos galletas:** Quien pague con galleta salada tendrá que dar explicaciones.
+- **Detienen a un sillón y se niega a soplar en el cojín:** Olía a cacahuete del martes.

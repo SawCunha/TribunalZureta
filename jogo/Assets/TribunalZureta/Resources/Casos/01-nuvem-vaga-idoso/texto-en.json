@@ -212,5 +212,31 @@
     "funerea-crisantema": "offers her condolences to the car behind, taken so early, and legally parked.",
     "tracilio-roementa": "finds the soggy ticket too soft for his taste; he requests a dry copy, for a snack.",
     "cartomancio-profeturio": "has already seen the cloud's next violation: double parking, in March."
-  }
+  },
+  "desfechos": {
+    "vitoria": "The defendant left the way they came: by cloud. The cone lost the case and the parking space.",
+    "minima": "The defendant apologized to the sky. The sky said it would get back to them.",
+    "maxima": "The defendant has been blowing on the cloud for eleven days. It has moved four yards. Two of them were backward.",
+    "recurso": "The cloud is still in the space. The eighty-year-old gentleman is still going around the block.",
+    "vitoria-recurso": "The space now belongs to the cloud, with a permit and a crown. The photo is already out of date.",
+    "derrota-recurso": "The cloud agreed to leave. With the defendant. It only rains on them."
+  },
+  "jornal": [
+    {
+      "titulo": "Cloud parks in senior spot, says it'll only be a minute",
+      "linha": "It's been there three days, raining out of spite."
+    },
+    {
+      "titulo": "Tow truck goes for the cloud and hauls off an unrelated car",
+      "linha": "The owner was fined for being underneath."
+    },
+    {
+      "titulo": "Man, eighty, circles for a spot and turns eighty-one at the wheel",
+      "linha": "The cake was delivered at a red light."
+    },
+    {
+      "titulo": "Weather forecast: partly parked",
+      "linha": "Afternoon chance of scattered towing."
+    }
+  ]
 }

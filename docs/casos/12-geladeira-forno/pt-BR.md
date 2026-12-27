@@ -1,6 +1,6 @@
 # Caso 12: A Geladeira que Acordou Forno
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** hipnotizar uma geladeira para ela se achar um forno
 - **Pena mínima:** pedir perdão ao iogurte
@@ -42,7 +42,7 @@ O iogurte não fala, só borbulha; o narrador lê uma vez, durante o interrogat�
 **Brecha:** ele culpa o Bandido por ter azedado na quarta-feira passada, mas se gaba de estar vencido há sete meses.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o ímã de pizzaria
 **Entrada:** Entra uma testemunha sob sigilo, atrás de um biombo e com a voz disfarçada. No caminho, levou três clipes, uma chave e o distintivo do guarda.
@@ -235,3 +235,17 @@ Quem foi hipnotizado foi o Bandido. Uma semana antes, ele abriu a geladeira de m
 - **Funérea Crisântema:** encomenda uma coroa de flores para a manteiga, que se entregou tão jovem.
 - **Tracílio Roementa:** o quadro dos sonhos era de papel. Era.
 - **Cartomâncio Profetúrio:** prevê que o micro-ondas será cofre e que esquecerá a própria senha.
+
+## Desfechos
+- **Vitória:** A geladeira tinha vocação. A lasanha saiu no ponto, e o réu também.
+- **Pena mínima cumprida:** O réu pediu perdão ao iogurte. O iogurte aceitou e já anunciou uma palestra sobre isso.
+- **Pena máxima cumprida:** O réu consola os ovos, um por um. O sétimo fez uma pergunta difícil.
+- **Abertura do recurso:** A geladeira se manteve a duzentos graus durante o intervalo. O iogurte pede uma sombra.
+- **Vitória no recurso:** O restaurante abriu com cinco estrelas. O crítico está vencido, mas é exigente.
+- **Derrota no recurso:** O réu olhou para a colher sem querer. Agora é torradeira.
+
+## Jornal
+- **Geladeira se descobre forno e assa o pinguim de porcelana:** Ele elogiou o bronzeado.
+- **Lasanha passa a noite na geladeira motivada e sai com um diploma:** Continua crua, mas muito confiante.
+- **Ovo entra em crise e não sabe se vai para o ninho ou para a omelete:** O coach cobrou pela gema.
+- **Iogurte vencido há sete meses se candidata a síndico da prateleira:** Já tem base, bigode e opinião própria.

@@ -1,6 +1,6 @@
 # Funérea Crisântema: amabilidad de tanatorio
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: lleva la sesión como un velatorio y trata a todo el mundo como si fuera de la familia. De todos los jueces es la más delicada, y la que más miedo da.
 - Nivel inicial: 4
@@ -12,7 +12,7 @@ Situación: borrador de adaptación, a falta de la aprobación del usuario.
 - Frase de sentencia: "Le acompaño en el sentimiento. El plazo de recurso va en la corona."
 - Qué la hace saltarse las normas: una despedida bonita. Se emociona y afloja.
 - Qué la trae de vuelta: una norma bien citada, en voz baja.
-- Adulación: la recibe como un pésame.
+- Adulación: no surte efecto; la recibe como un pésame.
 - Soborno: acepta flores; dinero, solo si es para la corona de alguien.
 - Aburrimiento: no lo conoce. Está hecha a los silencios largos.
 - Desvío favorito: ignorar las pruebas que deslucen el homenaje.

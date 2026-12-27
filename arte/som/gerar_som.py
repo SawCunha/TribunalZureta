@@ -180,12 +180,39 @@ def efeitos():
         s.bounce(UNITY / f"{nome}.wav", MESTRE[nome], 0, dur, sala=8, decay=.4)
 
 
-MESTRE = {"musica-menu": -3, "abertura": -1, "foco": 0, "confirmar": 0, "voltar": 0}    # dB no volume geral
+# ---------------------------------------------------------------- Cenas do tribunal: abertura da sessão e desfechos
+def cenas():
+    s = Sessao("sessao", 60, 5)                                                          # todos de pé, e um tropeço no fim
+    s.mesa = {"timpano": (-3, 0), "tuba": (-4, 0), "fagote": (-3, .2), "prato": (-10, .1), "pizz-agudo": (-6, -.1), "bloco-agudo": (-6, .3)}
+    for k in range(10): s.nota("timpano", 45, k * .06, .05, 40 + k * 7)
+    s.nota("timpano", 38, .62, 1.2, 116); s.batuque("prato", .62, 84)
+    for k, n in enumerate((38, 41, 45, 50)): s.nota("tuba", n, .62 + k * .3, .26, 104); s.nota("fagote", n + 12, .62 + k * .3, .26, 88)
+    for k, n in enumerate((74, 73, 74)): s.nota("pizz-agudo", n, 1.9 + k * .16, .2, 92)
+    s.batuque("bloco-agudo", 2.5, 90)
+    s.bounce(UNITY / "sessao.wav", MESTRE["sessao"], 0, 3.4, sala=22)
+    s = Sessao("vitoria", 60, 5)
+    s.mesa = {"xilofone": (0, .1), "clarinete": (-6, -.2), "tuba": (-4, 0), "bumbo": (-2, 0), "caixa": (-6, 0), "prato": (-8, .1), "pizz-agudo": (-7, 0), "triangulo": (-12, .3), "cuica-curta": (-8, -.2)}
+    for k, (n, t) in enumerate(((74, 0), (78, .16), (81, .32), (86, .48), (81, .72), (86, .88))):
+        s.nota("xilofone", n, t, .3, 100 + k * 4); s.nota("clarinete", n, t, .15 if k < 5 else .9, 88)
+    for t, n in ((0, 38), (.48, 45), (.88, 38)): s.nota("tuba", n, t, .3, 110); s.batuque("bumbo", t, 96)
+    for n in (62, 66, 69, 74): s.nota("pizz-agudo", n, .88, .5, 100)
+    s.batuque("caixa", .72, 92); s.batuque("prato", .88, 96); s.batuque("triangulo", .88, 90)
+    s.batuque("cuica-curta", 1.5, 100); s.batuque("cuica-curta", 1.66, 108)
+    s.bounce(UNITY / "vitoria.wav", MESTRE["vitoria"], 0, 3, sala=20)
+    s = Sessao("derrota", 60, 6)
+    s.mesa = {"fagote": (0, .1), "tuba": (-3, 0), "timpano": (-4, 0), "vibraslap": (-7, .3), "cuica": (-7, -.2), "bumbo": (-3, 0)}
+    for k, n in enumerate((53, 52, 51)): s.nota("fagote", n, k * .42, .36, 100); s.nota("tuba", n - 12, k * .42, .36, 100)
+    s.nota("fagote", 50, 1.26, 1.1, 104); s.nota("tuba", 38, 1.26, 1.1, 108); s.nota("timpano", 38, 1.26, 1, 104)
+    s.batuque("cuica", 2.4, 104); s.batuque("bumbo", 2.75, 100); s.batuque("vibraslap", 2.75, 84)
+    s.bounce(UNITY / "derrota.wav", MESTRE["derrota"], 0, 4.4, sala=20)
+
+
+MESTRE = {"musica-menu": -3, "abertura": -1, "foco": 0, "confirmar": 0, "voltar": 0, "sessao": 4, "vitoria": 1, "derrota": 2}    # dB no volume geral
 
 if __name__ == "__main__":
     UNITY.mkdir(parents=True, exist_ok=True)
     gravar_amostras()
-    musica(); abertura(); efeitos()
+    musica(); abertura(); efeitos(); cenas()
     for f in sorted(UNITY.glob("*.wav")):
         m = rodar("ffmpeg", "-hide_banner", "-nostats", "-i", f, "-af", "ebur128=peak=true:framelog=quiet", "-f", "null", "-")
         seg = re.search(r"Duration: ([\d:.]+)", m)[1]

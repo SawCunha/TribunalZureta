@@ -207,5 +207,31 @@
     "funerea-crisantema": "an echo is a goodbye that does not want to leave. She is moved.",
     "tracilio-roementa": "nibbled through the sales ledger and burps \"it depends.\"",
     "cartomancio-profeturio": "knew the opinion before they opened the bottle: it depends."
-  }
+  },
+  "desfechos": {
+    "vitoria": "The defendant opened the bottle. The mountain is repeating everything again, now with views of its own.",
+    "minima": "The defendant says everything twice. The defendant says everything twice.",
+    "maxima": "The defendant is the mountain's official echo. A tourist yelled hello, and they had to answer until Christmas.",
+    "recurso": "The mountain has already replied to the first verdict. The reply should arrive next week.",
+    "vitoria-recurso": "Sold-out tour. The defendant sings, the mountains repeat, and nobody pays royalties.",
+    "derrota-recurso": "The defendant was bottled. At the lunch table, they already agree with them."
+  },
+  "jornal": [
+    {
+      "titulo": "Brother-in-law opens a bottle of opinion at lunch, and the rice asks to be excused",
+      "linha": "The gravy stayed, but wouldn't take sides."
+    },
+    {
+      "titulo": "Baby comments on the economy, spits up and is hailed as a visionary",
+      "linha": "Stocks rose. Diaper stocks."
+    },
+    {
+      "titulo": "Tourist shouts his own name at the mountain, and no one confirms it",
+      "linha": "He went home as “visitor.”"
+    },
+    {
+      "titulo": "Dentist comments on soccer with his hand in the goalkeeper's mouth",
+      "linha": "It was the only thing the keeper stopped all year."
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 # Case 12: The Fridge That Woke Up an Oven
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** hypnotizing a refrigerator into believing it is an oven
 - **Minimum sentence:** apologize to the yogurt
@@ -42,7 +42,7 @@ The yogurt does not speak, it only bubbles; the narrator reads, once, during que
 **Loophole:** it blames the Defendant for turning it sour last Wednesday, but brags about being seven months past its date.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the pizza magnet
 **Entrance:** A confidential witness comes in, behind a screen and with a disguised voice. On the way, it picked up three paper clips, a key, and the bailiff's badge.
@@ -235,3 +235,17 @@ The one who got hypnotized was the Defendant. A week earlier, they opened the re
 - **Funérea Crisântema:** orders a wreath for the butter, which let itself go so young.
 - **Tracílio Roementa:** the vision board was made of paper. Was.
 - **Cartomâncio Profetúrio:** foresees that the microwave will become a safe, and forget its own combination.
+
+## Endings
+- **Victory:** The refrigerator had a calling. The lasagna came out just right, and the defendant came out free.
+- **Minimum sentence served:** The defendant apologized to the yogurt. It accepted, and has announced a talk about it.
+- **Maximum sentence served:** The defendant comforts the eggs, one by one. The seventh asked a hard question.
+- **Appeal opening:** The refrigerator held steady at four hundred degrees during recess. The yogurt is asking for shade.
+- **Victory on appeal:** The restaurant opened with five stars. The critic is past his date, but demanding.
+- **Defeat on appeal:** The defendant looked at the spoon by accident. They are now a toaster.
+
+## Newspaper
+- **Fridge discovers it's an oven and bakes the porcelain penguin:** He complimented his tan.
+- **Lasagna spends the night in a motivated fridge and leaves with a diploma:** Still raw, but very confident.
+- **Egg in crisis can't choose between the nest and the omelet:** The coach charged by the yolk.
+- **Yogurt seven months past its date runs for shelf president:** It already has culture, a mustache and opinions.

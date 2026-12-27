@@ -58,11 +58,18 @@ O jogo lê o arquivo, então os títulos são exatos. A ordem das seções é a 
 | `## Caminhos de defesa` | `## Lines of defense` | `## Caminos de defensa` |
 | `## Perguntas do juiz` | `## Judge's questions` | `## Preguntas del juez` |
 | `## Ganchos por juiz` | `## Hooks by judge` | `## Ganchos por juez` |
+| `## Desfechos` | `## Endings` | `## Desenlaces` |
+| `## Jornal` (pode faltar) | `## Newspaper` | `## Periódico` |
+| `**Vitória:**` | `**Victory:**` | `**Victoria:**` |
+| `**Pena mínima cumprida:**`, `máxima` | `**Minimum sentence served:**`, `Maximum` | `**Pena mínima cumplida:**`, `máxima` |
+| `**Abertura do recurso:**` | `**Appeal opening:**` | `**Apertura de la apelación:**` |
+| `**Vitória no recurso:**` | `**Victory on appeal:**` | `**Victoria en la apelación:**` |
+| `**Derrota no recurso:**` | `**Defeat on appeal:**` | `**Derrota en la apelación:**` |
 
 Conferir: `python3 scripts/gerar-casos.py --conferir en 01 02`. O comando não grava nada.
 
 ## Juízes
-Cada ficha ganha `en.md`, `es-419.md` e `es-ES.md` ao lado de `ficha.md`, com os mesmos itens na mesma ordem.
+Cada ficha ganha `en.md`, `es-419.md` e `es-ES.md` ao lado de `ficha.md`, com os mesmos itens na mesma ordem. Mudou uma? Rode `python3 scripts/gerar-juizes.py`.
 - O juiz é **sempre culto**, em qualquer idioma, e tem de ser reconhecido só pela fala.
 - Bordões e falas de exemplo são adaptados até ficarem naturais e curtos: até 2 frases. O bordão de abertura e o de sentença são ditos em voz alta.
 - O jeito de falar que depende do português (rima, mania de palavra, pontuação) é refeito com os recursos do idioma.

@@ -208,5 +208,31 @@
     "funerea-crisantema": "faz um minuto de silêncio pelo sexto botão, que não vingou.",
     "tracilio-roementa": "é a prova mais apetitosa da carreira dele. A manga esquerda ainda está inteira, por enquanto.",
     "cartomancio-profeturio": "já viu a próxima safra e aproveita para encomendar um pijama."
-  }
+  },
+  "desfechos": {
+    "vitoria": "O réu saiu vestido com a própria colheita. O fiscal pediu a receita da terra.",
+    "minima": "O réu declarou as mangas. A direita caiu em malha fina.",
+    "maxima": "O réu rega o terno todos os dias. Por enquanto, serve no espantalho.",
+    "recurso": "Durante o intervalo, brotou uma gola. A defesa nega.",
+    "vitoria-recurso": "Semana de moda da horta. O espantalho desfilou parado e foi aplaudido de pé.",
+    "derrota-recurso": "O réu plantou a nota fiscal. Nasceram as outras vias."
+  },
+  "jornal": [
+    {
+      "titulo": "Camisa nasce na horta e é multada antes de abrir o botão",
+      "linha": "Chorou pela manga."
+    },
+    {
+      "titulo": "Fiscal revista bolso de planta e acha uma lagarta com troco",
+      "linha": "Ela pediu nota."
+    },
+    {
+      "titulo": "Agricultor rega cueca e colhe um varal inteiro",
+      "linha": "A vizinha jura que as sementes eram dela."
+    },
+    {
+      "titulo": "Moda orgânica: camisa com raiz não sai no segundo encontro",
+      "linha": "Nem no terceiro. Ela pegou no sofá."
+    }
+  ]
 }

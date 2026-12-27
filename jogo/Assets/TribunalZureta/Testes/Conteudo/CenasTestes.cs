@@ -24,6 +24,52 @@ namespace TribunalZureta.Testes
         }
 
         [Test]
+        public void QuemFaltou_TemCartaERecado()
+        {
+            Assert.IsNotNull(Resources.Load<VectorImage>("Casos/02-pombo-aluguel/carta"), "O pombo não vem ao julgamento.");
+            var textos = TabelaDeTextos.Ler(Resources.Load<TextAsset>("Dados/textos").text);
+            foreach (var caso in ServicoPerfil.LerCatalogo().Casos)
+                Assert.AreEqual(Resources.Load<VectorImage>($"Casos/{caso.Id}/carta") != null, textos.Tem("carta." + caso.Id, "pt-BR"), caso.Id);
+        }
+
+        [Test]
+        public void TodoCaso_TemAberturasEDesfechosProprios()
+        {
+            var cenas = CenaDoCaso.LerTodas(Resources.Load<TextAsset>("Dados/cenas").text);
+            var regras = RegrasDoTribunal.Ler(Resources.Load<TextAsset>("Dados/regras-do-tribunal").text);
+            var nomes = new[] { CenaDoCaso.Vitoria, CenaDoCaso.Minima, CenaDoCaso.Maxima, CenaDoCaso.VitoriaNoRecurso, CenaDoCaso.DerrotaNoRecurso };
+            foreach (var (id, cena) in cenas.Select(c => (c.Key, c.Value)))
+            {
+                foreach (var peca in new[] { Peca.Testemunha, Peca.Objeto }) Assert.AreEqual(1, cena.Abertura.Count(q => q.Peca == peca), $"{id}: {peca}");
+                Assert.AreEqual(Peca.Juiz, cena.Recurso.Last().Peca, id);
+                foreach (var quadro in cena.Abertura.Concat(cena.Recurso).Where(q => q.Peca == null)) Assert.Greater(quadro.Zoom, 1f, id);
+                CollectionAssert.AreEquivalent(nomes, cena.Desfechos.Keys, id);
+                foreach (var (nome, camadas) in cena.Desfechos.Select(d => (d.Key, d.Value)))
+                {
+                    Assert.IsNotEmpty(camadas);
+                    for (var i = 0; i < camadas.Count; i++)
+                        if (camadas[i].Peca == null) Assert.IsNotNull(Resources.Load<VectorImage>($"Casos/{id}/desfecho-{nome}-{i + 1}"), $"{id}: {nome} {i + 1}");
+                }
+                foreach (var idioma in Textos.Idiomas)
+                {
+                    var textos = TextosDoCaso.Ler(Resources.Load<TextAsset>(TextosDoCaso.Caminho(id, idioma)).text, regras);
+                    CollectionAssert.AreEquivalent(nomes.Append("recurso"), textos.Desfechos.Keys, $"{id}: {idioma}");
+                    CollectionAssert.AllItemsAreUnique(textos.Desfechos.Values);
+                    Assert.IsNotEmpty(textos.AberturaDoRecurso);
+                }
+            }
+        }
+
+        [TestCase(Pena.Absolvido, false, "vitoria")]
+        [TestCase(Pena.Absolvido, true, "vitoria-recurso")]
+        [TestCase(Pena.Minima, false, "minima")]
+        [TestCase(Pena.Maxima, false, "maxima")]
+        [TestCase(Pena.Minima, true, "derrota-recurso")]
+        [TestCase(Pena.Maxima, true, "derrota-recurso")]
+        [TestCase(Pena.Suprema, true, "suprema")]
+        public void Desfecho_SegueAPenaEAInstancia(Pena pena, bool noRecurso, string esperado) => Assert.AreEqual(esperado, CenaDoCaso.DesfechoDe(pena, noRecurso));
+
+        [Test]
         public void Regulamento_CapitulosSeguidos_ETodoArtigoTemTexto()
         {
             var esperado = 1;

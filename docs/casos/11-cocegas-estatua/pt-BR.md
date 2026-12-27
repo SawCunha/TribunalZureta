@@ -1,6 +1,6 @@
 # Caso 11: As Cócegas no Patrimônio
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** fazer cócegas em uma estátua
 - **Pena mínima:** contar uma piada séria à estátua
@@ -42,7 +42,7 @@ Situação: rascunho, aguardando aprovação do usuário.
 **Brecha:** ele diz que viu o réu subir antes da primeira risada, mas foi a risada que o acordou. Dormindo, não viu nada.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o cavalo de bronze da estátua
 **Entrada:** Uma testemunha quer permanecer anônima. Está atrás de um biombo, com a voz disfarçada. Ofereceram um assento. Ela disse que, em cem anos, quem senta é sempre o outro.
@@ -234,3 +234,17 @@ O Bandido escreveu o discurso da cerimônia. Era para ser sério. A estátua, qu
 - **Funérea Crisântema:** acha a gargalhada de uma falta de respeito linda e pede bis, baixinho.
 - **Tracílio Roementa:** comeu a cópia do discurso e entendeu a estátua.
 - **Cartomâncio Profetúrio:** ouviu a gargalhada uma semana antes e não entendeu a graça até hoje.
+
+## Desfechos
+- **Vitória:** A estátua retirou a queixa. Ainda está rindo, e a cidade cobra ingresso.
+- **Pena mínima cumprida:** O réu contou uma piada séria à estátua. Ela riu do terno.
+- **Pena máxima cumprida:** O réu ficou no lugar dela. A estátua mandou um postal: praia, sem pombo.
+- **Abertura do recurso:** A estátua tentou ficar séria para o recurso. Durou o que se viu.
+- **Vitória no recurso:** O réu ganhou uma estátua. Ela também tem cócegas.
+- **Derrota no recurso:** Pena por pena. O pombo doou as dele, com autógrafo.
+
+## Jornal
+- **Estátua de bronze gargalha, solta a espada e quase cai do cavalo:** O cavalo riu por dentro, que é oco.
+- **Cidade restaura estátua por seis anos e troca a placa:** A placa antiga dizia “volto já”.
+- **Alunos descobrem que História tem graça e são mandados para a Geografia:** Lá, o relevo também não ajuda.
+- **Pombo empresta pena para o crime e cobra aluguel do sovaco:** A estátua pediu recibo entre uma risada e outra.

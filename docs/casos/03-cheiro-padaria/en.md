@@ -1,6 +1,6 @@
 # Case 03: The Smell of the Bakery
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** stealing the smell of a bakery
 - **Minimum sentence:** return the smell in a jar
@@ -42,7 +42,7 @@ The loaf does not speak; the narrator reads once, during questioning, what came 
 **Loophole:** it says it saw everything at eight, but it only woke up at noon. If the player points this out, the statement becomes what it is: a dream.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the chewed napkin
 **Entrance:** This witness would only testify in secret. It is behind a screen, with its voice disguised. A few pieces of it are missing. The customer sends his apologies, and asks for the recipe.
@@ -228,3 +228,17 @@ The smell belonged to the Defendant. They live above the bakery and burn a piece
 - **Funérea Crisântema:** requests a minute of silence for the smell, with everyone holding their breath.
 - **Tracílio Roementa:** the smell menu has been devoured. He rules that the smell does not correspond to the paper.
 - **Cartomâncio Profetúrio:** foresaw tomorrow's burnt toast and asks the Defendant to turn off the heat.
+
+## Endings
+- **Victory:** The smell was declared free. The defendant floated out after it, feet off the floor.
+- **Minimum sentence served:** The defendant returned the smell in a jar. They took one last sniff. Then another.
+- **Maximum sentence served:** One hundred years of imaginary bread. The first loaf is already cold.
+- **Appeal opening:** A fresh batch came out of the oven during recess. The previous judge never came back.
+- **Victory on appeal:** The defendant's nose is now bakery heritage. The day-old bread slept through the coronation.
+- **Defeat on appeal:** The bread is one inch away. The clothespin is closer.
+
+## Newspaper
+- **Thief steals the bakery's smell, and the bread is forced to have a taste:** The bread wasn't ready.
+- **Man sneezes during the paired sniff and loses his reservation:** The smell sommelier had to be helped to a chair.
+- **Customer praises the bread, finds out he ate the napkin:** He ordered two more to go.
+- **Bakery offers sniffs in ten installments, no exhaling:** Three customers have already turned purple from saving.

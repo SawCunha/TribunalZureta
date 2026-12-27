@@ -1,6 +1,6 @@
 # Dramélio Faniquito: dramático y sensible (comedia sin freno)
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Todo lo emociona y todo lo ofende; cambia de humor a cada frase.
 - Empieza en el nivel 3.

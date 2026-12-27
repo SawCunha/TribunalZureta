@@ -208,5 +208,31 @@
     "funerea-crisantema": "lamenta los tres cojines del carné, que partieron tan suaves.",
     "tracilio-roementa": "la tapicería antigua es su especialidad. Pide una degustación del sofá, con tenedor.",
     "cartomancio-profeturio": "ha visto el sofá en el garaje del vecino, el año que viene, con lunas tintadas."
-  }
+  },
+  "desfechos": {
+    "vitoria": "El acusado cruzó el salón en primer lugar. Corría solo, pero fue por poco.",
+    "minima": "Tres cojines menos en el carné. El sofá sigue cómodo. El acusado, no.",
+    "maxima": "El acusado ahora solo se mueve en taburete. Un caracol pidió paso.",
+    "recurso": "La grúa llevó el sofá a la segunda instancia. Lo dejó sobre la alfombra.",
+    "vitoria-recurso": "En el cielo no hay límite de velocidad. La mesa de centro aún lo está buscando.",
+    "derrota-recurso": "El sofá quedó confiscado, con candado. La grúa es el acusado."
+  },
+  "jornal": [
+    {
+      "titulo": "Sofá pasa a setenta por el salón y le arranca la zapatilla al abuelo",
+      "linha": "Apareció en otro barrio."
+    },
+    {
+      "titulo": "Visita que se iba desde las ocho sale volando a las diez",
+      "linha": "Olvidó la tarta y una ceja."
+    },
+    {
+      "titulo": "El peaje de la cocina sube a dos galletas",
+      "linha": "Quien pague con galleta salada tendrá que dar explicaciones."
+    },
+    {
+      "titulo": "Detienen a un sillón y se niega a soplar en el cojín",
+      "linha": "Olía a cacahuete del martes."
+    }
+  ]
 }

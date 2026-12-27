@@ -1,6 +1,6 @@
 # Case 05: The Socks That Didn't Match
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** joining two mismatched socks in marriage
 - **Minimum sentence:** pay for the socks' therapy
@@ -40,7 +40,7 @@ The foot does not speak; the narrator reads the statement once, during questioni
 **Loophole:** it says it was asleep from beginning to end, but it describes the signing, the grandmother, and the cake, which it even had seconds of. If the player points out the contradiction, the charge of a forced marriage loses force.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the rubber stamp from the clerk's office
 **Entrance:** The witness has asked not to be recognized. It is behind a screen, with its voice disguised. To swear to tell the truth, it banged on the table three times. It left marks.
@@ -228,3 +228,17 @@ The Defendant got dressed in the dark on Wednesday and went out wearing one sock
 - **Funérea Crisântema:** mistakes the wedding for a farewell and offers flowers to the uncle's heel.
 - **Tracílio Roementa:** is a moth in the presence of a wool grandmother. He asks to be kept away from her, for ethical reasons.
 - **Cartomâncio Profetúrio:** has seen the divorce: a sandal will come between them.
+
+## Endings
+- **Victory:** The marriage stands. The socks left on their honeymoon, to the dryer.
+- **Minimum sentence served:** The defendant pays for the socks' therapy. The first session was all about the shoe.
+- **Maximum sentence served:** The defendant stands up at every wedding in the drawer. Forty each Saturday, and every one has speeches.
+- **Appeal opening:** The socks await the ruling hand in hand. The clerk has flagged the missing hands again.
+- **Victory on appeal:** They had three. None of them match, and the family has never looked better.
+- **Defeat on appeal:** The defendant was put inside a sock with no pair. The left foot declined to visit.
+
+## Newspaper
+- **Plaid sock leaves its pair and elopes with a gym sock:** The family could smell it coming.
+- **Wool grandmother cries at the wedding and shrinks two sizes:** She is now the groom's beanie.
+- **Registry demands a certified copy of the foot odor:** The original must be submitted in a sealed jar.
+- **Single sock becomes a dust rag and posts that it's never been better:** It was writing from the bucket.

@@ -1,6 +1,6 @@
 # Case 16: The Pineapple Attorney
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** raising a pineapple with a fake law degree
 - **Minimum sentence:** pay for the pineapple's bar exam prep course
@@ -40,7 +40,7 @@ The pineapple does not open its mouth without a retainer; the narrator reads the
 **Loophole:** it swears it has never seen the Defendant, but complains about how they watered it.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the potato from the seal
 **Entrance:** Under a deal with the authorities, this witness testifies behind a screen, with a disguised voice. It arrived in a mesh sack. The others in the sack chose to remain silent.
@@ -226,3 +226,17 @@ The pineapple is a real attorney: it graduated first in its class. At the gradua
 - **Funérea Crisântema:** is preparing a eulogy for the pineapple's career, with seasonal fruit.
 - **Tracílio Roementa:** the diploma tasted of potato. He confirms the seal, and the "N."
 - **Cartomâncio Profetúrio:** has seen the pineapple on the highest court in the land, and suggests that the defendant be nice.
+
+## Endings
+- **Victory:** The defendant was acquitted in spite of the defense. The pineapple has already sent the bill.
+- **Minimum sentence served:** The defendant pays for the pineapple's prep course. Lesson one was what a lawyer is.
+- **Maximum sentence served:** The pineapple represents the defendant forever. It has already managed to extend forever.
+- **Appeal opening:** The pineapple studied during recess. It brought a code. A zip code.
+- **Victory on appeal:** The defendant and the pineapple opened a firm on the beach. They serve clients plain or with mint.
+- **Defeat on appeal:** The pineapple called for backup. The whole fruit stand came, and nobody passed the bar.
+
+## Newspaper
+- **Pineapple defends an onion, and the jury cries until it dehydrates:** The judge asked for fluids and a salad.
+- **Lawyer pokes his client with a hug and bills him for acupuncture:** The client was convicted, but his back feels great.
+- **Pineapple sues himself, wins, loses and bills both parties:** Both refuse to pay.
+- **Fake stamp was a potato, and the evidence was served with rosemary:** Forensics had seconds.

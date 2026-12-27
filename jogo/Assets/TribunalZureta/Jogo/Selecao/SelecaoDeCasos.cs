@@ -211,7 +211,7 @@ namespace TribunalZureta
             _retrato.style.display = foto.Aberta ? DisplayStyle.Flex : DisplayStyle.None;
             _lacrado.style.display = foto.Aberta ? DisplayStyle.None : DisplayStyle.Flex;
             _jogar.SetEnabled(foto.Aberta);
-            _juizes.Mostrar(foto.Caso.Id, foto.Aberta, foto.Caso.Id == Partida.CasoId ? Partida.OponenteId : null);
+            _juizes.Mostrar(foto.Caso.Id, foto.Aberta, foto.Caso.Id == Partida.CasoId ? Partida.OponenteId : _perfil.Andamento(foto.Caso.Id)?.Diario.JuizId);
             MostrarSituacao();
             if (!foto.Aberta) return;
 
@@ -219,7 +219,7 @@ namespace TribunalZureta
             Tela.Q("retrato-cenario").style.backgroundImage = Boneco.Imagem($"Casos/{foto.Caso.Id}/cenario");
             _objeto.VestirCaso(foto.Caso.Id, "objeto");
             _objeto.Movimento = cena.Objeto;
-            _testemunha.VestirCaso(foto.Caso.Id, "testemunha");
+            _testemunha.VestirTestemunha(foto.Caso.Id);
             _testemunha.Movimento = cena.Testemunha;
             _vida.Vestir(foto.Caso.Id, cena.Vida);
         }
@@ -227,8 +227,12 @@ namespace TribunalZureta
         private void MostrarSituacao()
         {
             var foto = _fotos[_escolhida];
+            var andamento = foto.Aberta ? _perfil.Andamento(foto.Caso.Id) : null;
+            var continua = andamento != null && andamento.Diario.JuizId == _juizes.Escolhido.Id;
+            _jogar.text = Textos.De(continua ? "casos.continuar" : "menu.jogar");
             Tela.Q<Label>("situacao").text =
                 !foto.Aberta ? string.Format(Textos.De("casos.lacrado.dica"), _escolhida)
+                : andamento != null ? Textos.De(continua ? "casos.pela-metade" : "casos.recomeca")
                 : _juizes.Escolhido.Id != foto.Caso.Juiz && !_perfil.CasoVencido(Partida.Papel, foto.Caso.Id) ? Textos.De("casos.outro-juiz")
                 : _estatisticas.Casos.TryGetValue(foto.Caso.Id, out var placar) ? string.Format(Textos.De("casos.placar"), placar.Julgamentos, placar.Absolvicoes)
                 : Textos.De("casos.novo");
@@ -247,7 +251,7 @@ namespace TribunalZureta
             if (Saindo) return;
             Partida.CasoId = _fotos[_escolhida].Caso.Id;
             Partida.OponenteId = _juizes.Escolhido.Id;
-            Partida.Testemunha = Testemunha.Sortear(new System.Random());
+            Partida.Depoimento = _perfil.SortearDepoimento(Partida.CasoId, new System.Random());
             TocarConfirmar();
             IrPara(Partida.CenaTribunal);
         }

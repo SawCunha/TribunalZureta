@@ -1,6 +1,6 @@
 # Caso 10: A Última da Fila
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** sequestrar a última letra do alfabeto
 - **Pena mínima:** escrever 100 vezes "zebra"
@@ -40,7 +40,7 @@ O ípsilon não fala, porque quase nenhuma palavra o chama; o narrador lê a car
 **Brecha:** ele diz que não desconfiava de nada, mas um mês antes do sumiço já tinha encomendado cartões como a última letra.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o ene deitado
 **Entrada:** Uma testemunha faz questão do anonimato. Está atrás de um biombo, com a voz disfarçada. O oficial pediu que ficasse de pé. Ela respondeu que, de pé, é outra pessoa.
@@ -225,3 +225,17 @@ A letra pediu para sumir: queria férias. No alfabeto, elas saem em ordem alfab�
 - **Funérea Crisântema:** reza pela letra ausente e pelo ene, deitado antes da hora.
 - **Tracílio Roementa:** confessa que comeu um pedaço do alfabeto, mas foi outro.
 - **Cartomâncio Profetúrio:** sabe que letra some na semana que vem e evita usá-la.
+
+## Desfechos
+- **Vitória:** A última letra voltou por vontade própria. O ípsilon já tinha medido a vaga dela.
+- **Pena mínima cumprida:** Pediram a palavra cem vezes. O réu entregou o rebanho.
+- **Pena máxima cumprida:** O réu agora tem o nome da vítima. Nas chamadas, é sempre o último.
+- **Abertura do recurso:** O recurso entrou na fila. Atrás da última letra, naturalmente.
+- **Vitória no recurso:** A última letra carregou o réu em triunfo. Foi a primeira vez que ela abriu um desfile.
+- **Derrota no recurso:** Depois da última letra, abriram mais uma vaga. É a do réu.
+
+## Jornal
+- **Última letra some, e uma ebra é barrada no emprego:** O crachá não bate com as listras.
+- **Refeitório serve arro, e cliente acha um dicionário no prato:** Estava aberto em “socorro”.
+- **Letra ene deita para cobrir a colega e pega no sono:** Recebe meio salário e o colchão inteiro.
+- **Letra A jura que não viu nada, porque só olha para si mesma:** Assinou o depoimento com letra maiúscula.

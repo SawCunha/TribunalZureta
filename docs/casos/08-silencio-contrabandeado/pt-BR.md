@@ -1,6 +1,6 @@
 # Caso 08: Doze Metros de Silêncio
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** contrabandear silêncio para dentro de uma festa
 - **Pena mínima:** bater palmas por uma hora
@@ -46,7 +46,7 @@ O copo não fala; o narrador lê o relatório uma vez, durante o interrogatório
 **Brecha:** ele jura que não desgrudou da parede do vizinho, mas viu o réu passar na mesa dos salgados, dentro da festa. Se não estava na parede, também não ouviu plano nenhum.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a caixa de som da festa
 **Entrada:** Uma testemunha exige sigilo. Está atrás de um biombo, com a voz disfarçada. Pediram que falasse mais baixo. Ela perguntou o que é baixo.
@@ -234,3 +234,17 @@ Quem encomendou o silêncio foi o dono da festa. Queria dormir desde as dez e n�
 - **Funérea Crisântema:** considerou a festa o velório mais animado da semana e deixou um cartão.
 - **Tracílio Roementa:** roeu o recibo, e era justamente a metade que faltava pagar.
 - **Cartomâncio Profetúrio:** já sabe quando o último convidado sai: nunca.
+
+## Desfechos
+- **Vitória:** O réu saiu com os doze metros de silêncio na mala. Ninguém ouviu.
+- **Pena mínima cumprida:** Uma hora de palmas. No fim, pediram bis.
+- **Pena máxima cumprida:** O réu é a caixa de som do bairro. O botão de desligar foi arquivado.
+- **Abertura do recurso:** O tribunal pediu silêncio. A defesa pediu que constasse como prova.
+- **Vitória no recurso:** O silêncio foi legalizado. O réu vende a metro, e a fila não dá um pio.
+- **Derrota no recurso:** A festa se mudou para a casa do réu. O copo levou outro copo.
+
+## Jornal
+- **Silêncio invade a festa, e convidados são obrigados a se conhecer:** Dois já pediram transferência de cidade.
+- **Torta é revistada na alfândega e confessa o recheio:** O fiscal repetiu a revista. Com garfo.
+- **Vizinho chama a polícia porque ninguém está incomodando:** “Isso é hora de respeito?”, berrou, de pijama.
+- **Casal passa dez minutos sem música e descobre que é casado com outra pessoa:** A outra pessoa também estava na festa.

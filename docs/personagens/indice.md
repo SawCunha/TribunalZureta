@@ -8,7 +8,7 @@ Os personagens (nomes, personalidades e histórias) **ainda serão construídos 
 - **Juiz:** sempre culto, em qualquer idioma.
 - **Clima e regras:** cada juiz tem o seu clima e o seu nível inicial de seguir as regras; ver `docs/jogo/tribunal.md`.
 - **Bandido:** culto ou com gírias, conforme o personagem.
-- **Sotaque em PT-BR:** aprovado pelo usuário nas amostras do ZONOS3-Mini. As vozes prontas (Leonor e Thiago) são só para teste; as do jogo precisam de gravação autorizada.
+- **Sotaque em PT-BR:** aprovado pelo usuário nas amostras do ZONOS3-Mini. As vozes do jogo são as geradas por IA (decidido pelo usuário em 27/12/2026), a partir das que vêm com o modelo.
 
 ## Proposto, a aprovar
 A IA **interpreta**; o jogo **decide**. No teste, a Maritaca inventou álibi, confessou e deu a sentença sozinha. Por isso:
@@ -25,7 +25,7 @@ A IA **interpreta**; o jogo **decide**. No teste, a Maritaca inventou álibi, co
 - Voz: gênero, tom normal e tom sob pressão
 
 ## Imagens (aprovadas pelo usuário em 27/12/2026)
-Prévia com todas em `arte/personagens/previa.svg` e só com o rosto calmo em `previa.png`. As dos 17 novos ainda não foram aprovadas; as expressões de cada um estão no `desenho.py` dele. Cada expressão tem boca fechada e boca aberta (`-fala`); trocar entre elas com `SaidaDeVoz.Nivel`.
+Prévia com todas em `arte/personagens/previa.svg` e só com o rosto calmo em `previa.png`. As dos 17 novos também estão aprovadas; as expressões de cada um estão no `desenho.py` dele. Cada expressão tem boca fechada e boca aberta (`-fala`); trocar entre elas com `SaidaDeVoz.Nivel`.
 
 | Personagem | Expressões |
 |---|---|
@@ -34,7 +34,7 @@ Prévia com todas em `arte/personagens/previa.svg` e só com o rosto calmo em `p
 | Corúncio | `calmo`, `desconfiado`, `gelado` (sob pressão), `sentenca` |
 | Narrador | `calmo`, `lendo` (narração e cartas) |
 
-**Narrador:** microfone de rádio antigo, de terno e gravata-borboleta, com cara séria. Ainda sem nome.
+**Narrador, Microfônio Vozeirão** (nome escolhido pelo usuário em 27/12/2026)**:** microfone de rádio antigo, de terno e gravata-borboleta, com cara séria. Voz feminina em todos os idiomas: Leonor, Savannah (inglês) e Ximena (espanhol).
 
 ## Regras dos juízes
 **Quantidade:** 20, seguindo `docs/personagens/modelo.md`. Todas as fichas em português estão aprovadas.
@@ -47,7 +47,7 @@ Prévia com todas em `arte/personagens/previa.svg` e só com o rosto calmo em `p
 
 **Bordão:** cada juiz tem o seu, dito só ao abrir a sessão e ao dar a sentença.
 
-**Falta nos três primeiros:** gravação de voz autorizada e teste do tom sob pressão no ZONOS3-Mini.
+**Voz:** pronta; ver "Do 4 ao 20", abaixo.
 
 ## Os 20 juízes
 Cada um tem uma pasta aqui, com a ficha.
@@ -81,7 +81,8 @@ Nomes, fichas, histórias e caso de cada um aprovados pelo usuário em 27/12/202
 - **Números de cada um** (nível, paciência, chance de citar artigo): `Resources/Dados/regras-do-tribunal.json`.
 - **História**, contada na primeira absolvição: `Resources/Personagens/<id>/historia.json`, nos três idiomas.
 - **O que interessa a ele em cada caso:** seção "Ganchos por juiz" em `docs/casos/`.
-- **Desenho:** `arte/personagens/<id>/desenho.py`. Ainda falta a voz de todos.
+- **Desenho:** `arte/personagens/<id>/desenho.py`.
+- **Voz** dos 20, gerada por IA e aprovada pelo usuário em 27/12/2026: `Resources/Dados/atores.json`, com o tom normal e o de sob pressão.
 
 | Clima | Juízes |
 |---|---|
@@ -91,7 +92,7 @@ Nomes, fichas, histórias e caso de cada um aprovados pelo usuário em 27/12/202
 
 ### Falta
 - [x] Fichas, histórias e juiz de cada caso aprovados pelo usuário
-- [ ] O usuário ver os desenhos dos 17 e os ganchos
-- [ ] Testar cada um na Maritaca, com o caso do pombo
-- [ ] Voz de cada um, com gravação autorizada
+- [x] Desenhos dos 17, ganchos e versões em inglês e espanhol aprovados pelo usuário
+- [ ] Testar os outros 17 na Maritaca, com o caso do pombo
+- [x] Voz dos 20 em português, gerada por IA, aprovada pelo usuário e ligada ao jogo
 - [ ] Bordões e falas em inglês e espanhol (as histórias já estão nos três idiomas)

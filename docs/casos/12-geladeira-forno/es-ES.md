@@ -1,6 +1,6 @@
 # Caso 12: La Nevera que Amaneció Horno
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** hipnotizar a una nevera para que se crea un horno
 - **Pena mínima:** pedirle perdón al yogur
@@ -42,7 +42,7 @@ El yogur no habla, solo burbujea; el narrador lee una vez, durante el interrogat
 **Grieta:** culpa al Bandido de haberse agriado el miércoles pasado, pero presume de llevar siete meses caducado.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el imán de pizzería
 **Entrada:** Entra un testigo protegido, detrás de un biombo y con la voz distorsionada. Por el camino se ha llevado tres clips, una llave y la placa del guardia.
@@ -235,3 +235,17 @@ El hipnotizado fue el Bandido. Una semana antes, abrió la nevera de madrugada p
 - **Funérea Crisântema:** encarga una corona de flores para la mantequilla, que se entregó tan joven.
 - **Tracílio Roementa:** el panel de sueños era de papel. Era.
 - **Cartomâncio Profetúrio:** predice que el microondas será caja fuerte y que se le olvidará su propia clave.
+
+## Desenlaces
+- **Victoria:** La nevera tenía vocación. La lasaña salió en su punto, y el acusado salió libre.
+- **Pena mínima cumplida:** El acusado le pidió perdón al yogur. El yogur aceptó y ya anunció una charla sobre eso.
+- **Pena máxima cumplida:** El acusado consuela a los huevos, uno por uno. El séptimo hizo una pregunta difícil.
+- **Apertura de la apelación:** La nevera se mantuvo a doscientos grados durante el descanso. El yogur pide sombra.
+- **Victoria en la apelación:** El restaurante abrió con cinco estrellas. El crítico está caducado, pero es exigente.
+- **Derrota en la apelación:** El acusado miró la cuchara sin querer. Ahora es tostadora.
+
+## Periódico
+- **Nevera descubre que es horno y asa al pingüino de porcelana:** Él elogió su bronceado.
+- **Lasaña pasa la noche en una nevera motivada y sale con diploma:** Sigue cruda, pero muy segura de sí.
+- **Huevo en crisis no sabe si irse al nido o a la tortilla:** El coach le cobró por yema.
+- **Yogur caducado hace siete meses se postula a presidente del estante:** Ya tiene cultivo, bigote y opinión propia.

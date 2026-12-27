@@ -6,12 +6,13 @@ using UnityEngine.Video;
 
 namespace TribunalZureta
 {
-    /// <summary>Toca o vídeo de abertura e passa para o menu, que começa no mesmo quadro em que o vídeo termina.</summary>
+    /// <summary>Mostra os avisos, toca o vídeo de abertura e passa para o menu, que começa no mesmo quadro em que o vídeo termina.</summary>
     [RequireComponent(typeof(PanelRenderer), typeof(VideoPlayer))]
     public sealed class MenuInicial : MonoBehaviour
     {
         private const float LimiteParaCarregarVideo = 5f;
         private const long DuracaoDoSumico = 260; // ms; um pouco mais que a transição em Menu.uss
+        private const float EsperaEntrePulos = 0.25f; // s; o mesmo toque chega como tecla e como confirmação
         private const float GiroDoMartelo = 16f;  // igual a Posicoes.uss
 
         private const float BatidasPorMinuto = 112f; // da música, igual a arte/som/gerar_som.py
@@ -28,8 +29,12 @@ namespace TribunalZureta
         private int _versaoDaTela;
         private int _recomecos;
         private float _espera; // pelo vídeo
+        private bool _videoFalhou;
+        private AvisosDaAbertura _avisos;
+        private TelaDeCarregamento _carregamento;
+        private float _ultimoPulo = -1f;
 
-        private VisualElement _botoes, _aviso, _opcoes, _botoesDaPartida, _conquistas, _perfis, _apagar, _abertura, _raios, _martelo;
+        private VisualElement _botoes, _aviso, _opcoes, _botoesDaPartida, _conquistas, _status, _perfis, _apagar, _abertura, _raios, _martelo;
         private readonly VisualElement[] _letras = new VisualElement[6];
         private readonly VisualElement[] _vultos = new VisualElement[3];
         private readonly Stack<(VisualElement placa, Focusable origem)> _placas = new Stack<(VisualElement, Focusable)>();
@@ -37,19 +42,28 @@ namespace TribunalZureta
         private int _slotParaApagar;
         private TelaDePerfis _listaDePerfis;
         private LivroDoRegulamento _livro;
+        private LivroDosJuizes _juizes;
+        private TelaDeStatus _carreira;
         private Cortina _cortina;
         private bool _saindo;
         private TelaDeOpcoes _controlesDeOpcoes;
         private TelaDeBotoes _escolhaDeBotoes;
         private TelaDeConquistas _listaDeConquistas;
 
+        /// <summary>De onde vem o andamento da IA. Os testes trocam, para não carregar os modelos.</summary>
+        public static System.Func<CargaDaIA> LerCarga { get; set; } = () => MotorDoJogo.Carga;
+
         /// <summary>Raiz da tela atual, para testes.</summary>
         public VisualElement Tela { get; private set; }
 
         public bool AberturaTerminou { get; private set; }
 
+        /// <summary>Os quadros de aviso já passaram: agora é a vez do vídeo.</summary>
+        public bool AvisosTerminaram => _avisos != null && _avisos.Terminou;
+
         private void Awake()
         {
+            MotorDoJogo.Preparar();
             _video = GetComponent<VideoPlayer>();
             _quadroDoVideo = new RenderTexture(1920, 1080, 0);
             _video.playOnAwake = false;
@@ -113,6 +127,7 @@ namespace TribunalZureta
             _opcoes = Tela.Q("tela-opcoes");
             _botoesDaPartida = Tela.Q("tela-botoes");
             _conquistas = Tela.Q("tela-conquistas");
+            _status = Tela.Q("tela-status");
             _perfis = Tela.Q("tela-perfis");
             _apagar = Tela.Q("tela-apagar");
             _placas.Clear();
@@ -132,7 +147,10 @@ namespace TribunalZureta
             _listaDePerfis = new TelaDePerfis(_perfis, AbrirPerfil, PedirParaApagar);
             Tela.Q<Button>("conquistas").clicked += AbrirConquistas;
             Tela.Q<Button>("opcoes").clicked += AbrirOpcoes;
-            Tela.Q<Button>("artigos").clicked += AbrirLivro;
+            LigarAtalho("artigos", "regulamento.titulo", AbrirLivro);
+            LigarAtalho("juizes", "menu.juizes", AbrirJuizes);
+            LigarAtalho("status", "menu.status", AbrirStatus);
+            Tela.Q<Button>("status-voltar").clicked += FecharPlaca;
             Tela.Q<Button>("sair").clicked += Sair;
             Tela.Q<Button>("voltar").clicked += FecharPlaca;
             Tela.Q<Button>("opcoes-voltar").clicked += FecharPlaca;
@@ -143,21 +161,25 @@ namespace TribunalZureta
             Traduzir();
             _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma);
             _listaDeConquistas = new TelaDeConquistas(_conquistas, LigarFoco);
+            _carreira = new TelaDeStatus(_status, LigarFoco);
 
             // O mouse move a seleção: há sempre um único botão destacado, para mouse, teclado e controle.
             Tela.Query<Button>().ForEach(LigarFoco);
             Tela.Query<SliderInt>().ForEach(LigarFoco);
             Tela.Query<Seletor>().ForEach(LigarFoco);
-            _livro = new LivroDoRegulamento(Tela.Q("regulamento"), LigarFocoDoLivro, FecharLivro);
+            _livro = new LivroDoRegulamento(Tela.Q("regulamento"), LigarFocoDoLivro, () => FecharLivro("artigos"));
+            _juizes = new LivroDosJuizes(Tela.Q("livro-dos-juizes"), LigarFocoDoLivro, () => FecharLivro("juizes"));
 
-            Tela.RegisterCallback<KeyDownEvent>(_ => TerminarAbertura(), TrickleDown.TrickleDown);
+            // Antes dos comandos do menu, para poder segurar todos eles.
+            _carregamento = new TelaDeCarregamento(Tela, () => LerCarga());
+            Tela.RegisterCallback<KeyDownEvent>(_ => Pular(), TrickleDown.TrickleDown);
             Tela.RegisterCallback<PointerDownEvent>(e =>
             {
                 if (AberturaTerminou) ManterFoco(e);
-                TerminarAbertura();
+                Pular();
             }, TrickleDown.TrickleDown);
             Tela.RegisterCallback<PointerMoveEvent>(e => _mouse = e.position, TrickleDown.TrickleDown);
-            Tela.RegisterCallback<NavigationSubmitEvent>(_ => TerminarAbertura(), TrickleDown.TrickleDown);
+            Tela.RegisterCallback<NavigationSubmitEvent>(_ => Pular(), TrickleDown.TrickleDown);
             Tela.RegisterCallback<NavigationCancelEvent>(_ => AoCancelar(), TrickleDown.TrickleDown);
 
             _cortina = new Cortina(Tela.Q("palco"), AberturaTerminou);
@@ -169,6 +191,9 @@ namespace TribunalZureta
                 return;
             }
             _abertura.style.backgroundImage = Background.FromRenderTexture(_quadroDoVideo);
+            var jaPassaram = AvisosTerminaram;
+            _avisos = new AvisosDaAbertura(Tela.Q("avisos"), () => _efeitos.PlayOneShot(somDeConfirmar));
+            if (jaPassaram) _avisos.Terminar();
             _botoes.SetEnabled(false);
             Tela.Focus();
         }
@@ -176,8 +201,15 @@ namespace TribunalZureta
         private void Update()
         {
             if (Tela == null) return;
+            _carregamento.Atualizar(Mathf.Min(Time.unscaledDeltaTime, 0.05f), !AberturaTerminou);
             if (!AberturaTerminou)
             {
+                if (!_avisos.Terminou)
+                {
+                    _avisos.Atualizar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+                    if (_avisos.Terminou) TocarVideo();
+                    return;
+                }
                 // Uma travada no carregamento conta como um quadro só: ela não pode pular a abertura.
                 if (!_video.isPrepared) _espera += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
                 if (_espera > LimiteParaCarregarVideo) TerminarAbertura();
@@ -187,6 +219,7 @@ namespace TribunalZureta
             var segundos = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             _cortina.Atualizar(segundos);
             _livro.Animar(segundos);
+            _juizes.Animar(segundos);
             _escolhaDeBotoes.Atualizar();
             _relogio += Time.unscaledDeltaTime;
             AcertarRelogio();
@@ -227,9 +260,14 @@ namespace TribunalZureta
             }
         }
 
-        private void AoCarregarVideo(VideoPlayer video)
+        private void AoCarregarVideo(VideoPlayer video) => TocarVideo();
+
+        // O vídeo carrega durante os avisos e espera o último sair.
+        private void TocarVideo()
         {
-            if (!AberturaTerminou) video.Play();
+            if (AberturaTerminou || !AvisosTerminaram) return;
+            if (_videoFalhou) TerminarAbertura();
+            else if (_video.isPrepared) _video.Play();
         }
 
         private void AoComecarVideo(VideoPlayer video)
@@ -263,17 +301,31 @@ namespace TribunalZureta
         private void AoFalharVideo(VideoPlayer video, string erro)
         {
             Debug.LogWarning("Abertura não tocou: " + erro);
-            TerminarAbertura();
+            _videoFalhou = true;
+            TocarVideo();
         }
 
-        /// <summary>Mostra o menu, no fim do vídeo ou quando o jogador pula.</summary>
+        // Cada toque pula um quadro de aviso ou o vídeo; Esc (AoCancelar) pula tudo.
+        private void Pular()
+        {
+            if (AberturaTerminou || Time.unscaledTime - _ultimoPulo < EsperaEntrePulos) return;
+            _ultimoPulo = Time.unscaledTime;
+            if (AvisosTerminaram) TerminarAbertura();
+            else _avisos.Avancar();
+        }
+
+        /// <summary>Mostra o menu, no fim do vídeo ou quando o jogador pula tudo.</summary>
         public void TerminarAbertura() => TerminarAbertura(true);
 
         private void TerminarAbertura(bool calarAbertura)
         {
             if (AberturaTerminou || Tela == null) return;
             AberturaTerminou = Partida.JaViuAbertura = true;
-            if (calarAbertura) _somDaAbertura.Stop();
+            if (calarAbertura)
+            {
+                _somDaAbertura.Stop();
+                _efeitos.Stop();
+            }
             _musica.Play();
             _abertura.AddToClassList("abertura--fora");
             // Espera a abertura sumir: o mesmo toque que pulou não pode apertar "Jogar".
@@ -332,6 +384,7 @@ namespace TribunalZureta
 
         private void AoMudarIdioma()
         {
+            MotorDoJogo.Preparar();
             Traduzir();
             _controlesDeOpcoes.Traduzir();
             _efeitos.PlayOneShot(somDeFoco);
@@ -429,22 +482,45 @@ namespace TribunalZureta
 
         private void AbrirConquistas()
         {
-            var primeira = _listaDeConquistas.Mostrar(ServicoPerfil.Atual ?? ServicoPerfil.Abrir(Opcoes.UltimoPerfil));
+            var primeira = _listaDeConquistas.Mostrar(PerfilEmUso);
             AbrirPlaca(_conquistas, Tela.Q<Button>("conquistas"), primeira);
         }
 
-        private void AbrirLivro()
+        private void AbrirStatus() => AbrirPlaca(_status, Tela.Q<Button>("status"), _carreira.Mostrar(PerfilEmUso));
+
+        private void AbrirLivro() => AbrirLivro(_livro.Abrir(PerfilEmUso));
+        private void AbrirJuizes() => AbrirLivro(_juizes.Abrir(PerfilEmUso));
+
+        private void AbrirLivro(Focusable primeiro)
         {
             _efeitos.PlayOneShot(somDeConfirmar);
-            FocarSemSom(_livro.Abrir(ServicoPerfil.Atual ?? ServicoPerfil.Abrir(Opcoes.UltimoPerfil)));
+            FocarSemSom(primeiro);
             _botoes.SetEnabled(false);
         }
 
-        private void FecharLivro()
+        private void FecharLivro(string origem)
         {
             _efeitos.PlayOneShot(somDeVoltar);
             _botoes.SetEnabled(true);
-            FocarSemSom(Tela.Q<Button>("artigos"));
+            FocarSemSom(Tela.Q<Button>(origem));
+        }
+
+        /// <summary>O save aberto por último, para quem olha o progresso antes de apertar Jogar.</summary>
+        private static Perfil PerfilEmUso => ServicoPerfil.Atual ?? ServicoPerfil.Abrir(Opcoes.UltimoPerfil);
+
+        // Botão só com desenho: o nome aparece ao lado enquanto ele está selecionado.
+        private void LigarAtalho(string nome, string chave, System.Action abrir)
+        {
+            var botao = Tela.Q<Button>(nome);
+            var rotulo = Tela.Q<Label>("atalho-nome");
+            botao.clicked += abrir;
+            botao.RegisterCallback<FocusEvent>(_ =>
+            {
+                rotulo.text = Textos.De(chave);
+                rotulo.style.top = botao.layout.center.y - 28f;
+                rotulo.style.display = DisplayStyle.Flex;
+            });
+            botao.RegisterCallback<BlurEvent>(_ => rotulo.style.display = DisplayStyle.None);
         }
 
         // Só a placa de cima recebe comandos; fechar devolve a seleção para onde ela estava.
@@ -475,6 +551,7 @@ namespace TribunalZureta
         {
             if (!AberturaTerminou) TerminarAbertura();
             else if (_livro.Aberto) _livro.Fechar();
+            else if (_juizes.Aberto) _juizes.Fechar();
             else if (!_saindo && !_escolhaDeBotoes.CancelarEspera()) FecharPlaca();
         }
 

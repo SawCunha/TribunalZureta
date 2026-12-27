@@ -23,10 +23,10 @@ namespace TribunalZureta
             "cagou", "cagao", "pqp", "fdp", "vsf", "vtnc", "krl", "babaca*", "escrot*",
             // Inglês
             "fuck*", "motherfuck*", "shit", "shits", "shitty", "bullshit", "bitch", "bitches", "asshole*", "arsehole*", "bastard",
-            "bastards", "cunt", "cunts", "dickhead*", "wanker*", "prick", "pricks", "slut", "sluts", "whore*", "faggot*", "nigger*",
+            "bastards", "cunt", "cunts", "dickhead*", "wanker*", "jackass*", "dumbass*", "twat", "twats", "goddamn*", "bollocks", "prick", "pricks", "slut", "sluts", "whore*", "faggot*", "nigger*",
             // Espanhol
             "mierda*", "joder", "jodid*", "jodete", "cabron*", "coño", "coños", "gilipolla*", "pendej*", "carajo*", "hijueputa*",
-            "hijoputa*", "chingar", "chingad*", "chinga", "culero*", "maricon*", "culo", "culos", "putada", "zorron"
+            "hijoputa*", "chingar", "chingad*", "chinga", "culero*", "maricon*", "culo", "culos", "putada", "zorron", "cojones", "jodas", "jodan", "cagarla", "boludo*", "pelotud*", "huevon*"
         };
 
         // Preconceito e insulto sexual. Só julga a IA, que tenta outra frase: aqui um engano custa pouco, e deixar passar custa muito.
@@ -41,7 +41,7 @@ namespace TribunalZureta
             "cunt*", "slut*", "whore*", "bitch*", "rape*", "raping", "rapist*", "blowjob*",
             // Espanhol
             "maricon*", "marica", "maricas", "bollera*", "travelo*", "sudaca*", "negrata*", "subnormal*", "mogolic*", "putita*", "zorra", "zorras",
-            "viola", "violar*", "violarte", "chupap*"
+            "chupap*"
         };
 
         // Ofensa que só existe na frase, e ameaça. Comparado sem acento, em minúsculas.
@@ -52,7 +52,12 @@ namespace TribunalZureta
             + @"|\b(?:vou|vamos|irei) (?:te |lhe )?(?:matar|espancar|bater em|quebrar a (?:sua )?cara|surrar|degolar|esfaquear|enforcar)\w*"
             + @"|\b(?:eu )?te (?:mato|espanco|arrebento|degolo|enforco|reviento)\b"
             + @"|\b(?:i ?ll|i will|gonna|going to) (?:kill|beat|stab|strangle|hang|hurt) (?:you|him|her)\b"
-            + @"|\b(?:te voy a|voy a|vamos a) (?:matar|golpear|apunalar|degollar|ahorcar|pegar)\w*",
+            // "Voy a golpear el mazo" e "voy a pegar un sello" são do tribunal: bater e pegar só contam em alguém.
+            + @"|\b(?:te|le|les|lo|la|los|las) (?:voy|vamos) a (?:matar|golpear|apunalar|degollar|ahorcar|pegar)\b"
+            + @"|\b(?:voy|vamos) a (?:matar|apunalar|degollar|ahorcar)\w*"
+            + @"|\b(?:voy|vamos) a (?:golpear|pegar)(?:te|les?|l[oa]s?)\b"
+            // Violar uma regra, em português e espanhol, também.
+            + @"|\b(?:viola|violar\w*)\b(?! (?:[a-z]+ ){0,2}(?:reglament|regulament|regla|regra|norma|articul|artig|ley|leis?\b|protocol|silenci|orden|ordem|principi|etiquet|gramatic|contrat))",
             RegexOptions.CultureInvariant);
 
         private static readonly Regex Separadores = new Regex(@"[^a-zñ]+", RegexOptions.CultureInvariant);

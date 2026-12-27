@@ -1,6 +1,6 @@
 # Caso 01: La Nube Estacionada
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** aparcar una nube en una plaza para mayores
 - **Pena mínima:** pedirle perdón al cielo
@@ -44,7 +44,7 @@ El cono no habla; el narrador lee la carta una vez, durante el interrogatorio.
 **Grieta:** jura que lo vio todo y que nunca abandona su puesto, pero la nube ya estaba allí cuando él volvió del café. El "vuelvo en cinco minutos" del final es la misma frase de la nota de las pruebas.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el parquímetro de la plaza
 **Entrada:** Un testigo quiere declarar sin que lo reconozcan. Está detrás de un biombo, con la voz distorsionada. No ha dicho ni mu hasta que el ujier le ha echado una moneda. Tiene quince minutos.
@@ -238,3 +238,17 @@ La nube tiene noventa y un años: la plaza le correspondía por derecho. La tarj
 - **Funérea Crisântema:** le da el pésame al coche de atrás, que partió pronto y estaba bien aparcado.
 - **Tracílio Roementa:** la multa mojada está demasiado blanda para su gusto; pide una copia seca, para la merienda.
 - **Cartomâncio Profetúrio:** ya vio la próxima infracción de la nube: doble fila, en marzo.
+
+## Desenlaces
+- **Victoria:** El acusado se fue como llegó: en nube. El cono perdió el caso y la plaza.
+- **Pena mínima cumplida:** El acusado le pidió disculpas al cielo. El cielo ha quedado en llamarle.
+- **Pena máxima cumplida:** El acusado lleva once días soplando la nube. Ya ha avanzado cuatro metros. Dos fueron de regreso.
+- **Apertura de la apelación:** La nube sigue en la plaza. El señor de ochenta años sigue dando la vuelta.
+- **Victoria en la apelación:** La plaza ahora es de la nube, con credencial y corona. La foto ya no coincide.
+- **Derrota en la apelación:** La nube aceptó irse. Con el acusado. Solo llueve sobre él.
+
+## Periódico
+- **Nube aparca en una plaza para mayores y dice que es un ratito:** Lleva tres días ahí, lloviendo de burla.
+- **La grúa va por la nube y se lleva un coche que nada tenía que ver:** Al dueño lo multaron por estar debajo.
+- **Señor de ochenta años busca plaza y cumple ochenta y uno al volante:** La tarta se la entregaron en el semáforo.
+- **Pronóstico del tiempo: parcialmente aparcado:** Por la tarde, posibilidad de grúas aisladas.

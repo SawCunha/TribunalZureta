@@ -1,6 +1,6 @@
 # Caso 06: El Bostezo Falsificado
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** falsificar el propio bostezo
 - **Pena mínima:** bostezar con testigos
@@ -42,7 +42,7 @@ La almohada no habla; el narrador lee el informe una vez, durante el interrogato
 **Grieta:** enseña que el bostezo falso no se contagia, pero admite que se contagió tres veces. Según su propia regla, el bostezo era verdadero.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: la planta de plástico de la sala de reuniones
 **Entrada:** El testigo declara en secreto. Está detrás de un biombo, con la voz distorsionada. Un funcionario amable ha decidido regarlo. El agua está toda en el suelo, y el testigo ha dado las gracias igualmente.
@@ -228,3 +228,17 @@ El bostezo era verdadero. Lo falso era el interés, que el Bandido mantiene desd
 - **Funérea Crisântema:** oficia una misa por las dieciocho horas perdidas en esa sala.
 - **Tracílio Roementa:** el justificante ha desaparecido de la carpeta. Sabía a sala de espera.
 - **Cartomâncio Profetúrio:** sabe la fecha de la próxima reunión y se niega a decirla, por piedad.
+
+## Desenlaces
+- **Victoria:** El acusado durmió esa misma noche. El sueño fue declarado auténtico.
+- **Pena mínima cumplida:** El acusado bostezó ante la almohada. La almohada le bostezó de vuelta, pero eso no cuenta.
+- **Pena máxima cumplida:** El bostezo está abierto desde marzo. Ya tiene telaraña y un puntal.
+- **Apertura de la apelación:** La sala entera bostezó en el descanso. Los peritos pidieron interrogar a todos.
+- **Victoria en la apelación:** Trofeo Mandíbula de Oro. El discurso fue largo, y el público bostezó de verdad.
+- **Derrota en la apelación:** El sueño del acusado quedó suspendido. Los despertadores se turnan, para descansar.
+
+## Periódico
+- **Un bostezo recorre la empresa y las pérdidas son cero:** El jefe quiere saber quién trabajaba antes.
+- **Aplazan reunión para agendar una reunión por falta de reunión:** Un comité se reunirá para entenderlo.
+- **Finanzas bosteza a plazos y todavía debe media boca abierta:** Una mosca entró como garantía.
+- **Almohada declara y el tribunal entero babea:** La baba quedó anexada al expediente.

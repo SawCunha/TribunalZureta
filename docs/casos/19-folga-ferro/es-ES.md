@@ -1,6 +1,6 @@
 # Caso 19: El Día Libre de la Plancha
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** planchar ropa en el día libre de la plancha
 - **Pena mínima:** darle los buenos días a la plancha
@@ -42,7 +42,7 @@ La tabla no habla; el narrador lee la carta una vez, durante el interrogatorio.
 **Grieta:** dice que pasó el domingo plegada detrás de la puerta, de cara a la pared, pero afirma que vio a la parte acusada encender la plancha en la cocina.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el microondas
 **Entrada:** Un testigo ha aceptado hablar con la identidad protegida. Está detrás de un biombo, con la voz distorsionada. El secretario ha dejado su café al lado. Ha vuelto hirviendo por el borde y helado por el centro.
@@ -230,3 +230,17 @@ La plancha aprovechó su día libre para sacarse un dinerillo en la cocina: sán
 - **Funérea Crisântema:** le rinde homenaje al día libre, que duró tan poco, con una flor de plástico.
 - **Tracílio Roementa:** la camisa recién planchada está tentadora. Pide que alejen la prueba del estrado.
 - **Cartomâncio Profetúrio:** ha visto a la plancha abrir un bar y ya sabe cuál es el plato del día.
+
+## Desenlaces
+- **Victoria:** Descanso colectivo. El acusado descansa, la plancha descansa, y la camisa que se las arregle.
+- **Pena mínima cumplida:** El acusado le dio los buenos días a la plancha, con café en la cama. Ella respondió después de las diez.
+- **Pena máxima cumplida:** El acusado pasa las vacaciones de la plancha en su lugar: en el estante, desenchufado. Ella mandó una foto.
+- **Apertura de la apelación:** La huelga siguió durante el descanso. La tostadora sostiene el cartel con las dos tostadas.
+- **Victoria en la apelación:** Hamaca para dos, por orden judicial. El cable se quedó en casa.
+- **Derrota en la apelación:** El acusado plancha la ropa de toda la ciudad. Con la mano. La plancha lo sigue por postal.
+
+## Periódico
+- **La plancha descansa y la ciudad entera sale con cara de pasa:** El alcalde dio su discurso dentro de una percha.
+- **Nevera hace huelga, pero deja la luz encendida por cotilla:** Quiere ver quién la abre de madrugada.
+- **La batidora pide la palabra y nadie recupera el oído:** El acta salió batida, con hielo.
+- **Ven a un hombre con camisa lisa un domingo y los vecinos llaman al cura:** Alguien se tenía que estar casando.

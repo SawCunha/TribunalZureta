@@ -210,5 +210,31 @@
     "funerea-crisantema": "la carcajada le parece una falta de respeto preciosa y pide otra, bajito.",
     "tracilio-roementa": "se comió la copia del discurso y entendió a la estatua.",
     "cartomancio-profeturio": "oyó la carcajada una semana antes y todavía no le encuentra la gracia."
-  }
+  },
+  "desfechos": {
+    "vitoria": "La estatua retiró la denuncia. Todavía se ríe, y la ciudad cobra entrada.",
+    "minima": "El acusado le contó un chiste serio a la estatua. Ella se rio de la corbata.",
+    "maxima": "El acusado se quedó en su lugar. La estatua mandó una postal: playa, sin palomas.",
+    "recurso": "La estatua intentó ponerse seria para la apelación. Duró lo que vimos.",
+    "vitoria-recurso": "El acusado tiene su propia estatua. Ella también tiene cosquillas.",
+    "derrota-recurso": "Pluma por pluma. La paloma donó las suyas, con autógrafo."
+  },
+  "jornal": [
+    {
+      "titulo": "Estatua de bronce suelta una carcajada, tira la espada y casi se cae del caballo",
+      "linha": "El caballo se rio por dentro, que es hueco."
+    },
+    {
+      "titulo": "Restauran una estatua durante seis años y le cambian la placa",
+      "linha": "La anterior decía “ya vuelvo”."
+    },
+    {
+      "titulo": "Alumnos descubren que la Historia da risa y los mandan a Geografía",
+      "linha": "Allá el relieve tampoco ayuda."
+    },
+    {
+      "titulo": "Paloma presta una pluma para el delito y cobra alquiler por la axila",
+      "linha": "La estatua pidió recibo entre risa y risa."
+    }
+  ]
 }

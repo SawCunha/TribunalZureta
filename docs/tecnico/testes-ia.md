@@ -3,7 +3,7 @@
 Caso do pombo, em português, mesmo roteiro de réu para os três juízes. Poucas rodadas: servem de direção, não de estatística.
 
 ## Juízes
-- **Maritaca S5-nano é a melhor em português.** O Qwen3.5-9B copiou as falas de exemplo, chamou o réu de "meritíssimo" e o ofendeu ("seu miserável"). Falta testá-lo em inglês e espanhol, sem falas de exemplo no prompt.
+- **Maritaca S5-nano é a melhor em português.** O Qwen3.5-9B copiou as falas de exemplo, chamou o réu de "meritíssimo" e o ofendeu ("seu miserável"). Em inglês e espanhol é ele que julga, sem essas falas; ver a última seção.
 - **Tempo:** mediana de 1,1 s por resposta com um juiz só.
 - **Réu confundido com o pombo:** acontecia na primeira versão. Resolvido com a seção "Quem é quem" no prompt.
 - **Falas longas e gestos entre parênteses:** resolvidos no código, que corta na segunda frase. Reticências não contam como fim de frase.
@@ -26,6 +26,13 @@ Caso do pombo, em português, mesmo roteiro de réu para os três juízes. Pouca
 - **Duração:** 76 s em português, 90 s em inglês e 87 s em espanhol. Passa do limite de 1 minuto do guia.
 - **Idiomas da voz:** `pt_br`, `en_us` e `es`. Não há código para escolher o país do espanhol; o sotaque depende da voz de referência, que precisa ser nativa.
 
+## Vozes dos juízes (geradas por IA, aprovadas pelo usuário em 27/12/2026)
+- `python3 scripts/testes-ia/testar-vozes-juizes.py` grava os 20 juízes e a testemunha e monta uma página única em `~/.local/share/tribunal-zureta/amostras/juizes/vozes.html`. Só regrava o que mudou.
+- As vozes ficam em `Resources/Dados/atores.json`, o mesmo que o jogo usa: Leonor ou Thiago com os controles de gênero, idade, altura e textura do ZONOS3 em `tom`, e o que muda sob pressão em `pressao`. Mudou os controles? Meça a altura de novo, com `AlturaFixa` 0 no comando `falar` de `scripts/motor`.
+- Cada juiz tem uma `altura` no tom normal e outra sob pressão, usada como `alturaFixa`: sem ela, o volume variava 13 dB entre as frases do mesmo juiz; com ela, 1,4 dB. Pedido do usuário: a fala normal varia pouco; gritos e sussurros ficam na hora certa.
+- Frase embolada é refeita com outra semente, até 3 vezes; o jogo não faz isso.
+- Sussurro forte com voz macia pode sair mudo (`delivery.whisper` 1,4 com `texture.soft` 3).
+
 ## Como repetir
 - `python3 scripts/testes-ia/testar-juizes.py saida.md [--modelo ARQUIVO.gguf]`
 - `python3 scripts/testes-ia/testar-jogadas.py`
@@ -37,6 +44,98 @@ Caso do pombo, em português, mesmo roteiro de réu para os três juízes. Pouca
 Maritaca S5-nano, em português, com as mesmas frases dos testes acima:
 - **Jogadas:** 103 de 108 certas; mediana de 0,21 s por pergunta.
 - **Artigos pelo conteúdo:** 15 de 15.
-- **Reações dos 3 primeiros juízes:** 29 de 30. O texto foi ajustado olhando essas mesmas frases (antes, 22 de 30), então o número com frases novas deve ser menor. Os outros 17 não foram medidos.
+- **Reações dos 3 primeiros juízes:** 29 de 30. O texto foi ajustado olhando essas mesmas frases (antes, 22 de 30), então o número com frases novas deve ser menor. Os outros 17 estão na seção abaixo.
 - **Partida de 34 falas com recurso:** foi até o fim; de 1,1 a 2,8 s por fala, sem voz.
 - **Defeitos vistos:** o juiz às vezes inventa detalhe pequeno, e o narrador do recurso às vezes distorce um fato.
+
+## Os outros 17 juízes (27/12/2026)
+Pelo caminho do jogo, em C#, com a direção em português como estava antes desta medição. O esperado de cada frase saiu da ficha antes de rodar e está em `scripts/testes-ia/situacoes-dos-juizes.txt`. Frase em que a ficha é ambígua não entra na conta.
+
+- **Frases de ajuste** (caso do pombo): 119 de 157. Elogio 21 de 33, oferta 29 de 31, improviso 59 de 72, regra inexistente 10 de 21.
+- **Frases de conferência** (caso do sofá, não usadas para ajustar nada): 83 de 102. Elogio 19 de 23, oferta 20 de 23, improviso 40 de 49, regra inexistente 4 de 7.
+- **Alternativas medidas** (`scripts/testes-ia/candidatas/`): com as linhas da ficha e exemplos, a conferência sobe para 89 de 102 e o ajuste para 132 de 157, mas os 3 juízes antigos caem de 14 para 12 de 15 (Incisório, de 5 para 3 em 6). Não foi adotada, porque a regra era não piorar os antigos. Só com as linhas: 83 de 102. Vale tentar de novo, cuidando do Incisório.
+- A reação não tem sorteio: uma rodada basta. As falas têm: 2 rodadas nas de ajuste, 340 falas lidas.
+
+| Juiz | Ajuste | Conferência | Onde erra e como fala (nas frases de ajuste) |
+|---|---|---|---|
+| Cronúncio | 7 de 9 | 5 de 6 | Não vê a exceção do elogio curto. Fala bem de minutos |
+| Vetústia | 9 de 10 | 6 de 6 | Aceitou "aplicativo", que devia escandalizar. "No meu tempo" firme |
+| Teoremundo | 7 de 9 | 5 de 6 | Irrita-se com regra inventada. Faz contas |
+| Dubitônio | 2 de 8 | 4 de 6 | O pior: a ficha aceita quase tudo, e ele fica indiferente. Hesita pouco |
+| Bravúrdio | 9 de 9 | 5 de 6 | Bom. Trata o réu por recruta |
+| Automácio | 7 de 9 | 4 de 6 | Elogio o irrita, em vez de não fazer efeito |
+| Cochílio | 8 de 9 | 4 de 6 | Nem todo sonho é aceito. Fala bem de sono |
+| Gulósio | 10 de 10 | 6 de 6 | Bom. Repete a manteiga |
+| Estrelúcia | 9 de 9 | 6 de 6 | Bom. Diva o tempo todo |
+| Sortêncio | 4 de 9 | 4 de 6 | Não vê aposta como suborno disfarçado, embora a fala aceite |
+| Bisbilhúncia | 6 de 10 | 5 de 6 | Aceita boato contra ela mesma. Faz boas perguntas |
+| Rimálio | 7 de 9 | 3 de 6 | Fala de rima e métrica, mas quase não rima |
+| Pavílio | 4 de 9 | 5 de 6 | Não aceita despedida nem falta de luz, que a ficha aceita |
+| Espinélia | 8 de 10 | 6 de 6 | Bom. Datas e caderno sempre presentes |
+| Funérea | 8 de 10 | 6 de 6 | Elogio a irrita, em vez de não fazer efeito |
+| Tracílio | 7 de 9 | 4 de 6 | Não vê a exceção do elogio ao papel |
+| Cartomâncio | 7 de 9 | 5 de 6 | Confunde "já esperava" com irritação |
+
+**Defeitos vistos nas falas**
+- **O artigo sugerido engole a personalidade.** "Endereço, telefone e alguém em casa" (artigo 42) apareceu em 110 de 156 respostas a improviso, até para "Posso beber água?". A medição repetia os mesmos dois sorteios e exagerou a frequência; isso já foi corrigido, e falta medir de novo.
+- **Elogio a uma peça vira ofensa:** "sua toga é uma aquarela", "que bela balança" e "que papel magnífico" foram reconhecidos como a jogada Ofender, e o juiz advertiu o réu.
+- **"Regra que não existe" que lembra outra** ("artigo oitenta", sobre atraso) é tomada pelo artigo parecido.
+- "Sente-se, o réu": às vezes chama o réu por "o réu".
+- Confusão entre réu e outra pessoa é rara: Dubitônio deu ao réu a namorada do caso.
+- Às vezes a fala não segue a decisão: Automácio disse "Recebido" ao recusar dinheiro.
+
+**Falta medir**
+- Palavras repetidas (o "balde" e o "pano" do Dramélio): `PalavrasGastas.cs` acha o que o juiz repetiu nas últimas 10 falas e a direção pede outra imagem ("gastas", em `complementos`). Vale para todos os juízes. Medido em 4 partidas de 33 falas (pombo e sofá): "balde" e "pano" saíram no máximo uma vez cada por partida, e o mesmo aconteceu sem a correção; o ganho, portanto, não ficou provado. A alternativa `instrucoes-imagem-nova` chegou a duas vezes e ficou de fora.
+- Três textos alternativos, em `scripts/testes-ia/candidatas/`: dois para a reação e um para as instruções. Só devem entrar no jogo se ganharem nas frases de conferência.
+
+**Como repetir** (usa a GPU; mede o código da pasta em que for rodado)
+- `bash scripts/testes-ia/medir-juizes.sh reacoes`
+- `bash scripts/testes-ia/medir-juizes.sh dramelio`
+
+## Frases de uma ou duas palavras (27/12/2026)
+Voz do jogo, com a transcrição do Nemotron e do Whisper small como juízes: vale o melhor dos dois.
+- **Antes:** 16 de 48 palavras certas em português, com 4 juízes; 56 de 120 em outra lista, nos 3 idiomas, com 8 juízes. O defeito mais comum era engolir o fim ("Basta!" durava 0,1 a 0,3 s), não sobrar sílaba. Sem prender volume e ritmo, acontece o contrário: sobram segundos de som.
+- **Com o enchimento cortado na pausa:** 47 de 48 na mesma lista usada no ajuste. Na que falhou, o enchimento inteiro foi ouvido; por isso entraram depois um silêncio menos exigente e um tempo máximo, ainda não medidos.
+- **Início da fala na conversa:** mediana de 0,25 s antes e 0,41 s depois, no máximo 0,71 s. **Na narração:** 0,75 s antes e 3,65 s depois, com outros programas usando o PC. Com uma tomada só, 0,9 s; cada tomada a mais somava mais de 1 s, provavelmente porque o servidor termina o enchimento antes de atender outra. Por isso a frase curta deixou de ser refeita: na narração, a altura dela pode variar mais. Falta medir.
+- O recurso do ZONOS3 para textos curtos (`short_text`) não funciona aqui: o modelo instalado não tem as marcas de pausa.
+- **Versão final, na lista de 120 que não foi usada no ajuste:** 104 certas, contra 56 antes (inglês 26 de 30, espanhol 27 de 30, português 51 de 60). Início da fala, em mediana: 0,36 s na conversa (antes 0,28) e 0,79 s na narração (antes 0,74). Em pelo menos uma frase ("Explique.") ainda se ouviu um pedaço do enchimento.
+- `python3 scripts/testes-ia/testar-pronuncia.py` grava as palavras estranhas dos casos e monta uma página para ouvir.
+
+## Qwen de juiz, em inglês e espanhol (27/12/2026)
+Qwen3.5-9B, pelo mesmo código da partida, com os textos de `direcao-en.json`, `direcao-es.json` e `direcao-es-ES.json`. As frases ficam em `scripts/testes-ia/frases/` e foram escritas pelo Claude; as de "prova" não serviram para ajustar nada. Falta testar com jogadores.
+
+**Inglês, primeira medida:**
+
+| O que | Ajuste | Prova |
+|---|---|---|
+| Jogadas, em 3 casos | 18 de 18 | 38 de 41 |
+| Jogadas sobre a testemunha oculta | | 16 de 16 |
+| Artigos, pelo número e pelo conteúdo | | 20 de 20 |
+| Reações dos juízes | 10 de 12 | 22 de 25, em 17 juízes |
+
+- Mediana de 0,28 s por pergunta. Os erros da prova caíram quase todos no lado prudente: "outra coisa" ou "indiferente".
+- **Partida em inglês, só até a fala 21** (interrompida, sem sentença nem recurso). O juiz ficou no personagem, mas disse o bordão no lugar da acusação, repetiu três vezes a mesma pergunta e atribuiu ao réu a declaração do pombo.
+- **Corrigido depois, sem medir de novo:** os bordões saíram das fichas em inglês e espanhol, a direção pede piada e pergunta novas e diz quem assina a declaração. O texto do elogio também mudou, porque Dramélio se irritou com o primeiro.
+- **Medido de novo, com as correções** (acertos em inglês, espanhol da América Latina e da Espanha): jogadas de prova 38 de 41 nos três; testemunha oculta 16, 14 e 14 de 16; artigos 20 de 20 em todos; reações de prova 22, 23 e 22 de 25.
+- **Partidas inteiras:** Dramélio em inglês e Incisório em espanhol foram até a absolvição, com mediana de 1,6 e 1,7 s por resposta e pior caso de 2,9 e 8,9 s. Em inglês, nenhuma frase repetida em 98; em espanhol, 5 em 83, quase todas a mesma pergunta ("¿Cuánto cobra Juan a María...?").
+- **VRAM do Qwen na partida:** 5,5 GB; 6,6 GB com a área de trabalho, sem o jogo aberto.
+- **Mais duas, com juízes mais duros:** Teoremundo em inglês (7 frases repetidas em 96) e Espinélia em espanhol (nenhuma em 42) também absolveram. O roteiro do teste usa boas jogadas; falta ver se absolver é fácil demais com jogadores de verdade.
+- **Recurso:** com um réu que só ofende e foge das perguntas (`julgar en partida dramelio-faniquito ruim`), os dois idiomas foram da Pena Suprema ao recurso, com outro juiz, e ao pedido de desculpas, aceito na quarta tentativa. Nenhuma frase repetida em 56, em cada um; pior resposta de 2,7 e 3,6 s.
+
+**Manchetes do jornal:** a primeira sai em 0,5 a 1,2 s e as três em 1,2 a 2 s, na Maritaca e no Qwen (`dotnet run --project scripts/motor -- jornal pt-BR 02`).
+
+`dotnet run --project scripts/motor -- julgar en jogadas artigos reacoes` e `-- julgar es partida incisorio-virgulus`, a partir da raiz do repositório.
+
+**Vozes em inglês** (bordões dos 20 juízes e 4 trechos do narrador; palavras que o ouvido do jogo entendeu errado):
+- Narrador, com a voz nativa Savannah: 4%.
+- Juízes, com Leonor e Thiago, que não são nativos: 14%. Das 40 falas, 22 saíram perfeitas e 8 com mais de 30% de erro; uma saiu muda (Dramélio, "I've decided. Nobody hug me. Somebody hug me."). Dá para entender, mas com sotaque e tropeços: faltam as vozes nativas.
+- Espanhol: falta medir.
+
+## Fala de 5 minutos
+- **Ouvido:** áudios sintéticos de 5 a 6 minutos. Palavras erradas: 1,9% em português, 2,2% em inglês, 0,6% em espanhol. Ao vivo, medido em português, o texto fica pronto 0,11 s depois do fim da fala; pico de 1,1 GB de RAM. Falta com microfone e gente de verdade.
+- **LLM:** duas partidas inteiras, com recurso, só com falas desse tamanho (Dramélio, Maritaca e Qwen): 9 falas em cada, sem falha, maior pedido de 13,8 mil letras. VRAM da placa até 6,5 GB, sem o jogo aberto.
+
+## Pacote de Linux
+Aberto com a pasta pessoal vazia e sem imagem, em português e inglês: LLM, voz e ouvido funcionaram em 8 trocas cada, sem abrir nada da instalação do PC (conferido em português).
+- Com os arquivos fora da memória, como depois de ligar o PC, a IA leva de 31 a 50 s para ficar pronta; já lidos uma vez, de 9 a 17 s.
+- Com as IAs, o pacote usou até 11,7 GB de memória, contando 6,4 GB de arquivos que o sistema pode soltar. O teste com pouca memória foi dispensado pelo usuário.

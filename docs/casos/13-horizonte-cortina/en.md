@@ -1,6 +1,6 @@
 # Case 13: The Horizon Behind the Curtain
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** hiding the horizon behind a curtain
 - **Minimum sentence:** wash the curtain
@@ -42,7 +42,7 @@ The sunset does not speak; the narrator reads the letter once, during questionin
 **Loophole:** it says it saw the defendant at noon, but it never shows up before five.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: a tourist's selfie stick
 **Entrance:** One witness would only testify anonymously, with a screen and a disguised voice. It came in folded. Then it stretched out, turned to the gallery, and asked everyone to squeeze in.
@@ -230,3 +230,17 @@ There was no horizon behind the curtain. It had gone on vacation: it bought a pa
 - **Funérea Crisântema:** treats the beige curtain as a shroud in poor taste and offers a black one.
 - **Tracílio Roementa:** a curtain is fabric, and he is a moth. He asks to examine the hem in private.
 - **Cartomâncio Profetúrio:** has seen what is behind the curtain and asks the defendant not to spoil the surprise.
+
+## Endings
+- **Victory:** The defendant opened the curtain. There was the sea. One tourist asked for the curtain back.
+- **Minimum sentence served:** The defendant washed the curtain. Two miles of it, by hand. Half of it shrank.
+- **Maximum sentence served:** The defendant holds the horizon in place. If they sneeze, the ship runs aground.
+- **Appeal opening:** The curtain is still closed. The ship asked if it will be much longer.
+- **Victory on appeal:** The defendant sailed to the horizon to check on it. The horizon stepped back, to be polite.
+- **Defeat on appeal:** The overlook was one curtain short. The defendant was the right height.
+
+## Newspaper
+- **Horizon disappears, and tourists give a beige curtain a standing ovation:** They asked for an encore. It closed again.
+- **Agency sells half-price tickets to anyone looking with one eye:** Pirates get in free and demand a window seat.
+- **Ship can't find the end of the sea and has honked at three fish:** One of them honked back.
+- **Man climbs to the lookout with a four-kilometer rod, says it's hand luggage:** It was. The hand was in the next town.

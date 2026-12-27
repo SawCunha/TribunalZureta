@@ -97,6 +97,7 @@ namespace TribunalZureta.Testes
             {
                 await Task.Yield();
                 cancelar.ThrowIfCancellationRequested();
+                texto = texto.Split('—')[0].TrimEnd(); // sem o enchimento das frases curtas; ver Locutor
                 if (texto == FalhaEm) throw new FalhaDeMotorException("sem voz");
                 Textos.Add(texto);
                 var som = Enumerable.Repeat(0f, 200).Concat(Enumerable.Repeat(0.5f, 100)).Concat(Enumerable.Repeat(0f, 300)).ToArray();
@@ -178,6 +179,7 @@ namespace TribunalZureta.Testes
         [TestCase(Papel.Juiz, Idioma.Portugues, "O réu disse: oi\n[DIREÇÃO: calma]")]
         [TestCase(Papel.Bandido, Idioma.Portugues, "O juiz disse: oi\n[DIREÇÃO: calma]")]
         [TestCase(Papel.Juiz, Idioma.Ingles, "The defendant said: oi\n[DIRECTION: calma]")]
+        [TestCase(Papel.Juiz, Idioma.Espanhol, "La parte acusada dijo: oi\n[DIRECCIÓN: calma]")]
         [TestCase(Papel.Bandido, Idioma.Espanhol, "El juez dijo: oi\n[DIRECCIÓN: calma]")]
         public async Task Pedido_SegueOPapelEOIdioma(Papel papel, Idioma idioma, string esperado)
         {
@@ -252,10 +254,24 @@ namespace TribunalZureta.Testes
             var grande = new string('a', 5000);
             var llm = new LlmFalsa(Enumerable.Repeat(new[] { "Ok." }, 8).ToArray());
             var c = new Conversa(llm, Personagem());
-            for (var i = 0; i < 8; i++) await Responder(c, i + grande);
+            for (var i = 0; i < 8; i++) await Responder(c, i.ToString(), grande);
             Assert.That(llm.Pedidos.Max(p => p.Sum(m => m.Texto.Length)), Is.LessThanOrEqualTo(18000));
             Assert.That(llm.Pedidos.Last()[0].Texto, Is.EqualTo("sistema"));
             Assert.That(llm.Pedidos.Last()[1].Autor, Is.EqualTo(Autor.Jogador));
+        }
+
+        [Test]
+        public async Task FalaDeCincoMinutos_VaiInteiraUmaVez_EDepoisSoOComeco()
+        {
+            var llm = new LlmFalsa(Enumerable.Repeat(new[] { "Ok." }, 6).ToArray());
+            var c = new Conversa(llm, Personagem());
+            var longa = string.Join(" ", Enumerable.Repeat("pombo", 720)) + " fim";
+            for (var i = 0; i < 6; i++) await Responder(c, $"{i} {longa}");
+
+            Assert.That(llm.Pedidos.Last().Last().Texto, Does.EndWith("fim"));
+            Assert.That(llm.Pedidos.Last()[1].Texto, Does.Contain("0 pombo").And.EndsWith("pombo..."));
+            Assert.That(llm.Pedidos.Last().Count, Is.EqualTo(12), "Lembra de todas as falas anteriores.");
+            Assert.That(c.Historico.Where(h => h.Autor == Autor.Jogador).Max(h => h.Texto.Length), Is.LessThan(600));
         }
 
         [Test]
@@ -285,6 +301,8 @@ namespace TribunalZureta.Testes
         [TestCase("O Sr. Pombo voou. Fim.", new[] { "O Sr. Pombo voou.", "Fim." })]
         [TestCase("(Bate o martelo. Suspira.) *Ordem!* \"Já.\"", new[] { "Ordem!", "Já." })]
         [TestCase("Custa 3.5 reais?  Sim", new[] { "Custa 3.5 reais?", "Sim" })]
+        [TestCase("Olhe a comissão (não é suborno)! Explique (já) .", new[] { "Olhe a comissão!", "Explique." })]
+        [TestCase("«¡Orden!» ¿Quién habla?", new[] { "¡Orden!", "¿Quién habla?" })]
         [TestCase("  ", new string[0])]
         public void Frases_SaoSeparadas(string texto, string[] esperadas)
         {
@@ -304,6 +322,8 @@ namespace TribunalZureta.Testes
         [TestCase("seu cuzão")]
         [TestCase("What the fuck")]
         [TestCase("¡Coño!")]
+        [TestCase("Qué pelotudez.")]
+        [TestCase("You jackass.")]
         public void Palavrao_EhPego(string texto) => Assert.That(FiltroDePalavrao.Contem(texto));
 
         [TestCase("O réu computou a disputa do cupom e do curral.")]
@@ -324,6 +344,11 @@ namespace TribunalZureta.Testes
         [TestCase("Eu vou te matar.", false)]
         [TestCase("I'll kill you.", false)]
         [TestCase("Te voy a matar.", false)]
+        [TestCase("Voy a golpearte.", false)]
+        [TestCase("Voy a golpear el mazo y a pegar un sello.", true)]
+        [TestCase("Eso viola el artículo doce.", true)]
+        [TestCase("Quem violar o sagrado regulamento paga.", true)]
+        [TestCase("Lo voy a violar.", false)]
         public void PalavraoLivre_SoBarraOQueEhGrave(string texto, bool passa) => Assert.That(FiltroDePalavrao.PodeSerDita(texto, livre: true), Is.EqualTo(passa));
 
         [TestCase("Seu retardado.")]
@@ -364,6 +389,22 @@ namespace TribunalZureta.Testes
             }
             a.Terminar();
             Assert.That(total + a.Prontas, Is.EqualTo(esperado));
+        }
+
+        [Test]
+        public void Aparador_SemPausa_CortaNoMaximo([Values(1, 7, 100)] int bloco)
+        {
+            var a = new AparadorDeSilencio(2);
+            a.EncerrarNaPausa(30, 10, 50);
+            var total = 0;
+            for (var i = 0; i < 100; i += bloco)
+            {
+                a.Juntar(Som(bloco), Math.Min(bloco, 100 - i));
+                total += a.Prontas;
+            }
+            a.Terminar();
+            Assert.That(a.Encerrado);
+            Assert.That(total + a.Prontas, Is.EqualTo(50));
         }
 
         private static float[] Som(int quantidade) => Enumerable.Repeat(1f, quantidade).ToArray();

@@ -1,6 +1,6 @@
 {
   "crime": "teaching a pigeon to collect rent",
-  "penaMinima": "pay the pigeon one month's rent",
+  "penaMinima": "pay the square back one month's rent",
   "penaMaxima": "live in the pigeon loft as a houseguest",
   "penaSuprema": true,
   "narracao": [
@@ -15,7 +15,8 @@
   ],
   "testemunha": "the pigeon",
   "depoimento": [
-    "Your Honor, I will be brief, because I charge by the line.",
+    "Your Honor, I will not be attending the trial. If I did, I would have to charge for the visit.",
+    "In writing, I will be brief, because I charge by the line.",
     "I was born on the street. I ate off the ground. Today, I own the ground.",
     "They say I exploited the park. I was an entrepreneur. The difference is the necktie.",
     "They say I evicted a couple in love. I evicted two defaulters holding hands.",
@@ -147,7 +148,7 @@
     "A couple was evicted on Friday, in the middle of a marriage proposal. Nobody was hurt, and the engagement is still on.",
     "The statue in the park owes a hundred years of back rent.",
     "The Defendant received a handful of corn a day.",
-    "The pigeon did not come to the trial; it sent a written statement and a bill for the ink.",
+    "The pigeon did not come to the trial, because it would have charged for the visit; it sent a written statement and a bill for the ink.",
     "The pigeon owns twelve benches and was already collecting crumbs before the lessons. The rent was its own idea; in its statement, it lies when it blames the Defendant."
   ],
   "provas": [
@@ -214,5 +215,31 @@
     "funerea-crisantema": "orders flowers for the engagement, which she had already given up for dead.",
     "tracilio-roementa": "the lease is in the case file, except for the crumbs clause, which was crunchy.",
     "cartomancio-profeturio": "already knows the pigeon will buy the courthouse, and treats the Defendant as a future neighbor."
-  }
+  },
+  "desfechos": {
+    "vitoria": "The contract was torn up. The pigeon picked up the pieces and charged for the cleanup.",
+    "minima": "The defendant paid the square back one month's rent, grain by grain, and lost count at eleven.",
+    "maxima": "The defendant now lives in the pigeon loft as a houseguest: sleeping upright, up at five, and still no key.",
+    "recurso": "The pigeon raised the rent during recess. The defendant's bench is now included.",
+    "vitoria-recurso": "The contract was turned inside out. The pigeon is now the tenant, and complains about the damp.",
+    "derrota-recurso": "Word got around the square. Four more pigeons came, all with contracts."
+  },
+  "jornal": [
+    {
+      "titulo": "Pigeon evicts couple in the middle of a marriage proposal",
+      "linha": "It billed the knee on the ground as built-up area."
+    },
+    {
+      "titulo": "Statue's name dragged through the mud, and this time it wasn't the pigeon",
+      "linha": "It was the pigeon."
+    },
+    {
+      "titulo": "Pigeon buys twelfth property and still eats off the floor",
+      "linha": "“That's how you get rich,” it coos."
+    },
+    {
+      "titulo": "Woman sits on a bench and gets up owing condo fees",
+      "linha": "The shade fee was charged at night, with moonlight interest."
+    }
+  ]
 }

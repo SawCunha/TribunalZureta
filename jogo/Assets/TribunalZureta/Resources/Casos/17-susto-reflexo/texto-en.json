@@ -210,5 +210,31 @@
     "funerea-crisantema": "covers the mirrors in the courtroom with black cloth, out of respect.",
     "tracilio-roementa": "the discount code has been redeemed, orally.",
     "cartomancio-profeturio": "his reflection arrives two seconds early. He understands the situation."
-  }
+  },
+  "desfechos": {
+    "vitoria": "The defendant and the reflection made up. They both apologized at the same time.",
+    "minima": "The defendant sent flowers to the mirror. The mirror counted twice as many.",
+    "maxima": "Ten years of combing from memory. The memory wasn't great either.",
+    "recurso": "The reflection went back into the mirror for the appeal. It asked to be filmed from its good side.",
+    "vitoria-recurso": "The reflection stepped out to dance with the defendant. The mirror is holding its place.",
+    "derrota-recurso": "The reflection rehearsed all week. It said boo."
+  },
+  "jornal": [
+    {
+      "titulo": "Reflection gets a scare and runs off deeper into the mirror",
+      "linha": "It was spotted in a bus's rearview."
+    },
+    {
+      "titulo": "Cream works too well, and man leaves the bathroom in a diaper",
+      "linha": "He went back to exchange the cream and the diaper."
+    },
+    {
+      "titulo": "Phone doesn't recognize its owner without a filter and calls the police",
+      "linha": "The police asked for the filter too."
+    },
+    {
+      "titulo": "Reflection demands a day off, and residents brush their teeth by guesswork",
+      "linha": "One of them combed the neighbor."
+    }
+  ]
 }

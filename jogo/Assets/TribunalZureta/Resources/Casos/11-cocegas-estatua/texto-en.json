@@ -210,5 +210,31 @@
     "funerea-crisantema": "finds the laugh beautifully disrespectful and asks, very softly, for an encore.",
     "tracilio-roementa": "ate the copy of the speech, and sided with the statue.",
     "cartomancio-profeturio": "heard the laugh a week early and still does not get the joke."
-  }
+  },
+  "desfechos": {
+    "vitoria": "The statue dropped the charges. It is still laughing, and the city is selling tickets.",
+    "minima": "The defendant told the statue a serious joke. It laughed at the tie.",
+    "maxima": "The defendant took its place. The statue sent a postcard: beach, no pigeons.",
+    "recurso": "The statue tried to look serious for the appeal. We all saw how long that lasted.",
+    "vitoria-recurso": "The defendant got a statue of their own. It is ticklish too.",
+    "derrota-recurso": "A feather for a feather. The pigeon donated his, autographed."
+  },
+  "jornal": [
+    {
+      "titulo": "Bronze statue bursts out laughing, drops its sword and nearly falls off the horse",
+      "linha": "The horse laughed inside, where it's hollow."
+    },
+    {
+      "titulo": "City restores statue for six years and replaces the plaque",
+      "linha": "The old one said “back in five.”"
+    },
+    {
+      "titulo": "Students find out History is funny and are sent to Geography",
+      "linha": "The terrain there doesn't help either."
+    },
+    {
+      "titulo": "Pigeon lends a feather for the crime and charges rent on the armpit",
+      "linha": "The statue asked for a receipt between giggles."
+    }
+  ]
 }

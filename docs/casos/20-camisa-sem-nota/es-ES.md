@@ -1,6 +1,6 @@
 # Caso 20: La Camisa sin Factura
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** plantar botones y cosechar una camisa sin factura
 - **Pena mínima:** declarar las mangas
@@ -42,7 +42,7 @@ El espantapájaros no habla; el narrador lee la etiqueta una vez, durante el int
 **Grieta:** dice que antes de la parte acusada el huerto solo daba lechuga y que jamás se pondría ropa de allí, pero se queja de que la del año pasado le picaba en el hombro.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: la lechuga del huerto
 **Entrada:** Un testigo ha venido a declarar en secreto. Está detrás de un biombo, con la voz distorsionada. El secretario, que está a dieta, ya lo ha saludado. Sin entusiasmo.
@@ -229,3 +229,17 @@ Al cavar el bancal, el Bandido encontró el cuaderno de encargos del espantapáj
 - **Funérea Crisântema:** ha pedido un minuto de silencio por el sexto botón, que no prendió.
 - **Tracílio Roementa:** es la prueba más apetitosa de su carrera. La manga izquierda sigue entera, por ahora.
 - **Cartomâncio Profetúrio:** ya ha visto la próxima cosecha y aprovecha para encargar un pijama.
+
+## Desenlaces
+- **Victoria:** El acusado salió vestido con su propia cosecha. El inspector pidió la receta de la tierra.
+- **Pena mínima cumplida:** El acusado declaró las mangas. La derecha quedó bajo revisión.
+- **Pena máxima cumplida:** El acusado riega el traje todos los días. Por ahora, le queda al espantapájaros.
+- **Apertura de la apelación:** Durante el descanso brotó un cuello. La defensa lo niega.
+- **Victoria en la apelación:** Semana de la moda del huerto. El espantapájaros desfiló quieto y lo aplaudieron de pie.
+- **Derrota en la apelación:** El acusado plantó la factura. Nacieron las copias.
+
+## Periódico
+- **Camisa nace en un huerto y la multan antes de abrir el primer botón:** Lloró a manga suelta.
+- **Inspector revisa el bolsillo de una planta y halla una oruga con cambio:** Ella pidió factura.
+- **Agricultor riega unas bragas y cosecha un tendedero entero:** La vecina jura que las semillas eran suyas.
+- **Moda orgánica: camisa con raíces no se va en la segunda cita:** Ni en la tercera. Prendió en el sofá.

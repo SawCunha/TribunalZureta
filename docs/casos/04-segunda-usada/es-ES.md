@@ -1,6 +1,6 @@
 # Caso 04: El Lunes Usado
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** vender un lunes usado como si fuera viernes
 - **Pena mínima:** reembolsar un domingo
@@ -42,7 +42,7 @@ El viernes ha llegado tarde, ha dejado una carta y ya se marchaba; el narrador l
 **Grieta:** dice que la etiqueta es falsificada y que jamás vendería su nombre, pero en la frase siguiente cuenta que le vendió la etiqueta a la parte acusada.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el despertador del comprador
 **Entrada:** Un testigo ha pedido protección. Está detrás de un biombo, con la voz distorsionada. Estaba citado a las nueve. Ha empezado a las seis, y nadie ha conseguido darle al botón.
@@ -227,3 +227,17 @@ El lunes era del propio comprador. Lo tiró a la basura la semana anterior, desp
 - **Funérea Crisântema:** propone un velatorio para el domingo, que ya se ha gastado y nadie ha enterrado.
 - **Tracílio Roementa:** se ha comido la etiqueta de arriba y ahora en autos solo consta el lunes.
 - **Cartomâncio Profetúrio:** ya ha vivido el próximo lunes y no lo recomienda.
+
+## Desenlaces
+- **Victoria:** El acusado salió directo al viernes. El lunes se quedó a pagar la cuenta.
+- **Pena mínima cumplida:** El acusado reembolsó un domingo. Vino usado, con sofá y arrepentimiento.
+- **Pena máxima cumplida:** Siete lunes seguidos. El tercero preguntó qué tal el fin de semana.
+- **Apertura de la apelación:** La apelación quedó para un lunes. Nadie quiso firmar.
+- **Victoria en la apelación:** El acusado se subió a la ola de la semana y bajó el viernes. El miércoles quedó mojado.
+- **Derrota en la apelación:** Le encadenaron el lunes al pie. El lunes tampoco está contento.
+
+## Periódico
+- **Hombre compra un viernes, lo abre en casa y sale una reunión:** Venía con acta y una galleta revenida.
+- **Empleado va a trabajar en chanclas por error y lo hacen director:** La empresa ahora exige pedicura.
+- **Estafador vende un puente y la víctima recibe un martes estirado:** Se le rompió a media jornada.
+- **Cliente marca uno para reclamar, dos para desistir y tres para llorar:** El tres fue el mejor calificado.

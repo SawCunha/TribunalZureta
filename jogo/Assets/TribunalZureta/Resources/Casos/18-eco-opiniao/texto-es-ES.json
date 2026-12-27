@@ -207,5 +207,31 @@
     "funerea-crisantema": "el eco es la despedida que no quiere irse. Se emociona.",
     "tracilio-roementa": "se ha merendado el cuaderno de ventas y repite \"depende\".",
     "cartomancio-profeturio": "ya sabía la opinión antes de que abrieran la botella: depende."
-  }
+  },
+  "desfechos": {
+    "vitoria": "El acusado abrió la botella. La montaña volvió a repetirlo todo, ahora con opinión propia.",
+    "minima": "El acusado lo repite todo dos veces. El acusado lo repite todo dos veces.",
+    "maxima": "El acusado es el eco oficial de la montaña. Un turista gritó hola, y tuvo que responder hasta Navidad.",
+    "recurso": "La montaña ya respondió a la sentencia anterior. La respuesta debe llegar la semana que viene.",
+    "vitoria-recurso": "Gira agotada. El acusado canta, la sierra repite, y nadie paga derechos.",
+    "derrota-recurso": "Embotellaron al acusado. En la mesa de la comida ya están de acuerdo con él."
+  },
+  "jornal": [
+    {
+      "titulo": "Cuñado abre una botella de opinión en la comida y el arroz pide permiso para irse",
+      "linha": "La ensalada se quedó, pero sin tomar partido."
+    },
+    {
+      "titulo": "Bebé comenta la economía, eructa y lo llaman visionario",
+      "linha": "Subió la bolsa. La de pañales."
+    },
+    {
+      "titulo": "Turista grita su propio nombre en la montaña y nadie se lo confirma",
+      "linha": "Volvió a casa como “visitante”."
+    },
+    {
+      "titulo": "Dentista comenta de fútbol con la mano en la boca del portero",
+      "linha": "Fue lo único que paró en el año."
+    }
+  ]
 }

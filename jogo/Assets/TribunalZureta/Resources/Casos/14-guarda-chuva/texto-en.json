@@ -207,5 +207,31 @@
     "funerea-crisantema": "mourns the drops that never found their ground, each one by name.",
     "tracilio-roementa": "the wet form lost its crunch. He treats it as tampering with evidence.",
     "cartomancio-profeturio": "warns that the window will open on a sunny day, and that the defendant will be on vacation."
-  }
+  },
+  "desfechos": {
+    "vitoria": "The rain gave its permission. The defendant celebrated in a puddle, umbrella open, feet soaked.",
+    "minima": "The defendant says excuse me to every drop. The third one said no.",
+    "maxima": "The defendant is an umbrella's umbrella. The umbrella says they leak.",
+    "recurso": "The rain was summoned for the appeal. It sent word that it will come in the afternoon.",
+    "vitoria-recurso": "The rain apologized, in seven colors. The defendant accepted all of them.",
+    "derrota-recurso": "The permit came through. It is valid on the inside only."
+  },
+  "jornal": [
+    {
+      "titulo": "Man opens unstamped umbrella and soaks the entire bureaucracy",
+      "linha": "The stamp was found floating, in triplicate."
+    },
+    {
+      "titulo": "Puddle fails inspection for being wet",
+      "linha": "It may appeal once dry."
+    },
+    {
+      "titulo": "Rain fills in the form wrong and has to fall all over again",
+      "linha": "This time in block letters."
+    },
+    {
+      "titulo": "Plastic plant has waited for water since March and remains hopeful",
+      "linha": "The clerk is also plastic."
+    }
+  ]
 }

@@ -2,20 +2,28 @@
 
 Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligência artificial. Você é o Bandido: fale ou digite a sua defesa e tente convencer o juiz de que alugar um pombo não é crime.
 
+**Feito com 80% vozes da cabeça, 19% Claude e 1% Google Search.**
+
 ![O Narrador e os juízes](arte/personagens/previa.png)
 
-> **Em desenvolvimento.** O menu, a seleção de casos e o tribunal animado já funcionam na Unity, mas o julgamento ainda não está ligado à cena. Ele pode ser jogado por texto, no terminal.
+> **Em desenvolvimento.** O julgamento já roda na Unity, da narração à sentença, com voz e nos quatro idiomas. Falta jogar partidas inteiras, testar o microfone e o Windows e ajustar o equilíbrio.
 
 ## Como é o jogo
 
 - **20 casos** absurdos, nunca graves, abertos em sequência.
 - **20 juízes**, cada um com o seu caso, a sua mania e uma história que ele só conta depois de absolver você.
+- **Pare quando quiser:** o julgamento fica guardado, e você continua de onde parou.
+- **Diário Zureta:** cada caso abre com um jornal de manchetes absurdas, escritas na hora pela IA.
 - **69 artigos** no regulamento, que você descobre e coleciona.
-- **Voz ou texto:** o juiz ouve, responde falando e muda de tom.
-- **IA no seu computador:** sem conta, sem API e sem custo por uso.
-- **Idiomas:** português do Brasil, inglês e espanhol (América Latina e Espanha). Parte da tradução ainda está pendente.
+- **Voz ou texto:** o juiz ouve e responde falando. Cada um dos 20 tem a sua voz, e grita ou sussurra quando perde a paciência.
+- **Testemunha oculta:** depõe atrás de um biombo, com a voz disfarçada, e ninguém avisa de que lado ela está.
+- **Juízes imprevisíveis:** eles inventam regras na hora, pulam as perguntas ou pedem a defesa antes da hora.
+- **IA no seu computador:** sem conta, sem API e sem custo por uso. Ela carrega ao abrir o jogo e troca junto com o idioma.
+- **Idiomas:** português do Brasil, inglês e espanhol (América Latina e Espanha). Os juízes já julgam em todos, mas em inglês e espanhol ainda falam com sotaque.
 
-Na primeira versão, a IA faz só os juízes. Depois, também será possível ser o Juiz e julgar um Bandido feito pela IA.
+Na primeira versão, a IA faz só os juízes. Nos planos:
+- ser o Juiz e julgar um Bandido feito pela IA;
+- um modo em que a IA cria o caso inteiro, com conquistas próprias.
 
 ## Requisitos
 
@@ -25,7 +33,7 @@ Na primeira versão, a IA faz só os juízes. Depois, também será possível se
 | Processador | 4 núcleos com AVX2 |
 | Memória | 8 GB |
 | Placa de vídeo | 8 GB de VRAM, com Vulkan |
-| Espaço | 10 GB só em português; 16 GB com todos os idiomas |
+| Espaço | 13 GB em SSD; 26 GB durante a instalação |
 
 O motor de IA só foi testado no Linux até agora. Detalhes em [docs/tecnico/requisitos.md](docs/tecnico/requisitos.md).
 
@@ -42,25 +50,37 @@ Depois, instale a Unity **6000.7.1f1** pelo Unity Hub.
 
 ## Experimentar
 
-**Julgamento por texto**, com o caso do pombo:
+**Jogo na Unity:** abra a pasta `jogo/` pelo Unity Hub e rode a cena `Assets/Scenes/Menu.unity`.
+
+**Julgamento por texto**, no terminal, com o caso do pombo:
 
 ```bash
 python3 scripts/testes-ia/jogar.py
 ```
 
-**Jogo na Unity:** abra a pasta `jogo/` pelo Unity Hub e rode a cena `Assets/Scenes/Menu.unity`.
+**Vozes dos juízes e da testemunha**, numa página para ouvir (precisa de `ffmpeg` e do .NET SDK 10; leva alguns minutos na primeira vez):
+
+```bash
+python3 scripts/testes-ia/testar-vozes-juizes.py
+```
+
+As vozes são geradas por IA, a partir das que vêm com o ZONOS3-Mini.
 
 **Testes**, com o editor fechado:
 
 ```bash
-unity test jogo --mode EditMode --output /tmp/edit.xml
+unity test "$PWD/jogo" --mode EditMode --output /tmp/edit.xml
 ```
 
 **Gerar o jogo** para Linux e Windows, em `dist/` ([detalhes](docs/tecnico/compilar.md)):
 
 ```bash
-bash scripts/compilar.sh
+python3 scripts/build.py                # no Linux: tudo, com as IAs (12,6 GB)
+py scripts\build.py --instalar          # no Windows: instala o que falta e gera o instalador completo
+python3 scripts/build.py --sem-ias      # só o jogo
 ```
+
+O pacote completo de Windows precisa ser gerado num Windows, por causa da voz; essa parte e o instalador ainda não foram testados lá.
 
 ## Pastas
 
@@ -69,7 +89,8 @@ bash scripts/compilar.sh
 | `jogo/` | Projeto da Unity |
 | `arte/` | Scripts que geram a arte, a música e os efeitos, com uma pasta por caso e por personagem |
 | `docs/` | `jogo/` (regras), `casos/`, `personagens/`, `tecnico/` e o plano |
-| `scripts/` | Instalação, protótipo por texto e testes da IA |
+| `scripts/` | Instalação, geração do jogo, protótipo por texto e testes da IA |
+| `licencas/` | Licenças das IAs, bibliotecas e fontes |
 
 Comece por [docs/plano.md](docs/plano.md) para ver o que falta, [docs/jogo/tribunal.md](docs/jogo/tribunal.md) para as regras e [docs/tecnico/motor.md](docs/tecnico/motor.md) para a IA.
 

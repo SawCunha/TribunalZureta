@@ -9,18 +9,17 @@ namespace TribunalZureta
     {
         private const int Colunas = 5;
         private const float EntreNumeros = 114f;
-        private const float DuracaoDaEntrada = 0.9f, DuracaoDaFolha = 0.35f;
 
-        private readonly VisualElement _fundo, _livro, _esquerda, _capa, _folha, _capitulos, _numeros, _artigo, _lacre;
+        private readonly VisualElement _capitulos, _numeros, _artigo, _lacre;
         private readonly Label _nome, _total, _titulo, _texto;
         private readonly Button _voltar;
+        private readonly MovimentoDoLivro _movimento;
         private readonly Action<VisualElement, bool> _ligarFoco;
         private readonly Action _aoFechar;
         private readonly int[] _lidos; // o último artigo visto de cada capítulo
         private Perfil _perfil;
         private int _capitulo;
-        private float _entrada, _viradaDaFolha = 1f, _chegadaDoArtigo = 1f;
-        private bool _paraFrente;
+        private float _chegadaDoArtigo = 1f;
 
         /// <param name="ligarFoco">Som e seleção da tela que mostra o livro; o segundo valor diz se passar o mouse já seleciona.</param>
         /// <param name="aoFechar">Devolve a seleção a quem abriu o livro.</param>
@@ -28,11 +27,7 @@ namespace TribunalZureta
         {
             _ligarFoco = ligarFoco;
             _aoFechar = aoFechar;
-            _fundo = raiz.Q("livro-fundo");
-            _livro = raiz.Q("livro");
-            _esquerda = raiz.Q("livro-esquerda");
-            _capa = raiz.Q("livro-capa");
-            _folha = raiz.Q("folha");
+            _movimento = new MovimentoDoLivro(raiz);
             _capitulos = raiz.Q("capitulos");
             _numeros = raiz.Q("numeros");
             _artigo = raiz.Q("artigo");
@@ -42,7 +37,7 @@ namespace TribunalZureta
             _titulo = raiz.Q<Label>("artigo-numero");
             _texto = raiz.Q<Label>("artigo-texto");
             _voltar = raiz.Q<Button>("livro-voltar");
-            foreach (var peca in new[] { _livro, _esquerda, _capa, _folha, _artigo, _lacre }) peca.usageHints = UsageHints.DynamicTransform;
+            _artigo.usageHints = _lacre.usageHints = UsageHints.DynamicTransform;
 
             _lidos = new int[Regulamento.Capitulos.Count];
             for (var i = 0; i < _lidos.Length; i++)
@@ -62,12 +57,9 @@ namespace TribunalZureta
         {
             _perfil = perfil;
             Aberto = true;
-            _entrada = 0f;
-            _viradaDaFolha = 1f;
             _total.text = string.Format(Textos.De("regulamento.total"), perfil.ArtigosDescobertos, Regulamento.Artigos);
-            _fundo.style.display = DisplayStyle.Flex;
             MostrarCapitulo(_capitulo);
-            Animar(0f); // o primeiro quadro já sai com o livro fechado
+            _movimento.Abrir();
             return Numero(_lidos[_capitulo]);
         }
 
@@ -76,7 +68,7 @@ namespace TribunalZureta
             if (!Aberto) return;
             Aberto = false;
             _aoFechar();
-            _fundo.style.display = DisplayStyle.None;
+            _movimento.Fechar();
         }
 
         private VisualElement Numero(int artigo) => _numeros[artigo - Regulamento.Capitulos[_capitulo].Primeiro];
@@ -105,8 +97,7 @@ namespace TribunalZureta
         private void Virar(int capitulo)
         {
             if (capitulo == _capitulo) return;
-            _paraFrente = capitulo > _capitulo;
-            _viradaDaFolha = 0f;
+            _movimento.Virar(capitulo > _capitulo);
             MostrarCapitulo(capitulo);
         }
 
@@ -176,35 +167,12 @@ namespace TribunalZureta
         public void Animar(float segundos)
         {
             if (!Aberto) return;
-            if (_entrada < 1f || segundos == 0f)
-            {
-                _entrada = Mathf.Min(1f, _entrada + segundos / DuracaoDaEntrada);
-                Entrar(_entrada * DuracaoDaEntrada);
-            }
-
-            _viradaDaFolha = Mathf.Min(1f, _viradaDaFolha + segundos / DuracaoDaFolha);
-            var virada = Animacao.Suave(_viradaDaFolha);
-            _folha.Escalar(Mathf.Cos(Mathf.PI * (_paraFrente ? virada : 1f - virada)), 1f);
-            _folha.style.visibility = _viradaDaFolha < 1f ? Visibility.Visible : Visibility.Hidden;
-
+            _movimento.Animar(segundos);
             _chegadaDoArtigo = Mathf.Min(1f, _chegadaDoArtigo + segundos / 0.22f);
             var chegada = 0.9f + 0.1f * Animacao.Mola(_chegadaDoArtigo);
             _artigo.Escalar(chegada, chegada);
             _artigo.style.opacity = _chegadaDoArtigo;
             _lacre.Girar(7f * (1f - _chegadaDoArtigo) * Mathf.Sin(_chegadaDoArtigo * 20f));
-        }
-
-        // O livro cai fechado no meio da tela; a capa gira na lombada e vira o lado esquerdo.
-        private void Entrar(float t)
-        {
-            var queda = Animacao.Mola(Animacao.Parte(t, 0f, 0.35f));
-            var abertura = Animacao.Suave(Animacao.Parte(t, 0.4f, 0.5f));
-            _fundo.style.opacity = Animacao.Parte(t, 0f, 0.15f);
-            _livro.Mover(-370f * (1f - abertura), -900f * (1f - queda));
-            _livro.Girar(-9f * (1f - queda));
-            _capa.Escalar(Mathf.Max(0f, Mathf.Cos(Mathf.PI * abertura)), 1f);
-            _capa.style.visibility = abertura < 0.5f ? Visibility.Visible : Visibility.Hidden;
-            _esquerda.Escalar(Mathf.Max(0f, -Mathf.Cos(Mathf.PI * abertura)), 1f);
         }
     }
 }

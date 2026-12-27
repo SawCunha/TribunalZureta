@@ -14,7 +14,7 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 3. Pena conforme o crime: cada crime tem pena mínima e máxima; ver `docs/jogo/crimes.md`. Alguns crimes têm a Pena Suprema: pedir desculpas até o juiz aceitar.
 4. Avisar antes de punir: a primeira falta de respeito gera advertência; punição, só se repetir.
 
-**Controle:** o jogo calcula o nível e libera cada desvio; a IA só interpreta. Regras inventadas saem de uma lista pronta do jogo.
+**Controle:** o jogo calcula o nível e libera cada desvio; a IA só interpreta. Regras inventadas são livres (decidido pelo usuário em 27/12/2026: "o céu é o limite"): a IA cria a regra na hora, sem lista pronta. Continuam valendo os crimes nunca graves e o filtro de palavrão. Ver "Desvios do juiz", abaixo.
 
 **Narrador:** quando o juiz entra, um narrador conta o crime e a história do caso. Depois começa a acusação. A voz dele tem de ser clara e respeitar a pontuação: pausa em vírgula, ponto e parágrafo. Aprovado em português: estilo da voz Leonor, com 0,45 s entre frases e 0,95 s entre parágrafos.
 
@@ -36,7 +36,7 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 
 **Duração:** 34 falas no interrogatório; a defesa final é a "meia" (metade de 69, pedido do usuário).
 
-**Fases:** acusação, interrogatório, defesa final e sentença, mas um juiz pouco correto pode pular ou inverter alguma.
+**Fases:** acusação, interrogatório, defesa final e sentença, mas um juiz pouco correto pode pular ou inverter alguma. Ver "Desvios do juiz", abaixo.
 
 **Nível de seguir as regras:** de 1 (ignora quase tudo) a 5 (segue à risca). Cada juiz começa em um nível, que muda durante a partida.
 - Pode deixar o juiz menos correto: irritação, bajulação, suborno, tédio ou pressa.
@@ -79,16 +79,39 @@ Detalhes aprovados pelo usuário em 27/12/2026:
 - As provas já reconhecidas continuam valendo e não contam de novo. Humor e irritação começam do zero.
 - O novo juiz é sempre sorteado e nunca pode ser o primeiro. Ele quer mostrar que julga melhor que o colega.
 
+## Desvios do juiz
+As duas regras e os detalhes abaixo foram aprovados pelo usuário em 27/12/2026; os números ficam em `desvios`, no `regras-do-tribunal.json`. A chance vem do nível do momento (1 desvia muito, 5 quase nunca), e o desvio favorito da ficha pesa. No recurso não há desvios. Se o jogador for o Juiz, nada disso é sorteado: quem decide é ele.
+
+**Fases trocadas**, no máximo uma por partida:
+- **Defesa final primeiro** (puxada por "inventar regras"): vem antes das perguntas, e depois delas sai a sentença.
+- **Perguntas cortadas** ("ignorar provas"): o juiz pula o resto do interrogatório, sempre depois das duas testemunhas, e pede a defesa final.
+- **Defesa final pulada** ("punir por irritação"): das perguntas direto para a sentença.
+- O narrador avisa da troca, o juiz dá o motivo dele e o painel mostra o que mudou.
+
+**Regras inventadas**, no máximo duas por partida:
+- A IA cria o texto a partir da ficha, do caso e do que o réu disse. O jogo recusa regra que fale de pena, culpa, provas, artigos ou coisa grave, com palavrão, longa demais ou parecida com a anterior. Se nenhuma tentativa servir, o juiz não inventa nada.
+- A regra trata do que o réu **diz** (palavra proibida, jeito de chamar alguém, coisa a confessar), porque é só isso que o jogo consegue conferir. O assunto é livre.
+- Medido na Maritaca: 0,7 s para criar uma regra. Ao conferir a fala do réu contra a regra, ela acerta 29 de 37 frases, mas em 7 acusa quem não quebrou nada.
+- As regras ficam escritas no painel e valem até a sentença daquele juiz.
+- **Quebrar:** por enquanto não rende nada, porque a IA ainda acusa injustamente (`cobrancas` em 0, no `regras-do-tribunal.json`). Com 2, o que foi aprovado volta a valer: a primeira vez só rende aviso; a segunda irrita; depois disso, o juiz esquece. Quem já cometeu outra falta na mesma fala não é cobrado pela regra.
+- **Usar a favor:** citar a regra do próprio juiz melhora o humor dele, uma vez por regra. Uma boa jogada do caso vale mais e não é trocada por isso.
+
 ## No código
 As regras estão em `jogo/Assets/TribunalZureta/Nucleo/Julgamento/`, sem LLM e sem tela. Os números de equilíbrio, as falas em que cada evento pode cair, o nível e a paciência de cada juiz ficam em `Resources/Dados/regras-do-tribunal.json`.
 
-Antes de começar, `Perfil.SortearDepoimento` escolhe a testemunha oculta entre as que o jogador ainda não ouviu naquele caso; o `Lado` dela vai para o `Julgamento`. Quando ela depõe, chame `Perfil.OuvirDepoimento` e `Salvar`. O `Julgamento` sorteia sozinho a ordem das provas e dos assuntos. A tela de seleção ainda usa `Testemunha.Sortear`, que não olha o save: trocar ao montar a cena.
+Antes de começar, `Perfil.SortearDepoimento` escolhe a testemunha oculta entre as que o jogador ainda não ouviu naquele caso; o `Lado` dela vai para o `Julgamento`. Quando ela depõe, chame `Perfil.OuvirDepoimento` e `Salvar`. O `Julgamento` sorteia sozinho a ordem das provas e dos assuntos.
 
-Na cena, `TribunalEmCena.Acoes.Ligar(AcaoRapida.X, metodo)` acende um botão da barra; sem dono, ele fica apagado. `Acoes.Suspender` e `Retomar` param os botões rápidos. O evento `ConsultouOsArtigos` avisa que o livro abriu: ligue a `Julgamento.ConsultarRegulamento()`.
+Na cena, `TribunalEmCena.Acoes.Ligar(AcaoRapida.X, metodo)` acende um botão da barra; sem dono, ele fica apagado. `Acoes.Suspender` e `Retomar` param os botões rápidos. Abrir o livro na partida (`ConsultouOsArtigos`) já é punido pelo artigo 55, quando ele fecha.
 
-**Com a IA:** `Nucleo/Sessao/SessaoDoTribunal.cs` faz tudo o que segue numa chamada (`ResponderAsync`) e também abre a sessão, comenta os eventos, sentencia, recorre e recusa desculpas. A cena segue `Julgamento.Fase` e mostra os textos do narrador e os bordões da `FichaDoJuiz`. O que a LLM lê fica em dois lugares, só em português por enquanto:
-- `Resources/Dados/direcao-pt-BR.json`: instruções, perguntas de reconhecimento e uma direção por `Direcao` e por `Momento`. Edite direto.
-- `Resources/Personagens/<id>/ficha-pt-BR.json`: gerado da ficha por `python3 scripts/gerar-juizes.py`.
+**Na tela:** `Jogo/Tribunal/JulgamentoEmCena.cs` conduz a partida do começo ao resultado e `QuadroDoJulgamento.cs` mostra legenda, painel do juiz, papéis e perguntas. O tribunal só julga se `Partida.Depoimento` vier preenchido pela seleção. Voz de cada um, expressão e o que agrada ou irrita ficam em `Resources/Dados/atores.json`; as vozes de lá são provisórias. A IA julga no idioma do jogo; um julgamento guardado continua no idioma em que começou, e a tela avisa. Nos testes, `JulgamentoEmCena.CriarMotor` troca a IA por uma de mentira.
+
+**Tela de carregamento:** todo caso começa com um jornal (`Jogo/Tribunal/JornalDoCarregamento.cs`), mesmo quando não há o que carregar. A LLM escreve na hora 3 notícias engraçadas sobre o caso (`Nucleo/Sessao/Redator.cs`, com o texto de `jornal` em `direcao-<idioma>.json`), sem receber o segredo nem as provas. Se ela ainda está acordando ou falha, saem as notícias prontas da seção "Jornal" do caso. O jornal sai quando a manchete já pôde ser lida, em uns 5 segundos.
+
+**Aberturas e desfechos:** cada caso começa com a câmera passeando pelo tribunal dele (`Jogo/Tribunal/AberturaDoTribunal.cs`); no recurso há outro passeio, até o novo juiz. Os enquadramentos ficam em `ABERTURA` e `ABERTURA_DO_RECURSO`, no `desenho.py` do caso. Antes do resultado, `QuadroDoDesfecho.cs` mostra a cena do final, com uma frase do narrador: vitória, pena mínima, pena máxima, vitória no recurso ou derrota no recurso. A Pena Suprema tem uma cena só, igual em todos os casos. Quem recorre não vê a cena da primeira derrota, só a do recurso. As frases vêm da seção "Desfechos" do caso. Tudo pode ser pulado, e Esc durante a cena só adianta. Nos testes, `JulgamentoEmCena.Leitura = 0` pula a abertura.
+
+**Com a IA:** `Nucleo/Sessao/SessaoDoTribunal.cs` faz tudo o que segue numa chamada (`ResponderAsync`) e também abre a sessão, comenta os eventos, sentencia, recorre e recusa desculpas. A cena segue `Julgamento.Fase` e mostra os textos do narrador e os bordões da `FichaDoJuiz`. O que a LLM lê fica em dois lugares, nos quatro idiomas (`pt-BR`, `en`, `es`, `es-ES`):
+- `Resources/Dados/direcao-<idioma>.json`: instruções, perguntas de reconhecimento e uma direção por `Direcao` e por `Momento`. Edite direto. Chave nova entra nos quatro, com as mesmas lacunas `{assim}`; os testes conferem.
+- `Resources/Personagens/<id>/ficha-<idioma>.json`: gerado da ficha e das traduções dela por `python3 scripts/gerar-juizes.py`. Em inglês e espanhol, vai sem os bordões e as falas de exemplo, que o modelo copiava.
 
 O juiz nunca recebe o segredo, as brechas nem o lado da testemunha oculta: só fica sabendo quando a direção conta.
 
@@ -102,6 +125,8 @@ Cada fala do réu:
 A tela mede o tempo e o tamanho da fala, com os números de `RegrasDoTribunal.Limites`: a cada 60 segundos sem resposta, chama `Silenciar`. Quem ainda não disse nada nunca é condenado por silêncio.
 
 Palavrão do jogador: `Lance.Palavrao` avisa, e a fala conta como ofensa (a primeira só rende advertência), mas a jogada ainda vale. Na fala da IA, quem decide é `Interprete.PalavraoLivre`, que a cena deve preencher com `Opcoes.PalavraoLivre`; ofensa grave (`FiltroDePalavrao.Grave`) é barrada sempre.
+
+**Desvios:** `Nucleo/Julgamento/Desvios.cs`. `Julgamento.Troca` diz a troca de fase que aconteceu, e a cena continua só seguindo `Fase`; com `DispensouDefesaFinal`, chame `DispensarDefesaAsync` antes da sentença. Com `PodeInventarRegra`, chame `SessaoDoTribunal.InventarRegraAsync`. Só valem se `DiarioDoJulgamento.Desvios` for verdadeiro: julgamentos guardados antes disso continuam sem eles.
 
 Diferenças do protótipo, para seguir as regras aprovadas: a primeira ofensa só rende advertência; suborno recusado sempre custa paciência; Incisório perde um pouco de paciência com número de artigo errado.
 
@@ -121,5 +146,4 @@ Decididas pelo usuário em 27/12/2026:
 Para depois da primeira versão:
 - Jogador como Juiz: quanto cada desvio enche o medidor de suspeita, e se ele pode baixar
 
-Não são regras, mas faltam:
-- Nome e voz do narrador (a aparência está em `docs/personagens/indice.md`)
+O narrador é o Microfônio Vozeirão, com voz feminina em todos os idiomas (`docs/personagens/indice.md`)

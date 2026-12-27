@@ -5,9 +5,8 @@ namespace TribunalZureta
     /// <summary>Tira o silêncio das pontas de uma fala enquanto ela chega, para as pausas terem sempre o tamanho pedido.</summary>
     public sealed class AparadorDeSilencio
     {
-        private const float Limite = 0.01f;
-
         private readonly int _folga;
+        private readonly float _limite;
         private float[] _guardado = new float[16384];
         private int _quantidade;
         private int _entregues;
@@ -16,16 +15,27 @@ namespace TribunalZureta
         private long _faladas;
         private int _pausaMaxima = int.MaxValue;
         private long _minimoFalado;
+        private long _maximoFalado = long.MaxValue;
 
         /// <param name="folga">Amostras de silêncio mantidas em cada ponta, para não cortar o som.</param>
-        public AparadorDeSilencio(int folga) => _folga = folga;
+        /// <param name="limite">Abaixo disto é silêncio.</param>
+        public AparadorDeSilencio(int folga, float limite = 0.01f)
+        {
+            _folga = folga;
+            _limite = limite;
+        }
 
         /// <summary>Descarta o que vier depois de um silêncio longo, se a fala já durou o bastante para ter acabado.</summary>
-        public void EncerrarNaPausa(int pausa, int minimoFalado)
+        /// <param name="maximoFalado">Corta aqui mesmo que a pausa não venha.</param>
+        public void EncerrarNaPausa(int pausa, int minimoFalado, long maximoFalado = long.MaxValue)
         {
+            _maximoFalado = maximoFalado;
             _pausaMaxima = pausa;
             _minimoFalado = minimoFalado;
         }
+
+        /// <summary>A fala já acabou: o que vier depois é descartado.</summary>
+        public bool Encerrado => _encerrado;
 
         /// <summary>Áudio pronto após cada chamada: as primeiras <see cref="Prontas"/> amostras a partir de <see cref="Inicio"/>.</summary>
         public float[] Amostras => _guardado;
@@ -46,8 +56,8 @@ namespace TribunalZureta
             {
                 // No início do que está guardado só há silêncio: tudo até o último som já foi entregue.
                 var som = novo;
-                while (som < _quantidade && Math.Abs(_guardado[som]) <= Limite) som++;
-                if (som < _quantidade && som >= _pausaMaxima)
+                while (som < _quantidade && Math.Abs(_guardado[som]) <= _limite) som++;
+                if (som >= _pausaMaxima)
                 {
                     _encerrado = true;
                     _entregues = _quantidade;
@@ -57,7 +67,7 @@ namespace TribunalZureta
             }
 
             var ultimo = _quantidade - 1;
-            while (ultimo >= novo && Math.Abs(_guardado[ultimo]) <= Limite) ultimo--;
+            while (ultimo >= novo && Math.Abs(_guardado[ultimo]) <= _limite) ultimo--;
             if (ultimo < novo)
             {
                 // Só silêncio: antes da fala, guarda apenas a folga; no meio, espera para saber se a fala continua.
@@ -68,13 +78,17 @@ namespace TribunalZureta
             if (!_comecou)
             {
                 var primeiro = novo;
-                while (Math.Abs(_guardado[primeiro]) <= Limite) primeiro++;
+                while (Math.Abs(_guardado[primeiro]) <= _limite) primeiro++;
                 Inicio = Math.Max(0, primeiro - _folga);
                 _comecou = true;
             }
             _entregues = ultimo + 1;
             Prontas = _entregues - Inicio;
             _faladas += Prontas;
+            if (_faladas < _maximoFalado) return;
+            Prontas -= (int)Math.Min(Prontas, _faladas - _maximoFalado);
+            _entregues = _quantidade;
+            _encerrado = true;
         }
 
         public void Terminar()

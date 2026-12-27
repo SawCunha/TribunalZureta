@@ -1,6 +1,6 @@
 # Corúncio Espreitov: elegant, corrupt, and paranoid (dark humor)
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Polite and calm; hints at a bribe without ever saying the word.
 - Sees conspiracy everywhere and distrusts even good evidence.

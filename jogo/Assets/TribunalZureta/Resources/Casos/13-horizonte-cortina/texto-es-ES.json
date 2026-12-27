@@ -208,5 +208,31 @@
     "funerea-crisantema": "trata la cortina beis como una mortaja de mal gusto y ofrece una negra.",
     "tracilio-roementa": "la cortina es de tela, y él es una polilla. Pide examinar el dobladillo a solas.",
     "cartomancio-profeturio": "ya ha visto lo que hay detrás de la cortina y pide que no le revienten la sorpresa."
-  }
+  },
+  "desfechos": {
+    "vitoria": "El acusado abrió la cortina. Ahí estaba el mar. Un turista pidió la cortina de vuelta.",
+    "minima": "El acusado lavó la cortina. Cuatro kilómetros, a mano. Se encogieron dos.",
+    "maxima": "El acusado sujeta el horizonte en su sitio. Si estornuda, el barco encalla.",
+    "recurso": "La cortina sigue cerrada. El barco preguntó si falta mucho.",
+    "vitoria-recurso": "El acusado navegó hasta el horizonte para comprobarlo. El horizonte retrocedió, por educación.",
+    "derrota-recurso": "Al mirador le faltaba una cortina. El acusado tenía la altura justa."
+  },
+  "jornal": [
+    {
+      "titulo": "Desaparece el horizonte y los turistas ovacionan una cortina beige",
+      "linha": "Pidieron otra. Se volvió a cerrar."
+    },
+    {
+      "titulo": "Agencia vende media entrada a quien mire con un solo ojo",
+      "linha": "Los piratas pasan gratis y exigen ventanilla."
+    },
+    {
+      "titulo": "Barco no encuentra el final del mar y ya le pitó a tres peces",
+      "linha": "Uno le pitó de vuelta."
+    },
+    {
+      "titulo": "Hombre sube al mirador con una barra de cuatro kilómetros y dice que es equipaje de mano",
+      "linha": "Lo era. La mano quedó en otro municipio."
+    }
+  ]
 }

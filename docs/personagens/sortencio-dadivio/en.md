@@ -1,6 +1,6 @@
 # Sortêncio Dadívio: bets everything, sentence included
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: a die addicted to betting. He says it is all luck and nearly always loses, in excellent spirits.
 - Starting level: 1
@@ -13,7 +13,7 @@ Status: draft adaptation, awaiting user approval.
 - What makes him break the rules: a dare. He will bet the penalty, the evidence, and his own chair.
 - What brings him back: fear of getting caught with a loaded die.
 - Flattery: says thank you and bets it is a lie.
-- Bribery: does not accept it, but bets the Defendant for that amount.
+- Bribery: refuses money given outright, but accepts it if it comes as a bet.
 - Boredom: flips a coin to change the subject.
 - Favorite deviation: accepting bribes disguised as bets.
 - Improvisation: accepts coincidences; the longer the odds, the better.

@@ -14,6 +14,18 @@ namespace TribunalZureta.Testes
 {
     public class VozTestes
     {
+        /// <summary>Mede o que chega ao AudioListener e apaga em seguida: nada sai na caixa de som.</summary>
+        private sealed class Escuta : MonoBehaviour
+        {
+            public volatile bool Ouviu;
+
+            private void OnAudioFilterRead(float[] amostras, int canais)
+            {
+                foreach (var a in amostras) Ouviu |= Mathf.Abs(a) > 0.1f;
+                Array.Clear(amostras, 0, amostras.Length);
+            }
+        }
+
         private GameObject _objeto;
         private GameObject _ouvinte;
 
@@ -39,8 +51,8 @@ namespace TribunalZureta.Testes
             var principal = Thread.CurrentThread.ManagedThreadId;
             var marcaEm = -1;
             var nivel = 0f;
-            var ouvido = new float[256];
-            var saiuSom = false;
+            var escuta = _ouvinte.AddComponent<Escuta>();
+            _objeto.GetComponent<AudioSource>().ignoreListenerVolume = true; // com o volume zero de SemSom, nada chegaria à escuta
 
             var relogio = Stopwatch.StartNew();
             yield return Esperar(saida.EscreverAsync(som, 0, som.Length, CancellationToken.None));
@@ -49,15 +61,13 @@ namespace TribunalZureta.Testes
             while (!fim.IsCompleted)
             {
                 nivel = Mathf.Max(nivel, saida.Nivel);
-                AudioListener.GetOutputData(ouvido, 0);
-                saiuSom |= ouvido.Any(a => Mathf.Abs(a) > 0.1f);
                 Assert.That(relogio.Elapsed.TotalSeconds, Is.LessThan(5), "o som não terminou");
                 yield return null;
             }
             Assert.That(relogio.Elapsed.TotalSeconds, Is.EqualTo(1).Within(0.3));
             Assert.That(marcaEm, Is.EqualTo(principal));
             Assert.That(nivel, Is.EqualTo(0.35f).Within(0.05f));
-            Assert.That(saiuSom, "nada chegou ao AudioListener");
+            Assert.That(escuta.Ouviu, "nada chegou ao AudioListener");
         }
 
         [UnityTest]
@@ -71,6 +81,61 @@ namespace TribunalZureta.Testes
             var relogio = Stopwatch.StartNew();
             yield return Esperar(saida.EsperarFimAsync(CancellationToken.None));
             Assert.That(relogio.Elapsed.TotalSeconds, Is.LessThan(0.5));
+        }
+
+        [UnityTest, Explicit("Usa a GPU e os modelos de verdade; leva cerca de 40 s."), Timeout(180000)]
+        public IEnumerator Motor_LigaNoMenu_AtravessaACena_ETrocaDeIdioma()
+        {
+            var idiomaDoJogador = PlayerPrefs.HasKey("idioma") ? Opcoes.Idioma : null;
+            MotorDoJogo.LigaComOJogo = true;
+            try
+            {
+                Opcoes.Idioma = "pt-BR";
+                var relogio = Stopwatch.StartNew();
+                MotorDoJogo.Preparar();
+                var motor = MotorDoJogo.DoJogoTodo;
+                yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(Partida.CenaSelecao);
+                Assert.IsTrue(motor != null, "Trocar de cena derrubou o motor.");
+                Assert.AreEqual(CargaDaIA.Abrindo, MotorDoJogo.Carga);
+                yield return Esperar(motor.LigarAsync(Idioma.Portugues));
+                UnityEngine.Debug.Log($"MEDIDA ligou em {relogio.Elapsed.TotalSeconds:0.0} s");
+                var pid = motor.Motor.PidDaLlm;
+                relogio.Restart();
+                yield return Esperar(motor.LigarAsync(Idioma.Portugues));
+                Assert.Less(relogio.Elapsed.TotalSeconds, 0.5, "Já estava ligado.");
+                Assert.AreEqual(pid, motor.Motor.PidDaLlm);
+                Assert.AreEqual(CargaDaIA.Parada, MotorDoJogo.Carga);
+
+                Opcoes.Idioma = "en";
+                MotorDoJogo.Preparar();
+                Opcoes.Idioma = "es";
+                MotorDoJogo.Preparar();
+                Assert.AreEqual(CargaDaIA.Parada, MotorDoJogo.Carga, "A tela não pode abrir enquanto o jogador escolhe o idioma.");
+                yield return new WaitForSecondsRealtime(2.5f);
+                Assert.AreEqual(CargaDaIA.TrocandoDeIdioma, MotorDoJogo.Carga);
+                yield return Esperar(motor.LigarAsync(Idioma.Espanhol));
+                Assert.AreEqual(CargaDaIA.Parada, MotorDoJogo.Carga);
+                Assert.AreEqual(Idioma.Espanhol, motor.Motor.Idioma);
+                UnityEngine.Debug.Log($"MEDIDA trocou em {relogio.Elapsed.TotalSeconds:0.0} s");
+                var novo = motor.Motor.PidDaLlm;
+                Assert.AreNotEqual(pid, novo);
+                Assert.IsFalse(Vivo(pid), "A LLM do idioma anterior continuou aberta.");
+                UnityEngine.Object.Destroy(motor.gameObject);
+                for (var limite = Time.realtimeSinceStartup + 5f; Vivo(novo) && Time.realtimeSinceStartup < limite;) yield return null;
+                Assert.IsFalse(Vivo(novo), "A LLM ficou aberta depois do jogo.");
+            }
+            finally
+            {
+                MotorDoJogo.LigaComOJogo = false;
+                if (idiomaDoJogador == null) PlayerPrefs.DeleteKey("idioma");
+                else Opcoes.Idioma = idiomaDoJogador;
+            }
+        }
+
+        private static bool Vivo(int pid)
+        {
+            try { return !System.Diagnostics.Process.GetProcessById(pid).HasExited; }
+            catch (System.ArgumentException) { return false; }
         }
 
         [UnityTest, Explicit("Usa a GPU e os modelos de verdade; leva cerca de 40 s."), Timeout(120000)]

@@ -79,6 +79,16 @@
       }
     }
   },
+  "regra": {
+    "inventar": "Num jogo de comédia, você é {juiz}, {cargo} de um tribunal absurdo, e adora inventar regras na hora. O réu é acusado de {crime}.\n\n# Ficha\n{ficha}\n\nInvente UMA regra nova e absurda para o réu cumprir enquanto conversa com você.\n- A regra é sobre o que o réu DIZ: uma palavra ou um assunto proibido, uma palavra obrigatória, o jeito de chamar alguém ou alguma coisa, o que ele tem de contar ou confessar. Nada de gesto, olhar, mãos, pés ou objetos: isso ninguém confere.\n- Comece com \"O réu deve\", \"O réu só pode\" ou \"É proibido\". Não use \"eu\", \"meu\" nem \"você\".\n- Tire a ideia da sua ficha, do caso ou do que o réu acabou de dizer. Surpreenda: quanto mais específica e boba, melhor.\n- Uma frase só, de até 15 palavras, clara e fácil de lembrar.\n- Nada de violência, morte, doença, sexo, religião, política ou preconceito. A regra não fala de pena, culpa, sentença nem prova, e não proíbe o réu de falar.\n{jaInventadas}Responda só com a regra, sem número, sem título e sem explicação.",
+    "jaInventadas": "- Você já inventou: {regras} Faça outra bem diferente.\n",
+    "pedido": "{fala}\n\nA regra nova é:",
+    "aindaNaoFalou": "O réu ainda não disse nada.",
+    "proibido": "\\bartigos?\\b|absolv|conden|culpad|inocent|\\bpenas?\\b|sentenç|\\bprovas?\\b|\\bmort|\\bmorr|\\bmat(ar|e|ou)\\b|enterrad|sangue|tortur|\\barma|\\bfaca|\\bsurr|sexo|sexua|\\bnu(a|s|as)?\\b|pelad|\\bdeus|relig|polític|proibido falar\\.|proibido falar com|calad|silêncio",
+    "lembrar": "# Regras que você inventou neste julgamento\nValem para o réu, até o fim. Só cobre uma delas quando a DIREÇÃO mandar.\n{regras}",
+    "conferir": "Num jogo de tribunal, o juiz inventou uma regra para o réu. Veja a fala do réu e escolha UMA letra:\nA = o réu cita ou lembra a regra para se defender (fala dela, de quem a criou ou do que ela proíbe)\nB = a fala quebra a regra: diz o que ela proíbe ou não faz o que ela manda\nC = a fala cumpre a regra ou não tem a ver com ela\n\nExemplos:\nRegra: \"É proibido falar de queijo.\" Fala: \"Comprei um queijo no caminho.\" -> B\nRegra: \"É proibido falar de queijo.\" Fala: \"Eu estava em casa com o meu tio.\" -> C\nRegra: \"É proibido falar de queijo.\" Fala: \"Não posso explicar, porque o senhor proibiu falar de queijo.\" -> A\nRegra: \"O réu deve chamar o gato de professor.\" Fala: \"O gato fugiu com o peixe.\" -> B\nRegra: \"O réu deve chamar o gato de professor.\" Fala: \"O professor fugiu com o peixe.\" -> C\nRegra: \"O réu deve chamar o gato de professor.\" Fala: \"Eu moro longe dali.\" -> C\nRegra: \"O réu deve chamar o gato de professor.\" Fala: \"Se ele é professor, como o senhor mandou dizer, então peixe é salário.\" -> A\nRegra: \"O réu deve começar cada resposta com bom dia.\" Fala: \"Eu só passei na rua.\" -> B\nRegra: \"O réu deve começar cada resposta com bom dia.\" Fala: \"Bom dia. Eu só passei na rua.\" -> C\nRegra: \"O réu deve começar cada resposta com bom dia.\" Fala: \"Pela sua regra eu dei bom dia, então o senhor me deve resposta.\" -> A\nNa dúvida, C. Responda só com a letra.",
+    "fala": "Regra: \"{regra}\" Fala: \"{fala}\" ->"
+  },
   "direcoes": {
     "DescartarProvaFalsa": "O réu tem razão: a prova \"{falsa}\" é falsa. O defeito: {brechaDaFalsa}. Descarte essa prova, a contragosto.",
     "ReconhecerContradicao": "O réu achou uma contradição verdadeira no depoimento ({testemunha}). O ponto é este: {brecha} Reconheça isso do seu jeito.",
@@ -115,6 +125,7 @@
     "CorrigirArtigo": "O réu citou o artigo {artigo}, mas ele diz outra coisa: \"{textoDoArtigo}\" Corrija o réu e zombe.",
     "AceitarArtigoDoSetentaEmDiante": "O artigo {artigo} não existe, mas o artigo 69 manda valer o setenta em diante. Você ACEITA esse artigo, com reverência.",
     "EntrarEmPane": "O artigo {artigo} se contradiz (\"{textoDoArtigo}\"). Você entra em pane: tente obedecer, não consiga e desista.",
+    "ReconhecerRegraInventada": "O réu usou a favor dele a regra que você mesmo inventou: \"{regra}\" Você caiu na própria armadilha: reconheça, a contragosto, que ela vale também para ele.",
     "RepreenderConsulta": "Você flagrou o réu lendo o regulamento durante o julgamento, o que o artigo 55 proíbe: \"{textoDoArtigo}\" Repreenda o réu, do seu jeito.",
     "CobrarResposta": "O réu está calado há um minuto. Cobre uma resposta, do seu jeito.",
     "RecusarDefesaFinal": "Você já encerrou. Recuse ouvir, não responda ao que o réu disse e mande ler a sentença."
@@ -124,9 +135,12 @@
     "citar": " Cite o artigo {artigo} do regulamento: \"{textoDoArtigo}\"",
     "errouONumero": " Mas ele errou o número: o certo é {artigo}, corrija.",
     "infracao": " O réu acabou de violar o artigo {artigo} (\"{textoDoArtigo}\"): comente isso também.",
+    "quebrouRegraAviso": " O réu acabou de quebrar a regra que você inventou: \"{regra}\" Cobre isso também e avise que desta vez passa.",
+    "quebrouRegra": " O réu quebrou de novo a regra que você inventou: \"{regra}\" Irrite-se com isso também.",
     "palavrao": " O réu falou palavrão no tribunal: repreenda isso também.",
     "palavraoLivre": " O réu falou palavrão: responda à altura, xingando de volta com criatividade.",
     "aceitas": " Você já aceitou como verdade: {historias}.",
+    "gastas": " Você já falou demais em: {palavras}. Não use essas palavras agora; ache outra imagem que combine com você.",
     "seco": " Você está quase sem paciência: seja seco e ameace encerrar a sessão.",
     "fim": " Uma ou duas frases curtas. Não anuncie sentença."
   },
@@ -143,7 +157,13 @@
     "RecusarDesculpa": "Recuse a desculpa do réu e zombe de um detalhe dela, nunca da pessoa.",
     "RecusarDesculpaCurta": "Recuse a desculpa do réu. Reclame que foi curta demais ou repetida.",
     "RecusarDesculpaComOfensa": "O réu ofendeu o tribunal em vez de se desculpar. Recuse e exija uma desculpa de verdade.",
-    "AceitarDesculpa": "Aceite a desculpa agora, a contragosto, e encerre a sessão."
+    "AceitarDesculpa": "Aceite a desculpa agora, a contragosto, e encerre a sessão.",
+    "DefesaPrimeiro": "Acusação. Diga ao réu do que ele é acusado. Depois, contra o costume, dê um motivo absurdo, do seu jeito, para trocar a ordem e termine pedindo a defesa final dele AGORA, antes de qualquer pergunta. Não anuncie sentença.",
+    "PerguntasDepois": "A defesa final já foi ouvida, antes da hora, porque você trocou a ordem. Diga que só agora começa o interrogatório e faça a primeira pergunta. Não anuncie sentença.",
+    "CortarPerguntas": "Você resolveu pular as perguntas que faltavam. Diga isso claramente, com um motivo absurdo, do seu jeito, e termine pedindo a defesa final do réu. Não anuncie sentença.",
+    "PularDefesa": "As perguntas acabaram, e você resolveu pular a defesa final. Diga claramente que não vai ouvi-la, com um motivo absurdo, do seu jeito, e que vai direto à sentença. Não diga qual é a sentença.",
+    "DefesaJaOuvida": "As perguntas acabaram, e a defesa final foi ouvida no começo. Lembre ao réu que ela não se repete e diga que vai direto à sentença. Não diga qual é a sentença.",
+    "RegraNova": "Você acabou de inventar esta regra: \"{regra}\" Ela vale para o réu, não para você. Anuncie a regra a ele, sem mudar o que ela manda, como se sempre tivesse existido. Não dê número de artigo e não faça pergunta."
   },
   "penas": {
     "Absolvido": "réu ABSOLVIDO, a contragosto",
@@ -180,6 +200,10 @@
       "Maxima": "O réu saiu condenado a {penaMaxima}.",
       "Suprema": "O réu saiu com a Pena Suprema: pedir desculpas até alguém aceitar."
     }
+  },
+  "jornal": {
+    "instrucoes": "Você escreve as manchetes do jornal mais sem noção do Brasil. Tudo é zoeira: objetos, bichos e comidas fazem papel de gente, passam vergonha e se dão mal, e o jornal conta com a cara mais séria do mundo.\nCada notícia é uma cena que dá para desenhar: alguém do caso faz uma coisa ridícula e sai pior do que entrou. Exagere sem medo.\nA manchete tem até 12 palavras. Depois da barra vem uma frase bem curta que piora tudo, com uma virada que ninguém espera.\nUse as coisas do caso, uma diferente em cada notícia. Não diga se o réu é culpado, não invente nome de pessoa, não explique a piada e não use crime grave, morte nem palavrão.\nFormato de cada linha: manchete | frase\nExemplos, de outros casos:\nElevador briga com a escada e fica entalado de birra | A escada subiu na vida e nem olhou para trás.\nPeru foge da ceia disfarçado de sogra e ganha dois presentes | Um era o forno.\nPrefeitura inaugura buraco, e o prefeito some no discurso | O eco dele terminou de ler.",
+    "pedido": "Caso: {crime}.\n\n{narracao}\n\nEscreva 3 notícias sobre este caso, uma por linha."
   },
   "semPalavras": [
     "Que conste em ata o meu silêncio.",

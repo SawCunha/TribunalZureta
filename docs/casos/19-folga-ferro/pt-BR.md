@@ -1,6 +1,6 @@
 # Caso 19: A Folga do Ferro
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** passar roupa em dia de folga do ferro
 - **Pena mínima:** dar bom-dia ao ferro
@@ -42,7 +42,7 @@ A tábua não fala; o narrador lê a carta uma vez, durante o interrogatório.
 **Brecha:** ela diz que passou o domingo dobrada atrás da porta, de cara para a parede, mas afirma que viu o réu ligar o ferro na cozinha.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o micro-ondas
 **Entrada:** Uma testemunha aceitou falar, com a identidade protegida. Está atrás de um biombo, com a voz disfarçada. O escrivão deixou o café ao lado dela. Voltou fervendo na borda e gelado no meio.
@@ -230,3 +230,17 @@ O ferro usou a folga para fazer bico de sanduicheira na cozinha. Para não perde
 - **Funérea Crisântema:** homenageia a folga, que durou tão pouco, com uma flor de plástico.
 - **Tracílio Roementa:** a camisa passada está tentadora. Pede que a prova fique longe da bancada.
 - **Cartomâncio Profetúrio:** viu o ferro abrir uma lanchonete e já sabe o prato do dia.
+
+## Desfechos
+- **Vitória:** Folga coletiva. O réu descansa, o ferro descansa, e a camisa que se vire.
+- **Pena mínima cumprida:** O réu deu bom-dia ao ferro, com café na cama. O ferro só respondeu depois das dez.
+- **Pena máxima cumprida:** O réu tira as férias do ferro no lugar dele: na prateleira, desligado. O ferro mandou foto.
+- **Abertura do recurso:** A greve continua no intervalo. A torradeira segura o cartaz com os dois pães.
+- **Vitória no recurso:** Rede para dois, por decisão judicial. O fio ficou em casa.
+- **Derrota no recurso:** O réu passa a roupa da cidade inteira. Com a mão. O ferro acompanha pelo cartão-postal.
+
+## Jornal
+- **Ferro tira folga, e a cidade inteira sai com cara de maracujá:** O prefeito discursou dentro de um cabide.
+- **Geladeira entra em greve, mas deixa a luz acesa por fofoca:** Quer ver quem abre de madrugada.
+- **Liquidificador pede a palavra e ninguém recupera a audição:** A ata saiu batida, com gelo.
+- **Homem é visto de camisa lisa num domingo e vizinhos chamam o padre:** Alguém tinha de estar casando.

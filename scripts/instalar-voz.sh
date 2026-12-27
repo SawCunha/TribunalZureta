@@ -50,11 +50,16 @@ baixar 66fceb6d73a8c30bde80249e4112bb308380ab7f3384fa11c8e4048115e4ceec "$VOZ/ba
 baixar 834e5b70b88294afc3c702a478487e0664dcc6b574c16fc6167d72444aabeafd "$VOZ/zac-keep2.gguf" "$HFZ/zac-keep2.gguf"
 baixar 9539f340b70be246005403b9c254732e180e85e0b3c57fb1973f0d6bc6c59bdc "$VOZ/spk-encoder.gguf" "$HFZ/spk-encoder.gguf"
 baixar 6e8e3f86e89a09801ce083b9286f43263ec696acfaff72e25aca537aa9efa90c "$VOZ/steer.gguf" "$HFZ/steer.gguf"
-# Vozes prontas: só para teste. Não distribuir no jogo (a licença delas pode mudar).
+# Vozes prontas, que vêm com o modelo (Apache-2.0). As de inglês e espanhol são candidatas a narrador.
 baixar fd1eee487091ef60636fe08cbafc15133c34a3f697629e1057e749c5b9893dc0 "$VOZ/vozes-teste/Thiago.embedding.npy" "$HFZ/voices/Portuguese/Thiago_pt_M_1.embedding.npy"
 baixar b63efbc88127b88ad89740eed377a0f1600c4e2ae0deb030e574f8b7b9c6c667 "$VOZ/vozes-teste/Thiago.codes.npy" "$HFZ/voices/Portuguese/Thiago_pt_M_1.codes.npy"
 baixar c4074805d713ac20444253f1b98f814b7f27c43b6ab29bb2f0feeaaae8f7e4b2 "$VOZ/vozes-teste/Leonor.embedding.npy" "$HFZ/voices/Portuguese/Leonor_pt_F_1.embedding.npy"
 baixar 56f4c8d2d6f856305e250966710fa7669244ef1d86ffd82659ade969755c7f88 "$VOZ/vozes-teste/Leonor.codes.npy" "$HFZ/voices/Portuguese/Leonor_pt_F_1.codes.npy"
+baixar fc8e21356730988aa20da70123991404345e0bdbfe3afe31e6371d8d93095461 "$VOZ/vozes-teste/Thaddeus.embedding.npy" "$HFZ/voices/English/Thaddeus_en-announcervoice_M_1.embedding.npy"
+baixar dd81587e66f96fb62da47ef13d5d867de464ca386a83f01b4403cdd19629ca6c "$VOZ/vozes-teste/Savannah.embedding.npy" "$HFZ/voices/English/Savannah_en-American_F_1.embedding.npy"
+baixar b39d377b653ebaca6bbd4ecd13c382fe16d81f0cfae27217d9b626e5589a0511 "$VOZ/vozes-teste/Wyatt.embedding.npy" "$HFZ/voices/English/Wyatt_en-American_M_1.embedding.npy"
+baixar b9cc1284c52003705619b37f2c25c59e170d2c70650af39e5692b2fe91782bd6 "$VOZ/vozes-teste/Ximena.embedding.npy" "$HFZ/voices/Spanish/Ximena_es_F_1.embedding.npy"
+baixar 0305b7ab40d5d4a1df07ed7aa1c164f64ede1ac4b6250fa56383b4c3ae03e1e1 "$VOZ/vozes-teste/Rodrigo.embedding.npy" "$HFZ/voices/Spanish/Rodrigo_es_M_1.embedding.npy"
 
 titulo "Whisper small (ouvir em PCs com 8 GB de RAM)"
 HFW="$HF/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309"

@@ -1,6 +1,6 @@
 # Case 15: The Race Against the Shadow
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** racing one's own shadow for a bet, and cheating
 - **Minimum sentence:** hand the medal over to the shadow
@@ -42,7 +42,7 @@ The lamppost does not speak; the narrator reads the report once, during question
 **Loophole:** it swears the shadow crossed the line first, but says it vanished one yard before the line.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the dog that was at the lamppost
 **Entrance:** Testifying in secret, behind a screen and with a disguised voice, is someone who circled the chair three times before sitting. The clerk has already been sniffed.
@@ -228,3 +228,17 @@ The Defendant did not even know there was a race: they were late for the bus. Th
 - **Funérea Crisântema:** mourns the vanished shadow as dearly departed and is startled to see it on the ground, doing fine.
 - **Tracílio Roementa:** the entry form has been incomplete since snack time.
 - **Cartomâncio Profetúrio:** already knows who wins the rematch, and mentions that it rains.
+
+## Endings
+- **Victory:** A technical draw. The defendant and the shadow share the podium, and it takes up more room.
+- **Minimum sentence served:** The defendant handed over the medal. The shadow didn't even sweat.
+- **Maximum sentence served:** The defendant follows the shadow for a year. At noon, they both rest.
+- **Appeal opening:** The shadow trained during recess. The defendant just stood there, and so did it.
+- **Victory on appeal:** The shadow carried the defendant on the victory lap. It said it was used to tagging along.
+- **Defeat on appeal:** The shadow called its cousins. They all finished first.
+
+## Newspaper
+- **Man beats his own shadow in a race, and it steps on him:** On the foot, where it lives.
+- **Shadow loses race and starts copying the winner out of spite:** It does everything he does, but lying down.
+- **Commentator calls the shadow's race for ten minutes, but it was the lamppost:** The post played well, he says.
+- **Sponsor vanishes with the shadow and leaves a cap behind:** The cap has already given three interviews.

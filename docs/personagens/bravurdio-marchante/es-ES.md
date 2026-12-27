@@ -1,6 +1,6 @@
 # Bravúrdio Marchante: mucha disciplina y ninguna guerra
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: trata la sala como un cuartel y al Bandido como a un recluta. Es valentísimo contra todo lo que no responde.
 - Nivel inicial: 5

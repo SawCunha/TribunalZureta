@@ -1,6 +1,6 @@
 # Caso 18: O Eco Engarrafado
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** engarrafar o eco e revender como opinião
 - **Pena mínima:** repetir tudo duas vezes
@@ -40,7 +40,7 @@ Sem o eco, a montanha ficou sem voz; o narrador lê uma vez, durante o interroga
 **Brecha:** ela diz que o Bandido fez tudo em silêncio, mas o reconheceu pela voz. E, em silêncio, não há eco para engarrafar.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o papagaio do dentista
 **Entrada:** Uma testemunha pediu para não ser identificada. Está atrás de um biombo, com a voz disfarçada. Fez o juramento três vezes. O escrivão só tinha pedido uma.
@@ -228,3 +228,17 @@ O eco era a voz do próprio Bandido. No alto da montanha, a família ligou para 
 - **Funérea Crisântema:** o eco é a despedida que não quer ir embora. Ela se emociona.
 - **Tracílio Roementa:** roeu o caderno de vendas e arrota "depende".
 - **Cartomâncio Profetúrio:** já sabia a opinião antes de abrirem a garrafa: depende.
+
+## Desfechos
+- **Vitória:** O réu abriu a garrafa. A montanha voltou a repetir tudo, agora com opinião própria.
+- **Pena mínima cumprida:** O réu repete tudo duas vezes. O réu repete tudo duas vezes.
+- **Pena máxima cumprida:** O réu é o eco oficial da montanha. Um turista gritou oi, e ele teve de responder até o Natal.
+- **Abertura do recurso:** A montanha já respondeu à sentença anterior. A resposta deve chegar na semana que vem.
+- **Vitória no recurso:** Turnê esgotada. O réu canta, a serra repete, e ninguém paga direitos.
+- **Derrota no recurso:** O réu foi engarrafado. Na mesa do almoço, já concordam com ele.
+
+## Jornal
+- **Cunhado abre garrafa de opinião no almoço e o arroz pede para sair:** A farofa ficou, mas em cima do muro.
+- **Bebê comenta a economia, golfa e é chamado de visionário:** A bolsa subiu. A de fraldas.
+- **Turista grita o próprio nome na montanha e ninguém confirma:** Voltou para casa como “visitante”.
+- **Dentista comenta futebol com a mão na boca do goleiro:** Foi o único gol que ele engoliu calado.

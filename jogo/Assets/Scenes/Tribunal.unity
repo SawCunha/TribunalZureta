@@ -153,6 +153,9 @@ MonoBehaviour:
   somDeFoco: {fileID: 8300000, guid: b2c1e48408a08dd97baff1a6dad42e7e, type: 3}
   somDeConfirmar: {fileID: 8300000, guid: 2061fef8efca420ff9b2866b3d256efb, type: 3}
   somDeVoltar: {fileID: 8300000, guid: 8e7e5509f4c98633cbbe6a9e17ea1731, type: 3}
+  somDaAbertura: {fileID: 8300000, guid: 5372374910224b4fa724aade3be0824b, type: 3}
+  somDeVitoria: {fileID: 8300000, guid: 4bf5000ad9974ba493f8ff227625c2a9, type: 3}
+  somDeDerrota: {fileID: 8300000, guid: d4fa92697efe4b4693419ddfc6def7b3, type: 3}
 --- !u!1931382934 &646582857
 PanelRenderer:
   m_ObjectHideFlags: 0

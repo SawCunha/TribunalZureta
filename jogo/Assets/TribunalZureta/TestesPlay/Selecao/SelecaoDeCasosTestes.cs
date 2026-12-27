@@ -11,6 +11,17 @@ namespace TribunalZureta.Testes
 {
     public class SelecaoDeCasosTestes
     {
+        /// <summary>Fica acordando para sempre: aqui só interessa chegar ao tribunal, sem abrir os modelos.</summary>
+        private sealed class MotorQueNaoLiga : IMotorDaPartida
+        {
+            public void Calar() { }
+            public System.Threading.Tasks.Task LigarAsync(Idioma idioma, System.Threading.CancellationToken cancelar) => System.Threading.Tasks.Task.Delay(-1, cancelar);
+            public ILinguagem Llm => null;
+            public Locutor Locutor => null;
+            public IReconhecimentoDeVoz Ouvido => null;
+            public float Nivel => 0f;
+        }
+
         private string _pasta, _idiomaDoJogador;
         private IReadOnlyList<Caso> _casos;
         private TelaDeCena _cena;
@@ -27,6 +38,8 @@ namespace TribunalZureta.Testes
             Partida.JaViuAbertura = true;
             _casos = ServicoPerfil.LerCatalogo().Casos;
             ServicoPerfil.Abrir(1);
+            JulgamentoEmCena.CriarMotor = _ => new MotorQueNaoLiga();
+            JulgamentoEmCena.Leitura = 0f;
             yield break;
         }
 
@@ -38,6 +51,9 @@ namespace TribunalZureta.Testes
             ServicoPerfil.Apagar(1, out _);
             ServicoPerfil.Pasta = null;
             Partida.CasoId = Partida.OponenteId = null;
+            Partida.Depoimento = null;
+            JulgamentoEmCena.CriarMotor = null;
+            JulgamentoEmCena.Leitura = 1f;
             System.IO.Directory.Delete(_pasta, true);
         }
 
@@ -131,6 +147,25 @@ namespace TribunalZureta.Testes
         }
 
         [UnityTest]
+        public IEnumerator Pombo_MandaCartaNoRetrato_ESoNoCasoDele()
+        {
+            Julgar(1, Veredito.Absolvido);
+            foreach (var idioma in Textos.Idiomas)
+            {
+                Opcoes.Idioma = idioma;
+                Partida.CasoId = _casos[1].Id;
+                yield return Abrir();
+                var recado = _cena.Tela.Q<Label>(className: "carta-da-testemunha");
+                Assert.AreEqual(Textos.De("carta.02-pombo-aluguel"), recado.text);
+                var tamanho = recado.MeasureTextSize(recado.text, recado.contentRect.width, VisualElement.MeasureMode.Exactly, 0f, VisualElement.MeasureMode.Undefined);
+                Assert.LessOrEqual(tamanho.y, recado.contentRect.height, idioma);
+            }
+            yield return Mover(NavigationMoveEvent.Direction.Left);
+            Assert.AreSame(Foto(1), Foco);
+            Assert.IsNull(_cena.Tela.Q(className: "carta-da-testemunha"));
+        }
+
+        [UnityTest]
         public IEnumerator Direcional_SegueODesenhoDoMural()
         {
             yield return Abrir();
@@ -171,6 +206,9 @@ namespace TribunalZureta.Testes
             yield return Mover(NavigationMoveEvent.Direction.Right);
             Assert.AreSame(Botao("voltar"), Foco);
 
+            yield return Confirmar();
+            Assert.AreEqual("Sair do julgamento?", Texto("papel-titulo"));
+            Botao("escolha-1").Focus();
             yield return Confirmar();
             yield return Esperar<SelecaoDeCasos>();
             yield return null;
@@ -408,6 +446,27 @@ namespace TribunalZureta.Testes
                 yield return new WaitForSecondsRealtime(0.1f);
                 Assert.AreNotEqual(antes, folha.resolvedStyle.translate, $"{caso.Id}: o cenário está parado.");
             }
+        }
+
+        [UnityTest]
+        public IEnumerator CasoPelaMetade_OfereceContinuar_NosQuatroIdiomas()
+        {
+            ServicoPerfil.Atual.GuardarAndamento(new PartidaSalva
+            {
+                Diario = new DiarioDoJulgamento { CasoId = _casos[0].Id, JuizId = _casos[0].Juiz }, Sessao = new EstadoDaSessao(), Idioma = "pt-BR"
+            });
+            Assert.IsTrue(ServicoPerfil.Atual.Salvar(out var erro), erro);
+            ServicoPerfil.Abrir(1);
+            foreach (var idioma in Textos.Idiomas)
+            {
+                Opcoes.Idioma = idioma;
+                yield return Abrir();
+                var jogar = _cena.Tela.Q<Button>("jogar");
+                Assert.AreEqual(Textos.De("casos.continuar"), jogar.text);
+                foreach (var texto in new TextElement[] { jogar, _cena.Tela.Q<Label>("situacao") })
+                    Assert.LessOrEqual(texto.MeasureTextSize(texto.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x, texto.contentRect.width + 1f, $"{idioma}: {texto.text}");
+            }
+            Assert.AreEqual(Textos.De("casos.pela-metade"), _cena.Tela.Q<Label>("situacao").text);
         }
     }
 }

@@ -1,6 +1,6 @@
 # Case 10: The Last in Line
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** kidnapping the last letter of the alphabet
 - **Minimum sentence:** write "zebra" 100 times
@@ -40,7 +40,7 @@ The letter Y does not speak, because every time it says its name, people take it
 **Loophole:** it says it never suspected a thing, but a month before the disappearance it had already ordered business cards as the last letter.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the N on its side
 **Entrance:** A witness insists on staying anonymous. It is behind a screen, with its voice disguised. The bailiff asked it to stand up straight. It replied that, standing up, it's somebody else.
@@ -225,3 +225,17 @@ The letter asked to disappear: it wanted a vacation. In the alphabet, vacations 
 - **Funérea Crisântema:** prays for the absent letter and for the N, laid to rest before its time.
 - **Tracílio Roementa:** confesses that he did eat a piece of the alphabet, but it was a different one.
 - **Cartomâncio Profetúrio:** knows which letter disappears next week and is avoiding it.
+
+## Endings
+- **Victory:** The last letter came back of its own free will. The letter Y had already measured its spot.
+- **Minimum sentence served:** They asked for the word one hundred times. The defendant delivered the herd.
+- **Maximum sentence served:** The defendant now bears the victim's name. At roll call, they are always last.
+- **Appeal opening:** The appeal got in line. Behind the last letter, naturally.
+- **Victory on appeal:** The last letter carried the defendant in triumph. It was its first time leading a parade.
+- **Defeat on appeal:** They opened one more spot after the last letter. It is the defendant's.
+
+## Newspaper
+- **Last letter vanishes, and an ebra is turned away at work:** The badge doesn't match the stripes.
+- **Cafeteria serves alphabet soup with a hole in it:** Customers fell in around the end.
+- **Letter N lies down to cover for its colleague and falls asleep:** It gets half the pay and the whole mattress.
+- **Letter A swears it saw nothing, since it only looks at itself:** It signed the statement in capitals.

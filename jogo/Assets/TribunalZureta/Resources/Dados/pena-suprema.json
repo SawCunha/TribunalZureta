@@ -1,0 +1,34 @@
+[
+ {
+  "x": 600,
+  "y": 780,
+  "movimento": "respira"
+ },
+ {
+  "peca": "juiz",
+  "x": 890,
+  "y": 400,
+  "lado": 520,
+  "movimento": "respira"
+ },
+ {
+  "x": 600,
+  "y": 780,
+  "movimento": "respira"
+ },
+ {
+  "x": 330,
+  "y": 780,
+  "movimento": "respira"
+ },
+ {
+  "x": 560,
+  "y": 780,
+  "movimento": "pula"
+ },
+ {
+  "x": 400,
+  "y": 780,
+  "movimento": "flutua"
+ }
+]

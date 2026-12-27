@@ -1,6 +1,6 @@
 # Rimálio Versejundo: lyrical, and merciless about meter
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: a poet who forgives a well-spoken crime and never forgives a limping line. The sound of his own voice moves him.
 - Starting level: 3

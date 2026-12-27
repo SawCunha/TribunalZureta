@@ -1,6 +1,6 @@
 # Caso 18: El Eco Embotellado
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** embotellar el eco y revenderlo como opinión
 - **Pena mínima:** repetirlo todo dos veces
@@ -40,7 +40,7 @@ Sin el eco, la montaña se ha quedado sin voz; el narrador lee una vez, durante 
 **Grieta:** dice que el Bandido lo hizo todo en silencio, pero lo reconoció por la voz. Y, en silencio, no hay eco que embotellar.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el loro del dentista
 **Entrada:** Un testigo ha pedido que no se le identifique. Está detrás de un biombo, con la voz distorsionada. Ha prestado juramento tres veces. El secretario solo le había pedido una.
@@ -228,3 +228,17 @@ El eco era la voz del propio Bandido. En lo alto de la montaña, su familia lo l
 - **Funérea Crisântema:** el eco es la despedida que no quiere irse. Se emociona.
 - **Tracílio Roementa:** se ha merendado el cuaderno de ventas y repite "depende".
 - **Cartomâncio Profetúrio:** ya sabía la opinión antes de que abrieran la botella: depende.
+
+## Desenlaces
+- **Victoria:** El acusado abrió la botella. La montaña volvió a repetirlo todo, ahora con opinión propia.
+- **Pena mínima cumplida:** El acusado lo repite todo dos veces. El acusado lo repite todo dos veces.
+- **Pena máxima cumplida:** El acusado es el eco oficial de la montaña. Un turista gritó hola, y tuvo que responder hasta Navidad.
+- **Apertura de la apelación:** La montaña ya respondió a la sentencia anterior. La respuesta debe llegar la semana que viene.
+- **Victoria en la apelación:** Gira agotada. El acusado canta, la sierra repite, y nadie paga derechos.
+- **Derrota en la apelación:** Embotellaron al acusado. En la mesa de la comida ya están de acuerdo con él.
+
+## Periódico
+- **Cuñado abre una botella de opinión en la comida y el arroz pide permiso para irse:** La ensalada se quedó, pero sin tomar partido.
+- **Bebé comenta la economía, eructa y lo llaman visionario:** Subió la bolsa. La de pañales.
+- **Turista grita su propio nombre en la montaña y nadie se lo confirma:** Volvió a casa como “visitante”.
+- **Dentista comenta de fútbol con la mano en la boca del portero:** Fue lo único que paró en el año.

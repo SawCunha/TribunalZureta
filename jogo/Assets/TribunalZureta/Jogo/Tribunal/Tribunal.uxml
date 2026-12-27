@@ -3,7 +3,11 @@
     <ui:Style src="Posicoes.uss" />
     <ui:Style src="../Acoes/Acoes.uss" />
     <ui:Style src="Tribunal.uss" />
+    <ui:Style src="Julgamento.uss" />
+    <ui:Style src="Cenas.uss" />
+    <ui:Style src="Jornal.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
+    <ui:Template name="Historia" src="../Historia/Historia.uxml" />
     <ui:VisualElement name="tela" class="tela">
         <ui:VisualElement name="palco" class="palco">
             <ui:VisualElement name="sala" class="sala" picking-mode="Ignore">
@@ -23,12 +27,84 @@
                 <ui:VisualElement name="bambolina" picking-mode="Ignore" />
                 <ui:VisualElement name="balcao" picking-mode="Ignore" />
             </ui:VisualElement>
-            <ui:Label name="aviso" text="#menu.em-obras" class="aviso-da-sala" picking-mode="Ignore" />
+            <ui:Label name="aviso" text="#partida.sem-caso" class="aviso-da-sala" picking-mode="Ignore" />
+            <ui:VisualElement name="painel" class="painel" picking-mode="Ignore">
+                <ui:Label name="painel-nome" class="painel-nome" />
+                <ui:VisualElement class="painel-linha">
+                    <ui:Label text="#partida.paciencia" class="painel-rotulo" />
+                    <ui:VisualElement class="medidor"><ui:VisualElement name="paciencia" class="medidor-cheio medidor-cheio--paciencia" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="painel-linha">
+                    <ui:Label text="#partida.regras" class="painel-rotulo" />
+                    <ui:VisualElement class="medidor"><ui:VisualElement name="regras" class="medidor-cheio" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="painel-linha">
+                    <ui:Label text="#partida.irritacao" class="painel-rotulo" />
+                    <ui:VisualElement class="medidor"><ui:VisualElement name="irritacao" class="medidor-cheio medidor-cheio--irritacao" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="painel-fala" class="painel-fala" />
+                <ui:Label name="painel-fase" class="painel-nota painel-nota--fase" />
+                <ui:Label name="painel-inventadas" class="painel-nota" />
+            </ui:VisualElement>
+            <ui:VisualElement name="desfecho" class="camada cena" picking-mode="Ignore">
+                <ui:VisualElement name="desfecho-cenario" class="camada" picking-mode="Ignore" />
+                <ui:VisualElement name="desfecho-tarde" class="camada desfecho-tarde" picking-mode="Ignore" />
+                <ui:VisualElement name="desfecho-quadro" class="desfecho-quadro" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="abertura" class="camada cena" picking-mode="Ignore">
+                <ui:VisualElement name="tarja-cima" class="tarja" picking-mode="Ignore" />
+                <ui:VisualElement name="tarja-baixo" class="tarja tarja--baixo" picking-mode="Ignore" />
+                <ui:VisualElement name="cartaz" class="cartaz" picking-mode="Ignore">
+                    <ui:Label name="cartaz-numero" class="cartaz-numero" picking-mode="Ignore" />
+                    <ui:Label name="cartaz-nome" class="cartaz-nome" picking-mode="Ignore" />
+                    <ui:Label name="cartaz-linha" class="cartaz-linha" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="jornal" class="camada jornal">
+                <ui:VisualElement name="jornal-folha" class="jornal-folha">
+                    <ui:Label text="#jornal.nome" class="jornal-nome" />
+                    <ui:Label name="jornal-edicao" class="jornal-edicao" />
+                    <ui:VisualElement class="jornal-corpo">
+                        <ui:VisualElement class="jornal-foto">
+                            <ui:VisualElement name="jornal-foto-cena" class="jornal-foto-cena" />
+                            <ui:VisualElement name="jornal-foto-objeto" class="jornal-foto-objeto" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="jornal-noticia" class="jornal-noticia">
+                            <ui:Label name="jornal-titulo" class="jornal-titulo" />
+                            <ui:Label name="jornal-linha" class="jornal-linha" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="jornal-espera" class="jornal-espera" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="legenda" class="legenda" picking-mode="Ignore">
+                <ui:Label name="legenda-quem" class="legenda-quem" picking-mode="Ignore" />
+                <ui:Label name="legenda-texto" class="legenda-texto" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Button name="pular" text="#partida.pular" class="botao pular-leitura" />
             <ui:VisualElement name="comandos" class="camada" picking-mode="Ignore">
                 <ui:VisualElement name="acoes" class="barra-de-acoes tribunal-acoes" picking-mode="Ignore" />
                 <ui:Button name="voltar" text="#menu.voltar" class="botao tribunal-voltar" />
             </ui:VisualElement>
+            <ui:VisualElement name="escrever" class="escrever">
+                <ui:TextField name="campo" multiline="true" max-length="500" class="escrever-campo" />
+                <ui:VisualElement class="escrever-lado">
+                    <ui:Label name="contador" class="escrever-contador" />
+                    <ui:Button name="enviar" text="#partida.enviar" class="botao escrever-botao" />
+                    <ui:Button name="fechar-campo" text="#partida.fechar" class="botao escrever-botao" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="papel" class="aviso">
+                <ui:VisualElement class="placa papel">
+                    <ui:Label name="papel-titulo" class="placa-titulo" />
+                    <ui:ScrollView name="papel-rolo" horizontal-scroller-visibility="Hidden" class="papel-rolo">
+                        <ui:Label name="papel-texto" class="papel-texto" />
+                    </ui:ScrollView>
+                    <ui:VisualElement name="papel-escolhas" class="placa-escolhas" />
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:Instance template="Regulamento" name="regulamento" class="camada" picking-mode="Ignore" />
+            <ui:Instance template="Historia" name="historia" class="camada" picking-mode="Ignore" />
             <ui:Label name="infracao" text="#partida.artigo-55" class="infracao" picking-mode="Ignore" />
         </ui:VisualElement>
     </ui:VisualElement>

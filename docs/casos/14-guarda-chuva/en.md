@@ -1,6 +1,6 @@
 # Case 14: The Unauthorized Umbrella
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** using an umbrella without a permit from the rain
 - **Minimum sentence:** say "excuse me" to every drop
@@ -42,7 +42,7 @@ The drop does not speak; the narrator reads the statement once, during questioni
 **Loophole:** it says it never reached the ground, but it watched the getaway from down on the ground.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the doormat
 **Entrance:** A witness was placed behind a screen, with a disguised voice. The three bailiffs who carried it in wiped their feet on it without noticing. It thanked them for stopping by.
@@ -228,3 +228,17 @@ The one without a permit was the rain. Its license expired seven years ago, and 
 - **Funérea Crisântema:** mourns the drops that never found their ground, each one by name.
 - **Tracílio Roementa:** the wet form lost its crunch. He treats it as tampering with evidence.
 - **Cartomâncio Profetúrio:** warns that the window will open on a sunny day, and that the defendant will be on vacation.
+
+## Endings
+- **Victory:** The rain gave its permission. The defendant celebrated in a puddle, umbrella open, feet soaked.
+- **Minimum sentence served:** The defendant says excuse me to every drop. The third one said no.
+- **Maximum sentence served:** The defendant is an umbrella's umbrella. The umbrella says they leak.
+- **Appeal opening:** The rain was summoned for the appeal. It sent word that it will come in the afternoon.
+- **Victory on appeal:** The rain apologized, in seven colors. The defendant accepted all of them.
+- **Defeat on appeal:** The permit came through. It is valid on the inside only.
+
+## Newspaper
+- **Man opens unstamped umbrella and soaks the entire bureaucracy:** The stamp was found floating, in triplicate.
+- **Puddle fails inspection for being wet:** It may appeal once dry.
+- **Rain fills in the form wrong and has to fall all over again:** This time in block letters.
+- **Plastic plant has waited for water since March and remains hopeful:** The clerk is also plastic.

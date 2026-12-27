@@ -1,6 +1,6 @@
 # Vetústia Naftalina: nostalgic for everything she banned
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: ancient, she compares everything to a time when nothing was allowed. The present scandalizes her, and she misses whatever she condemned.
 - Starting level: 4

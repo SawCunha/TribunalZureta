@@ -60,6 +60,6 @@ As falas de exemplo servem para a IA imitar o jeito de falar.
 - [ ] Testado na Maritaca com o caso do pombo, e a voz no ZONOS3-Mini
 
 ## Falta nos 3 primeiros
-Fichas completas e aprovadas em 27/12/2026. Só faltam as gravações de voz autorizadas.
+Fichas completas e aprovadas em 27/12/2026. Vozes geradas por IA, aprovadas em 27/12/2026.
 
 A zoação da Pena Suprema está em `docs/jogo/crimes.md`.

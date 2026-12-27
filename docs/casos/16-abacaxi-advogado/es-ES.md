@@ -1,6 +1,6 @@
 # Caso 16: La Piña Abogada
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** criar una piña con un título falso de abogada
 - **Pena mínima:** pagarle la academia a la piña
@@ -40,7 +40,7 @@ La piña solo abre la boca con honorarios por adelantado; el narrador lee el esc
 **Grieta:** jura que no ha visto al Bandido en su vida, pero se queja de cómo la regaba.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: la patata del sello
 **Entrada:** Por acuerdo con la justicia, este testigo declara detrás de un biombo, con la voz distorsionada. Ha llegado en una malla. Sus compañeras de malla se han acogido a su derecho a no declarar.
@@ -226,3 +226,17 @@ La piña es abogada de verdad: fue la primera de su promoción. En la fiesta de 
 - **Funérea Crisântema:** prepara el discurso de despedida de la carrera de la piña, con frutas de temporada.
 - **Tracílio Roementa:** el título sabía a patata. Confirma el sello y la ese de más.
 - **Cartomâncio Profetúrio:** ha visto a la piña en el Tribunal Supremo y aconseja tratarla con cariño.
+
+## Desenlaces
+- **Victoria:** El acusado quedó absuelto a pesar de la defensa. La piña ya mandó la cuenta.
+- **Pena mínima cumplida:** El acusado paga la academia de la piña. La primera clase fue sobre qué es una abogada.
+- **Pena máxima cumplida:** La piña defiende al acusado para siempre. Ya ha logrado que siempre sea más largo.
+- **Apertura de la apelación:** La piña estudió en el descanso. Trajo un código. Postal.
+- **Victoria en la apelación:** El acusado y la piña abrieron un bufete en la playa. Atienden al natural o con menta.
+- **Derrota en la apelación:** La piña pidió refuerzos. Vino el mercado entero, y nadie aprobó el examen.
+
+## Periódico
+- **Piña defiende a una cebolla y el jurado llora hasta deshidratarse:** El juez pidió suero y una ensalada.
+- **Abogado pincha a su cliente con un abrazo y le cobra la acupuntura:** Salió condenado, pero sin dolor de espalda.
+- **Piña se demanda a sí misma, gana, pierde y les cobra a las dos:** Las dos se niegan a pagar.
+- **El sello falso era una patata, y la prueba se sirvió con romero:** Los peritos repitieron plato.

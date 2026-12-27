@@ -1,6 +1,6 @@
 # Caso 01: A Nuvem na Vaga
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** estacionar uma nuvem em vaga de idoso
 - **Pena mínima:** pedir desculpas ao céu
@@ -44,7 +44,7 @@ O cone não fala; o narrador lê a carta uma vez, durante o interrogatório.
 **Brecha:** ele jura que viu tudo e que nunca sai do posto, mas a nuvem já estava lá quando ele voltou do café. O "volto em cinco minutos" do final é a mesma frase do bilhete das provas.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o parquímetro da vaga
 **Entrada:** Uma testemunha quer depor sem ser reconhecida. Está atrás de um biombo, com a voz disfarçada. Só começou a falar depois que o oficial pôs uma moeda. Tem quinze minutos.
@@ -238,3 +238,17 @@ A nuvem tem noventa e um anos: a vaga era dela por direito. A credencial nunca s
 - **Funérea Crisântema:** apresenta condolências ao carro de trás, que partiu cedo e estava regular.
 - **Tracílio Roementa:** a multa molhada está mole demais para o gosto dele; pede uma cópia seca, para o lanche.
 - **Cartomâncio Profetúrio:** já viu a próxima infração da nuvem: fila dupla, em março.
+
+## Desfechos
+- **Vitória:** O réu foi embora como veio: de nuvem. O cone perdeu a causa e a vaga.
+- **Pena mínima cumprida:** O réu pediu desculpas ao céu. O céu ficou de dar um retorno.
+- **Pena máxima cumprida:** O réu sopra a nuvem há onze dias. Ela já andou quatro metros. Dois foram de volta.
+- **Abertura do recurso:** A nuvem continua na vaga. O senhor de oitenta anos continua dando a volta.
+- **Vitória no recurso:** A vaga agora é da nuvem, com credencial e coroa. A foto já não confere.
+- **Derrota no recurso:** A nuvem aceitou ir embora. Com o réu. Chove só nele.
+
+## Jornal
+- **Nuvem estaciona em vaga de idoso e diz que é rapidinho:** Está lá há três dias, chovendo de deboche.
+- **Guincho tenta levar nuvem e reboca um carro que não tinha nada a ver:** O dono do carro foi multado por estar embaixo.
+- **Senhor de oitenta anos roda atrás de vaga e faz oitenta e um no volante:** O bolo foi entregue no semáforo.
+- **Previsão do tempo: parcialmente estacionado:** À tarde, chance de guincho em áreas isoladas.

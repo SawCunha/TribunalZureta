@@ -210,5 +210,31 @@
     "funerea-crisantema": "cobre os espelhos da sala com um pano preto, por respeito.",
     "tracilio-roementa": "o cupom de desconto foi usado, por via oral.",
     "cartomancio-profeturio": "o reflexo dele chega dois segundos antes. Entende o drama."
-  }
+  },
+  "desfechos": {
+    "vitoria": "O réu e o reflexo fizeram as pazes. Os dois pediram desculpas ao mesmo tempo.",
+    "minima": "O réu mandou flores ao espelho. O espelho achou que eram o dobro.",
+    "maxima": "Dez anos se penteando de memória. A memória também não era grande coisa.",
+    "recurso": "O reflexo voltou ao espelho para o recurso. Pediu para ser filmado do lado bom.",
+    "vitoria-recurso": "O reflexo saiu para dançar com o réu. O espelho segura a vaga.",
+    "derrota-recurso": "O reflexo ensaiou a semana inteira. Disse bu."
+  },
+  "jornal": [
+    {
+      "titulo": "Reflexo leva susto e sai correndo para dentro do espelho",
+      "linha": "Foi visto no retrovisor de um ônibus."
+    },
+    {
+      "titulo": "Creme rejuvenesce demais, e homem sai do banho de fralda",
+      "linha": "Voltou à loja para trocar o creme e a fralda."
+    },
+    {
+      "titulo": "Celular não reconhece o dono sem filtro e chama a polícia",
+      "linha": "A polícia também pediu o filtro."
+    },
+    {
+      "titulo": "Reflexo exige folga, e moradores escovam os dentes no palpite",
+      "linha": "Um deles penteou o vizinho."
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 # Caso 15: La Carrera Contra la Sombra
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** echarle una carrera a la propia sombra, con apuesta y con trampas
 - **Pena mínima:** entregarle la medalla a la sombra
@@ -42,7 +42,7 @@ La farola no habla; el narrador lee el acta una vez, durante el interrogatorio.
 **Grieta:** jura que la sombra cruzó la línea la primera, pero dice que desapareció un metro antes.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el perro que estaba en la farola
 **Entrada:** Declara en secreto, detrás de un biombo y con la voz distorsionada, alguien que ha dado tres vueltas en la silla antes de sentarse. Al secretario ya lo ha olido.
@@ -228,3 +228,17 @@ El Bandido no sabía ni que hubiera carrera: perdía el autobús. Quien se inscr
 - **Funérea Crisântema:** trata a la sombra desaparecida como difunta y se asombra de verla en el suelo, tan bien.
 - **Tracílio Roementa:** la ficha de inscripción está incompleta desde la hora de la merienda.
 - **Cartomâncio Profetúrio:** ya conoce a quien ganará la revancha y adelanta que va a llover.
+
+## Desenlaces
+- **Victoria:** Empate técnico. El acusado y la sombra comparten el podio, y ella ocupa más espacio.
+- **Pena mínima cumplida:** El acusado le entregó la medalla a la sombra. Ella ni sudó.
+- **Pena máxima cumplida:** El acusado sigue a la sombra durante un año. Al mediodía, los dos descansan.
+- **Apertura de la apelación:** La sombra entrenó durante el descanso. El acusado se quedó quieto, y ella también.
+- **Victoria en la apelación:** La sombra llevó a cuestas al acusado en la vuelta olímpica. Dijo que ya estaba acostumbrada a ir con él.
+- **Derrota en la apelación:** La sombra llamó a sus primas. Todas llegaron antes.
+
+## Periódico
+- **Hombre le gana la carrera a su sombra y ella lo pisa:** Fue en el pie, donde vive.
+- **Sombra pierde la carrera y se pone a imitar al ganador por burla:** Hace todo igual, pero acostada.
+- **Comentarista narra diez minutos a la sombra y era el poste:** El poste jugó bien, según él.
+- **Patrocinador desaparece con la sombra y deja una gorra:** La gorra ya dio tres entrevistas.

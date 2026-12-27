@@ -1,6 +1,6 @@
 # Cochílio Pestanudo: fair as long as he is asleep
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: dozes off in mid-sentence and rules on whatever he dreamed. Awake, he mixes everything up; asleep, he is often right.
 - Starting level: 2

@@ -1,6 +1,6 @@
 # Vetústia Naftalina: añora todo lo que prohibió
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Personalidad: viejísima, lo compara todo con una época en la que no se podía hacer nada. El presente la escandaliza y echa de menos lo que condenó.
 - Nivel inicial: 4

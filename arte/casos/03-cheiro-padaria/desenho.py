@@ -5,6 +5,8 @@ import moveis
 
 CORES = "#C98A5B", "#F0C070"   # parede e destaque
 MOVIMENTOS = ("respira", "treme", "cai")   # testemunha, objeto e trajeto da pecinha
+ABERTURA = ("testemunha", (663, 215, 2.7), (1311, 250, 2.4), "objeto")   # por onde a câmera passa: (x, y, zoom) no tribunal, ou uma peça
+ABERTURA_DO_RECURSO = ((1650, 260, 2.3), "objeto", "juiz")
 NARIZ = "M-12 -40 Q0 -50 12 -40 Q12 -6 24 0 Q44 10 38 28 Q30 42 14 34 Q0 46 -14 34 Q-30 42 -38 28 Q-44 10 -24 0 Q-12 -6 -12 -40 Z"
 MEIO_NARIZ = "M0 -46 Q-8 -46 -12 -40 Q-12 -6 -24 0 Q-44 10 -38 28 Q-30 42 -14 34 L0 40 Z"
 narina = lambda lados: "".join(e(s * 19, 24, 9, 6, TINTA) for s in lados)

@@ -43,6 +43,12 @@ namespace TribunalZureta
                 ["speaker_mode"] = "embedding",
                 ["speaker_embedding_base64"] = _timbres.GetOrAdd(voz.Arquivo, LerTimbre)
             };
+            if (voz.AlturaFixa != null)
+            {
+                // Medido na narração do caso 1: sem isto, o volume variava 11 dB de uma frase para outra.
+                corpo["temperature"] = 0.45;
+                corpo["condition_values"] = new JObject { ["loudness"] = -20.0, ["speaking_rate"] = 12.0 };
+            }
             if (voz.Tom != null && voz.Tom.Count > 0) corpo["controls"] = JObject.FromObject(voz.Tom);
 
             return _servidor.PedirAsync("v2/generate", corpo.ToString(Formatting.None), async (fluxo, chegou) =>

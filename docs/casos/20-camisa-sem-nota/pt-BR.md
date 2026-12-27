@@ -1,6 +1,6 @@
 # Caso 20: A Camisa sem Nota
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** plantar botões e colher uma camisa sem nota fiscal
 - **Pena mínima:** declarar as mangas
@@ -42,7 +42,7 @@ O espantalho não fala; o narrador lê a etiqueta uma vez, durante o interrogat�
 **Brecha:** ele diz que antes do réu a horta só dava alface e que jamais vestiria roupa dali, mas reclama que a do ano passado pinicava no ombro.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a alface da horta
 **Entrada:** Uma testemunha veio depor em segredo. Está atrás de um biombo, com a voz disfarçada. O escrivão, que está de dieta, já a cumprimentou. Sem entusiasmo.
@@ -229,3 +229,17 @@ Ao cavar o canteiro, o Bandido achou o caderno de encomendas do espantalho. Na s
 - **Funérea Crisântema:** faz um minuto de silêncio pelo sexto botão, que não vingou.
 - **Tracílio Roementa:** é a prova mais apetitosa da carreira dele. A manga esquerda ainda está inteira, por enquanto.
 - **Cartomâncio Profetúrio:** já viu a próxima safra e aproveita para encomendar um pijama.
+
+## Desfechos
+- **Vitória:** O réu saiu vestido com a própria colheita. O fiscal pediu a receita da terra.
+- **Pena mínima cumprida:** O réu declarou as mangas. A direita caiu em malha fina.
+- **Pena máxima cumprida:** O réu rega o terno todos os dias. Por enquanto, serve no espantalho.
+- **Abertura do recurso:** Durante o intervalo, brotou uma gola. A defesa nega.
+- **Vitória no recurso:** Semana de moda da horta. O espantalho desfilou parado e foi aplaudido de pé.
+- **Derrota no recurso:** O réu plantou a nota fiscal. Nasceram as outras vias.
+
+## Jornal
+- **Camisa nasce na horta e é multada antes de abrir o botão:** Chorou pela manga.
+- **Fiscal revista bolso de planta e acha uma lagarta com troco:** Ela pediu nota.
+- **Agricultor rega cueca e colhe um varal inteiro:** A vizinha jura que as sementes eram dela.
+- **Moda orgânica: camisa com raiz não sai no segundo encontro:** Nem no terceiro. Ela pegou no sofá.

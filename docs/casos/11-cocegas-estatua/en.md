@@ -1,6 +1,6 @@
 # Case 11: Tickling a Landmark
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** tickling a statue
 - **Minimum sentence:** tell the statue a serious joke
@@ -42,7 +42,7 @@ This is the same pigeon from case 2. It does not speak; the narrator reads the l
 **Loophole:** it says it saw the defendant climb up before the first laugh, but it was the laugh that woke it. Asleep, it saw nothing.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the statue's bronze horse
 **Entrance:** A witness wishes to remain anonymous. It is behind a screen, with a disguised voice. It was offered a seat. It said that, for a century, the other guy has done the sitting.
@@ -234,3 +234,17 @@ The Defendant wrote the speech for the ceremony. It was supposed to be serious. 
 - **Funérea Crisântema:** finds the laugh beautifully disrespectful and asks, very softly, for an encore.
 - **Tracílio Roementa:** ate the copy of the speech, and sided with the statue.
 - **Cartomâncio Profetúrio:** heard the laugh a week early and still does not get the joke.
+
+## Endings
+- **Victory:** The statue dropped the charges. It is still laughing, and the city is selling tickets.
+- **Minimum sentence served:** The defendant told the statue a serious joke. It laughed at the tie.
+- **Maximum sentence served:** The defendant took its place. The statue sent a postcard: beach, no pigeons.
+- **Appeal opening:** The statue tried to look serious for the appeal. We all saw how long that lasted.
+- **Victory on appeal:** The defendant got a statue of their own. It is ticklish too.
+- **Defeat on appeal:** A feather for a feather. The pigeon donated his, autographed.
+
+## Newspaper
+- **Bronze statue bursts out laughing, drops its sword and nearly falls off the horse:** The horse laughed inside, where it's hollow.
+- **City restores statue for six years and replaces the plaque:** The old one said “back in five.”
+- **Students find out History is funny and are sent to Geography:** The terrain there doesn't help either.
+- **Pigeon lends a feather for the crime and charges rent on the armpit:** The statue asked for a receipt between giggles.

@@ -1,6 +1,6 @@
 # Dubitônio Talvezes: too fair to decide
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: sees merit on both sides of everything. He wants so badly to be just that he rarely gets around to being a judge.
 - Starting level: 3

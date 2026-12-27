@@ -207,5 +207,31 @@
     "funerea-crisantema": "trata a la sombra desaparecida como difunta y se asombra de verla en el suelo, tan bien.",
     "tracilio-roementa": "la ficha de inscripción está incompleta desde la hora de la merienda.",
     "cartomancio-profeturio": "ya conoce a quien ganará la revancha y adelanta que lloverá."
-  }
+  },
+  "desfechos": {
+    "vitoria": "Empate técnico. El acusado y la sombra comparten el podio, y ella ocupa más espacio.",
+    "minima": "El acusado le entregó la medalla a la sombra. Ella ni sudó.",
+    "maxima": "El acusado sigue a la sombra durante un año. Al mediodía, los dos descansan.",
+    "recurso": "La sombra entrenó durante el receso. El acusado se quedó quieto, y ella también.",
+    "vitoria-recurso": "La sombra cargó al acusado en la vuelta olímpica. Dijo que ya estaba acostumbrada a ir con él.",
+    "derrota-recurso": "La sombra llamó a sus primas. Todas llegaron antes."
+  },
+  "jornal": [
+    {
+      "titulo": "Hombre le gana la carrera a su sombra y ella lo pisa",
+      "linha": "Fue en el pie, donde vive."
+    },
+    {
+      "titulo": "Sombra pierde la carrera y se pone a imitar al ganador por burla",
+      "linha": "Hace todo igual, pero acostada."
+    },
+    {
+      "titulo": "Comentarista narra diez minutos a la sombra y era el poste",
+      "linha": "El poste jugó bien, según él."
+    },
+    {
+      "titulo": "Patrocinador desaparece con la sombra y deja una gorra",
+      "linha": "La gorra ya dio tres entrevistas."
+    }
+  ]
 }

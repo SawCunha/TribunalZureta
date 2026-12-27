@@ -1,6 +1,6 @@
 # Incisório Vírgulus: formalista empedernido (serio con absurdo)
 
-Situación: borrador de adaptación, a falta de la aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - Cumple el Reglamento a rajatabla, por disparatada que sea la norma (lenguaje, etiqueta, prueba y normas contradictorias; véase `docs/jogo/tribunal.md`).
 - Empieza en el nivel 5.

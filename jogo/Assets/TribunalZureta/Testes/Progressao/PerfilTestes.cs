@@ -182,6 +182,38 @@ namespace TribunalZureta.Testes
             Assert.IsTrue(p.Venceu(Papel.Bandido, "incisorio-virgulus"));
             Assert.IsFalse(p.CasoVencido(Papel.Bandido, "02-pombo-aluguel"), "O save antigo não diz se foi o responsável.");
             Assert.AreEqual(0, p.ArtigosDescobertos);
+            Assert.IsEmpty(p.Historico);
+        }
+
+        [Test]
+        public void Historico_GuardaCadaJulgamento_NaOrdem()
+        {
+            var p = Abrir();
+            p.RegistrarJulgamento(Resultado(Veredito.Condenado));
+            var recurso = Resultado(Veredito.Absolvido);
+            recurso.JuizDoRecursoId = "coruncio-espreitov";
+            p.RegistrarJulgamento(recurso);
+            p.RegistrarJulgamento(recurso); // o mesmo de novo não conta
+
+            p = Abrir();
+            Assert.AreEqual(2, p.Historico.Count);
+            Assert.AreEqual(Veredito.Condenado, p.Historico[0].Veredito);
+            Assert.AreEqual("coruncio-espreitov", p.Historico[1].JuizDoRecursoId);
+            Assert.AreEqual(recurso.CasoId, p.Historico[1].CasoId);
+            Assert.IsNotNull(Perfil.LerData(p.Historico[1].Data));
+            var placar = p.PlacarContra(Papel.Bandido, recurso.OponenteId);
+            Assert.AreEqual(0, placar.Absolvicoes, "Absolvição no recurso não é vitória contra o primeiro juiz.");
+            Assert.AreEqual(2, placar.Derrotas);
+        }
+
+        [Test]
+        public void Historico_Estragado_NaoDerrubaOSave()
+        {
+            Escrever("", "{\"versao\":5,\"historico\":[null,{\"data\":\"ontem\",\"casoId\":\"x\",\"oponenteId\":\"y\"},{}]}");
+            var p = Abrir();
+            Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
+            Assert.AreEqual(1, p.Historico.Count);
+            Assert.IsNull(Perfil.LerData(p.Historico[0].Data));
         }
 
         [Test]
@@ -240,6 +272,28 @@ namespace TribunalZureta.Testes
             Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
             Assert.AreEqual(2, p.ArtigosDescobertos);
             Assert.IsNotNull(p.SortearDepoimento(Caso, new Random(1)));
+        }
+
+        [Test]
+        public void SaveDaVersao6_ContinuaOJulgamento_SemDesvios()
+        {
+            Directory.CreateDirectory(_pasta);
+            File.Copy("Assets/TribunalZureta/Testes/Fixtures/perfil_v6.json", _repo.Caminho(1));
+            var p = Abrir();
+            Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
+            var diario = p.Andamento("02-pombo-aluguel").Diario;
+            Assert.IsFalse(diario.Desvios);
+            var regras = RegrasDoTribunal.Ler(File.ReadAllText("Assets/TribunalZureta/Resources/Dados/regras-do-tribunal.json"));
+            var j = Julgamento.Abrir(regras, diario);
+            // Os números que o jogo daquela versão tinha ao salvar.
+            Assert.AreEqual((Fase.Interrogatorio, 26, 4, 9, 7, 3), (j.Fase, j.Fala, j.Nivel, j.Paciencia, j.Provas, j.Humor));
+            while (j.Fase == Fase.Interrogatorio)
+            {
+                j.Jogar("Nada a declarar", Jogada.Improvisar);
+                j.Reagir(ReacaoDoJuiz.Indiferente);
+                Assert.IsFalse(j.PodeInventarRegra);
+            }
+            Assert.AreEqual((Fase.DefesaFinal, (TrocaDeFase?)null), (j.Fase, j.Troca));
         }
 
         [Test]

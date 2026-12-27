@@ -205,5 +205,31 @@
     "funerea-crisantema": "reza por la letra ausente y por la ene, tumbada antes de tiempo.",
     "tracilio-roementa": "confiesa que se comió un trozo del alfabeto, pero fue otro.",
     "cartomancio-profeturio": "sabe qué letra desaparece la semana que viene y evita usarla."
-  }
+  },
+  "desfechos": {
+    "vitoria": "La última letra volvió por voluntad propia. La i griega ya había medido su lugar.",
+    "minima": "Le pidieron cien zorros. Por los nervios, le salieron cebras.",
+    "maxima": "El acusado ahora lleva el nombre de la víctima. Al pasar lista, siempre es el último.",
+    "recurso": "La apelación se puso en la fila. Detrás de la última letra, naturalmente.",
+    "vitoria-recurso": "La última letra llevó al acusado en triunfo. Fue la primera vez que abrió un desfile.",
+    "derrota-recurso": "Después de la última letra abrieron un lugar más. Es el del acusado."
+  },
+  "jornal": [
+    {
+      "titulo": "Desaparece la última letra y no dejan entrar a una ebra al trabajo",
+      "linha": "La acreditación no coincide con las rayas."
+    },
+    {
+      "titulo": "Comedor sirve sopa de letras con un hueco",
+      "linha": "Varios clientes se cayeron por el final."
+    },
+    {
+      "titulo": "La letra ene se acuesta para cubrir a su colega y se queda dormida",
+      "linha": "Cobra medio sueldo y usa el colchón entero."
+    },
+    {
+      "titulo": "La letra A jura que no vio nada, porque solo se mira a sí misma",
+      "linha": "Firmó la declaración con mayúscula."
+    }
+  ]
 }

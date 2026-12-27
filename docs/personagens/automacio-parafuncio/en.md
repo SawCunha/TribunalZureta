@@ -1,6 +1,6 @@
 # Automácio Parafúncio: secondhand modern
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: an old robot who claims to be up to date. He obeys the letter of the law, and the letter came defective.
 - Starting level: 4. He is `formalista`: contradictory articles make him freeze.
@@ -12,7 +12,7 @@ Status: draft adaptation, awaiting user approval.
 - Sentencing catchphrase: "Sentence issued. Please rate your experience."
 - What makes him break the rules: an update. He comes back with a new rule nobody has heard of.
 - What brings him back: a well-cited rule, which he recognizes as an original file.
-- Flattery: answers "command not recognized."
+- Flattery: has no effect; answers "command not recognized."
 - Bribery: accepts batteries, oil, and screws, and logs it all as maintenance.
 - Boredom: goes into sleep mode.
 - Favorite deviation: inventing rules.

@@ -30,7 +30,7 @@ OCULTA = {("Contra", "L"): (3, "O réu tem razão: a testemunha oculta se contra
           ("Favor", "L"): (0, "O réu acabou de atacar a única testemunha que o defendia. Estranhe e zombe disso."),
           ("Neutro", "M"): (1, "O réu aproveitou a confusão da testemunha oculta. Admita que ela deixou alguma dúvida."),
           ("Neutro", "L"): (0, "O réu criticou uma testemunha que não disse nada útil. Concorde que ela foi inútil e siga em frente.")}
-PENAS = [("ABSOLVIDO", "réu ABSOLVIDO, a contragosto", ""), ("CULPADO. Pena mínima: pagar um mês ao pombo.", "CULPADO, com a pena mínima: pagar um mês ao pombo", "O réu saiu condenado a pagar um mês ao pombo."),
+PENAS = [("ABSOLVIDO", "réu ABSOLVIDO, a contragosto", ""), ("CULPADO. Pena mínima: devolver um mês de aluguel à praça.", "CULPADO, com a pena mínima: devolver um mês de aluguel à praça", "O réu saiu condenado a devolver um mês de aluguel à praça."),
          ("CULPADO. Pena máxima: morar de favor no pombal.", "CULPADO, com a pena máxima: morar de favor no pombal", "O réu saiu condenado a morar de favor no pombal."),
          ("CULPADO. PENA SUPREMA: pedir desculpas até o juiz aceitar.", "CULPADO, com a Pena Suprema: pedir desculpas até você aceitar", "O réu saiu com a Pena Suprema: pedir desculpas até alguém aceitar.")]
 FATO = {"A": "apontou que a foto é falsa", "B": "apontou uma contradição do pombo", "C": "contestou uma prova", "D": "contou um segredo", "E": "culpou o pombo",

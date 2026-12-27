@@ -45,6 +45,8 @@ namespace TribunalZureta
         private const int Tentativas = 3;
         // Cerca de 6 mil tokens: cabe com folga no contexto de 8 mil do servidor.
         private const int MaxCaracteres = 18000;
+        // Uma fala de 5 minutos tem umas 4.300 letras. Só é lida inteira na hora de responder; depois, basta o começo.
+        private const int LetrasLembradas = 500;
 
         private readonly ILinguagem _llm;
         private readonly Interprete _interprete;
@@ -62,6 +64,9 @@ namespace TribunalZureta
         }
 
         public IReadOnlyList<Mensagem> Historico => _historico;
+
+        /// <summary>Lembra uma conversa guardada, antes da primeira fala.</summary>
+        public void Lembrar(IEnumerable<Mensagem> historico) => _historico.AddRange(historico);
 
         /// <param name="fala">O que o jogador disse, por voz ou texto. Null quando a IA fala primeiro.</param>
         /// <param name="direcao">Ordem do jogo para esta fala: fase, emoção, o que revelar. O jogador não vê.</param>
@@ -84,7 +89,8 @@ namespace TribunalZureta
         private async Task<Resposta> ResponderUmaVezAsync(string fala, string direcao, Voz voz, Action<string> aoFalar, CancellationToken cancelar)
         {
             var pedido = MontarPedido(fala, direcao);
-            var mensagens = MontarMensagens(pedido);
+            var lembrado = MontarPedido(Encurtar(fala), direcao);
+            var mensagens = MontarMensagens(pedido, pedido.Length - lembrado.Length);
             var ditas = new List<string>();
             var aceitas = 0;
             Exception erroDeVoz = null;
@@ -161,12 +167,12 @@ namespace TribunalZureta
                     catch (Exception) { /* É consequência do erro original, relançado abaixo. */ }
                     _locutor?.Calar(); // A fala podia estar escrevendo durante o primeiro.
 
-                    Registrar(pedido, ditas, foiInterrompida: e is OperationCanceledException);
+                    Registrar(lembrado, ditas, foiInterrompida: e is OperationCanceledException);
                     throw;
                 }
             }
 
-            Registrar(pedido, ditas, foiInterrompida: false);
+            Registrar(lembrado, ditas, foiInterrompida: false);
             lock (ditas) return new Resposta(string.Join(" ", ditas), erroDeVoz);
         }
 
@@ -194,9 +200,18 @@ namespace TribunalZureta
             };
         }
 
-        private List<Mensagem> MontarMensagens(string pedido)
+        /// <summary>Uma fala longa fica só com o começo, até uma palavra inteira.</summary>
+        internal static string Encurtar(string fala)
         {
-            var tamanho = _interprete.Instrucoes.Length + pedido.Length;
+            if (fala == null || fala.Length <= LetrasLembradas) return fala;
+            var fim = fala.LastIndexOf(' ', LetrasLembradas - 1);
+            return fala.Substring(0, fim > 0 ? fim : LetrasLembradas) + "...";
+        }
+
+        /// <param name="reserva">Letras a deixar livres: as perguntas avulsas dividem a memória da LLM e já levaram a mesma fala longa.</param>
+        private List<Mensagem> MontarMensagens(string pedido, int reserva)
+        {
+            var tamanho = _interprete.Instrucoes.Length + pedido.Length + reserva;
             foreach (var m in _historico) tamanho += m.Texto.Length;
             // Esquece um bloco de uma vez: cada corte faz a LLM reler a conversa inteira.
             if (tamanho > MaxCaracteres)
@@ -231,7 +246,7 @@ namespace TribunalZureta
             switch (_interprete.Idioma)
             {
                 case Idioma.Ingles: return iaEhJuiz ? "The defendant said: " : "The judge said: ";
-                case Idioma.Espanhol: return iaEhJuiz ? "El acusado dijo: " : "El juez dijo: ";
+                case Idioma.Espanhol: return iaEhJuiz ? "La parte acusada dijo: " : "El juez dijo: ";
                 default: return iaEhJuiz ? "O réu disse: " : "O juiz disse: ";
             }
         }
@@ -249,7 +264,7 @@ namespace TribunalZureta
             var doisPontos = frase.IndexOf(':');
             if (doisPontos < 0) return frase;
             var antes = frase.Substring(0, doisPontos).Trim();
-            foreach (var nome in new[] { _interprete.Nome, "Juiz", "Réu", "Bandido", "Judge", "Defendant", "Juez", "Acusado" })
+            foreach (var nome in new[] { _interprete.Nome, "Juiz", "Juíza", "Réu", "Bandido", "Judge", "Defendant", "Juez", "Jueza", "Acusado", "Parte acusada" })
                 if (string.Equals(antes, nome, StringComparison.OrdinalIgnoreCase)) return frase.Substring(doisPontos + 1).Trim();
             return frase;
         }

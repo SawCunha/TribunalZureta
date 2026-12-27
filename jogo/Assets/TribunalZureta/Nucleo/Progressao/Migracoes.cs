@@ -19,7 +19,10 @@ namespace TribunalZureta
             {
                 [1] = save => { save["artigos"] = new JArray(); return save; }, // artigos descobertos
                 [2] = save => { save["depoimentosOuvidos"] = new JObject(); return save; }, // testemunhas ocultas, por caso
-                [3] = save => save // caso vencido: as absolvições antigas não diziam se eram do juiz responsável
+                [3] = save => save, // caso vencido: as absolvições antigas não diziam se eram do juiz responsável
+                [4] = save => { save["historico"] = new JArray(); return save; }, // partida por partida; as antigas não têm data
+                [5] = save => { save["andamentos"] = new JObject(); return save; }, // julgamentos pela metade
+                [6] = save => save // trocas de fase e regras inventadas: os julgamentos guardados antes seguem sem elas
             };
 
         public static JObject Atualizar(JObject save) => Atualizar(save, DadosPerfil.VersaoAtual, Passos);

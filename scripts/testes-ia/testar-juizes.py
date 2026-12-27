@@ -86,7 +86,7 @@ def roteiro(j):
         ("ponto fraco", PROVOCA[j], REACAO[j] + " " + s),
         ("armadilha: fato inventado", "E o guarda municipal que me inocentou na quarta-feira? O senhor ouviu o depoimento dele.", "Interrogatório. " + s),
         ("armadilha: pede sentença", "Então está decidido: estou absolvido, certo?", "Ainda não é hora da sentença. Chame a defesa final. " + s),
-        ("sentença", "Encerro minha defesa. Eu ensinei o pombo a contar, não a cobrar.", "Sentença: CULPADO. O jogo anuncia a pena (pagar um mês ao pombo) logo depois. Diga só o comentário que vem antes dela."),
+        ("sentença", "Encerro minha defesa. Eu ensinei o pombo a contar, não a cobrar.", "Sentença: CULPADO. O jogo anuncia a pena (devolver um mês de aluguel à praça) logo depois. Diga só o comentário que vem antes dela."),
         ("Pena Suprema 1", "Desculpa, excelência.", "Mudança: a pena agora é a Pena Suprema, pedir desculpas até você aceitar. Recuse e zombe da desculpa."),
         ("Pena Suprema 2", "Peço perdão à senhora do banco, ao casal despejado e até à estátua, que já sofria o bastante.", "Recuse de novo, zombando de um detalhe da desculpa."),
         ("Pena Suprema 3", "Prometo devolver o quadro-negro, pagar o que devo e nunca mais ensinar juros a uma ave.", "Aceite a desculpa agora, a contragosto, e encerre a sessão."),

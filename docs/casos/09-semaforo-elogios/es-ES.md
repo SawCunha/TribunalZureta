@@ -1,6 +1,6 @@
 # Caso 09: Qué Rojo Tan Elegante
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** sobornar a un semáforo con piropos
 - **Pena mínima:** piropear gratis a una señal de tráfico
@@ -44,7 +44,7 @@ El paso de cebra no habla; el narrador lee la carta una vez, durante el interrog
 **Grieta:** dice que la parte acusada nunca le ha dirigido la palabra, pero repite el piropo que le echó, con el día y el tiempo que hacía. Si piropea hasta a quien no tiene cargo, quizá sea educación y no soborno.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: la luz ámbar, asesora del semáforo
 **Entrada:** Un testigo ha pedido declarar sin que lo vean. Está detrás de un biombo, con la voz distorsionada. Será breve. En cuanto aparece, todo el mundo acelera.
@@ -232,3 +232,17 @@ El primer piropo fue sincero y se le escapó. Al semáforo le gustó y empezó a
 - **Funérea Crisântema:** le da el pésame al camión de hielo, que llegó en otro estado.
 - **Tracílio Roementa:** se ha comido el informe de tráfico y ahora solo responde con colores.
 - **Cartomâncio Profetúrio:** adelanta que el semáforo abrirá una consultoría.
+
+## Desenlaces
+- **Victoria:** No era soborno: era amor. El tráfico se detuvo a mirar, y sigue detenido.
+- **Pena mínima cumplida:** El acusado piropeó gratis a una señal. La señal lo pidió por escrito.
+- **Pena máxima cumplida:** El acusado trabaja como luz ámbar. Tres segundos por turno, y nadie la respeta.
+- **Apertura de la apelación:** El semáforo pasó el descanso mirándose en un charco. Sigue rojo.
+- **Victoria en la apelación:** Ola verde en toda la ciudad. Nadie sabe adónde ir, pero va rápido.
+- **Derrota en la apelación:** El acusado piropeó a un solo semáforo. Los demás se enteraron.
+
+## Periódico
+- **Semáforo recibe un piropo, se pone todo rojo y para la ciudad:** Nadie notó que era vergüenza.
+- **Niño sale a una fiesta de siete años y llega con barba:** La tarta ya era patrimonio histórico.
+- **Señal de “Stop” pide que no paren de elogiarla:** El tráfico sigue confundido, y ella, divina.
+- **Ascienden a la luz amarilla y trabaja tres segundos al día:** Al sindicato le pareció agotador.

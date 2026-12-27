@@ -24,6 +24,11 @@ namespace TribunalZureta
             if (f == null || new[] { f.Nome, f.Cargo, f.Abertura, f.Sentenca, f.Ficha }.Any(string.IsNullOrWhiteSpace)) throw new FormatException("Ficha de juiz incompleta.");
             return f;
         }
+
+        /// <summary>Só as linhas da ficha que decidem uma reação: um modelo pequeno se perde na ficha inteira.</summary>
+        /// <param name="rotulos">Expressão regular do que vem antes dos dois-pontos, como "Bajulação".</param>
+        public string Linhas(string rotulos) =>
+            string.Join("\n", Regex.Matches(Ficha, $@"^ *- (?:{rotulos}):.*$", RegexOptions.Multiline).Cast<Match>().Select(m => m.Value.Trim()));
     }
 
     /// <summary>
@@ -57,6 +62,30 @@ namespace TribunalZureta
             public Dictionary<Direcao, Dictionary<string, string>> Situacoes { get; set; }
         }
 
+        /// <summary>As regras que o juiz inventa: criar, lembrar e reconhecer na fala do réu.</summary>
+        public sealed class DaRegra
+        {
+            public string Inventar { get; set; }
+            public string JaInventadas { get; set; }
+            public string Pedido { get; set; }
+            public string AindaNaoFalou { get; set; }
+            /// <summary>Expressão regular do que uma regra não pode dizer: a pena é do jogo, e nada é grave.</summary>
+            public string Proibido { get; set; }
+            /// <summary>Vai nas instruções do juiz.</summary>
+            public string Lembrar { get; set; }
+            /// <summary>A = o réu usa a regra a seu favor, B = quebra, C = nenhuma das duas.</summary>
+            public string Conferir { get; set; }
+            /// <summary>Uma regra e uma fala do réu, para conferir uma contra a outra.</summary>
+            public string Fala { get; set; }
+        }
+
+        /// <summary>As manchetes da tela de carregamento.</summary>
+        public sealed class DoJornal
+        {
+            public string Instrucoes { get; set; }
+            public string Pedido { get; set; }
+        }
+
         public sealed class DoResumo
         {
             public string Instrucoes { get; set; }
@@ -84,12 +113,14 @@ namespace TribunalZureta
         public DasJogadas Jogadas { get; set; }
         public DoArtigo Artigo { get; set; }
         public DaReacao Reacao { get; set; }
+        public DaRegra Regra { get; set; }
         /// <summary>Uma por <see cref="Direcao"/>; as que dependem da reação têm ".Agrada", ".Irrita" e ".Indiferente" no fim.</summary>
         public Dictionary<string, string> Direcoes { get; set; }
         public Dictionary<string, string> Complementos { get; set; }
         public Dictionary<string, string> Momentos { get; set; }
         public Dictionary<Pena, string> Penas { get; set; }
         public DoResumo Resumo { get; set; }
+        public DoJornal Jornal { get; set; }
         /// <summary>O que o juiz diz se nada da LLM passar no filtro.</summary>
         public List<string> SemPalavras { get; set; }
 
@@ -107,6 +138,10 @@ namespace TribunalZureta
             }
             foreach (var m in (Momento[])Enum.GetValues(typeof(Momento)))
                 if (!t.Momentos.ContainsKey(m.ToString())) throw new FormatException($"Falta o momento '{m}'.");
+            var r = t.Regra;
+            if (r == null || new[] { r.Inventar, r.JaInventadas, r.Pedido, r.AindaNaoFalou, r.Proibido, r.Lembrar, r.Conferir, r.Fala }.Any(string.IsNullOrWhiteSpace))
+                throw new FormatException("Faltam textos das regras inventadas.");
+            if (string.IsNullOrWhiteSpace(t.Jornal?.Instrucoes) || string.IsNullOrWhiteSpace(t.Jornal.Pedido)) throw new FormatException("Faltam os textos do jornal.");
             if (t.SemPalavras == null || t.SemPalavras.Count == 0) throw new FormatException("Faltam as falas de reserva.");
             return t;
         }
@@ -120,6 +155,7 @@ namespace TribunalZureta
     public enum Momento
     {
         Abertura, Prova, Assunto, Depoimento, Oculta, DefesaFinal, Encerrar, Sentenca, AssumirRecurso,
-        RecusarDesculpa, RecusarDesculpaCurta, RecusarDesculpaComOfensa, AceitarDesculpa
+        RecusarDesculpa, RecusarDesculpaCurta, RecusarDesculpaComOfensa, AceitarDesculpa,
+        DefesaPrimeiro, PerguntasDepois, CortarPerguntas, PularDefesa, DefesaJaOuvida, RegraNova
     }
 }

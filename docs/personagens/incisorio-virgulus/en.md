@@ -1,6 +1,6 @@
 # Incisório Vírgulus: obsessive formalist (serious with absurdity)
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Follows the Rulebook to the letter, even when the rule is crazy (language, etiquette, evidence, and contradictory rules; see `docs/jogo/tribunal.md`).
 - Starts at level 5.

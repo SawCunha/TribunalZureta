@@ -5,6 +5,8 @@ import moveis
 
 CORES = "#5B7DA6", "#F0B04A"   # parede e destaque
 MOVIMENTOS = ("respira", "flutua", "atravessa")   # testemunha, objeto e trajeto da pecinha
+ABERTURA = ((690, 300, 2.4), "objeto", (1500, 300, 2.1), "testemunha")   # por onde a câmera passa: (x, y, zoom) no tribunal, ou uma peça
+ABERTURA_DO_RECURSO = ((660, 200, 2.6), "objeto", "juiz")
 idoso = lambda cor, t=11: c(6, -46, 13, cor) + l("M4 -26 Q-20 -14 -14 14 L-24 48 M-14 14 L2 28 V48 M-8 -12 L20 4", cor, t) + l("M22 2 V48", cor, t * .7)
 
 

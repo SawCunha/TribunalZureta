@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Newtonsoft.Json;
 
 namespace TribunalZureta
 {
@@ -10,7 +11,7 @@ namespace TribunalZureta
     /// </summary>
     public sealed class DadosPerfil
     {
-        public const int VersaoAtual = 4;
+        public const int VersaoAtual = 7;
 
         public int Versao { get; set; } = VersaoAtual;
         public string UltimoJulgamentoId { get; set; } = "";
@@ -25,6 +26,12 @@ namespace TribunalZureta
 
         /// <summary>Id do caso → ids dos depoimentos ocultos já ouvidos. Recomeça quando o jogador ouve todos.</summary>
         public Dictionary<string, SortedSet<string>> DepoimentosOuvidos { get; set; } = new Dictionary<string, SortedSet<string>>();
+
+        /// <summary>Cada julgamento terminado, do mais antigo para o mais novo. Os de antes da versão 5 só estão nos totais.</summary>
+        public List<Registro> Historico { get; set; } = new List<Registro>();
+
+        /// <summary>Id do caso → julgamento deixado pela metade. Um por caso.</summary>
+        public Dictionary<string, PartidaSalva> Andamentos { get; set; } = new Dictionary<string, PartidaSalva>();
 
         public EstatisticasPapel Do(Papel papel) => papel == Papel.Juiz ? Juiz : Bandido;
 
@@ -41,6 +48,11 @@ namespace TribunalZureta
                 if (DepoimentosOuvidos[caso] == null) DepoimentosOuvidos.Remove(caso);
                 else DepoimentosOuvidos[caso].RemoveWhere(id => !DepoimentoOculto.Todos.Any(d => d.Id == id));
             }
+            Historico ??= new List<Registro>();
+            Historico.RemoveAll(r => r == null || string.IsNullOrEmpty(r.CasoId) || string.IsNullOrEmpty(r.OponenteId));
+            Andamentos ??= new Dictionary<string, PartidaSalva>();
+            foreach (var caso in new List<string>(Andamentos.Keys))
+                if (Andamentos[caso]?.Completa(caso) != true) Andamentos.Remove(caso);
             Bandido ??= new EstatisticasPapel();
             Juiz ??= new EstatisticasPapel();
             Bandido.Normalizar();
@@ -88,10 +100,26 @@ namespace TribunalZureta
         }
     }
 
+    /// <summary>Um julgamento terminado, para o jogador rever a carreira.</summary>
+    public sealed class Registro
+    {
+        /// <summary>UTC em ISO 8601.</summary>
+        public string Data { get; set; }
+        public Papel Papel { get; set; }
+        public string CasoId { get; set; }
+        public string OponenteId { get; set; }
+
+        /// <summary>Quem julgou o recurso, ou null.</summary>
+        public string JuizDoRecursoId { get; set; }
+        public Veredito Veredito { get; set; }
+    }
+
     public sealed class Placar
     {
         public int Julgamentos { get; set; }
         public int Absolvicoes { get; set; }
+
+        [JsonIgnore] public int Derrotas => Math.Max(0, Julgamentos - Absolvicoes);
 
         /// <summary>Só nos casos do Bandido: absolvido pelo juiz responsável, ou no recurso contra ele.</summary>
         public bool Vencido { get; set; }

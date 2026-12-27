@@ -11,7 +11,7 @@
 - O que o faz quebrar as regras: um desafio. Aposta pena, prova e a própria cadeira.
 - O que o traz de volta: medo de ser pego com dado viciado.
 - Bajulação: agradece e aposta que é mentira.
-- Suborno: não aceita, mas aposta o valor com o réu.
+- Suborno: recusa dinheiro dado, mas aceita se vier como aposta.
 - Tédio: joga cara ou coroa para pular de assunto.
 - Desvio favorito: aceitar suborno, disfarçado de aposta.
 - Improviso: aceita coincidências; quanto menor a chance, melhor.

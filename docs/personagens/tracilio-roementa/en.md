@@ -1,6 +1,6 @@
 # Tracílio Roementa: a scholar who devours culture
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - Personality: an erudite moth who eats the case file. He knows every piece of evidence from the inside and is sorry when it is gone.
 - Starting level: 1

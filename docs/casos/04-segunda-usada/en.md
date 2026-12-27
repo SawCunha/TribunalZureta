@@ -1,6 +1,6 @@
 # Case 04: The Used Monday
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** selling a used Monday as a Friday
 - **Minimum sentence:** refund one Sunday
@@ -42,7 +42,7 @@ Friday arrived late, dropped off a letter, and was already on its way out; the n
 **Loophole:** it says the label is a forgery and that it would never sell its own name, but in the very next sentence it says it sold the defendant the label.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the buyer's alarm clock
 **Entrance:** A witness has asked for protection. It is behind a screen, with its voice disguised. Its testimony was set for nine. It started at six, and nobody could reach the button.
@@ -227,3 +227,17 @@ The Monday belonged to the buyer himself. He threw it out the week before, right
 - **Funérea Crisântema:** proposes a wake for Sunday, which was used up and never buried.
 - **Tracílio Roementa:** ate the top label, and now only the Monday is on the record.
 - **Cartomâncio Profetúrio:** has already lived through next Monday and does not recommend it.
+
+## Endings
+- **Victory:** The defendant went straight into Friday. Monday stayed behind to settle the bill.
+- **Minimum sentence served:** The defendant refunded one Sunday. It came used, with a couch and regrets.
+- **Maximum sentence served:** Seven Mondays in a row. The third one asked how the weekend was.
+- **Appeal opening:** The appeal was set for a Monday. Nobody would sign for it.
+- **Victory on appeal:** The defendant caught the wave of the week and got off on Friday. Wednesday got wet.
+- **Defeat on appeal:** Monday was chained to the defendant's foot. Monday isn't happy either.
+
+## Newspaper
+- **Man buys a Friday, opens it at home and a meeting comes out:** It came with minutes and a stale cookie.
+- **Employee wears flip-flops to work by mistake and makes director:** The company now requires a pedicure.
+- **Con man sells a long weekend, and victim gets a stretched Tuesday:** It tore in the middle of the shift.
+- **Caller presses one to complain, two to give up and three to cry:** Three got the best reviews.

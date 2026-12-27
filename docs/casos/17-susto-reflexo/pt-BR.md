@@ -1,6 +1,6 @@
 # Caso 17: O Susto no Reflexo
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** dar um susto no próprio reflexo
 - **Pena mínima:** mandar flores ao espelho
@@ -44,7 +44,7 @@ O espelho não fala; o narrador lê a carta uma vez, durante o interrogatório.
 **Brecha:** ele jura que reflexo só imita e nunca começa nada, mas conta que o reflexo já fazia biquinho quando o réu entrou. Estava imitando quem?
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: a balança do banheiro
 **Entrada:** Uma testemunha só fala sob sigilo. Está atrás de um biombo, com a voz disfarçada. O oficial de justiça pisou nela por engano. Voltou de lá sem querer jantar.
@@ -233,3 +233,17 @@ O reflexo aproveitou o susto para virar chefe. Em troca de não publicar a grava
 - **Funérea Crisântema:** cobre os espelhos da sala com um pano preto, por respeito.
 - **Tracílio Roementa:** o cupom de desconto foi usado, por via oral.
 - **Cartomâncio Profetúrio:** o reflexo dele chega dois segundos antes. Entende o drama.
+
+## Desfechos
+- **Vitória:** O réu e o reflexo fizeram as pazes. Os dois pediram desculpas ao mesmo tempo.
+- **Pena mínima cumprida:** O réu mandou flores ao espelho. O espelho achou que eram o dobro.
+- **Pena máxima cumprida:** Dez anos se penteando de memória. A memória também não era grande coisa.
+- **Abertura do recurso:** O reflexo voltou ao espelho para o recurso. Pediu para ser filmado do lado bom.
+- **Vitória no recurso:** O reflexo saiu para dançar com o réu. O espelho segura a vaga.
+- **Derrota no recurso:** O reflexo ensaiou a semana inteira. Disse bu.
+
+## Jornal
+- **Reflexo leva susto e sai correndo para dentro do espelho:** Foi visto no retrovisor de um ônibus.
+- **Creme rejuvenesce demais, e homem sai do banho de fralda:** Voltou à loja para trocar o creme e a fralda.
+- **Celular não reconhece o dono sem filtro e chama a polícia:** A polícia também pediu o filtro.
+- **Reflexo exige folga, e moradores escovam os dentes no palpite:** Um deles penteou o vizinho.

@@ -1,6 +1,6 @@
 # Case 07: The Sofa Doing Seventy
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** driving a sofa over the living room speed limit
 - **Minimum sentence:** three cushions docked from their license
@@ -40,7 +40,7 @@ The table does not speak; the narrator reads the letter once, during questioning
 **Loophole:** it says all it saw was a blur and it couldn't make out a thing, but it recognizes the defendant and even describes the photo on the license.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the fern on the bookshelf
 **Entrance:** A witness would only testify in secret. It is behind a screen, with its voice disguised. It asked for partial shade and a glass of water. It poured the glass on itself.
@@ -230,3 +230,17 @@ It was a driving test, and the instructor is the sofa. It has its own pedal unde
 - **Funérea Crisântema:** mourns the three cushions from the license, which passed so softly.
 - **Tracílio Roementa:** vintage upholstery is his specialty. He requests a sample of the sofa, on a fork.
 - **Cartomâncio Profetúrio:** has seen the sofa in the neighbor's garage, next year, with tinted windows.
+
+## Endings
+- **Victory:** The defendant crossed the living room in first place. They were racing alone, but it was close.
+- **Minimum sentence served:** Three cushions off the license. The sofa is still comfortable. The defendant is not.
+- **Maximum sentence served:** The defendant now travels by footstool only. A snail asked to pass.
+- **Appeal opening:** The sofa was towed to the higher court. It was left on the rug.
+- **Victory on appeal:** There is no speed limit in the sky. The coffee table is still looking for one.
+- **Defeat on appeal:** The sofa was impounded, with a padlock. The tow truck is the defendant.
+
+## Newspaper
+- **Sofa hits seventy in the living room and rips off Grandpa's slipper:** The slipper was found in another neighborhood.
+- **Guest who'd been leaving since eight finally flies out at ten:** She forgot the cake and an eyebrow.
+- **Kitchen toll goes up to two cookies:** Anyone paying with crackers will be asked to explain themselves.
+- **Armchair is pulled over and refuses to blow into the cushion:** It smelled of last Tuesday's peanuts.

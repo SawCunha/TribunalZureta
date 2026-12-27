@@ -206,5 +206,31 @@
     "funerea-crisantema": "propõe um velório para o domingo, que já foi usado e ninguém enterrou.",
     "tracilio-roementa": "comeu a etiqueta de cima e agora só a segunda-feira consta nos autos.",
     "cartomancio-profeturio": "já viveu a próxima segunda e não recomenda."
-  }
+  },
+  "desfechos": {
+    "vitoria": "O réu saiu direto para a sexta. A segunda ficou para fechar a conta.",
+    "minima": "O réu reembolsou um domingo. Veio usado, com sofá e arrependimento.",
+    "maxima": "Sete segundas seguidas. A terceira perguntou como foi o fim de semana.",
+    "recurso": "O recurso foi marcado para segunda. Ninguém quis assinar.",
+    "vitoria-recurso": "O réu pegou a onda da semana e só desceu na sexta. A quarta-feira ficou molhada.",
+    "derrota-recurso": "A segunda foi presa ao pé do réu. Ela também não está feliz."
+  },
+  "jornal": [
+    {
+      "titulo": "Homem compra sexta-feira, abre em casa e sai uma reunião de dentro",
+      "linha": "Ela já veio com ata e bolachinha murcha."
+    },
+    {
+      "titulo": "Funcionário vai trabalhar de chinelo por engano e vira diretor",
+      "linha": "A empresa agora exige unha feita."
+    },
+    {
+      "titulo": "Golpista vende feriado prolongado, e vítima recebe uma terça esticada",
+      "linha": "Ela rasgou no meio do expediente."
+    },
+    {
+      "titulo": "Cliente digita um para reclamar, dois para desistir e três para chorar",
+      "linha": "O três foi o mais elogiado."
+    }
+  ]
 }

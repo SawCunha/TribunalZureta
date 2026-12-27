@@ -212,5 +212,31 @@
     "funerea-crisantema": "le da el pésame al coche de atrás, que partió pronto y estaba bien aparcado.",
     "tracilio-roementa": "la multa mojada está demasiado blanda para su gusto; pide una copia seca, para la merienda.",
     "cartomancio-profeturio": "ya vio la próxima infracción de la nube: doble fila, en marzo."
-  }
+  },
+  "desfechos": {
+    "vitoria": "El acusado se fue como llegó: en nube. El cono perdió el caso y la plaza.",
+    "minima": "El acusado le pidió disculpas al cielo. El cielo ha quedado en llamarle.",
+    "maxima": "El acusado lleva once días soplando la nube. Ya ha avanzado cuatro metros. Dos fueron de regreso.",
+    "recurso": "La nube sigue en la plaza. El señor de ochenta años sigue dando la vuelta.",
+    "vitoria-recurso": "La plaza ahora es de la nube, con credencial y corona. La foto ya no coincide.",
+    "derrota-recurso": "La nube aceptó irse. Con el acusado. Solo llueve sobre él."
+  },
+  "jornal": [
+    {
+      "titulo": "Nube aparca en una plaza para mayores y dice que es un ratito",
+      "linha": "Lleva tres días ahí, lloviendo de burla."
+    },
+    {
+      "titulo": "La grúa va por la nube y se lleva un coche que nada tenía que ver",
+      "linha": "Al dueño lo multaron por estar debajo."
+    },
+    {
+      "titulo": "Señor de ochenta años busca plaza y cumple ochenta y uno al volante",
+      "linha": "La tarta se la entregaron en el semáforo."
+    },
+    {
+      "titulo": "Pronóstico del tiempo: parcialmente aparcado",
+      "linha": "Por la tarde, posibilidad de grúas aisladas."
+    }
+  ]
 }

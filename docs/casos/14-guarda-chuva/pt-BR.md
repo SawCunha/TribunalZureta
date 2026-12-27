@@ -1,6 +1,6 @@
 # Caso 14: O Guarda-chuva Clandestino
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** usar guarda-chuva sem autorização da chuva
 - **Pena mínima:** pedir licença a cada gota
@@ -42,7 +42,7 @@ A gota não fala; o narrador lê a declaração uma vez, durante o interrogatór
 **Brecha:** ela diz que nunca chegou ao chão, mas viu a fuga lá do chão.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o capacho da porta
 **Entrada:** Uma testemunha foi colocada atrás de um biombo, com a voz disfarçada. Os três oficiais que a trouxeram limparam os pés nela sem perceber. Ela agradeceu a visita.
@@ -228,3 +228,17 @@ Quem não tinha autorização era a chuva. O alvará dela venceu há sete anos, 
 - **Funérea Crisântema:** lamenta as gotas que ficaram sem chão, cada uma pelo nome.
 - **Tracílio Roementa:** o formulário molhado perdeu o crocante. Trata como adulteração de prova.
 - **Cartomâncio Profetúrio:** avisa que o guichê abrirá num dia de sol, e que o réu estará de férias.
+
+## Desfechos
+- **Vitória:** A chuva autorizou. O réu comemorou na poça, com o guarda-chuva aberto e os pés molhados.
+- **Pena mínima cumprida:** O réu pede licença a cada gota. A terceira não deu.
+- **Pena máxima cumprida:** O réu é guarda-chuva de um guarda-chuva. O guarda-chuva diz que ele tem goteira.
+- **Abertura do recurso:** A chuva foi convocada para o recurso. Mandou dizer que vem à tarde.
+- **Vitória no recurso:** A chuva pediu desculpas, em sete cores. O réu aceitou todas.
+- **Derrota no recurso:** A autorização saiu. Vale só do lado de dentro.
+
+## Jornal
+- **Homem abre guarda-chuva sem carimbo e molha a burocracia inteira:** O carimbo foi achado boiando, em três vias.
+- **Poça é reprovada na vistoria por estar molhada:** Pode recorrer depois de seca.
+- **Chuva erra o formulário e precisa cair tudo de novo:** Desta vez, com letra de forma.
+- **Bromélia de plástico espera água desde março e se diz esperançosa:** O atendente também é de plástico.

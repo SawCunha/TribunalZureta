@@ -98,6 +98,9 @@ namespace TribunalZureta
         /// <summary>De 0 a 1: chance de citar um artigo que combine com a jogada.</summary>
         public double ChanceDeCitar { get; set; }
 
+        /// <summary>O desvio favorito da ficha.</summary>
+        public Desvio Desvio { get; set; }
+
         /// <summary>Trava com artigo contraditório, aceita do setenta em diante e não perdoa ofensa ao regulamento.</summary>
         public bool Formalista { get; set; }
 
@@ -113,6 +116,7 @@ namespace TribunalZureta
             public Balanco Balanco { get; set; }
             public Limites Limites { get; set; }
             public Roteiro Roteiro { get; set; }
+            public RegrasDosDesvios Desvios { get; set; }
             public List<RegrasDoJuiz> Juizes { get; set; }
             public List<string> CasosComPenaSuprema { get; set; }
         }
@@ -124,6 +128,7 @@ namespace TribunalZureta
             Balanco = a.Balanco;
             Limites = a.Limites;
             Roteiro = a.Roteiro;
+            Desvios = a.Desvios;
             Juizes = a.Juizes;
             _comPenaSuprema = new HashSet<string>(a.CasosComPenaSuprema, StringComparer.Ordinal);
         }
@@ -131,6 +136,7 @@ namespace TribunalZureta
         public Balanco Balanco { get; }
         public Limites Limites { get; }
         public Roteiro Roteiro { get; }
+        public RegrasDosDesvios Desvios { get; }
         public IReadOnlyList<RegrasDoJuiz> Juizes { get; }
         public IReadOnlyCollection<string> CasosComPenaSuprema => _comPenaSuprema;
 
@@ -142,7 +148,7 @@ namespace TribunalZureta
         public static RegrasDoTribunal Ler(string json)
         {
             var a = Json.Ler<Arquivo>(json);
-            if (a?.Balanco == null || a.Limites == null || a.Roteiro == null || a.Juizes == null || a.CasosComPenaSuprema == null)
+            if (a?.Balanco == null || a.Limites == null || a.Roteiro == null || a.Desvios == null || a.Juizes == null || a.CasosComPenaSuprema == null)
                 throw new FormatException("Regras do tribunal incompletas.");
 
             var b = a.Balanco;
@@ -150,6 +156,7 @@ namespace TribunalZureta
                 throw new FormatException("Balanço inválido.");
             if (a.Limites.Letras < 1 || a.Limites.SegundosDeVoz < 1 || a.Limites.SegundosDeSilencio < 1) throw new FormatException("Limites inválidos.");
             if (!a.Roteiro.Valido(b.Falas)) throw new FormatException("Roteiro inválido.");
+            if (!a.Desvios.Valido(a.Roteiro, b.Falas)) throw new FormatException("Desvios inválidos.");
             foreach (var j in a.Juizes)
                 if (string.IsNullOrWhiteSpace(j.Id) || j.Nivel < 1 || j.Nivel > RegrasDoJuiz.NivelMaximo || j.Paciencia < 1 || j.ChanceDeCitar < 0 || j.ChanceDeCitar > 1)
                     throw new FormatException($"Regras inválidas do juiz '{j.Id}'.");

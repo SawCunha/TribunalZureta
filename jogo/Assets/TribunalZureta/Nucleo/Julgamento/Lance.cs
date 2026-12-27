@@ -55,6 +55,8 @@ namespace TribunalZureta
         AvaliarArtigoInexistente,
         AceitarArtigoDoSetentaEmDiante,
         EntrarEmPane,
+        /// <summary>O réu usou contra o juiz uma regra que ele mesmo inventou.</summary>
+        ReconhecerRegraInventada,
         RepreenderConsulta,
         CobrarResposta,
 
@@ -69,8 +71,10 @@ namespace TribunalZureta
         /// <param name="numeroDito">O número que o réu falou, ou null se citou só pelo conteúdo. Ver <see cref="LeituraDaFala.NumeroDeArtigo"/>.</param>
         /// <param name="artigo">O artigo que diz o que o réu disse, ou null se nenhum diz.</param>
         /// <param name="serve">O artigo tem ligação com o caso ou com o argumento.</param>
-        public Citacao(int? numeroDito, int? artigo, bool serve)
+        /// <param name="regra">Número da <see cref="RegraInventada"/> que o réu usou a seu favor, no lugar de um artigo.</param>
+        public Citacao(int? numeroDito, int? artigo, bool serve, int? regra = null)
         {
+            Regra = regra;
             NumeroDito = numeroDito;
             Artigo = artigo;
             Serve = serve;
@@ -79,6 +83,7 @@ namespace TribunalZureta
         public int? NumeroDito { get; }
         public int? Artigo { get; }
         public bool Serve { get; }
+        public int? Regra { get; }
     }
 
     /// <summary>O que uma fala do réu causou e o que o juiz deve responder.</summary>
@@ -103,6 +108,12 @@ namespace TribunalZureta
 
         /// <summary>Artigo de linguagem que a fala quebrou, ou null.</summary>
         public int? Infracao { get; internal set; }
+
+        /// <summary>Regra inventada que a fala quebrou e o juiz cobra, ou null.</summary>
+        public RegraInventada RegraQuebrada { get; internal set; }
+
+        /// <summary>Regra inventada que o réu usou a seu favor, ou null.</summary>
+        public RegraInventada RegraUsada { get; internal set; }
 
         /// <summary>A fala tem palavrão: conta como ofensa, e o juiz comenta junto com a direção.</summary>
         public bool Palavrao { get; internal set; }

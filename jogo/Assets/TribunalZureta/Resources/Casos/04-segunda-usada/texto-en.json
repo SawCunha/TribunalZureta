@@ -206,5 +206,31 @@
     "funerea-crisantema": "proposes a wake for Sunday, which was used up and never buried.",
     "tracilio-roementa": "ate the top label, and now only the Monday is on the record.",
     "cartomancio-profeturio": "has already lived through next Monday and does not recommend it."
-  }
+  },
+  "desfechos": {
+    "vitoria": "The defendant went straight into Friday. Monday stayed behind to settle the bill.",
+    "minima": "The defendant refunded one Sunday. It came used, with a couch and regrets.",
+    "maxima": "Seven Mondays in a row. The third one asked how the weekend was.",
+    "recurso": "The appeal was set for a Monday. Nobody would sign for it.",
+    "vitoria-recurso": "The defendant caught the wave of the week and got off on Friday. Wednesday got wet.",
+    "derrota-recurso": "Monday was chained to the defendant's foot. Monday isn't happy either."
+  },
+  "jornal": [
+    {
+      "titulo": "Man buys a Friday, opens it at home and a meeting comes out",
+      "linha": "It came with minutes and a stale cookie."
+    },
+    {
+      "titulo": "Employee wears flip-flops to work by mistake and makes director",
+      "linha": "The company now requires a pedicure."
+    },
+    {
+      "titulo": "Con man sells a long weekend, and victim gets a stretched Tuesday",
+      "linha": "It tore in the middle of the shift."
+    },
+    {
+      "titulo": "Caller presses one to complain, two to give up and three to cry",
+      "linha": "Three got the best reviews."
+    }
+  ]
 }

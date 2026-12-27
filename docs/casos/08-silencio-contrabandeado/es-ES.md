@@ -1,6 +1,6 @@
 # Caso 08: Doce Metros de Silencio
 
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 - **Delito:** meter silencio de contrabando en una fiesta
 - **Pena mínima:** dar palmas durante una hora
@@ -46,7 +46,7 @@ El vaso no habla; el narrador lee el informe una vez, durante el interrogatorio.
 **Grieta:** jura que no se despegó de la pared del vecino, pero vio pasar a la parte acusada en la mesa del picoteo, dentro de la fiesta. Si no estaba en la pared, tampoco oyó ningún plan.
 
 ## Testigo oculto
-Situación: borrador de adaptación, pendiente de aprobación del usuario.
+Situación: aprobado por el usuario el 27/12/2026.
 
 ### Testigo 1: el altavoz de la fiesta
 **Entrada:** Un testigo exige discreción. Está detrás de un biombo, con la voz distorsionada. Se le ha pedido que hable más bajo. Ha preguntado qué es bajo.
@@ -234,3 +234,17 @@ Quien encargó el silencio fue el dueño de la fiesta. Quería dormir desde las 
 - **Funérea Crisântema:** la fiesta le pareció el velatorio más animado de la semana y dejó una tarjeta.
 - **Tracílio Roementa:** se ha comido el recibo, y era justo la mitad que faltaba pagar.
 - **Cartomâncio Profetúrio:** ya sabe cuándo se va el último invitado: nunca.
+
+## Desenlaces
+- **Victoria:** El acusado se fue con los doce metros de silencio en la maleta. Nadie oyó nada.
+- **Pena mínima cumplida:** Una hora de palmas. Al final, pidieron otra.
+- **Pena máxima cumplida:** El acusado es el altavoz del barrio. El botón de apagado fue archivado.
+- **Apertura de la apelación:** El tribunal pidió silencio. La defensa pidió que constara como prueba.
+- **Victoria en la apelación:** El silencio es legal. El acusado lo vende por metro, y la fila no dice ni pío.
+- **Derrota en la apelación:** La fiesta se mudó a la casa del acusado. El vaso trajo a otro vaso.
+
+## Periódico
+- **El silencio invade la fiesta y obliga a los invitados a conocerse:** Dos ya pidieron cambio de ciudad.
+- **Revisan una tarta en la aduana y confiesa el relleno:** El agente repitió la revisión. Con tenedor.
+- **Vecino llama a la policía porque nadie lo está molestando:** “¿Son horas de respetar?”, gritó en pijama.
+- **Pareja pasa diez minutos sin música y descubre que está casada con otras personas:** Las otras personas también estaban en la fiesta.

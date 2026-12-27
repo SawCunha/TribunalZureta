@@ -22,6 +22,13 @@ namespace TribunalZureta
         public string Chave { get; set; }
     }
 
+    /// <summary>Uma notícia do jornal da tela de carregamento.</summary>
+    public sealed class Manchete
+    {
+        public string Titulo { get; set; }
+        public string Linha { get; set; }
+    }
+
     public sealed class TestemunhaOculta
     {
         /// <summary>Quem ela é. Ninguém fica sabendo, nem o juiz.</summary>
@@ -66,6 +73,13 @@ namespace TribunalZureta
         public List<string> Perguntas { get; set; }
         /// <summary>Id do juiz → o que interessa a ele neste caso.</summary>
         public Dictionary<string, string> Ganchos { get; set; }
+
+        /// <summary>O que o narrador conta em cada desfecho, com os nomes de <see cref="CenaDoCaso"/>.</summary>
+        public Dictionary<string, string> Desfechos { get; set; }
+        /// <summary>Notícias da tela de carregamento, para quando a LLM ainda não pode escrever. Null na tradução que ainda não as tem.</summary>
+        public List<Manchete> Jornal { get; set; }
+        /// <summary>A frase da abertura da segunda instância.</summary>
+        public string AberturaDoRecurso => Desfechos["recurso"];
 
         /// <summary>Caminho em Resources. Nas opções do jogo, "es" é o espanhol da América Latina.</summary>
         public static string Caminho(string casoId, string idioma) => $"Casos/{casoId}/texto-{(idioma == "es" ? "es-419" : idioma)}";

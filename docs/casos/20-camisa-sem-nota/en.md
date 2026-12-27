@@ -1,6 +1,6 @@
 # Case 20: The Shirt with No Receipt
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** planting buttons and harvesting a shirt without a receipt
 - **Minimum sentence:** declare the sleeves
@@ -42,7 +42,7 @@ The scarecrow does not speak; the narrator reads the label once, during question
 **Loophole:** it says that before the defendant the garden grew nothing but lettuce and that it would never wear clothes from there, but complains that last year's shirt was itchy in the shoulders.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the lettuce from the garden
 **Entrance:** A witness has come to testify in secret. It is behind a screen, with a disguised voice. The clerk, who is on a diet, has already said hello to it. Without enthusiasm.
@@ -229,3 +229,17 @@ While digging the garden bed, the Defendant found the scarecrow's order book. La
 - **Funérea Crisântema:** holds a moment of silence for the sixth button, which never came up.
 - **Tracílio Roementa:** it is the most appetizing evidence of his career. The left sleeve is still intact, for now.
 - **Cartomâncio Profetúrio:** has already seen next year's harvest, and takes the chance to order pajamas.
+
+## Endings
+- **Victory:** The defendant left wearing their own harvest. The inspector asked for the soil's recipe.
+- **Minimum sentence served:** The defendant declared the sleeves. The right one is being audited.
+- **Maximum sentence served:** The defendant waters the suit every day. For now, it fits the scarecrow.
+- **Appeal opening:** A collar sprouted during recess. The defense denies it.
+- **Victory on appeal:** Garden Fashion Week. The scarecrow walked the runway standing still, to a standing ovation.
+- **Defeat on appeal:** The defendant planted the receipt. Up came the carbon copies.
+
+## Newspaper
+- **Shirt sprouts in a garden and is fined before opening a button:** It cried its sleeves out.
+- **Inspector searches a plant's pocket and finds a caterpillar with change:** It asked for a receipt.
+- **Farmer waters his underwear and harvests a whole clothesline:** The neighbor swears the seeds were hers.
+- **Organic fashion: shirt with roots won't leave after the second date:** Or the third. It has taken to the sofa.

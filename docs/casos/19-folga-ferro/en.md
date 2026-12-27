@@ -1,6 +1,6 @@
 # Case 19: The Iron's Day Off
 
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 - **Crime:** ironing on the iron's day off
 - **Minimum sentence:** say good morning to the iron
@@ -42,7 +42,7 @@ The ironing board does not speak; the narrator reads the letter once, during que
 **Loophole:** it says it spent Sunday folded up behind the door, with its face to the wall, but claims it saw the defendant turn on the iron in the kitchen.
 
 ## Hidden witness
-Status: draft adaptation, awaiting user approval.
+Status: approved by the user on 2026-12-27.
 
 ### Witness 1: the microwave
 **Entrance:** One witness agreed to talk anonymously. It is behind a screen, with a disguised voice. The clerk left a coffee next to it. It came back boiling at the rim and frozen in the middle.
@@ -230,3 +230,17 @@ The iron used its day off to moonlight as a sandwich press in the kitchen. So as
 - **Funérea Crisântema:** honors the day off, which was taken from us so soon, with a plastic flower.
 - **Tracílio Roementa:** the pressed shirt is tempting. He asks that the evidence be kept away from the bench.
 - **Cartomâncio Profetúrio:** has seen the iron open a diner and already knows the special.
+
+## Endings
+- **Victory:** A day off for everyone. The defendant rests, the iron rests, and the shirt can fend for itself.
+- **Minimum sentence served:** The defendant said good morning to the iron, with coffee in bed. The iron didn't answer until ten.
+- **Maximum sentence served:** The defendant takes the iron's vacation in its place: on a shelf, unplugged. The iron sent a photo.
+- **Appeal opening:** The strike went on during recess. The toaster is holding its sign with both slices.
+- **Victory on appeal:** A hammock for two, by court order. The cord stayed home.
+- **Defeat on appeal:** The defendant presses the whole city's laundry. By hand. The iron follows along by postcard.
+
+## Newspaper
+- **Iron takes a day off, and the whole town goes out looking like a raisin:** The mayor gave his speech from inside a hanger.
+- **Fridge goes on strike but leaves the light on to gossip:** It wants to see who opens it at midnight.
+- **Blender asks for the floor, and no one's hearing has recovered:** The minutes came out blended, with ice.
+- **Man seen in a smooth shirt on a Sunday, and neighbors call the priest:** Someone had to be getting married.

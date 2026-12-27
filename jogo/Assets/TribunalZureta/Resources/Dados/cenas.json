@@ -1,102 +1,2894 @@
 {
-  "01-nuvem-vaga-idoso": {
-    "testemunha": "respira",
-    "objeto": "flutua",
-    "vida": "atravessa"
-  },
-  "02-pombo-aluguel": {
-    "testemunha": "respira",
-    "objeto": "treme",
-    "vida": "atravessa"
-  },
-  "03-cheiro-padaria": {
-    "testemunha": "respira",
-    "objeto": "treme",
-    "vida": "cai"
-  },
-  "04-segunda-usada": {
-    "testemunha": "danca",
-    "objeto": "pendula",
-    "vida": "cai"
-  },
-  "05-meias-diferentes": {
-    "testemunha": "respira",
-    "objeto": "danca",
-    "vida": "cai"
-  },
-  "06-bocejo-falso": {
-    "testemunha": "respira",
-    "objeto": "pulsa",
-    "vida": "atravessa"
-  },
-  "07-sofa-velocidade": {
-    "testemunha": "treme",
-    "objeto": "pula",
-    "vida": "atravessa"
-  },
-  "08-silencio-contrabandeado": {
-    "testemunha": "danca",
-    "objeto": "treme",
-    "vida": "sobe"
-  },
-  "09-semaforo-elogios": {
-    "testemunha": "respira",
-    "objeto": "pulsa",
-    "vida": "sobe"
-  },
-  "10-ultima-letra": {
-    "testemunha": "danca",
-    "objeto": "pula",
-    "vida": "cai"
-  },
-  "11-cocegas-estatua": {
-    "testemunha": "danca",
-    "objeto": "treme",
-    "vida": "cai"
-  },
-  "12-geladeira-forno": {
-    "testemunha": "pula",
-    "objeto": "danca",
-    "vida": "sobe"
-  },
-  "13-horizonte-cortina": {
-    "testemunha": "pulsa",
-    "objeto": "pendula",
-    "vida": "atravessa"
-  },
-  "14-guarda-chuva": {
-    "testemunha": "treme",
-    "objeto": "flutua",
-    "vida": "cai"
-  },
-  "15-corrida-sombra": {
-    "testemunha": "danca",
-    "objeto": "pula",
-    "vida": "cai"
-  },
-  "16-abacaxi-advogado": {
-    "testemunha": "respira",
-    "objeto": "danca",
-    "vida": "cai"
-  },
-  "17-susto-reflexo": {
-    "testemunha": "danca",
-    "objeto": "treme",
-    "vida": "cai"
-  },
-  "18-eco-opiniao": {
-    "testemunha": "respira",
-    "objeto": "pulsa",
-    "vida": "atravessa"
-  },
-  "19-folga-ferro": {
-    "testemunha": "pula",
-    "objeto": "danca",
-    "vida": "sobe"
-  },
-  "20-camisa-sem-nota": {
-    "testemunha": "pendula",
-    "objeto": "respira",
-    "vida": "atravessa"
+ "01-nuvem-vaga-idoso": {
+  "testemunha": "respira",
+  "objeto": "flutua",
+  "vida": "atravessa",
+  "abertura": [
+   {
+    "x": 690,
+    "y": 300,
+    "zoom": 2.4
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "x": 1500,
+    "y": 300,
+    "zoom": 2.1
+   },
+   {
+    "peca": "testemunha"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 660,
+    "y": 200,
+    "zoom": 2.6
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "peca": "testemunha",
+     "x": 190,
+     "y": 600,
+     "lado": 340,
+     "movimento": "treme"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 690,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "x": 760,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 360,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 800,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 280,
+     "y": 780,
+     "movimento": "treme"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 780,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 270,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1050,
+     "y": 330,
+     "lado": 240,
+     "movimento": "treme"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 620,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 470,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 620,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1010,
+     "y": 610,
+     "lado": 330,
+     "movimento": "respira"
+    }
+   ]
   }
+ },
+ "02-pombo-aluguel": {
+  "testemunha": "respira",
+  "objeto": "treme",
+  "vida": "atravessa",
+  "abertura": [
+   {
+    "peca": "objeto"
+   },
+   {
+    "x": 620,
+    "y": 230,
+    "zoom": 2.3
+   },
+   {
+    "x": 1330,
+    "y": 270,
+    "zoom": 2.4
+   },
+   {
+    "peca": "testemunha"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 1620,
+    "y": 280,
+    "zoom": 2.6
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "peca": "testemunha",
+     "x": 850,
+     "y": 560,
+     "lado": 450,
+     "movimento": "danca"
+    },
+    {
+     "x": 400,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 560,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "peca": "testemunha",
+     "x": 900,
+     "y": 560,
+     "lado": 450,
+     "movimento": "respira"
+    },
+    {
+     "x": 280,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 620,
+     "y": 558,
+     "movimento": "pendula"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1010,
+     "y": 620,
+     "lado": 330,
+     "movimento": "respira"
+    },
+    {
+     "x": 330,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 390,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 900,
+     "y": 580,
+     "lado": 410,
+     "movimento": "treme"
+    },
+    {
+     "x": 680,
+     "y": 780,
+     "movimento": "pula"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "peca": "testemunha",
+     "x": 600,
+     "y": 210,
+     "lado": 330,
+     "movimento": "respira"
+    },
+    {
+     "x": 170,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 330,
+     "y": 780,
+     "movimento": "danca"
+    }
+   ]
+  }
+ },
+ "03-cheiro-padaria": {
+  "testemunha": "respira",
+  "objeto": "treme",
+  "vida": "cai",
+  "abertura": [
+   {
+    "peca": "testemunha"
+   },
+   {
+    "x": 663,
+    "y": 215,
+    "zoom": 2.7
+   },
+   {
+    "x": 1311,
+    "y": 250,
+    "zoom": 2.4
+   },
+   {
+    "peca": "objeto"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 1650,
+    "y": 260,
+    "zoom": 2.3
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "peca": "objeto",
+     "x": 990,
+     "y": 590,
+     "lado": 400,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 300,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "minima": [
+    {
+     "peca": "testemunha",
+     "x": 900,
+     "y": 560,
+     "lado": 440,
+     "movimento": "respira"
+    },
+    {
+     "peca": "objeto",
+     "x": 590,
+     "y": 610,
+     "lado": 300,
+     "movimento": "treme"
+    },
+    {
+     "x": 290,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 780,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 360,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1040,
+     "y": 580,
+     "lado": 300,
+     "movimento": "respira"
+    },
+    {
+     "x": 180,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 680,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "objeto",
+     "x": 820,
+     "y": 220,
+     "lado": 210,
+     "movimento": "treme"
+    },
+    {
+     "x": 300,
+     "y": 780,
+     "movimento": "treme"
+    }
+   ]
+  }
+ },
+ "04-segunda-usada": {
+  "testemunha": "danca",
+  "objeto": "pendula",
+  "vida": "cai",
+  "abertura": [
+   {
+    "x": 465,
+    "y": 200,
+    "zoom": 2.2
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "x": 1455,
+    "y": 240,
+    "zoom": 2.1
+   },
+   {
+    "peca": "objeto"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 675,
+    "y": 345,
+    "zoom": 2.9
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "x": 300,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 480,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 890,
+     "y": 570,
+     "lado": 430,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "peca": "testemunha",
+     "x": 910,
+     "y": 560,
+     "lado": 440,
+     "movimento": "respira"
+    },
+    {
+     "x": 300,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 160,
+     "y": 480,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 500,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 990,
+     "y": 280,
+     "lado": 290,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 400,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 850,
+     "y": 600,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 230,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ]
+  }
+ },
+ "05-meias-diferentes": {
+  "testemunha": "respira",
+  "objeto": "danca",
+  "vida": "cai",
+  "abertura": [
+   {
+    "x": 360,
+    "y": 250,
+    "zoom": 2.2
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "x": 1510,
+    "y": 270,
+    "zoom": 2
+   },
+   {
+    "peca": "testemunha"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 666,
+    "y": 340,
+    "zoom": 2.8
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "x": 270,
+     "y": 330,
+     "movimento": "pulsa"
+    },
+    {
+     "peca": "objeto",
+     "x": 620,
+     "y": 520,
+     "lado": 480,
+     "movimento": "danca"
+    },
+    {
+     "x": 210,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1010,
+     "y": 610,
+     "lado": 330,
+     "movimento": "treme"
+    }
+   ],
+   "minima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "objeto",
+     "x": 800,
+     "y": 520,
+     "lado": 360,
+     "movimento": "treme"
+    },
+    {
+     "x": 290,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 250,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 170,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "peca": "objeto",
+     "x": 470,
+     "y": 480,
+     "lado": 470,
+     "movimento": "danca"
+    },
+    {
+     "x": 780,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 170,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 780,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1040,
+     "y": 420,
+     "lado": 280,
+     "movimento": "danca"
+    },
+    {
+     "x": 230,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ]
+  }
+ },
+ "06-bocejo-falso": {
+  "testemunha": "respira",
+  "objeto": "pulsa",
+  "vida": "atravessa",
+  "abertura": [
+   {
+    "peca": "objeto"
+   },
+   {
+    "x": 1464,
+    "y": 240,
+    "zoom": 2.1
+   },
+   {
+    "x": 360,
+    "y": 246,
+    "zoom": 2.2
+   },
+   {
+    "peca": "testemunha"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 663,
+    "y": 210,
+    "zoom": 2.8
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 400,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1080,
+     "y": 650,
+     "lado": 250,
+     "movimento": "respira"
+    }
+   ],
+   "minima": [
+    {
+     "peca": "testemunha",
+     "x": 880,
+     "y": 570,
+     "lado": 430,
+     "movimento": "respira"
+    },
+    {
+     "x": 360,
+     "y": 780,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 650,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 420,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 560,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1050,
+     "y": 620,
+     "lado": 270,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 210,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "peca": "testemunha",
+     "x": 190,
+     "y": 620,
+     "lado": 300,
+     "movimento": "respira"
+    },
+    {
+     "x": 1000,
+     "y": 780,
+     "movimento": "pula"
+    }
+   ]
+  }
+ },
+ "07-sofa-velocidade": {
+  "testemunha": "treme",
+  "objeto": "pula",
+  "vida": "atravessa",
+  "abertura": [
+   {
+    "peca": "testemunha"
+   },
+   {
+    "x": 390,
+    "y": 195,
+    "zoom": 2.6
+   },
+   {
+    "x": 1635,
+    "y": 280,
+    "zoom": 2.3
+   },
+   {
+    "peca": "objeto"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 681,
+    "y": 250,
+    "zoom": 2.8
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "pendula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 560,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "peca": "objeto",
+     "x": 570,
+     "y": 580,
+     "lado": 480,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "x": 650,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 290,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1010,
+     "y": 700,
+     "lado": 210,
+     "movimento": "treme"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 395,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 290,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 570,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "peca": "objeto",
+     "x": 580,
+     "y": 520,
+     "lado": 480,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "peca": "objeto",
+     "x": 880,
+     "y": 560,
+     "lado": 440,
+     "movimento": "treme"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 330,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 860,
+     "y": 220,
+     "lado": 230,
+     "movimento": "pulsa"
+    }
+   ]
+  }
+ },
+ "08-silencio-contrabandeado": {
+  "testemunha": "danca",
+  "objeto": "treme",
+  "vida": "sobe",
+  "abertura": [
+   {
+    "x": 294,
+    "y": 330,
+    "zoom": 2.4
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "x": 1596,
+    "y": 240,
+    "zoom": 2.3
+   },
+   {
+    "peca": "objeto"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 489,
+    "y": 230,
+    "zoom": 2.5
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 500,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "objeto",
+     "x": 790,
+     "y": 640,
+     "lado": 300,
+     "movimento": "danca"
+    }
+   ],
+   "minima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 510,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 180,
+     "y": 610,
+     "lado": 320,
+     "movimento": "danca"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 600,
+     "y": 330,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 120,
+     "y": 780,
+     "movimento": "pula"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1070,
+     "y": 610,
+     "lado": 300,
+     "movimento": "respira"
+    },
+    {
+     "x": 190,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 130,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 230,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 190,
+     "y": 620,
+     "lado": 320,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1010,
+     "y": 620,
+     "lado": 320,
+     "movimento": "danca"
+    }
+   ]
+  }
+ },
+ "09-semaforo-elogios": {
+  "testemunha": "respira",
+  "objeto": "pulsa",
+  "vida": "sobe",
+  "abertura": [
+   {
+    "x": 1485,
+    "y": 310,
+    "zoom": 2.4
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "x": 345,
+    "y": 270,
+    "zoom": 2.4
+   },
+   {
+    "peca": "testemunha"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 561,
+    "y": 310,
+    "zoom": 3
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "peca": "objeto",
+     "x": 800,
+     "y": 480,
+     "lado": 560,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 360,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 540,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "pendula"
+    },
+    {
+     "x": 320,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 470,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "pulsa"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 120,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 520,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 200,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 130,
+     "y": 360,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 260,
+     "y": 660,
+     "lado": 250,
+     "movimento": "respira"
+    }
+   ]
+  }
+ },
+ "10-ultima-letra": {
+  "testemunha": "danca",
+  "objeto": "pula",
+  "vida": "cai",
+  "abertura": [
+   {
+    "peca": "objeto"
+   },
+   {
+    "x": 465,
+    "y": 220,
+    "zoom": 2.1
+   },
+   {
+    "x": 1690,
+    "y": 290,
+    "zoom": 3
+   },
+   {
+    "peca": "testemunha"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 654,
+    "y": 400,
+    "zoom": 2.9
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "peca": "testemunha",
+     "x": 180,
+     "y": 600,
+     "lado": 330,
+     "movimento": "treme"
+    },
+    {
+     "x": 800,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 470,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "x": 460,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 310,
+     "y": 780,
+     "movimento": "treme"
+    }
+   ],
+   "maxima": [
+    {
+     "peca": "testemunha",
+     "x": 960,
+     "y": 590,
+     "lado": 380,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 200,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 570,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 230,
+     "y": 610,
+     "lado": 340,
+     "movimento": "treme"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "peca": "testemunha",
+     "x": 250,
+     "y": 590,
+     "lado": 400,
+     "movimento": "danca"
+    },
+    {
+     "x": 560,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 900,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ]
+  }
+ },
+ "11-cocegas-estatua": {
+  "testemunha": "danca",
+  "objeto": "treme",
+  "vida": "cai",
+  "abertura": [
+   {
+    "peca": "testemunha"
+   },
+   {
+    "x": 480,
+    "y": 260,
+    "zoom": 2.2
+   },
+   {
+    "x": 1275,
+    "y": 290,
+    "zoom": 2.7
+   },
+   {
+    "peca": "objeto"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 1575,
+    "y": 340,
+    "zoom": 2.4
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "peca": "objeto",
+     "x": 800,
+     "y": 560,
+     "lado": 500,
+     "movimento": "treme"
+    },
+    {
+     "x": 370,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "peca": "objeto",
+     "x": 890,
+     "y": 570,
+     "lado": 460,
+     "movimento": "treme"
+    },
+    {
+     "x": 330,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 430,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 960,
+     "y": 780,
+     "movimento": "danca"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 830,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 320,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1080,
+     "y": 650,
+     "lado": 230,
+     "movimento": "danca"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 330,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "peca": "objeto",
+     "x": 1050,
+     "y": 610,
+     "lado": 320,
+     "movimento": "treme"
+    },
+    {
+     "peca": "testemunha",
+     "x": 150,
+     "y": 640,
+     "lado": 280,
+     "movimento": "danca"
+    }
+   ]
+  }
+ },
+ "12-geladeira-forno": {
+  "testemunha": "pula",
+  "objeto": "danca",
+  "vida": "sobe",
+  "abertura": [
+   {
+    "x": 405,
+    "y": 270,
+    "zoom": 2.5
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "x": 1590,
+    "y": 270,
+    "zoom": 2.6
+   },
+   {
+    "peca": "objeto"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 1284,
+    "y": 240,
+    "zoom": 2.6
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "peca": "objeto",
+     "x": 830,
+     "y": 510,
+     "lado": 540,
+     "movimento": "danca"
+    },
+    {
+     "x": 390,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "peca": "testemunha",
+     "x": 870,
+     "y": 540,
+     "lado": 480,
+     "movimento": "pula"
+    },
+    {
+     "x": 350,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 525,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 525,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 270,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "peca": "objeto",
+     "x": 200,
+     "y": 520,
+     "lado": 440,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 890,
+     "y": 480,
+     "lado": 330,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 500,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 530,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "peca": "objeto",
+     "x": 1000,
+     "y": 550,
+     "lado": 360,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 200,
+     "y": 600,
+     "lado": 330,
+     "movimento": "pula"
+    }
+   ]
+  }
+ },
+ "13-horizonte-cortina": {
+  "testemunha": "pulsa",
+  "objeto": "pendula",
+  "vida": "atravessa",
+  "abertura": [
+   {
+    "x": 405,
+    "y": 270,
+    "zoom": 2.3
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "x": 1650,
+    "y": 280,
+    "zoom": 2.3
+   },
+   {
+    "peca": "testemunha"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 1270,
+    "y": 300,
+    "zoom": 2.6
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "x": 440,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 330,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1040,
+     "y": 260,
+     "lado": 250,
+     "movimento": "pulsa"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 300,
+     "y": 200,
+     "movimento": "pendula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "peca": "testemunha",
+     "x": 990,
+     "y": 640,
+     "lado": 280,
+     "movimento": "pulsa"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "peca": "testemunha",
+     "x": 300,
+     "y": 440,
+     "lado": 330,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 570,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 500,
+     "y": 350,
+     "movimento": "pendula"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1040,
+     "y": 620,
+     "lado": 300,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ]
+  }
+ },
+ "14-guarda-chuva": {
+  "testemunha": "treme",
+  "objeto": "flutua",
+  "vida": "cai",
+  "abertura": [
+   {
+    "peca": "objeto"
+   },
+   {
+    "x": 1311,
+    "y": 250,
+    "zoom": 2.5
+   },
+   {
+    "x": 390,
+    "y": 240,
+    "zoom": 2.2
+   },
+   {
+    "peca": "testemunha"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 1605,
+    "y": 330,
+    "zoom": 2.5
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 110,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 620,
+     "y": 780,
+     "movimento": "danca"
+    }
+   ],
+   "minima": [
+    {
+     "x": 1090,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 330,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 120,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 90,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 640,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 640,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 190,
+     "y": 620,
+     "lado": 300,
+     "movimento": "pula"
+    },
+    {
+     "peca": "objeto",
+     "x": 1010,
+     "y": 630,
+     "lado": 300,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 470,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1080,
+     "y": 650,
+     "lado": 240,
+     "movimento": "respira"
+    }
+   ]
+  }
+ },
+ "15-corrida-sombra": {
+  "testemunha": "danca",
+  "objeto": "pula",
+  "vida": "cai",
+  "abertura": [
+   {
+    "peca": "testemunha"
+   },
+   {
+    "x": 345,
+    "y": 360,
+    "zoom": 2.2
+   },
+   {
+    "x": 678,
+    "y": 260,
+    "zoom": 2.7
+   },
+   {
+    "peca": "objeto"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 1629,
+    "y": 200,
+    "zoom": 2.8
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 470,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 735,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "x": 850,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 340,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 612,
+     "y": 540,
+     "movimento": "pendula"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 560,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 830,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1080,
+     "y": 430,
+     "lado": 230,
+     "movimento": "pendula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1020,
+     "y": 580,
+     "lado": 340,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 200,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 420,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    }
+   ]
+  }
+ },
+ "16-abacaxi-advogado": {
+  "testemunha": "respira",
+  "objeto": "danca",
+  "vida": "cai",
+  "abertura": [
+   {
+    "x": 450,
+    "y": 190,
+    "zoom": 2.4
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "x": 1530,
+    "y": 240,
+    "zoom": 2.2
+   },
+   {
+    "peca": "objeto"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 1236,
+    "y": 260,
+    "zoom": 2.8
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "peca": "objeto",
+     "x": 970,
+     "y": 330,
+     "lado": 380,
+     "movimento": "danca"
+    },
+    {
+     "x": 560,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "peca": "testemunha",
+     "x": 560,
+     "y": 230,
+     "lado": 380,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "peca": "testemunha",
+     "x": 940,
+     "y": 430,
+     "lado": 390,
+     "movimento": "respira"
+    },
+    {
+     "x": 330,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 330,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 530,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 780,
+     "y": 560,
+     "lado": 460,
+     "movimento": "danca"
+    },
+    {
+     "x": 790,
+     "y": 780,
+     "movimento": "treme"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 170,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 480,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 850,
+     "y": 560,
+     "lado": 440,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 190,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 330,
+     "y": 300,
+     "lado": 320,
+     "movimento": "danca"
+    },
+    {
+     "peca": "testemunha",
+     "x": 870,
+     "y": 300,
+     "lado": 320,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 350,
+     "y": 780,
+     "movimento": "pula"
+    }
+   ]
+  }
+ },
+ "17-susto-reflexo": {
+  "testemunha": "danca",
+  "objeto": "treme",
+  "vida": "cai",
+  "abertura": [
+   {
+    "x": 375,
+    "y": 255,
+    "zoom": 2.3
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "x": 1299,
+    "y": 234,
+    "zoom": 2.7
+   },
+   {
+    "peca": "testemunha"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 1560,
+    "y": 250,
+    "zoom": 2.5
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "x": 830,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 370,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "peca": "testemunha",
+     "x": 860,
+     "y": 500,
+     "lado": 540,
+     "movimento": "respira"
+    },
+    {
+     "x": 340,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 350,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 360,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 830,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 160,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 820,
+     "y": 400,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 300,
+     "y": 780,
+     "movimento": "treme"
+    }
+   ]
+  }
+ },
+ "18-eco-opiniao": {
+  "testemunha": "respira",
+  "objeto": "pulsa",
+  "vida": "atravessa",
+  "abertura": [
+   {
+    "peca": "objeto"
+   },
+   {
+    "x": 675,
+    "y": 390,
+    "zoom": 2.8
+   },
+   {
+    "x": 1455,
+    "y": 255,
+    "zoom": 2.1
+   },
+   {
+    "peca": "testemunha"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 370,
+    "y": 250,
+    "zoom": 2.2
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "peca": "testemunha",
+     "x": 880,
+     "y": 520,
+     "lado": 520,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 560,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 330,
+     "y": 780,
+     "movimento": "pula"
+    }
+   ],
+   "minima": [
+    {
+     "x": 430,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 620,
+     "y": 300,
+     "movimento": "pulsa"
+    },
+    {
+     "peca": "testemunha",
+     "x": 930,
+     "y": 600,
+     "lado": 370,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 880,
+     "y": 90,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 240,
+     "y": 704,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 570,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 180,
+     "y": 780,
+     "movimento": "pula"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1010,
+     "y": 600,
+     "lado": 350,
+     "movimento": "respira"
+    },
+    {
+     "x": 180,
+     "y": 260,
+     "movimento": "pulsa"
+    }
+   ]
+  }
+ },
+ "19-folga-ferro": {
+  "testemunha": "pula",
+  "objeto": "danca",
+  "vida": "sobe",
+  "abertura": [
+   {
+    "peca": "testemunha"
+   },
+   {
+    "x": 330,
+    "y": 240,
+    "zoom": 2.4
+   },
+   {
+    "x": 1660,
+    "y": 270,
+    "zoom": 2.6
+   },
+   {
+    "peca": "objeto"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 1335,
+    "y": 300,
+    "zoom": 2.6
+   },
+   {
+    "peca": "objeto"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "x": 620,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 350,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "objeto",
+     "x": 880,
+     "y": 600,
+     "lado": 400,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "pulsa"
+    },
+    {
+     "x": 330,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "objeto",
+     "x": 880,
+     "y": 590,
+     "lado": 440,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 210,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 170,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 480,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "objeto",
+     "x": 710,
+     "y": 450,
+     "lado": 290,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 320,
+     "y": 780,
+     "movimento": "treme"
+    },
+    {
+     "peca": "testemunha",
+     "x": 150,
+     "y": 330,
+     "lado": 250,
+     "movimento": "pula"
+    }
+   ]
+  }
+ },
+ "20-camisa-sem-nota": {
+  "testemunha": "pendula",
+  "objeto": "respira",
+  "vida": "atravessa",
+  "abertura": [
+   {
+    "x": 690,
+    "y": 400,
+    "zoom": 2.6
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "x": 1410,
+    "y": 285,
+    "zoom": 2.2
+   },
+   {
+    "peca": "objeto"
+   }
+  ],
+  "recurso": [
+   {
+    "x": 330,
+    "y": 230,
+    "zoom": 2.2
+   },
+   {
+    "peca": "testemunha"
+   },
+   {
+    "peca": "juiz"
+   }
+  ],
+  "desfechos": {
+   "vitoria": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "pendula"
+    },
+    {
+     "peca": "testemunha",
+     "x": 780,
+     "y": 590,
+     "lado": 380,
+     "movimento": "pendula"
+    },
+    {
+     "x": 420,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "flutua"
+    }
+   ],
+   "minima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 690,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 310,
+     "y": 780,
+     "movimento": "respira"
+    }
+   ],
+   "maxima": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "pendula"
+    },
+    {
+     "x": 620,
+     "y": 780,
+     "movimento": "flutua"
+    },
+    {
+     "x": 340,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 1090,
+     "y": 640,
+     "lado": 260,
+     "movimento": "pendula"
+    }
+   ],
+   "vitoria-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 610,
+     "y": 780,
+     "movimento": "danca"
+    },
+    {
+     "peca": "objeto",
+     "x": 230,
+     "y": 560,
+     "lado": 360,
+     "movimento": "respira"
+    },
+    {
+     "peca": "testemunha",
+     "x": 990,
+     "y": 590,
+     "lado": 360,
+     "movimento": "pendula"
+    },
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "pulsa"
+    }
+   ],
+   "derrota-recurso": [
+    {
+     "x": 600,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 640,
+     "y": 320,
+     "movimento": "pendula"
+    },
+    {
+     "x": 300,
+     "y": 780,
+     "movimento": "respira"
+    },
+    {
+     "x": 480,
+     "y": 780,
+     "movimento": "pula"
+    },
+    {
+     "peca": "testemunha",
+     "x": 120,
+     "y": 330,
+     "lado": 260,
+     "movimento": "pendula"
+    }
+   ]
+  }
+ }
 }

@@ -1,6 +1,6 @@
 # Caso 13: O Horizonte Atrás da Cortina
 
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 - **Crime:** esconder o horizonte atrás de uma cortina
 - **Pena mínima:** lavar a cortina
@@ -42,7 +42,7 @@ O pôr do sol não fala; o narrador lê a carta uma vez, durante o interrogatór
 **Brecha:** ele diz que viu o réu ao meio-dia, mas nunca aparece antes das cinco.
 
 ## Testemunha oculta
-Situação: rascunho, aguardando aprovação do usuário.
+Situação: aprovado pelo usuário em 27/12/2026.
 
 ### Testemunha 1: o pau de selfie de um turista
 **Entrada:** Uma testemunha só aceitou depor no anonimato, com biombo e voz disfarçada. Entrou dobrada. Depois se esticou, virou-se para a plateia e pediu que todos chegassem mais perto.
@@ -230,3 +230,17 @@ Não havia horizonte atrás da cortina. Ele saiu de férias: comprou um pacote n
 - **Funérea Crisântema:** trata a cortina bege como mortalha de mau gosto e oferece uma preta.
 - **Tracílio Roementa:** cortina é tecido, e ele é uma traça. Pede para examinar a bainha a sós.
 - **Cartomâncio Profetúrio:** viu o que há atrás da cortina e pede ao réu que não estrague a surpresa.
+
+## Desfechos
+- **Vitória:** O réu abriu a cortina. Lá estava o mar. Um turista pediu a cortina de volta.
+- **Pena mínima cumprida:** O réu lavou a cortina. Quatro quilômetros, à mão. Encolheu dois.
+- **Pena máxima cumprida:** O réu segura o horizonte no lugar. Se ele espirra, o navio encalha.
+- **Abertura do recurso:** A cortina continua fechada. O navio perguntou se falta muito.
+- **Vitória no recurso:** O réu navegou até o horizonte para conferir. O horizonte recuou, por educação.
+- **Derrota no recurso:** Faltava uma cortina no mirante. O réu tinha a altura certa.
+
+## Jornal
+- **Horizonte some, e turistas aplaudem uma cortina bege de pé:** Pediram bis. Ela fechou de novo.
+- **Agência vende meia-entrada para quem olhar com um olho só:** Pirata entra de graça e exige lugar na janela.
+- **Navio não acha o fim do mar e já buzinou para três peixes:** Um deles buzinou de volta.
+- **Homem sobe ao mirante com varão de quatro quilômetros e diz que é bagagem de mão:** Era. A mão é que ficou no outro município.
