@@ -60,12 +60,7 @@ Feito com o NSIS (`scripts/instalador.nsi` e `scripts/instalador-windows.py`), e
 
 ## No GitHub
 
-`.github/workflows/compilar.yml` usa a [GameCI](https://game.ci) e roda:
-
-| Quando | O que faz |
-|---|---|
-| Push na `main` que mexe em `jogo/` | Testes EditMode, depois Linux e Windows, sem as IAs |
-| Botão *Run workflow*, na aba Actions | O mesmo |
+`.github/workflows/compilar.yml` usa a [GameCI](https://game.ci) e só roda pelo botão *Run workflow*, na aba Actions: testes EditMode, depois Linux e Windows, sem as IAs.
 
 Serve só de conferência: o jogo não é publicado pelo GitHub. Os pacotes ficam em *Artifacts*, na página da execução, por 14 dias.
 

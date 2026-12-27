@@ -2,10 +2,7 @@
 name: Compilar
 
 on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['jogo/**', 'scripts/build.py', '.github/workflows/compilar.yml']
+  workflow_dispatch: # só pelo botão "Run workflow": o jogo é gerado no PC
 
 permissions:
   contents: read
