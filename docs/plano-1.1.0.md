@@ -64,6 +64,8 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | Simulador | O do item 5 vira a referência do equilíbrio, no lugar das tabelas antigas | 5 |
 | Só subornar | Pode vencer às vezes, depois de várias derrotas, mas não sempre: senão fica fácil demais | 6 |
 | Modo sem filtro | Libera o palavrão e solta a língua de todos os juízes; só abre depois de vencer e também perder cada um dos 20 casos principais | 27 |
+| Decisões em aberto | O Claude decide, com base nas skills, e registra aqui: nomes, textos, traduções e números. O usuário pode mudar depois | todos |
+| Custo | Nada pago: só ferramentas, modelos e serviços gratuitos | todos |
 | Dicas no resultado | **Não entram.** O jogo não diz o que faltou | 6 |
 | Várias perguntas numa fala | O juiz entende e responde todas, não só uma | 25 |
 | Reconhecer a fala | Perguntas internas à IA feitas ao mesmo tempo, se a medição mostrar ganho | 18 |
