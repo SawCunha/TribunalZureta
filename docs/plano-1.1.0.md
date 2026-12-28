@@ -5,7 +5,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 **Objetivo:** uma partida que o jogador termina rindo, entende por que ganhou ou perdeu e quer repetir. A 1.1.0 melhora o julgamento que já existe e, sobre ele, cria o modo em que a IA inventa o caso.
 
 **Como ler**
-- **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo.
+- **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo. **[Sugestão]** ainda espera o usuário dizer se entra.
 - **P0** segura o lançamento, **P1** deve entrar, **P2** entra se sobrar tempo.
 - Os caminhos partem de `jogo/Assets/TribunalZureta/`, salvo quando começam por `docs/`, `scripts/` ou `arte/`.
 
@@ -30,6 +30,10 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | 15 | Testar o som e o microfone dentro do jogo | P0 | Usuário |
 | 16 | VSync | P1 | Usuário |
 | 17 | Novo modo: caso criado pela IA | P1 | Usuário |
+| 18 | Desempenho | P1 | Usuário |
+| 19 | Qualidade gráfica | P1 | Usuário |
+| 20 | Som, conforto e acessibilidade | P1 | Usuário |
+| 21 | Conquistas: 19 novas e revisão das 10 atuais | P1 | Usuário |
 
 ## Decidido pelo usuário em 27/12/2026
 
@@ -45,7 +49,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | Versão atual | O `main` de hoje vira a `v1.0.0` | 12 |
 | Novo modo | Entra o caso criado pela IA: tema sempre surpresa, até 1 minuto de espera, e o jogador escolhe quais casos guardar | 17 |
 
-Nenhuma decisão de regra em aberto. Os textos novos (avisos da partida guiada, carimbos, mensagens do microfone, nome e conquistas do novo modo) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
+Nenhuma decisão de regra em aberto. Os textos novos (avisos da partida guiada, carimbos, mensagens do microfone, nome do novo modo e conquistas) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
 
 ## O que a medição mostrou
 
@@ -366,7 +370,7 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - [ ] `Nucleo/Conversa/`: `MedidorDeEntrada`, em C# puro, com nível, pico e a classificação da tabela (nulo, baixo, bom, estourando). Os limites ficam como constantes e são ajustados com microfone de verdade
 - [ ] Uma `IEscuta` que mede, guarda até 5 segundos e repassa o som à escuta do `Ouvido`, se houver. Assim `CapturaDeMicrofone` é usada sem mudança, e o teste passa pelo mesmo caminho da partida
 - [ ] `Jogo/Menu/TesteDeSom.cs`: a placa, usada pelo menu e pelo tribunal; botões, foco por teclado e controle, e Esc para fechar
-- [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções tem 9 linhas e já é justa em 1080p; com esta, a do VSync (item 16) e a do registro (item 4) serão 12, então as linhas precisam ficar mais baixas (hoje, 72 px). `MenuInicialTestes` e `TelaDeBotoesTestes` contam as linhas e mudam junto
+- [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções tem 9 linhas e já é justa em 1080p; com esta, a do VSync (item 16) e a do registro (item 4) já não cabem: as Opções passam a ter abas (item 20). `MenuInicialTestes` e `TelaDeBotoesTestes` contam as linhas e mudam junto
 - [ ] Volume da voz: `MotorDoJogo` só o aplica em `LigarAsync`. Aplicar também quando muda nas Opções, senão o teste sai no volume antigo
 - [ ] Transcrição ao vivo na placa, trocando o texto só quando `Parcial` muda
 - [ ] Na partida, legenda "Você: …" assim que o microfone abre
@@ -474,15 +478,8 @@ O julgamento já roda qualquer `TextosDoCaso`, mas várias partes supõem um cas
 
 **Artigos** descobertos neste modo contam no livro do regulamento, que é um só.
 
-### Conquistas (rascunho; nomes a aprovar)
-| Nome | Como ganhar |
-|---|---|
-| Crime Inédito | Terminar um caso criado pela IA |
-| Freguês do Absurdo | Terminar 10 |
-| Inocente de Improviso | Ser absolvido em 5 |
-| Arquivo Morto | Guardar 5 casos |
-
-As conquistas da carreira não avançam aqui.
+### Conquistas
+Quatro só deste modo, no item 21. As da carreira não avançam aqui.
 
 ### Tarefas
 **Primeiro, o protótipo, sem Unity**
@@ -498,7 +495,6 @@ As conquistas da carreira não avançam aqui.
 - [ ] 5 finais genéricos em `arte/casos/comum/`
 - [ ] Manchetes prontas para a espera, 6 por idioma
 - [ ] 5 casos de reserva por idioma
-- [ ] Conquistas, com símbolos por `arte/conquistas/gerar_conquistas.py`
 - [ ] `docs/jogo/caso-da-ia.md`, com as regras do modo
 
 **Pronto quando**
@@ -506,6 +502,161 @@ As conquistas da carreira não avançam aqui.
 - Sair no meio e continuar funciona, inclusive depois de fechar o jogo
 - Desistir durante a criação volta ao menu na hora e para a LLM
 - A carreira fica idêntica antes e depois de jogar o modo, fora os artigos
+
+## 18. Desempenho
+**P1. [Usuário]** pediu melhorias de desempenho; a lista é **[Sugestão]**.
+
+O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Ganhar desempenho aqui é resposta mais rápida do juiz e menos memória, não mais quadros.
+
+**Medir primeiro.** No jogo compilado, não no editor, numa partida inteira com as IAs ligadas:
+
+| Medida | Meta |
+|---|---|
+| Quadros por segundo no julgamento | 60, com 99% dos quadros em até 20 ms |
+| Pior quadro ao trocar a expressão do juiz | até 33 ms |
+| Da fala do jogador à voz do juiz | até 2 s na maioria das falas, nunca mais de 5 s |
+| VRAM total com o Qwen | até 7,5 GB |
+| RAM total | até 7 GB, com o sistema |
+| Do início ao menu pronto, depois de ligar o PC | até 50 s (hoje, 31 a 50 s) |
+
+**O que fazer, do maior ganho para o menor**
+- [ ] **Não carregar o ouvido para quem joga por texto.** `MotorDeIA.LigarAsync` sempre carrega tudo. Com "Responder por: Texto", economiza cerca de 1 GB de RAM; o ouvido carrega se o jogador apertar Falar
+- [ ] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
+- [ ] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
+- [ ] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset`, e as três cenas ainda têm uma luz. O jogo é todo interface. Libera um pouco de VRAM
+- [ ] **Continuar carregando com o jogo em segundo plano.** `runInBackground` está desligado: quem troca de janela durante o carregamento para o jogo. Ligar só enquanto a IA carrega ou cria um caso
+- [ ] **Parar de animar o que está coberto:** com livro, jornal ou placa na frente, congelar cenário e pecinhas
+- [ ] **Limpar sobras do modelo da Unity:** `SampleScene`, `TutorialInfo`, `Readme.asset` e os pacotes que ninguém usa (navegação, visual scripting, tilemap...). Não muda os quadros; abre e compila mais rápido
+- [ ] Guardar os números de antes e depois em `docs/tecnico/desempenho.md`
+
+**Só se faltar GPU:** desenhar a 30 quadros enquanto o juiz pensa, com `OnDemandRendering`. Muda a decisão de 60 fixos, então precisa do usuário.
+
+## 19. Qualidade gráfica
+**P1. [Usuário]** pediu melhorias gráficas; a lista é **[Sugestão]**.
+
+O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que falta é vida: a sala é bem desenhada, mas quase parada, e os juízes não piscam.
+
+**Contornos**
+- [ ] O suavizador de bordas (MSAA) está desligado no URP. Comparar uma captura em 1080p ampliada, desligado e em 4x, olhando os contornos inclinados. Se melhorar, ligar e medir a VRAM
+
+**Juízes**
+- [ ] **Piscar:** hoje, só testemunha e objeto piscam. O `traco.py` já sabe fechar os olhos (`fechado`); gerar `<expressao>-piscando.svg`. Quem usa máscara ou óculos escuros fica de fora
+- [ ] **Boca com três tamanhos**, conforme o volume da voz, no lugar de aberta e fechada
+- [ ] **Troca de expressão com amassadinho** de 0,15 s, em vez de corte seco
+- [ ] **Pose de pensar** enquanto a LLM escreve: olha para cima, com três pontinhos. Esconde a espera
+
+**Sala**
+- [ ] **Profundidade na abertura:** o cenário anda mais devagar que os móveis quando a câmera passeia
+- [ ] **Sombra chapada** embaixo da testemunha, do objeto e do Microfônio, para não parecerem colados
+- [ ] **Luz por momento:** a sala escurece um pouco na sentença, com foco no juiz; volta na absolvição
+- [ ] **Martelada com peso:** poeira, papéis que pulam e estrelinhas, além do tremor que já existe
+- [ ] **Absolvição e condenação:** confete na vitória, papel carimbado caindo na derrota
+- [ ] **Plateia:** silhuetas na frente do balcão, reagindo (usa os três estados do item 8). Conferir se não cobrem a barra de ações
+- [ ] **Testemunha reage** quando a contradição dela é apontada: encolhe e sua
+
+**Regras**
+- Só `translate`, `scale`, `rotate` e troca de desenho, como hoje. Nada de textura pesada
+- Tudo sai dos scripts de `arte/`, sem letras nos desenhos
+- Cada efeito respeita "Menos movimento" (item 20)
+- Nenhum efeito tira o jogo dos 60 quadros com a LLM respondendo
+
+**Pronto quando** o usuário compara dois vídeos do mesmo trecho, antes e depois, e prefere o novo.
+
+## 20. Som, conforto e acessibilidade
+**P1. [Usuário]** pediu mais qualidade; a lista é **[Sugestão]**.
+
+**Som.** O jogo inteiro tem uma música e sete efeitos, e o martelo toca o mesmo som do botão Confirmar.
+- [ ] Som próprio de martelo, em três forças
+- [ ] Música de julgamento, mais baixa e calma, que fica tensa quando a paciência acaba
+- [ ] Música curta para o recurso e para a Pena Suprema
+- [ ] Plateia: murmúrio, riso, "Ooooh" e aplauso
+- [ ] Tudo por `arte/som/gerar_som.py`
+
+**Conforto**
+- [ ] **Opções em abas:** Som, Tela e Jogo. A placa de hoje já está cheia
+- [ ] **Tela cheia ou janela** e resolução: hoje não há escolha
+- [ ] **Histórico da conversa:** reler o que o juiz e você disseram, com um botão na partida
+- [ ] **Corrigir a transcrição:** depois de falar, 2 segundos para apertar "Corrigir" antes de o juiz receber. Evita perder a jogada porque o microfone entendeu errado
+- [ ] **Pausa de verdade:** abrir o menu para o relógio do silêncio
+
+**Acessibilidade**
+- [ ] Tamanho da legenda: normal, grande e enorme
+- [ ] Velocidade da legenda para quem joga sem voz
+- [ ] "Menos movimento": sem tremor, passeio de câmera nem partículas
+- [ ] Medidores com símbolo além da cor, porque verde e vermelho se confundem para parte das pessoas
+
+**Pronto quando** uma partida inteira pode ser jogada só com teclado, sem som e com a legenda enorme, sem texto cortado nos quatro idiomas.
+
+## 21. Conquistas
+**P1. [Usuário]:** "quero também adicionar novas conquistas e atualizar as que tem". Nomes, metas e textos são **[Sugestão]**, e o usuário aprova um a um.
+
+São 10 hoje e passam a 29: 25 da carreira e 4 do novo modo.
+
+### As 10 atuais
+| Conquista | O que muda |
+|---|---|
+| Unanimidade Suspeita | De 3 para **5 juízes**: com 20 no jogo, 3 sai cedo demais. Quem já ganhou não perde |
+| Ficha Limpa | Texto: "Vença os 20 casos." O atual diz "seja absolvido", mas o jogo só conta a absolvição do juiz do caso |
+| Ficha Completa | Texto: avisar que a Pena Suprema conta como condenação |
+| As outras 7 | Ficam como estão |
+
+Em espanhol, os textos dizem "crímenes", mas o resto do jogo usa "delito": igualar. Os nomes em inglês e espanhol ainda esperam aprovação.
+
+### Novas, que já valem para o que foi jogado
+O save já tem esses dados.
+
+| Nome | Como ganhar |
+|---|---|
+| Móveis e Utensílios | Terminar 50 julgamentos |
+| Segunda Opinião | Ser absolvido num recurso |
+| Perito Juramentado | Derrubar 10 provas falsas |
+| Investidor do Judiciário | Ter 10 subornos aceitos |
+| Leitor de Letra Miúda | Descobrir 20 artigos |
+| Reincidente (secreta) | Ser condenado 3 vezes no mesmo caso |
+| Unanimidade de Verdade (**rara**) | Ser absolvido pelos 20 juízes |
+| Sessenta e Nove (**rara**) | Descobrir os 69 artigos |
+
+### Novas, que contam a partir da 1.1.0
+| Nome | Como ganhar | O que o jogo passa a registrar |
+|---|---|---|
+| Memória de Elefante | Apontar a contradição de um depoimento | Contradição apontada |
+| Réu Confesso | Contar o segredo e ser absolvido | Segredo contado |
+| Boca de Anjo | Vencer um caso sem ofensa nem infração | Ofensas e infrações |
+| Por um Fio | Ser absolvido com o juiz no último aviso | Paciência no fim |
+| Feitiço contra o Feiticeiro | Usar a favor uma regra que o juiz inventou e ser absolvido | Regra inventada usada |
+| Acabou a Conversa (secreta) | Fazer o juiz encerrar a sessão | Sessão encerrada |
+| Deu Pane (secreta) | Travar um juiz formalista com um artigo contraditório | Pane |
+
+### Do caso criado pela IA (item 17)
+| Nome | Como ganhar |
+|---|---|
+| Crime Inédito | Terminar um caso criado pela IA |
+| Freguês do Absurdo | Terminar 10 |
+| Inocente de Improviso | Ser absolvido em 5 |
+| Arquivo Morto | Guardar 5 casos |
+
+**Ficaram de fora de propósito**
+- Acertar o lado da testemunha oculta: ganhar a conquista revelaria o lado, que é segredo para sempre.
+- Vencer só pelo microfone: quem não tem microfone nunca completaria a lista.
+
+### Na tela
+- A placa mostra 5 por linha e cabe em 2 linhas. Com 29, passa a rolar, separada em Carreira e Caso da IA.
+- Secreta aparece como "???", com a dica "Você vai saber quando acontecer".
+- Ao ganhar, a medalha cai na tela de resultado com som. Hoje, ela é só uma linha de texto.
+
+### Tarefas
+- [ ] `ResultadoJulgamento`, `EstatisticasPapel` e `Metrica`: os campos novos, tirados do `Julgamento`
+- [ ] Métricas de artigos, recurso e derrotas no mesmo caso, com dados que já existem
+- [ ] Campo `secreta` em `conquistas.json`
+- [ ] Save: subir a versão uma vez só, junto com os itens 9 e 17, com migração e fixture
+- [ ] `TelaDeConquistas`: rolagem, grupos e secretas; a conta das colunas supõe uma lista única
+- [ ] 19 símbolos em `arte/conquistas/gerar_conquistas.py`
+- [ ] Nomes e descrições nos idiomas
+
+**Pronto quando**
+- Um save de hoje abre, mantém as 10 e recebe na hora as novas que já merecia
+- Há um teste para cada métrica nova
+- Os ids atuais não mudam
 
 ---
 
@@ -533,8 +684,9 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7 | O simulador passa nos critérios e o usuário joga de novo |
 | 4. Clareza | 8, 9, 10, 16 | Três pessoas jogam e as metas são atingidas |
-| 5. Novo modo | 17 | O protótipo passa na medição e uma partida criada pela IA vai até o fim |
-| 6. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
+| 5. Acabamento | 18, 19, 20, 21 | As medidas do item 18 passam no PC mínimo ou no mais fraco disponível |
+| 6. Novo modo | 17 | O protótipo passa na medição e uma partida criada pela IA vai até o fim |
+| 7. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
 | Por último | 13, 14 | A ata sai como imagem; as vozes, só se der tempo |
 
 Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes EditMode e PlayMode passando.
@@ -553,5 +705,5 @@ Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes Edi
 | O Microfônio cobrir a testemunha em algum caso | Conferir os 20 na prévia |
 | Mudança de regra descartar partida guardada | Avisar na tela e nas novidades |
 | A IA criar casos sem graça ou incoerentes | Medir no protótipo antes de mexer na Unity (item 17) |
-| O novo modo atrasar o resto | Ele vem depois das etapas 1 a 4, que já fazem uma versão completa |
+| O novo modo atrasar o resto | Ele vem depois das etapas 1 a 5, que já fazem uma versão completa |
 | O plano crescer | Ideia nova vai para "Fora da 1.1.0", a não ser que substitua um item |
