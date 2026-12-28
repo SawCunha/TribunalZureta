@@ -12,11 +12,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 ## Andamento
 Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o README são atualizados e sai um commit.
 
-- **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas.
-
-**Para o usuário decidir**
-- Item 5: aceitar a diferença nas linhas de 34 e 15 falas e usar o simulador como referência daqui em diante?
-- Item 6: tudo bem que só subornar vença depois de várias derrotas no mesmo caso?
+- **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
 ## Resumo
 
@@ -63,6 +59,8 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | Versão atual | O `main` de hoje vira a `v1.0.0` | 12 |
 | Voz ou texto | Uma escolha só: quem joga por texto não usa a voz durante a partida | 22 |
 | Ajuda a quem perde | O tribunal amolece a cada derrota no mesmo caso | 6 |
+| Simulador | O do item 5 vira a referência do equilíbrio, no lugar das tabelas antigas | 5 |
+| Só subornar | Pode vencer às vezes, depois de várias derrotas, mas não sempre: senão fica fácil demais | 6 |
 | Dicas no resultado | **Não entram.** O jogo não diz o que faltou | 6 |
 | Várias perguntas numa fala | O juiz entende e responde todas, não só uma | 25 |
 | Reconhecer a fala | Perguntas internas à IA feitas ao mesmo tempo, se a medição mostrar ganho | 18 |
@@ -268,11 +266,16 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
    - Com o limite em 6 ou menos, duas boas jogadas voltam a bastar com juiz de nível 3 ou mais. É de propósito: só acontece com quem já perdeu.
    - O resultado **não** diz o que o jogador deixou passar, por decisão do usuário.
 
+5. **Só subornar não garante a vitória. [Usuário]** "Pode, mas não deve valer sempre, senão fica fácil demais." Com a ajuda no máximo, um juiz que sempre aceita suborno é vencido em 3 a 5 partidas só com isso.
+   - A regra é do suborno, e não da ajuda, para o iniciante não ficar preso. Ponto de partida: na mesma partida, cada suborno aceito vale menos que o anterior.
+   - **Sugestão do Claude, a conferir com o usuário:** com o limite em 4 e um juiz que sempre aceita, quem só suborna vence no máximo 1 em cada 4 partidas.
+
 **Alternativa descartada:** diminuir o valor da boa jogada de 3 para 2. Ela é o melhor momento da partida e deve continuar pesando.
 
 **Tarefas**
 - [ ] Trava no núcleo, com testes nas duas jogadas e ao repetir um caso
 - [ ] Ajuda por derrota: conta no `Perfil`, limite no diário, piada nos idiomas e teste de que sair e continuar não muda o limite
+- [ ] Regra do suborno no núcleo, com teste, e medida no simulador com os perfis `so-suborna` e `suborno-sempre-aceito`
 - [ ] Simular os limites nos 20 juízes, já com 22 falas
 - [ ] Atualizar `docs/jogo/tribunal.md`
 
@@ -280,6 +283,7 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - Na primeira tentativa, nenhum juiz absolve só com duas boas jogadas e falas neutras
 - No simulador, o iniciante vence o caso 1 em até 5 partidas, em média, e nenhum caso passa de 6
 - Todo juiz absolve quem faz as quatro jogadas do caso e acerta a testemunha oculta, seja qual for o lado dela
+- No simulador, quem só suborna pode vencer às vezes com a ajuda no máximo, mas não sempre, e o iniciante continua dentro dos critérios
 - No simulador, a absolvição média dos casos 14 a 20 é menor que a dos casos 1 a 6
 
 **Cuidado com o save.** `Julgamento.Abrir` refaz a partida pelas regras atuais e descarta a que não termina no mesmo ponto. Mudar falas, roteiro ou trava pode descartar julgamentos pela metade. Carreira, casos e conquistas não são afetados. Avisar o jogador na tela, em vez de só no log, e dizer isso nas novidades.
