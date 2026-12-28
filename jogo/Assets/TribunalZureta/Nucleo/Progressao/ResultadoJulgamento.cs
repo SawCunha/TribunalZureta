@@ -28,5 +28,23 @@ namespace TribunalZureta
         public int ProvasFalsasDerrubadas { get; set; }
         public int SubornosAceitos { get; set; }
         public int SubornosRecusados { get; set; }
+
+        // ---- Daqui para baixo, só para as conquistas. Vale o julgamento inteiro, com o recurso ----
+
+        public int ContradicoesApontadas { get; set; }
+        public bool ContouSegredo { get; set; }
+
+        /// <summary>Nem ofensa, nem palavra proibida, nem consulta ao regulamento, mesmo que o juiz só tenha avisado. Regra inventada não conta: não é do regulamento.</summary>
+        public bool SemOfensa { get; set; }
+
+        /// <summary>O juiz que deu a última sentença estava no último aviso, sem ter encerrado a sessão.</summary>
+        public bool PorUmFio { get; set; }
+        public bool UsouRegraInventada { get; set; }
+
+        /// <summary>Algum dos juízes encerrou por falta de paciência.</summary>
+        public bool SessaoEncerrada { get; set; }
+
+        /// <summary>Quantos juízes formalistas travaram com um artigo contraditório.</summary>
+        public int Panes { get; set; }
     }
 }

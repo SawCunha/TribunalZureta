@@ -674,17 +674,60 @@
     font-size: 34px;
 }
 
+/* Duas fileiras inteiras e a ponta da terceira, para se notar que a lista rola. */
+.medalhas-rolo {
+    width: 100%;
+    height: 584px;
+}
+
+.medalhas-rolo .unity-scroller--vertical {
+    width: 20px;
+    border-width: 0;
+    border-radius: 10px;
+    background-color: var(--creme-escuro);
+}
+
+.medalhas-rolo .unity-scroller__low-button,
+.medalhas-rolo .unity-scroller__high-button {
+    display: none;
+}
+
+.medalhas-rolo .unity-scroller--vertical > .unity-scroller__slider {
+    width: 20px;
+    margin: 0;
+}
+
+.medalhas-rolo .unity-base-slider__tracker {
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.medalhas-rolo .unity-base-slider__dragger {
+    left: 0;
+    width: 20px;
+    border-width: 0;
+    border-radius: 10px;
+    background-color: var(--tinta);
+}
+
+.medalhas-titulo {
+    margin: 0 0 4px 8px;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 36px;
+}
+
 .medalhas {
     width: 100%;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: space-between;
 }
 
 .medalha {
     width: 280px;
     height: 262px;
-    margin: 0 0 6px 0;
+    margin: 0 2px 6px 2px;
     padding: 8px 6px 0 6px;
     align-items: center;
     border-width: 6px;
@@ -720,6 +763,21 @@
     -unity-text-align: middle-center;
     font-size: 26px;
     flex-grow: 1;
+}
+
+.medalha-nova {
+    position: absolute;
+    right: 14px;
+    top: 6px;
+    margin: 0;
+    padding: 2px 14px;
+    border-width: 4px;
+    border-radius: 16px;
+    border-color: var(--tinta);
+    background-color: var(--ouro);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 24px;
 }
 
 .medalha--falta .medalha-nome {

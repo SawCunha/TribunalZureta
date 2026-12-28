@@ -60,17 +60,18 @@ internal sealed class Simulador
 
     /// <summary>Todas as partidas, caso a caso, sempre na primeira tentativa.</summary>
     public Desfecho[][] Jogar(Candidata candidata, Jogador jogador, Recurso? recurso) => PorCaso((caso, i, semente) =>
-        Partida.Jogar(candidata.ComLimite(candidata.Limite(caso.Id)), candidata.Trava, caso.Id, caso.Juiz, jogador, recurso, semente));
+        Partida.Jogar(candidata, caso.Id, caso.Juiz, 0, jogador, recurso, semente));
+
+    /// <summary>Todas as partidas de quem já perdeu tanto que a ajuda não cresce mais.</summary>
+    public Desfecho[][] JogarComAjudaMaxima(Candidata candidata, Jogador jogador) => PorCaso((caso, i, semente) =>
+        Partida.Jogar(candidata, caso.Id, caso.Juiz, MaxTentativas, jogador, Recurso.Revisao, semente));
 
     /// <summary>Quantas partidas o jogador leva para vencer cada caso, em média. Sempre pede revisão; a derrota só conta depois dela. Infinito se alguma carreira desistiu.</summary>
     public double[] PartidasAteVencer(Candidata candidata, Jogador jogador) => PorCaso((caso, i, semente) =>
     {
         for (var derrotas = 0; derrotas < MaxTentativas; derrotas++)
-        {
-            var regras = candidata.ComLimite(candidata.Limite(caso.Id, derrotas));
-            if (Partida.Jogar(regras, candidata.Trava, caso.Id, caso.Juiz, jogador, Recurso.Revisao, Partida.Misturar(semente, (ulong)derrotas)).Final == Pena.Absolvido)
+            if (Partida.Jogar(candidata, caso.Id, caso.Juiz, derrotas, jogador, Recurso.Revisao, Partida.Misturar(semente, (ulong)derrotas)).Final == Pena.Absolvido)
                 return derrotas + 1;
-        }
         return double.PositiveInfinity;
     }).Select(caso => caso.Average()).ToArray();
 

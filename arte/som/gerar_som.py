@@ -208,6 +208,15 @@ def cenas():
     s.bounce(UNITY / "derrota.wav", MESTRE["derrota"], 0, 4.4, sala=20)
 
 
+def medalha():                                                                           # cai na mesa, quica e brilha; várias seguidas não embolam
+    s = Sessao("medalha", 60, 2)
+    s.mesa = {"bloco-grave": (-4, 0), "bloco-agudo": (-7, .1), "bumbo": (-5, 0), "triangulo": (-9, .25), "xilofone": (-2, -.1)}
+    s.batuque("bloco-grave", 0, 112); s.batuque("bumbo", 0, 90); s.batuque("bloco-agudo", .15, 84); s.batuque("bloco-agudo", .23, 60)
+    for n, t in ((81, .02), (86, .12), (90, .22)): s.nota("xilofone", n, t, .3, 104)
+    s.batuque("triangulo", .24, 84)
+    s.bounce(UNITY / "medalha.wav", 4, 0, 1.1, sala=14, decay=.7)
+
+
 def plateia():
     s = Sessao("plateia-ooh", 60, 3)                                                     # sobe de susto, segura e desce, com cada um atrasado
     s.mesa = {"vozes": (0, 0), "fagote": (-14, .2)}
@@ -223,8 +232,8 @@ MESTRE = {"plateia-ooh": -7, "musica-menu": -3, "abertura": -1, "foco": 0, "conf
 if __name__ == "__main__":
     UNITY.mkdir(parents=True, exist_ok=True)
     gravar_amostras()
-    partes = {"musica": musica, "abertura": abertura, "efeitos": efeitos, "cenas": cenas, "plateia": plateia}
-    for parte in sys.argv[1:] or partes: partes[parte]()    # `plateia` como argumento compõe só essa parte
+    partes = {"musica": musica, "abertura": abertura, "efeitos": efeitos, "cenas": cenas, "plateia": plateia, "medalha": medalha}
+    for parte in sys.argv[1:] or partes: partes[parte]()    # o nome da parte como argumento, como `plateia`, compõe só ela
     for f in sorted(UNITY.glob("*.wav")):
         m = rodar("ffmpeg", "-hide_banner", "-nostats", "-i", f, "-af", "ebur128=peak=true:framelog=quiet", "-f", "null", "-")
         seg = re.search(r"Duration: ([\d:.]+)", m)[1]

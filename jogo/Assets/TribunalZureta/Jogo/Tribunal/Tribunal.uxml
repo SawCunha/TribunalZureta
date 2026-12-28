@@ -107,6 +107,7 @@
             <ui:VisualElement name="papel" class="aviso">
                 <ui:VisualElement class="placa papel">
                     <ui:Label name="papel-titulo" class="placa-titulo" />
+                    <ui:VisualElement name="medalhas-ganhas" class="medalhas-ganhas" picking-mode="Ignore" />
                     <ui:ScrollView name="papel-rolo" horizontal-scroller-visibility="Hidden" class="papel-rolo">
                         <ui:Label name="papel-texto" class="papel-texto" />
                     </ui:ScrollView>

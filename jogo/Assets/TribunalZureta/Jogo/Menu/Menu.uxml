@@ -128,7 +128,9 @@
                 <ui:VisualElement class="placa placa--conquistas">
                     <ui:Label text="#menu.conquistas" class="placa-titulo" />
                     <ui:Label name="conquistas-total" class="conquistas-total" />
-                    <ui:VisualElement name="medalhas" class="medalhas" />
+                    <ui:ScrollView name="medalhas-rolo" horizontal-scroller-visibility="Hidden" class="medalhas-rolo">
+                        <ui:VisualElement name="medalhas" />
+                    </ui:ScrollView>
                     <ui:VisualElement class="detalhe">
                         <ui:VisualElement class="detalhe-textos">
                             <ui:Label name="detalhe-nome" class="detalhe-nome" />

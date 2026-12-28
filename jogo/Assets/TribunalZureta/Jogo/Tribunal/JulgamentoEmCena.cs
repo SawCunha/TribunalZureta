@@ -237,6 +237,9 @@ namespace TribunalZureta
                 CasoId = Partida.CasoId, JuizId = Partida.OponenteId, Papel = Partida.Papel, Idioma = idioma,
                 Depoimento = _depoimento.Id, Semente = new System.Random().Next(), Desvios = true
             };
+            // Quem continua já traz os dois, a não ser que ainda não tenha dito nada num jogo mais antigo.
+            diario.ProvaFalsa ??= _caso.NumeroDaFalsa;
+            diario.Absolve ??= _regras.Limite(diario.CasoId, _perfil.DerrotasQueAmolecem(diario.Papel, diario.CasoId, diario.JuizId));
             var julgamento = Julgamento.Abrir(_regras, diario);
             _sessao = new SessaoDoTribunal(julgamento, _motor.Llm, causa,
                 id => FichaDoJuiz.Ler(ServicoPerfil.LerTexto(FichaDoJuiz.Caminho(id, _idioma))),
@@ -329,7 +332,9 @@ namespace TribunalZureta
             _cena.Acoes.Ligar(AcaoRapida.Segredo, () => MostrarPapel("partida.segredo", _caso.Segredo));
             if (!_continuando)
             {
-                await LerAsync("partida.narrador", _caso.Narracao, VozDe("narrador"), _perfil.Jogado(Partida.CasoId), "calmo");
+                // Quem já perdeu este caso ouve uma piada, e só: o jogo não conta que o limite baixou.
+                var narracao = J.Amoleceu ? _caso.Narracao.Prepend(Textos.De("partida.conhecido", _idioma)) : _caso.Narracao;
+                await LerAsync("partida.narrador", narracao, VozDe("narrador"), _perfil.Jogado(Partida.CasoId), "calmo");
                 if (J.Troca != null) await ContarTrocaAsync();
                 await DizerBordaoAsync(_sessao.Juiz.Abertura);
                 await JuizAsync(_sessao.AbrirAsync);
@@ -505,7 +510,8 @@ namespace TribunalZureta
             if (absolvido) linhas.Add(r.OponenteId == responsavel ? Textos.De("resultado.vencido") : string.Format(Textos.De("resultado.nao-vence"), NomeDe(responsavel)));
             if (resumo.HistoriaLiberada != null) linhas.Add(string.Format(Textos.De("resultado.novo-juiz"), NomeDe(resumo.HistoriaLiberada)));
             if (resumo.CasoLiberado != null) linhas.Add(string.Format(Textos.De("resultado.novo-caso"), Textos.De($"caso.{resumo.CasoLiberado.Id}.nome")));
-            foreach (var conquista in resumo.NovasConquistas) linhas.Add(string.Format(Textos.De("resultado.conquista"), Textos.De($"conquista.{conquista.Id}.nome")));
+            // As primeiras caem na placa; as que não cabem vão por escrito.
+            foreach (var conquista in resumo.NovasConquistas.Skip(MedalhasGanhas.Maximo)) linhas.Add(string.Format(Textos.De("resultado.conquista"), Textos.De($"conquista.{conquista.Id}.nome")));
             if (!resumo.Salvo)
             {
                 Debug.LogWarning("O resultado não foi salvo: " + resumo.ErroAoSalvar);
@@ -513,8 +519,8 @@ namespace TribunalZureta
             }
 
             await MostrarDesfechoAsync();
-            await EscolherAsync(absolvido ? "resultado.absolvido" : r.Veredito == Veredito.PenaSuprema ? "resultado.suprema" : "resultado.condenado",
-                string.Join("\n\n", linhas), "resultado.continuar");
+            await MostrarResultadoAsync(absolvido ? "resultado.absolvido" : r.Veredito == Veredito.PenaSuprema ? "resultado.suprema" : "resultado.condenado",
+                string.Join("\n\n", linhas), resumo.NovasConquistas);
             if (resumo.HistoriaLiberada == null)
             {
                 _cena.SairParaSelecao();
@@ -933,6 +939,18 @@ namespace TribunalZureta
             Sinal.Register(() => escolha.TrySetCanceled());
             _quadro.Mostrar(Textos.De(titulo), texto, escolhas.Select(Textos.De).ToArray(), i => escolha.TrySetResult(i), null);
             return escolha.Task;
+        }
+
+        private async Task MostrarResultadoAsync(string titulo, string texto, IReadOnlyList<Conquista> conquistas)
+        {
+            var continuou = new TaskCompletionSource<bool>();
+            using (Sinal.Register(() => continuou.TrySetCanceled()))
+            {
+                _cena.MostrarMedalhas(conquistas);
+                _quadro.Mostrar(Textos.De(titulo), texto, new[] { Textos.De("resultado.continuar") }, _ => continuou.TrySetResult(true), null, conquistas.Count > 0);
+                await continuou.Task;
+            }
+            _cena.MostrarMedalhas(Array.Empty<Conquista>()); // as que ainda cairiam não tocam mais
         }
 
         private void GuardarArtigos()

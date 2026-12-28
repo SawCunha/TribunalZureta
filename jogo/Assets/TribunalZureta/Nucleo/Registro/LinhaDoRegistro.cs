@@ -73,6 +73,9 @@ namespace TribunalZureta
         /// <summary>Quantas vezes o réu já fez esta jogada, contando com esta. Em consulta e silêncio, quantas já houve.</summary>
         public int? Vezes { get; set; }
 
+        /// <summary>O que a LLM reconheceu, se o assunto ainda não tinha aparecido. Aí a fala vale como improviso, que fica em <see cref="Jogada"/>.</summary>
+        public Jogada? Adiantada { get; set; }
+
         /// <summary>O assunto da jogada já tinha aparecido na partida. Null quando não depende de nada aparecer.</summary>
         public bool? JaApareceu { get; set; }
         public ReacaoDoJuiz? Reacao { get; set; }

@@ -156,6 +156,7 @@ MonoBehaviour:
   somDaAbertura: {fileID: 8300000, guid: 5372374910224b4fa724aade3be0824b, type: 3}
   somDeVitoria: {fileID: 8300000, guid: 4bf5000ad9974ba493f8ff227625c2a9, type: 3}
   somDeDerrota: {fileID: 8300000, guid: d4fa92697efe4b4693419ddfc6def7b3, type: 3}
+  somDaMedalha: {fileID: 8300000, guid: 409460935703411aadb8a5b4d9f90dc5, type: 3}
   somDaPlateia: {fileID: 8300000, guid: 5bc17cb94c7055469471aa9c0d3e10c1, type: 3}
 --- !u!1931382934 &646582857
 PanelRenderer:

@@ -92,7 +92,7 @@ namespace TribunalZureta.Testes
         [Test]
         public void ExplicaAAbsolvicao_EAFalaEmQueFoiGanha()
         {
-            var j = Novo();
+            var j = Julgamento.Abrir(Regras, new DiarioDoJulgamento { CasoId = Nuvem, JuizId = Dramelio, Papel = Papel.Bandido, Depoimento = "Contra 1", Semente = 1, Absolve = 6 });
             j.Jogar("Falsa", Jogada.ContestarProvaFalsa);
             j.Jogar("Contradição", Jogada.ApontarContradicao); // nível 5: 6 provas valem 6
             for (var i = 0; i < 4; i++) j.Jogar("Tribunal feio", Jogada.Ofender); // e cai do limite
@@ -113,6 +113,35 @@ namespace TribunalZureta.Testes
             StringAssert.Contains($"chegou a 6 na fala 2, mas caiu depois; voltou de vez na fala {ganha}", texto);
             StringAssert.Contains("prova falsa: fala 1; contradição: fala 2", texto);
             StringAssert.Contains("testemunha oculta: não", texto);
+            StringAssert.Contains("O limite normal deste caso é", texto);
+        }
+
+        [Test]
+        public void JogadaAntesDaHora_ApareceComoImproviso_EDizOQueOJogoEntendeu()
+        {
+            var j = Julgamento.Abrir(Regras, new DiarioDoJulgamento
+                { CasoId = Nuvem, JuizId = Dramelio, Papel = Papel.Bandido, Depoimento = "Contra 1", Semente = 1, ProvaFalsa = Caso(Nuvem).NumeroDaFalsa });
+            j.Jogar("Aquela foto é falsa", Jogada.ContestarProvaFalsa);
+            j.Reagir(ReacaoDoJuiz.Agrada);
+            var r = RegistroDaPartida.Ler(Montar(j).Escrever());
+            var fala = r.Linhas.Single(l => l.Tipo == TipoDeLinha.Fala);
+            Assert.AreEqual(((Jogada?)Jogada.Improvisar, (Jogada?)Jogada.ContestarProvaFalsa, (bool?)false), (fala.Jogada, fala.Adiantada, fala.JaApareceu));
+            var texto = Montar(j).Escrever();
+            StringAssert.Contains("O jogo entendeu: contestou a prova falsa. Isso ainda nem tinha aparecido na partida, e a fala valeu como improviso.", texto);
+            StringAssert.DoesNotContain("O limite normal deste caso", texto);
+        }
+
+        [Test]
+        public void SubornoQueNaoRende_TemExplicacao()
+        {
+            var j = Novo();
+            for (var i = 0; i <= Regras.Balanco.Suborno.Count; i++)
+            {
+                j.Jogar("Um bolo de fubá", Jogada.Oferecer);
+                j.Reagir(ReacaoDoJuiz.Agrada);
+                if (i == 0) StringAssert.DoesNotContain("não rendeu humor", Montar(j).Escrever());
+            }
+            StringAssert.Contains("gostou, mas o suborno não rendeu humor", Montar(j).Escrever());
         }
 
         [Test]
@@ -189,7 +218,7 @@ namespace TribunalZureta.Testes
                         if (sorteio.Next(12) == 0)
                         {
                             j.ConsultarRegulamento();
-                            if (j.Total < 6) ganha = 0;
+                            if (j.Total < j.Absolve) ganha = 0;
                         }
                         var jogada = j.JogadasPossiveis.ElementAt(sorteio.Next(j.JogadasPossiveis.Count()));
                         var primeira = j.Fase != Fase.SegundaInstancia;
@@ -198,7 +227,7 @@ namespace TribunalZureta.Testes
                         if (primeira)
                         {
                             falas++;
-                            ganha = j.Total < 6 ? 0 : ganha == 0 ? falas : ganha;
+                            ganha = j.Total < j.Absolve ? 0 : ganha == 0 ? falas : ganha;
                         }
                         j.OuvirJuiz("Veja o artigo 12.");
                     }

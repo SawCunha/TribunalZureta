@@ -1,6 +1,6 @@
 # Save, progressão e conquistas
 
-Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 conquistas e a ordem dos casos foram decididas com o usuário.
+Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 primeiras conquistas e a ordem dos casos foram decididas com o usuário; as 19 da 1.1.0 esperam a aprovação dos nomes.
 
 ## Como funciona
 1. O jogo abre um slot com `ServicoPerfil.Abrir(slot)`.
@@ -45,6 +45,12 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 conquistas e a
 - **Artigos descobertos:** `Perfil.Descobrir(numero)` anota e diz se era novo; chame `Salvar` depois. Entraram na versão 2 do save.
 
 ## Conquistas
+**Desde a 1.1.0 são 29:** 25 da carreira e 4 do caso criado pela IA. A lista, com as metas e como ganhar cada uma, está no item 21 de [plano-1.1.0.md](../plano-1.1.0.md).
+- Campos de `conquistas.json`: `secreta` aparece como "???" até ser ganha; `grupo` separa Carreira e Caso da IA; `aguarda` esconde a que ainda não pode ser ganha, e ela não entra no total. Hoje, só as 4 do caso da IA aguardam.
+- As contas novas saem do `Julgamento` para `ResultadoJulgamento`, e `Perfil.SomarFeitos` as soma. O recurso não zera nenhuma, e o mesmo julgamento nunca conta duas vezes.
+- `Perfil.TirarNovas` entrega, uma vez só, as ganhas fora de um resultado: ao abrir o save, numa placa única, ou ao descobrir um artigo, no resultado seguinte.
+- Unanimidade Suspeita agora pede 5 juízes; quem já tinha não perde.
+
 Ficam em `Resources/Dados/conquistas.json`; nomes e descrições, em `textos.json` (`conquista.<id>.nome` e `.descricao`). Os nomes em inglês e espanhol são propostas, ainda sem aprovação. São retroativas: uma conquista nova premia o que já foi feito.
 
 | Nome | Como ganhar |
@@ -52,7 +58,7 @@ Ficam em `Resources/Dados/conquistas.json`; nomes e descrições, em `textos.jso
 | Réu Primário | Terminar o primeiro julgamento |
 | Cliente da Casa | Terminar 10 julgamentos |
 | Inocente, Dizem | Ser absolvido |
-| Unanimidade Suspeita | Ser absolvido por 3 juízes diferentes |
+| Unanimidade Suspeita | Ser absolvido por 5 juízes diferentes (3 até a 1.0.0) |
 | Perito de Araque | Derrubar uma prova falsa |
 | Contribuição Espontânea | Ter um suborno aceito |
 | Era Só um Presente | Ter um suborno recusado |
@@ -60,7 +66,7 @@ Ficam em `Resources/Dados/conquistas.json`; nomes e descrições, em `textos.jso
 | Ficha Limpa (**rara**) | Vencer os 20 casos |
 | Ficha Completa (**rara**) | Ser condenado em todos os 20 crimes |
 
-Nomes aprovados pelo usuário em 27/12/2026. Nas raras, vale ter o resultado ao menos uma vez em cada crime, em partidas diferentes, e a Pena Suprema conta como condenação. Os 20 casos já estão em `conteudo.json`.
+Estas são as 10 primeiras, com nomes aprovados pelo usuário em 27/12/2026. Nas raras, vale ter o resultado ao menos uma vez em cada crime, em partidas diferentes, e a Pena Suprema conta como condenação. Os 20 casos já estão em `conteudo.json`.
 
 ## Tela de saves
 - Jogar abre os 3 saves: novo jogo, continuar ou apagar. Apagar pede confirmação, com a seleção em "Manter".

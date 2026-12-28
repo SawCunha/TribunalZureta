@@ -317,6 +317,8 @@ namespace TribunalZureta.Testes
             var j = Novo(Incisorio);
             j.Jogar("A foto é uma sacola", Jogada.ContestarProvaFalsa);
             j.Jogar("Ele já cobrava antes", Jogada.ApontarContradicao);
+            j.Jogar("O contrato não é meu", Jogada.UsarProvaVerdadeira);
+            j.Jogar("Eu conto tudo", Jogada.ContarSegredo);
             Assert.Throws<InvalidOperationException>(() => j.Resultado());
             PassarAte(j, Fase.Encerrado);
 

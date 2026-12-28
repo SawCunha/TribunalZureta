@@ -15,6 +15,41 @@ namespace TribunalZureta
         public double Absolve { get; set; }
         public double Minima { get; set; }
         public double Maxima { get; set; }
+
+        /// <summary>Id do caso → limite dele, no lugar de <see cref="Absolve"/>. Opcional.</summary>
+        public Dictionary<string, double> AbsolvePorCaso { get; set; }
+
+        /// <summary>Null para o tribunal nunca amolecer.</summary>
+        public AjudaPorDerrota AjudaPorDerrota { get; set; }
+
+        /// <summary>O que cada suborno aceito pelo mesmo juiz rende, na ordem. Os que passam da lista não rendem nada.</summary>
+        public List<ValorDoSuborno> Suborno { get; set; }
+
+        internal bool Valido() =>
+            Falas >= 1 && FalasDaRevisao >= 1 && FalasDaReducao >= 1 && Absolve > Minima && Minima > Maxima
+            && (AbsolvePorCaso == null || AbsolvePorCaso.Values.All(limite => limite > Minima))
+            // Abaixo da pena mínima, o tribunal absolveria quem hoje ele condena à máxima.
+            && (AjudaPorDerrota == null || AjudaPorDerrota.Desconto > 0 && AjudaPorDerrota.Minimo > Minima)
+            && Suborno != null && Suborno.All(s => s != null && s.Vale >= 0 && s.Chance >= 0 && s.Chance <= 1)
+            // Um suborno nunca rende mais que o anterior.
+            && Suborno.Skip(1).Zip(Suborno, (este, anterior) => este.Vale * este.Chance <= anterior.Vale * anterior.Chance).All(ok => ok);
+    }
+
+    /// <summary>O tribunal amolece com quem já perdeu o caso para o juiz responsável.</summary>
+    public sealed class AjudaPorDerrota
+    {
+        /// <summary>Quanto o limite cai a cada derrota, e até onde.</summary>
+        public double Desconto { get; set; }
+        public double Minimo { get; set; }
+    }
+
+    public sealed class ValorDoSuborno
+    {
+        /// <summary>Pontos de humor.</summary>
+        public int Vale { get; set; }
+
+        /// <summary>De 0 a 1: chance de render. O juiz aceita do mesmo jeito.</summary>
+        public double Chance { get; set; }
     }
 
     /// <summary>Limites de cada fala do réu. Quem mede é a tela.</summary>
@@ -142,6 +177,15 @@ namespace TribunalZureta
 
         public bool TemPenaSuprema(string casoId) => _comPenaSuprema.Contains(casoId);
 
+        /// <summary>Total mínimo para absolver neste caso.</summary>
+        /// <param name="derrotas">Ver <see cref="Perfil.DerrotasQueAmolecem"/>.</param>
+        public double Limite(string casoId, int derrotas = 0)
+        {
+            var normal = Balanco.AbsolvePorCaso != null && Balanco.AbsolvePorCaso.TryGetValue(casoId, out var doCaso) ? doCaso : Balanco.Absolve;
+            var ajuda = Balanco.AjudaPorDerrota;
+            return ajuda == null ? normal : Math.Min(normal, Math.Max(ajuda.Minimo, normal - ajuda.Desconto * derrotas));
+        }
+
         public RegrasDoJuiz Juiz(string id) =>
             Juizes.FirstOrDefault(j => j.Id == id) ?? throw new ArgumentException($"Juiz sem regras: '{id}'.", nameof(id));
 
@@ -152,8 +196,7 @@ namespace TribunalZureta
                 throw new FormatException("Regras do tribunal incompletas.");
 
             var b = a.Balanco;
-            if (b.Falas < 1 || b.FalasDaRevisao < 1 || b.FalasDaReducao < 1 || b.Absolve <= b.Minima || b.Minima <= b.Maxima)
-                throw new FormatException("Balanço inválido.");
+            if (!b.Valido()) throw new FormatException("Balanço inválido.");
             if (a.Limites.Letras < 1 || a.Limites.SegundosDeVoz < 1 || a.Limites.SegundosDeSilencio < 1) throw new FormatException("Limites inválidos.");
             if (!a.Roteiro.Valido(b.Falas)) throw new FormatException("Roteiro inválido.");
             if (!a.Desvios.Valido(a.Roteiro, b.Falas)) throw new FormatException("Desvios inválidos.");

@@ -1,5 +1,7 @@
 {
-  "balanco": { "falas": 22 },
+  "balanco": {
+    "falas": 22, "absolve": 6, "absolvePorCaso": null, "ajudaPorDerrota": null, "suborno": [{ "vale": 2, "chance": 1 }, { "vale": 2, "chance": 1 }]
+  },
   "roteiro": {
     "provasEAssuntos": [2, 4, 6, 8, 11, 13, 16, 18, 20],
     "depoimento": [7],

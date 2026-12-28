@@ -20,7 +20,7 @@ namespace TribunalZureta
         internal const float MusicaNoJulgamento = 0.25f; // parte do volume do jogador
         private const int ArtigoDaConsulta = 55; // proíbe ler o regulamento durante o julgamento
 
-        [SerializeField] private AudioClip somDaAbertura, somDeVitoria, somDeDerrota, somDaPlateia;
+        [SerializeField] private AudioClip somDaAbertura, somDeVitoria, somDeDerrota, somDaPlateia, somDaMedalha;
 
         private VisualElement _sala, _lugarDaTestemunha, _lugarDoObjeto, _lugarDoJuiz, _lugarDoNarrador, _martelo, _cortinaEsq, _cortinaDir;
         private Boneco _testemunha, _objeto, _juiz, _narrador;
@@ -35,6 +35,7 @@ namespace TribunalZureta
         private CenaDoCaso _dados;
         private AberturaDoTribunal _abertura;
         private QuadroDoDesfecho _desfecho;
+        private MedalhasGanhas _medalhas;
         private string _juizNaCena;
         private JulgamentoEmCena _julgamento;
         private VisualElement _comandos, _infracao;
@@ -71,6 +72,7 @@ namespace TribunalZureta
             _sala = Tela.Q("sala");
             _abertura = new AberturaDoTribunal(Tela);
             _desfecho = new QuadroDoDesfecho(Tela);
+            _medalhas = new MedalhasGanhas(Tela.Q("medalhas-ganhas"), () => Tocar(somDaMedalha));
             _martelo = Tela.Q("martelo");
             _cortinaEsq = Tela.Q("cortina-esq");
             _cortinaDir = Tela.Q("cortina-dir");
@@ -256,6 +258,9 @@ namespace TribunalZureta
         internal void Confirmou() => TocarConfirmar();
         internal void Voltou() => TocarVoltar();
         internal void MudarMusica(float parte) => AbaixarMusica(parte);
+        /// <summary>Faz as medalhas caírem na placa que vai abrir. Uma lista vazia as tira de lá.</summary>
+        internal void MostrarMedalhas(IEnumerable<Conquista> conquistas) => _medalhas.Mostrar(conquistas, Relogio);
+
         internal void SairParaSelecao() => IrPara(Partida.CenaSelecao);
 
         /// <summary>Com uma placa na frente, nada atrás dela recebe seleção nem botão rápido.</summary>
@@ -353,6 +358,7 @@ namespace TribunalZureta
             _abertura.Animar(relogio);
             _abertura.Filmar(_sala, Martelar(relogio));
             _desfecho.Animar(relogio);
+            _medalhas.Animar(relogio);
 
             _livro.Animar(segundos);
             if (_livro.Aberto)
