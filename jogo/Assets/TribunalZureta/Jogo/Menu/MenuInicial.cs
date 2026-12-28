@@ -51,6 +51,7 @@ namespace TribunalZureta
         private TelaDeBotoes _escolhaDeBotoes;
         private TesteDeSom _testeDeSom;
         private EstePc _estePc;
+        private OpcoesDeTela _opcoesDeTela;
         private IMicrofone _microfone;
         private float _parteDaMusica = 1f; // a placa de teste a abaixa
         private TelaDeConquistas _listaDeConquistas;
@@ -199,6 +200,7 @@ namespace TribunalZureta
                 AoVoltar = FecharPlaca
             });
             _estePc = new EstePc(Tela, () => _efeitos.PlayOneShot(somDeConfirmar));
+            _opcoesDeTela = new OpcoesDeTela(Tela, () => _efeitos.PlayOneShot(somDeFoco), AbrirPlaca, FecharPlaca);
             _listaDeConquistas = new TelaDeConquistas(_conquistas, LigarFoco);
             _carreira = new TelaDeStatus(_status, LigarFoco);
 
@@ -262,6 +264,7 @@ namespace TribunalZureta
             _escolhaDeBotoes.Atualizar();
             _testeDeSom.Atualizar(segundos);
             _estePc.Atualizar(segundos, !_carregamento.Aberta);
+            _opcoesDeTela.Atualizar();
             _relogio += Time.unscaledDeltaTime;
             AcertarRelogio();
             AnimarFundo(_relogio);
@@ -429,6 +432,7 @@ namespace TribunalZureta
             Traduzir();
             _controlesDeOpcoes.Traduzir();
             _estePc.Traduzir();
+            _opcoesDeTela.Mostrar();
             _efeitos.PlayOneShot(somDeFoco);
         }
 
@@ -534,7 +538,11 @@ namespace TribunalZureta
             else AbrirAviso(string.Format(Textos.De("perfis.nome"), _slotParaApagar), Textos.De("perfis.erro-apagar"), _listaDePerfis.BotaoApagar(_slotParaApagar));
         }
 
-        private void AbrirOpcoes() => AbrirPlaca(_opcoes, Tela.Q<Button>("opcoes"), _controlesDeOpcoes.Mostrar());
+        private void AbrirOpcoes()
+        {
+            _opcoesDeTela.Mostrar();
+            AbrirPlaca(_opcoes, Tela.Q<Button>("opcoes"), _controlesDeOpcoes.Mostrar());
+        }
 
         private void AbrirTeste() => AbrirPlaca(_teste, Tela.Q<Button>("testar-som"), _testeDeSom.Abrir(gravar: false));
 
@@ -599,6 +607,7 @@ namespace TribunalZureta
             if (_placas.Count == 0) return;
             var (placa, origem) = _placas.Pop();
             if (placa == _opcoes || placa == _botoesDaPartida) Opcoes.Salvar();
+            if (placa == _opcoesDeTela.Placa) _opcoesDeTela.AoFechar();
             if (placa == _teste)
             {
                 _testeDeSom.Fechar();

@@ -477,7 +477,7 @@ namespace TribunalZureta.Testes
             foreach (var (direcao, foco, painel) in new[]
             {
                 (NavigationMoveEvent.Direction.Up, "aba-som", "painel-som"), (NavigationMoveEvent.Direction.Left, "aba-som", "painel-som"),
-                (NavigationMoveEvent.Direction.Right, "aba-tela", "painel-tela"), (NavigationMoveEvent.Direction.Down, "conferir-pc", "painel-tela"),
+                (NavigationMoveEvent.Direction.Right, "aba-tela", "painel-tela"), (NavigationMoveEvent.Direction.Down, "modo-de-tela", "painel-tela"),
                 (NavigationMoveEvent.Direction.Up, "aba-tela", "painel-tela"),
                 (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"), (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "resposta", "painel-jogo"),

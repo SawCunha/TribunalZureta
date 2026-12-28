@@ -125,6 +125,7 @@ namespace TribunalZureta.Testes
             yield return AbrirAbaTela();
             foreach (var (direcao, foco) in new[]
             {
+                (NavigationMoveEvent.Direction.Down, "modo-de-tela"), (NavigationMoveEvent.Direction.Down, "resolucao"),
                 (NavigationMoveEvent.Direction.Down, "conferir-pc"), (NavigationMoveEvent.Direction.Left, "conferir-pc"),
                 (NavigationMoveEvent.Direction.Right, "copiar-diagnostico"), (NavigationMoveEvent.Direction.Right, "copiar-diagnostico"),
                 (NavigationMoveEvent.Direction.Down, "opcoes-voltar")
@@ -140,7 +141,7 @@ namespace TribunalZureta.Testes
             Assert.AreEqual("conferir-pc", Foco);
             _menu.Tela.Q<Button>("copiar-diagnostico").Focus();
             yield return Mover(NavigationMoveEvent.Direction.Up);
-            Assert.AreEqual("aba-tela", Foco);
+            Assert.AreEqual("resolucao", Foco);
         }
 
         [UnityTest]
