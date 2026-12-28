@@ -6,13 +6,13 @@ using UnityEngine.UIElements;
 namespace TribunalZureta
 {
     /// <summary>
-    /// Modo de tela e resolução, na aba Tela, e a placa que pede para confirmar. O modo troca na hora; a resolução espera "Aplicar",
+    /// Modo de tela, resolução e VSync, na aba Tela, e a placa que pede para confirmar. O modo troca na hora; a resolução espera "Aplicar",
     /// para dar para olhar a lista sem a tela mudar a cada passo.
     /// </summary>
     public sealed class OpcoesDeTela
     {
         private readonly VisualElement _painel, _linhaDaResolucao;
-        private readonly Seletor _modo, _resolucao;
+        private readonly Seletor _modo, _resolucao, _vsync;
         private readonly Button _aplicar, _desfazer;
         private readonly Label _contagem;
         private readonly Action _som, _fechar;
@@ -34,6 +34,7 @@ namespace TribunalZureta
             _linhaDaResolucao = tela.Q("linha-resolucao");
             _modo = tela.Q<Seletor>("modo-de-tela");
             _resolucao = tela.Q<Seletor>("resolucao");
+            _vsync = tela.Q<Seletor>("vsync");
             _aplicar = tela.Q<Button>("resolucao-aplicar");
             _desfazer = tela.Q<Button>("tela-desfazer");
             _contagem = tela.Q<Label>("tela-contagem");
@@ -43,6 +44,11 @@ namespace TribunalZureta
             _resolucao.Mudou += _ =>
             {
                 MostrarAplicar();
+                _som();
+            };
+            _vsync.Mudou += i =>
+            {
+                Opcoes.VSync = i == 1;
                 _som();
             };
             _aplicar.clicked += Aplicar;
@@ -62,13 +68,15 @@ namespace TribunalZureta
             }, TrickleDown.TrickleDown);
             Navegacao.BaixoVaiPara(_modo, () => _resolucao);
             Navegacao.CimaVaiPara(_resolucao, () => _modo);
-            Navegacao.BaixoVaiPara(_resolucao, () => Falta ? _aplicar : Abaixo());
+            Navegacao.BaixoVaiPara(_resolucao, () => Falta ? _aplicar : Abaixo(_linhaDaResolucao));
             Navegacao.Guiar(_aplicar, direcao => direcao switch
             {
-                NavigationMoveEvent.Direction.Down => Abaixo(),
+                NavigationMoveEvent.Direction.Down => Abaixo(_linhaDaResolucao),
                 NavigationMoveEvent.Direction.Right => null,
                 _ => _resolucao
             });
+            Navegacao.CimaVaiPara(_vsync, () => _resolucao);
+            Navegacao.BaixoVaiPara(_vsync, () => Abaixo(_vsync));
             Mostrar();
         }
 
@@ -98,6 +106,8 @@ namespace TribunalZureta
             var recomendada = monitor.Recomendada(atual.EmJanela);
             _modo.Definir(new[] { Textos.De("opcoes.tela.cheia"), Textos.De("opcoes.tela.janela") }, atual.EmJanela ? 1 : 0);
             _resolucao.Definir(_lista.Select(t => Nome(t, t == recomendada)).ToArray(), Math.Max(0, _lista.ToList().IndexOf(monitor.Efetivo(atual))));
+            _vsync.Rotulo = $"{Textos.De("opcoes.tela.vsync")}\n<size=24>{Textos.De("opcoes.tela.vsync.explica")}</size>";
+            _vsync.Definir(new[] { Textos.De("opcoes.registro.desligado"), Textos.De("opcoes.registro.ligado") }, Opcoes.VSync ? 1 : 0);
             MostrarAplicar();
             MostrarContagem();
         }
@@ -148,9 +158,9 @@ namespace TribunalZureta
             $"{tamanho.Largura} × {tamanho.Altura}" + (recomendada ? $"\n<size=22>{Textos.De("opcoes.tela.recomendada")}</size>" : "");
 
         // A linha seguinte da aba, seja qual for.
-        private Focusable Abaixo()
+        private Focusable Abaixo(VisualElement linha)
         {
-            for (var i = _painel.IndexOf(_linhaDaResolucao) + 1; i < _painel.childCount; i++)
+            for (var i = _painel.IndexOf(linha) + 1; i < _painel.childCount; i++)
             {
                 if (_painel[i].canGrabFocus) return _painel[i];
                 var dentro = _painel[i].Query<VisualElement>().Where(e => e.canGrabFocus).First();

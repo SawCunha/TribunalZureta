@@ -15,6 +15,7 @@ namespace TribunalZureta.Testes
         private List<EscolhaDeTela> _guardadas;
         private bool _jaViuAbertura;
         private string _idioma;
+        private int? _vsync;
 
         [UnitySetUp]
         public IEnumerator Abrir()
@@ -23,6 +24,8 @@ namespace TribunalZureta.Testes
             Opcoes.Idioma = "pt-BR";
             _jaViuAbertura = Partida.JaViuAbertura;
             Partida.JaViuAbertura = true;
+            _vsync = PlayerPrefs.HasKey("vsync") ? PlayerPrefs.GetInt("vsync") : (int?)null;
+            PlayerPrefs.DeleteKey("vsync");
             _tela = new TelaSimulada();
             _guardadas = new List<EscolhaDeTela>();
             TelaDoJogo.Controle = new ControleDeTela(_tela, default, _guardadas.Add, () => { });
@@ -39,6 +42,9 @@ namespace TribunalZureta.Testes
         {
             Time.timeScale = 1f;
             TelaDoJogo.Controle = null;
+            if (_vsync == null) PlayerPrefs.DeleteKey("vsync");
+            else PlayerPrefs.SetInt("vsync", _vsync.Value);
+            RitmoDeQuadros.Recalcular();
             Partida.JaViuAbertura = _jaViuAbertura;
             if (_idioma == null) PlayerPrefs.DeleteKey("idioma");
             else Opcoes.Idioma = _idioma;
@@ -97,6 +103,26 @@ namespace TribunalZureta.Testes
             Assert.AreEqual(1, _guardadas.Count);
             Assert.AreEqual(new Tamanho(1600, 900), _tela.Tamanho);
             Assert.IsFalse(_menu.Tela.Q("resolucao-aplicar").enabledSelf);
+        }
+
+        [UnityTest]
+        public IEnumerator VSync_VemLigado_EMudaNaHora_SemPerguntar()
+        {
+            _tela.Hz = 60;
+            RitmoDeQuadros.Recalcular();
+            Assert.AreEqual("Ligado", Linha("vsync").Valor);
+            Assert.AreEqual(2, QualitySettings.vSyncCount);
+            Linha("vsync").Focus();
+            yield return Mover(NavigationMoveEvent.Direction.Right);
+            Assert.AreEqual("Desligado", Linha("vsync").Valor);
+            Assert.IsFalse(Opcoes.VSync);
+            Assert.AreEqual(0, QualitySettings.vSyncCount);
+            Assert.AreEqual(30, Application.targetFrameRate);
+            Assert.IsFalse(Perguntando);
+            Assert.AreEqual("vsync", Foco);
+            yield return Apertar("vsync");
+            Assert.AreEqual("Ligado", Linha("vsync").Valor);
+            Assert.AreEqual(2, QualitySettings.vSyncCount);
         }
 
         [UnityTest]
@@ -161,9 +187,9 @@ namespace TribunalZureta.Testes
                 Opcoes.Idioma = idioma;
                 _menu.SendMessage("AoMudarIdioma");
                 yield return Apertar("modo-de-tela"); // a placa aberta também mede as linhas de trás
-                foreach (var nome in new[] { "modo-de-tela", "resolucao", "resolucao-aplicar", "tela-confirmar" })
+                foreach (var nome in new[] { "modo-de-tela", "resolucao", "resolucao-aplicar", "vsync", "tela-confirmar" })
                     _menu.Tela.Q(nome).Query<TextElement>().ForEach(t => Conferir(t, idioma));
-                Assert.LessOrEqual(_menu.Tela.Q("linha-resolucao").worldBound.yMax, _menu.Tela.Q("este-pc").worldBound.yMin, idioma);
+                Assert.LessOrEqual(_menu.Tela.Q("vsync").worldBound.yMax, _menu.Tela.Q("este-pc").worldBound.yMin, idioma);
                 yield return Apertar("tela-desfazer");
                 Conferir(Linha("modo-de-tela").Q<TextElement>(className: "seletor-valor"), idioma);
                 Conferir(Linha("resolucao").Q<TextElement>(className: "seletor-valor"), idioma);

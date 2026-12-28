@@ -91,13 +91,14 @@
                                 <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
                             </ui:Button>
                         </ui:VisualElement>
-                        <!-- Linhas novas entram antes de "este-pc", que ocupa o pé da aba. Cabe mais 1, a do VSync. -->
+                        <!-- Linhas novas entram antes de "este-pc", que ocupa o pé da aba. Não cabe mais nenhuma. -->
                         <ui:VisualElement name="painel-tela" class="painel-tela">
                             <TribunalZureta.Seletor name="modo-de-tela" rotulo="#opcoes.tela.modo" class="seletor--tela" />
                             <ui:VisualElement name="linha-resolucao" class="linha linha-resolucao">
                                 <TribunalZureta.Seletor name="resolucao" rotulo="#opcoes.tela.resolucao" class="seletor--tela" />
                                 <ui:Button name="resolucao-aplicar" text="#opcoes.tela.aplicar" class="resolucao-aplicar" />
                             </ui:VisualElement>
+                            <TribunalZureta.Seletor name="vsync" class="seletor--rotulo-longo" />
                             <ui:Instance template="EstePc" name="este-pc" class="este-pc" />
                         </ui:VisualElement>
                         <ui:VisualElement name="painel-jogo">

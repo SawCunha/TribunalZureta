@@ -52,6 +52,12 @@ namespace TribunalZureta
                 Application.runInBackground = _soltou || _rodavaSemFoco;
             }
             Controle.Atualizar(Time.realtimeSinceStartupAsDouble);
+            RitmoDeQuadros.Vigiar(Time.unscaledDeltaTime);
+        }
+
+        private void OnApplicationFocus(bool comFoco)
+        {
+            if (comFoco) RitmoDeQuadros.TentarDeNovo();
         }
     }
 }

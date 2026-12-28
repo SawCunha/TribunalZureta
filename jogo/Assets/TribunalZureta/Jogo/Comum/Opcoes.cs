@@ -29,6 +29,7 @@ namespace TribunalZureta
         private const string ChaveMovimento = "menos-movimento";
         private const string ChaveConferencia = "conferencia-do-pc";
         private const string ChaveTela = "tela";
+        private const string ChaveVSync = "vsync";
 
         public static int VolumeMusica
         {
@@ -116,6 +117,17 @@ namespace TribunalZureta
         {
             get => PlayerPrefs.GetString(ChaveTela, "");
             set => PlayerPrefs.SetString(ChaveTela, value);
+        }
+
+        /// <summary>Mostra os quadros junto com o monitor, para a imagem não sair cortada. Muda na hora; ver <see cref="RitmoDeQuadros"/>.</summary>
+        public static bool VSync
+        {
+            get => PlayerPrefs.GetInt(ChaveVSync, 1) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(ChaveVSync, value ? 1 : 0);
+                RitmoDeQuadros.Recalcular();
+            }
         }
 
         /// <summary>Nome do microfone, ou vazio para o padrão do sistema. Para gravar, use <see cref="Microfones.ParaGravar"/>.</summary>

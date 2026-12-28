@@ -168,6 +168,8 @@
   "opcoes.tela.resolucao": { "pt-BR": "Resolução", "en": "Resolution", "es": "Resolución" },
   "opcoes.tela.recomendada": { "pt-BR": "recomendada", "en": "recommended", "es": "recomendada" },
   "opcoes.tela.aplicar": { "pt-BR": "Aplicar", "en": "Apply", "es": "Aplicar" },
+  "opcoes.tela.vsync": { "pt-BR": "VSync", "en": "VSync", "es": "VSync" },
+  "opcoes.tela.vsync.explica": { "pt-BR": "Evita cortes na imagem em movimento", "en": "Keeps moving pictures from tearing", "es": "Evita cortes en la imagen en movimiento" },
   "opcoes.tela.pergunta": { "pt-BR": "Ficou bom?", "en": "Does it look right?", "es": "¿Se ve bien?" },
   "opcoes.tela.contagem": { "pt-BR": "Se você não confirmar, a tela volta ao que era\nem {0} s.", "en": "If you don't confirm, the screen goes back\nto how it was in {0} s.", "es": "Si no confirmas, la pantalla vuelve\na como estaba en {0} s." },
   "opcoes.tela.desfazer": { "pt-BR": "Desfazer", "en": "Undo", "es": "Deshacer" },

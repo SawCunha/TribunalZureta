@@ -126,7 +126,7 @@ namespace TribunalZureta.Testes
             foreach (var (direcao, foco) in new[]
             {
                 (NavigationMoveEvent.Direction.Down, "modo-de-tela"), (NavigationMoveEvent.Direction.Down, "resolucao"),
-                (NavigationMoveEvent.Direction.Down, "conferir-pc"), (NavigationMoveEvent.Direction.Left, "conferir-pc"),
+                (NavigationMoveEvent.Direction.Down, "vsync"), (NavigationMoveEvent.Direction.Down, "conferir-pc"), (NavigationMoveEvent.Direction.Left, "conferir-pc"),
                 (NavigationMoveEvent.Direction.Right, "copiar-diagnostico"), (NavigationMoveEvent.Direction.Right, "copiar-diagnostico"),
                 (NavigationMoveEvent.Direction.Down, "opcoes-voltar")
             })
@@ -140,6 +140,8 @@ namespace TribunalZureta.Testes
             yield return Mover(NavigationMoveEvent.Direction.Left);
             Assert.AreEqual("conferir-pc", Foco);
             _menu.Tela.Q<Button>("copiar-diagnostico").Focus();
+            yield return Mover(NavigationMoveEvent.Direction.Up);
+            Assert.AreEqual("vsync", Foco);
             yield return Mover(NavigationMoveEvent.Direction.Up);
             Assert.AreEqual("resolucao", Foco);
         }

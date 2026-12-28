@@ -24,6 +24,13 @@ namespace TribunalZureta
         public PlacasDaIA PlacasDaIA { get; set; } = PlacasDaIA.SemResposta;
         public string Desenho { get; set; }
         public string Tela { get; set; }
+        /// <summary>A opção do jogador; o que vale mesmo é o <see cref="Ritmo"/>.</summary>
+        public bool VSync { get; set; }
+        /// <summary>Zero se não deu para ler.</summary>
+        public double HzDoMonitor { get; set; }
+        public RitmoDoMonitor Ritmo { get; set; }
+        /// <summary>Quadros por segundo sem o VSync.</summary>
+        public int LimiteDeQuadros { get; set; }
         public string Idioma { get; set; }
         public string Modelo { get; set; }
         public string Resposta { get; set; }
@@ -74,6 +81,7 @@ namespace TribunalZureta
             Linha("Placa de vídeo do jogo", $"{V(d.Placa)}, {Gb(d.MemoriaDeVideoMb)} de memória de vídeo (valor aproximado)");
             Linha("Desenho e driver", V(d.Desenho));
             Linha("Tela", V(d.Tela));
+            Linha("VSync", VSync(d));
 
             texto.Append("\nIA\n");
             Linha("Modelo de linguagem", $"{V(d.Modelo)}, {d.Llm}");
@@ -120,6 +128,15 @@ namespace TribunalZureta
                 ResultadoDoPc.SemVulkan => "a IA não achou placa de vídeo com Vulkan e roda no processador, devagar demais. O mais provável é faltar o driver da placa.",
                 _ => "a IA não ligou. Ver os erros no fim."
             };
+        }
+
+        private static string VSync(DadosDoDiagnostico d)
+        {
+            var monitor = d.HzDoMonitor > 0 ? $"monitor de {Numero(d.HzDoMonitor)} Hz" : "taxa do monitor não informada";
+            if (d.VSync && d.Ritmo.Ligado) return $"ligado, {monitor}, {Numero(d.Ritmo.Quadros)} quadros por segundo";
+            var limite = $"{monitor}, limite de {d.LimiteDeQuadros} quadros por segundo";
+            if (!d.VSync) return $"desligado, {limite}";
+            return d.HzDoMonitor > 0 ? $"ligado nas opções, mas não segurou os quadros neste PC; {limite}" : $"ligado nas opções, mas sem efeito; {limite}";
         }
 
         private static string Placas(PlacasDaIA vistas, Func<string, string> limpar)
