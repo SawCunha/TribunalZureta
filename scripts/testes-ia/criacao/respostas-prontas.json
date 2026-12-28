@@ -1,0 +1,82 @@
+{
+  "sobre": "Um caso escrito à mão, no formato em que a IA responde. Serve aos testes e ao relatório de exemplo.",
+  "sorteio": {"semente": 1, "testemunha": "17", "objeto": "07", "cenario": "06", "juiz": "cochilio-pestanudo", "absurdo": 1, "lado": "Contra", "falsa": 3, "suprema": false, "exemplo": "03"},
+  "respostas": {
+    "crime": [
+      "CRIME: promover um sofá a chefe sem que ele nunca tenha se levantado",
+      "FATO 1: Na segunda-feira, às duas da tarde, o réu levou um sofá de rodinhas até a cabeceira da sala de reunião.",
+      "FATO 2: O sofá aprovou tudo o que ninguém perguntou, e a firma inteira passou a trabalhar deitada.",
+      "FATO 3: O espelho ficava na parede para a chefia ajeitar o cabelo. Sem ela, perdeu o público, e agora quer o cargo.",
+      "FATO 4: A vaga estava aberta havia um ano, e o anúncio só pedia \"boa postura e bom estofo\".",
+      "FATO 5: O sofá foi eleito por todos os presentes, que levantaram a mão para bocejar.",
+      "SEGREDO: O réu é o estagiário do sofá. Foi contratado para empurrá-lo até as reuniões e ainda está em período de experiência, como almofada.",
+      "PENA MÍNIMA: ficar em pé durante uma reunião inteira",
+      "PENA MÁXIMA: marcar todas as reuniões do sofá até ele se aposentar",
+      "TÍTULO: O Chefe Estofado"
+    ],
+    "provas": [
+      "PROVA 1, VERDADEIRA: Crachá do sofá: \"Chefia. Não sentar sem hora marcada\"",
+      "PARECE MOSTRAR: O sofá já mandava em todo mundo",
+      "BRECHA: Foi assinado pela sala inteira, menos pelo réu",
+      "PROVA 2, VERDADEIRA: Ata da votação: \"Proposta aprovada por dezoito bocejos\"",
+      "PARECE MOSTRAR: O réu forçou a eleição",
+      "BRECHA: A letra da ata é de quem estava dormindo, e o réu estava em pé",
+      "PROVA 3, FALSA: Foto do réu colocando uma coroa no encosto",
+      "PARECE MOSTRAR: Tudo foi planejado",
+      "BRECHA: A \"coroa\" é a luminária que fica atrás, e a sombra dela está do lado errado",
+      "PROVA 4, VERDADEIRA: Marca de rodinha no carpete, da porta até a cabeceira",
+      "PARECE MOSTRAR: O chefe foi levado à força",
+      "BRECHA: As rodinhas têm trava, e ela foi solta por dentro"
+    ],
+    "narracao": [
+      "Segunda-feira, duas da tarde, uma sala de reunião sem janela. Dezoito pessoas discutiam a data da próxima discussão.",
+      "A porta se abriu. Entrou um sofá vermelho, de rodinhas, e parou na cabeceira. Ninguém estranhou. Ele parecia descansado.",
+      "Às duas e dez, já tinha crachá. Às duas e quinze, já tinha sala. Às duas e vinte, cancelou o café em pé. Foi o primeiro chefe em quem alguém pôde se apoiar.",
+      "A firma parou. Quem entrava para reclamar, sentava. Quem sentava, concordava. A produção caiu, mas caiu no macio.",
+      "Só que sofá nenhum sobe na vida sozinho. Viram alguém empurrando a carreira dele pelo corredor, com as duas mãos e uma ficha de promoção.",
+      "O espelho da parede mandou um depoimento por escrito. Veio com uma foto dele mesmo, em anexo."
+    ],
+    "contradicao": [
+      "TRECHO 1: Passei a reunião inteira virado para a parede, de castigo, sem ver ninguém.",
+      "TRECHO 2: Vi o réu empurrar o sofá até a cabeceira e piscar para ele.",
+      "CONTRADIÇÃO: ele diz que passou a reunião inteira virado para a parede, mas conta que viu o réu empurrar o sofá até a cabeceira."
+    ],
+    "depoimento": [
+      "Excelência, só falo de frente. De perfil, cobro à parte.",
+      "Venho de uma família de vitrines. Já refleti três chefias, duas delas com cabelo.",
+      "Dizem que sou vaidoso. Eu apenas concordo com quem me olha, e quase sempre sou eu.",
+      "Passei a reunião inteira virado para a parede, de castigo, sem ver ninguém. Foi ideia da limpeza, que não tem senso estético.",
+      "Vi o réu empurrar o sofá até a cabeceira e piscar para ele. Vinte anos de parede, e ninguém nunca piscou para mim.",
+      "Peço o cargo de volta. Nunca foi meu, mas ficava ótimo em mim.",
+      "Sem mais. Podem me olhar enquanto saem."
+    ],
+    "oculta": [
+      "QUEM É: a garrafa de café",
+      "ENTRADA: Uma testemunha pediu para depor em segredo. Está atrás de um biombo, com a voz disfarçada. Chegou quente e já está esfriando com a demora.",
+      "TRECHO 1: Fiquei a tarde toda fechada no armário, no escuro.",
+      "TRECHO 2: Assisti à votação inteira da ponta da mesa, sem piscar.",
+      "CHAVE: ela diz que ficou a tarde toda fechada no armário, mas conta que assistiu à votação da ponta da mesa."
+    ],
+    "depoimentoOculto": [
+      "Não digo o meu nome. Digo apenas que, sem mim, ninguém aqui abre o olho.",
+      "Fiquei a tarde toda fechada no armário, no escuro. Faço isso quando me sinto vazia.",
+      "Assisti à votação inteira da ponta da mesa, sem piscar. Eram dezoito mãos para o alto, e nenhuma veio me buscar.",
+      "O réu passou por mim e nem perguntou se eu tinha açúcar. Isso diz muito sobre uma pessoa.",
+      "Posso ir? Daqui a pouco, fico morna."
+    ],
+    "finais": [
+      "PERGUNTA 1: O sofá pediu aumento ou só reclinou?",
+      "PERGUNTA 2: Quem assina a ata quando dezoito pessoas estão bocejando?",
+      "PERGUNTA 3: O novo chefe demite sentado ou precisa de ajuda?",
+      "PERGUNTA 4: Onde se pendura um crachá em quem não tem pescoço?",
+      "PERGUNTA 5: Quantas almofadas valem um voto?",
+      "INTERESSE DO JUIZ: quer saber se a vaga de encosto ainda está aberta e se dá para julgar o resto do caso dali mesmo.",
+      "ABSOLVIDO: O réu saiu pela porta da frente. O sofá não se levantou para a despedida, mas foi sincero.",
+      "CUMPRIU A MÍNIMA: O réu passou uma reunião inteira em pé. No fim, marcaram outra, para decidir onde ele senta.",
+      "CUMPRIU A MÁXIMA: O réu cuida da agenda do sofá até hoje. A aposentadoria foi adiada: ninguém achou a alavanca.",
+      "ABRE O RECURSO: Durante o intervalo, o sofá contratou duas poltronas. São da família.",
+      "GANHOU O RECURSO: A promoção foi anulada. O sofá voltou para a recepção, onde finalmente o respeitam.",
+      "PERDEU O RECURSO: O sofá comprou a firma. Agora, o crime se chama plano de carreira."
+    ]
+  }
+}

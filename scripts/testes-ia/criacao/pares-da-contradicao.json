@@ -1,0 +1,33 @@
+{
+  "sobre": "Para saber se dá para confiar na IA que confere contradição. As frases são dos depoimentos aprovados: \"a\" e \"b\" se contradizem; \"a\" e \"c\", não.",
+  "pt-BR": [
+    {"caso": "01", "a": "Um cone jamais abandona o posto.", "b": "Quando voltei do café, a nuvem já estava lá.", "c": "Comecei numa obra de três meses."},
+    {"caso": "02", "a": "A ideia do aluguel foi toda dele.", "b": "Cobro desde filhote, mas sou só um pombo.", "c": "Comi do chão."},
+    {"caso": "03", "a": "Eram oito em ponto. Vi o pote, vi a tampa, vi a fungada criminosa.", "b": "Aí acordei. Já era meio-dia.", "c": "Nasci água e farinha."},
+    {"caso": "05", "a": "Fiquei dormente do começo ao fim.", "b": "O bolo estava seco, e repeti para ter certeza.", "c": "Sustento metade do réu desde os primeiros passos."},
+    {"caso": "07", "a": "Não deu para distinguir nada.", "b": "Era o réu, sem cinto, com a carteira vencida em março e de olho fechado na foto.", "c": "Entendo de trânsito."},
+    {"caso": "13", "a": "Vi quando ele pendurou o varão, ao meio-dia em ponto.", "b": "E olhe que eu nunca apareço antes das cinco.", "c": "Já fui aplaudido de pé."},
+    {"caso": "14", "a": "Nunca cheguei ao chão.", "b": "Lá do chão, vi quando ele foi embora sem protocolar nada.", "c": "Passei oito meses numa nuvem, com a senha na mão."},
+    {"caso": "16", "a": "Quanto ao réu, nunca vi essa pessoa.", "b": "Não sei quem é, não sei onde mora, e ela me regava muito mal.", "c": "Estudei à noite, na fruteira."}
+  ],
+  "en": [
+    {"caso": "01", "a": "A cone never leaves its post.", "b": "By the time I got back from coffee, the cloud was already there.", "c": "I started out on a three-month road job."},
+    {"caso": "02", "a": "The rent was entirely the defendant's idea.", "b": "I have been collecting since I was a chick, but I am only a pigeon.", "c": "I ate off the ground."},
+    {"caso": "03", "a": "It was eight o'clock sharp. I saw the jar, I saw the lid, I saw the criminal sniff.", "b": "Then I woke up. It was noon.", "c": "I was born flour and water."},
+    {"caso": "05", "a": "I was asleep from beginning to end.", "b": "The cake was dry, and I had seconds to be sure.", "c": "I have supported half of the defendant since their very first steps."},
+    {"caso": "07", "a": "I couldn't make out a thing.", "b": "It was the defendant, no seat belt, with a license that expired in March, eyes closed in the photo.", "c": "I know traffic."},
+    {"caso": "13", "a": "I saw them put up that rod, at twelve noon on the dot.", "b": "And mind you, I never show up before five.", "c": "I have gotten standing ovations."},
+    {"caso": "14", "a": "I never reached the ground.", "b": "From down there on the ground, I watched them walk away without filing a thing.", "c": "I spent eight months in a cloud, holding a number."},
+    {"caso": "16", "a": "As for the defendant, I have never seen this person.", "b": "I do not know who they are, I do not know where they live, and they were terrible at watering me.", "c": "I studied at night, in the fruit bowl."}
+  ],
+  "es": [
+    {"caso": "01", "a": "Un cono jamás abandona su puesto.", "b": "Cuando volví del café, la nube ya estaba ahí.", "c": "Empecé en una obra de tres meses."},
+    {"caso": "02", "a": "La idea del alquiler fue toda suya.", "b": "Cobro desde pichón, pero soy solo una paloma.", "c": "Comí del suelo."},
+    {"caso": "03", "a": "Eran las ocho en punto. Vi el frasco, vi la tapa, vi la olfateada criminal.", "b": "Entonces me desperté. Ya era mediodía.", "c": "Nací agua y harina."},
+    {"caso": "05", "a": "Estuve dormido de principio a fin.", "b": "El pastel estaba seco, y repetí para estar seguro.", "c": "Sostengo a la mitad de la parte acusada desde sus primeros pasos."},
+    {"caso": "07", "a": "No se distinguía nada.", "b": "Era la parte acusada, sin cinturón, con la licencia vencida en marzo y los ojos cerrados en la foto.", "c": "De tránsito sé bastante."},
+    {"caso": "13", "a": "La vi colgar la barra, a las doce del mediodía en punto.", "b": "Y eso que yo nunca aparezco antes de las cinco.", "c": "Me aplaudieron de pie."},
+    {"caso": "14", "a": "Nunca llegué al suelo.", "b": "Desde el suelo vi cómo se iba sin presentar un solo papel.", "c": "Pasé ocho meses en una nube, con el número en la mano."},
+    {"caso": "16", "a": "En cuanto a la parte acusada, jamás la he visto.", "b": "No sé quién es, no sé dónde vive, y me regaba pésimo.", "c": "Estudié de noche, en el frutero."}
+  ]
+}
