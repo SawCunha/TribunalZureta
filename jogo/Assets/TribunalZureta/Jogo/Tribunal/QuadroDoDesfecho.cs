@@ -57,7 +57,7 @@ namespace TribunalZureta
         {
             if (_camadas.Count == 0) return;
             var t = relogio - _comecou;
-            var perto = 1f + 0.05f * Animacao.Suave(Mathf.Clamp01(t / 12f));
+            var perto = MenosMovimento.Ligado ? 1f : 1f + 0.05f * Animacao.Suave(Mathf.Clamp01(t / 12f));
             _cenario.Escalar(perto, perto);
             for (var i = 0; i < _camadas.Count; i++)
             {

@@ -9,16 +9,20 @@ namespace TribunalZureta
         /// <summary>Quanto já passou de um trecho, de 0 a 1.</summary>
         public static float Parte(float relogio, float inicio, float duracao) => Mathf.Clamp01((relogio - inicio) / duracao);
 
+        /// <summary>Com <see cref="MenosMovimento"/>, o trecho não passa pelo meio: quem ia entrar já aparece no lugar.</summary>
+        public static float Salto(float p) => MenosMovimento.Ligado ? (p > 0f ? 1f : 0f) : p;
+
         /// <summary>Chega passando um pouco do ponto e volta.</summary>
         public static float Mola(float p)
         {
-            p -= 1f;
+            p = Salto(p) - 1f;
             return 1f + p * p * (2.7f * p + 1.7f);
         }
 
         /// <summary>Cai e quica.</summary>
         public static float Quique(float p) =>
-            p < 0.6f ? p * p / 0.36f
+            MenosMovimento.Ligado ? Salto(p)
+            : p < 0.6f ? p * p / 0.36f
             : p < 0.85f ? 1f - 0.12f * (1f - Mathf.Pow((p - 0.725f) / 0.125f, 2f))
             : 1f - 0.03f * (1f - Mathf.Pow((p - 0.925f) / 0.075f, 2f));
 
@@ -30,6 +34,13 @@ namespace TribunalZureta
 
         public static void Mexer(VisualElement alvo, Movimento movimento, float t)
         {
+            if (MenosMovimento.Ligado)
+            {
+                alvo.Mover(0f, 0f);
+                alvo.Girar(0f);
+                alvo.Escalar(1f, 1f);
+                return;
+            }
             var onda = Mathf.Sin(t * 2.2f);
             switch (movimento)
             {

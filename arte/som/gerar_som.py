@@ -3,7 +3,7 @@
 
 Cada instrumento é o Sampler do SoundCraft com uma nota gravada do FluidR3 GM (licença MIT).
 As sessões .scraft ficam ao lado deste arquivo e abrem no SoundCraft para editar."""
-import json, re, shutil, struct, subprocess, sys
+import json, random, re, shutil, struct, subprocess, sys
 from pathlib import Path
 
 AQUI = Path(__file__).parent.resolve()
@@ -17,7 +17,7 @@ INSTRUMENTOS = {
     "tuba": (58, 38, 2.5), "pizz-grave": (45, 50, 1.5), "pizz-agudo": (45, 65, 1.2), "fagote": (70, 53, 3), "clarinete": (71, 74, 3),
     "xilofone": (13, 79, 1.2), "orgao": (19, 57, 4), "timpano": (47, 45, 2.5),
     "bloco-agudo": (None, 76, .6), "bloco-grave": (None, 77, .6), "bumbo": (None, 35, 1.2), "caixa": (None, 38, .8), "prato": (None, 49, 2.5),
-    "vozes": (53, 62, 3),
+    "vozes": (53, 62, 3), "aplauso": (126, 60, 3.5),
     "triangulo": (None, 81, 1.5), "maraca": (None, 70, .4), "cuica": (None, 79, .8), "cuica-curta": (None, 78, .5), "vibraslap": (None, 58, 2),
 }
 
@@ -227,14 +227,145 @@ def plateia():
     s.bounce(UNITY / "plateia-ooh.wav", MESTRE["plateia-ooh"], 0, 1.6, sala=26, decay=.9)
 
 
-MESTRE = {"plateia-ooh": -7, "musica-menu": -3, "abertura": -1, "foco": 0, "confirmar": 0, "voltar": 0, "sessao": 4, "vitoria": 1, "derrota": 2}    # dB no volume geral
+# ---------------------------------------------------------------- Tribunal (item 20 da 1.1.0): martelos, música do julgamento e plateia
+def enxugar(arquivo, taxa=44100, inicio=0, segundos=None, filtro="anull"):
+    """16 bits e taxa menor: ocupa de um terço a metade. O corte vem depois da troca de taxa, para o laço emendar sem estalo."""
+    corte = f",atrim=start_sample={round(inicio * taxa)}:end_sample={round((inicio + segundos) * taxa)}" if segundos else ""
+    pronto = AQUI / f"enxuto-{arquivo.name}"
+    rodar("ffmpeg", "-v", "error", "-y", "-i", arquivo, "-af", f"{filtro},aresample={taxa}{corte}", "-c:a", "pcm_s16le", pronto)
+    shutil.move(pronto, arquivo)
+
+
+def martelos():
+    """Fraco pede ordem, médio marca a boa jogada, forte dá a sentença. Mudam o corpo, o grave e a sala, não só o volume."""
+    for nome, dur, sala, decay, toques in (
+            ("fraco", .5, 8, .4, [("bloco-agudo", 60, 0, 74), ("pizz-agudo", 74, 0, 50)]),
+            ("medio", .9, 14, .7, [("bloco-grave", 60, 0, 118), ("bumbo", 60, 0, 96), ("timpano", 50, 0, 66)]),
+            ("forte", 1.8, 30, 1.7, [("caixa", 60, 0, 104), ("bloco-grave", 60, 0, 127), ("bumbo", 60, 0, 127), ("timpano", 36, 0, 124), ("tuba", 26, 0, 96), ("bumbo", 60, .05, 90)])):
+        s = Sessao(f"martelo-{nome}", 60, 3)
+        s.mesa = {"bloco-agudo": (-4, 0), "bloco-grave": (-1, 0), "bumbo": (-1, 0), "timpano": (-3, 0), "caixa": (-9, 0), "tuba": (-7, 0), "pizz-agudo": (-9, 0)}
+        for inst, nota, t, f in toques: s.nota(inst, nota, t, .4 if nome != "forte" else 1.1, f)
+        s.bounce(UNITY / f"martelo-{nome}.wav", MESTRE[f"martelo-{nome}"], 0, dur, sala=sala, decay=decay)
+        enxugar(UNITY / f"martelo-{nome}.wav")
+
+
+BPM_DO_JULGAMENTO, COMPASSOS_DO_JULGAMENTO = 80, 16                # 48 s redondos: o laço fecha numa amostra inteira
+
+
+def julgamento():
+    """Duas versões da mesma música, com o mesmo tamanho e a mesma harmonia: o jogo toca as duas juntas e passa de uma para a outra."""
+    Dm, Gm, Bb, A7, C7, F, E7 = (62, 65, 69), (62, 67, 70), (62, 65, 70), (61, 64, 67), (60, 64, 70), (60, 65, 69), (62, 64, 68)
+    acordes = [Dm, Dm, Gm, Dm, Bb, A7, Dm, Dm, Gm, C7, F, Bb, Gm, E7, A7, A7]
+    baixo = [38, 38, 43, 38, 46, 45, 38, 38, 43, 36, 41, 46, 43, 40, 45, 33]
+    # Fagote e clarinete se revezam, com muito espaço: por cima vai a voz de alguém.
+    canto = {0: [("fagote", 0, 50, .8), ("fagote", 1, 53, .8), ("fagote", 2, 52, 1.6)], 2: [("fagote", 0, 55, .8), ("fagote", 1, 58, .8), ("fagote", 2, 57, 1.6)],
+             5: [("clarinete", 1, 64, .8), ("clarinete", 2, 61, 1.6)], 6: [("clarinete", 0, 62, 2.4)], 9: [("fagote", 0, 52, .8), ("fagote", 1, 55, .8), ("fagote", 2, 58, 1.6)],
+             10: [("fagote", 0, 57, 2.4)], 13: [("clarinete", 1, 64, .8), ("clarinete", 2, 68, 1.6)], 14: [("clarinete", 0, 67, 1.6), ("clarinete", 2, 64, 1.6)]}
+    batidas = COMPASSOS_DO_JULGAMENTO * 4
+    volta = batidas * 60 / BPM_DO_JULGAMENTO
+    for nome in ("calma", "tensa"):
+        tensa = nome == "tensa"
+        s = Sessao(f"musica-julgamento-{nome}", BPM_DO_JULGAMENTO, batidas * 2 + 8)    # duas voltas: a segunda já traz a cauda da primeira
+        s.mesa = {"pizz-grave": (-4, -.15), "pizz-agudo": (-12, .3), "fagote": (-6, -.2), "clarinete": (-15, .25), "bloco-agudo": (-20, .4), "bloco-grave": (-19, -.4),
+                  "orgao": (-21, 0), "timpano": (-6, 0), "maraca": (-19, -.3), "tuba": (-7, 0), "vibraslap": (-18, .3)}
+        for n in range(2):
+            for c in range(COMPASSOS_DO_JULGAMENTO):
+                t0, r, ac = (n * COMPASSOS_DO_JULGAMENTO + c) * 4, baixo[c], acordes[c]
+                if tensa:
+                    s.nota("timpano", r if r >= 38 else r + 12, t0, .3, 92); s.nota("timpano", r if r >= 38 else r + 12, t0 + .5, .3, 64)     # coração
+                    s.nota("timpano", r if r >= 38 else r + 12, t0 + 2, .3, 84); s.nota("timpano", r if r >= 38 else r + 12, t0 + 2.5, .3, 58)
+                    for k in range(8):                                 # meio tom acima e volta: ninguém para quieto
+                        s.nota("pizz-grave", r + 12 + (1 if k in (3, 7) else 0), t0 + k / 2, .4, 84 if k % 4 == 0 else 66)
+                        s.batuque("maraca", t0 + k / 2, 80 if k % 2 else 50)
+                    for k in range(4): s.batuque("bloco-agudo" if k % 2 == 0 else "bloco-grave", t0 + k, 86)
+                    for nota in (r + 12, ac[0], ac[0] + 1 if c % 4 == 3 else ac[1]): s.nota("orgao", nota, t0, 3.9, 78)
+                    s.nota("tuba", r, t0, 1.4, 74)
+                    if c % 8 == 7: s.batuque("vibraslap", t0 + 3, 70)
+                else:
+                    s.nota("pizz-grave", r + 12 if r < 38 else r, t0, .8, 88)
+                    s.nota("pizz-grave", (r + 12 if r < 38 else r) + 7, t0 + 2, .8, 72)
+                    for k, nota in enumerate(ac): s.nota("pizz-agudo", nota, t0 + 1 + k * .03, .5, 66); s.nota("pizz-agudo", nota, t0 + 3 + k * .03, .5, 58)
+                    for k in (0, 2): s.batuque("bloco-agudo", t0 + k, 60); s.batuque("bloco-grave", t0 + k + 1, 56)     # o relógio da sala
+                for inst, ini, nota, d in canto.get(c, []): s.nota(inst, nota, t0 + ini, d, 82 if tensa else 74)
+        arquivo = UNITY / f"musica-julgamento-{nome}.wav"
+        s.bounce(arquivo, MESTRE[f"musica-julgamento-{nome}"], volta - 1, volta * 2 + 1, sala=20, decay=1.2)
+        enxugar(arquivo, 32000, 1, volta)
+
+
+def recurso():
+    s = Sessao("musica-recurso", 60, 8)                                # outro juiz sobe a escada, cheio de si, e pisa em falso
+    s.mesa = {"tuba": (-3, 0), "fagote": (-3, .2), "clarinete": (-9, -.2), "timpano": (-4, 0), "caixa": (-14, .1), "pizz-agudo": (-6, .1), "cuica-curta": (-8, -.2), "prato": (-14, 0)}
+    passo = .32
+    for k, n in enumerate((41, 45, 48, 53, 50, 55, 57, 60)):
+        s.nota("tuba", n - 12 if n > 50 else n, k * passo, .24, 92 + k * 3); s.nota("fagote", n + 5 if n < 50 else n, k * passo, .24, 84 + k * 3)
+        for m in (0, .16): s.batuque("caixa", k * passo + m, 62 + k * 4)
+    t = 8 * passo
+    for n in (65, 69, 72): s.nota("clarinete", n, t, .9, 92)
+    s.nota("tuba", 41, t, .9, 110); s.nota("fagote", 57, t, .9, 104); s.nota("timpano", 41, t, 1.2, 112); s.batuque("prato", t, 80)
+    s.batuque("cuica-curta", t + 1.15, 104)
+    for k, n in enumerate((72, 71, 69, 65)): s.nota("pizz-agudo", n, t + 1.4 + k * .13, .2, 100 - k * 6)
+    s.nota("tuba", 41, t + 2.05, .3, 104); s.nota("timpano", 41, t + 2.05, .5, 90)
+    s.bounce(UNITY / "musica-recurso.wav", MESTRE["musica-recurso"], 0, 5.6, sala=22, decay=1.2)
+    enxugar(UNITY / "musica-recurso.wav")
+
+
+def suprema():
+    s = Sessao("musica-suprema", 60, 12)                               # solene demais para um pedido de desculpas
+    s.mesa = {"orgao": (-9, 0), "vozes": (-6, 0), "timpano": (-3, 0), "tuba": (-7, 0), "prato": (-13, 0), "cuica": (-10, .2), "bloco-agudo": (-8, 0)}
+    for k, (acorde, grave) in enumerate((((62, 65, 69), 38), ((61, 65, 68), 37), ((60, 63, 69), 36), ((61, 64, 67), 33))):
+        t, d = k * 1.7, 1.62 if k < 3 else 2.3
+        for n in acorde: s.nota("orgao", n, t, d, 96); s.nota("vozes", n, t + .1, d - .15, 70)
+        s.nota("orgao", grave + 12, t, d, 100); s.nota("tuba", grave, t, d * .8, 88); s.nota("timpano", grave + 12 if grave < 38 else grave, t, 1, 104)
+    s.batuque("prato", 0, 78)
+    for k in range(12): s.nota("timpano", 45, 6.3 + k * .07, .06, 40 + k * 5)
+    s.batuque("bloco-agudo", 7.75, 88); s.batuque("cuica", 7.95, 96)   # alguém não aguentou ficar sério
+    s.bounce(UNITY / "musica-suprema.wav", MESTRE["musica-suprema"], 0, 9.2, sala=34, decay=2.2)
+    enxugar(UNITY / "musica-suprema.wav")
+
+
+def sala():
+    """O que a plateia faz além do "Ooooh": cochicha, ri e aplaude."""
+    sorte = random.Random(20)                                          # sempre o mesmo sorteio: o arquivo não muda à toa
+    s = Sessao("plateia-murmurio", 60, 4)
+    s.mesa = {"vozes": (0, 0), "fagote": (-10, .3)}
+    for quem in range(9):
+        t, base = sorte.uniform(0, .5), 43 + quem * 2.2
+        while t < 2.4:
+            d, forma = sorte.uniform(.07, .19), min(1, t / .5, (2.6 - t) / .7)
+            s.nota("vozes" if quem % 4 else "fagote", round(base + sorte.choice((-2, 0, 0, 1, 3))), t, d, 34 + 44 * max(0, forma) + sorte.uniform(-6, 6))
+            t += d + sorte.choice((.02, .04, .16))
+    s.bounce(UNITY / "plateia-murmurio.wav", MESTRE["plateia-murmurio"], 0, 3, sala=24, decay=.8)
+    enxugar(UNITY / "plateia-murmurio.wav", 32000, filtro="lowpass=f=1600,afade=t=out:st=2.5:d=0.5")
+
+    s = Sessao("plateia-riso", 60, 4)
+    s.mesa = {"vozes": (0, 0), "cuica-curta": (-20, .2), "fagote": (-13, -.3)}
+    for quem, (ini, base, ritmo, vezes) in enumerate(((0, 69, .135, 8), (.06, 64, .15, 8), (.13, 60, .165, 7), (.2, 72, .125, 9), (.32, 57, .18, 6), (.4, 66, .14, 7))):
+        for k in range(vezes):                                         # "ha-ha-ha": curto, igual e caindo
+            s.nota("vozes", round(base + 3 - k * .7), ini + k * ritmo, ritmo * .5, max(30, 104 - k * 8 - quem * 4))
+            if quem == 4: s.nota("fagote", round(base - 7 - k * .5), ini + k * ritmo, ritmo * .45, 80 - k * 6)
+    s.batuque("cuica-curta", 1.35, 70)
+    s.bounce(UNITY / "plateia-riso.wav", MESTRE["plateia-riso"], 0, 2, sala=22, decay=.8)
+    enxugar(UNITY / "plateia-riso.wav", 32000)
+
+    s = Sessao("plateia-aplauso", 60, 5)
+    s.mesa = {"aplauso": (0, 0), "vozes": (-13, 0)}
+    s.nota("aplauso", 60, 0, 3.4, 112); s.nota("aplauso", 63, .12, 3.2, 84); s.nota("aplauso", 57, .22, 3.1, 80)
+    for n in (62, 66, 69, 74): s.nota("vozes", n, .1, .5, 84); s.nota("vozes", n + 3, .5, .4, 74)
+    s.bounce(UNITY / "plateia-aplauso.wav", MESTRE["plateia-aplauso"], 0, 3.6, sala=16, decay=.8)
+    enxugar(UNITY / "plateia-aplauso.wav", filtro="afade=t=out:st=2.2:d=1.4")
+
+
+MESTRE = {"plateia-ooh": -7, "musica-menu": -3, "abertura": -1, "foco": 0, "confirmar": 0, "voltar": 0, "sessao": 4, "vitoria": 1, "derrota": 2,    # dB no volume geral
+          "martelo-fraco": 2, "martelo-medio": 0, "martelo-forte": 0, "musica-julgamento-calma": 0, "musica-julgamento-tensa": -3, "musica-recurso": 0, "musica-suprema": 0,
+          "plateia-murmurio": -5, "plateia-riso": -2, "plateia-aplauso": -7}
 
 if __name__ == "__main__":
     UNITY.mkdir(parents=True, exist_ok=True)
     gravar_amostras()
-    partes = {"musica": musica, "abertura": abertura, "efeitos": efeitos, "cenas": cenas, "plateia": plateia, "medalha": medalha}
+    partes = {"musica": musica, "abertura": abertura, "efeitos": efeitos, "cenas": cenas, "plateia": plateia, "medalha": medalha,
+              "martelos": martelos, "julgamento": julgamento, "recurso": recurso, "suprema": suprema, "sala": sala}
     for parte in sys.argv[1:] or partes: partes[parte]()    # o nome da parte como argumento, como `plateia`, compõe só ela
     for f in sorted(UNITY.glob("*.wav")):
         m = rodar("ffmpeg", "-hide_banner", "-nostats", "-i", f, "-af", "ebur128=peak=true:framelog=quiet", "-f", "null", "-")
         seg = re.search(r"Duration: ([\d:.]+)", m)[1]
-        print(f"{f.name:18} {seg}  {re.search(r'I:\s+(-?[\d.]+|-inf|nan) LUFS', m)[1]} LUFS  pico {re.search(r'Peak:\s+(-?[\d.]+|-inf) dBFS', m)[1]} dB")
+        print(f"{f.name:28} {seg}  {re.search(r'I:\s+(-?[\d.]+|-inf|nan) LUFS', m)[1]} LUFS  pico {re.search(r'Peak:\s+(-?[\d.]+|-inf) dBFS', m)[1]} dB")

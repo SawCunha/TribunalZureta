@@ -144,6 +144,7 @@ namespace TribunalZureta
             await EsperarAsync(_ligando, cancelar);
             await EsperarAsync(AcertarOuvidoAsync(), cancelar);
             Calar();
+            Pausar(false);
             _som.volume = Opcoes.Ganho(Opcoes.VolumeVoz);
             Locutor = Motor.Voz == null ? null : new Locutor(Motor.Voz, _saida);
         }
@@ -163,6 +164,11 @@ namespace TribunalZureta
         public void Calar()
         {
             if (_saida != null) _saida.Limpar();
+        }
+
+        public void Pausar(bool pausada)
+        {
+            if (_saida != null) _saida.Pausada = pausada;
         }
 
         public void Desligar()

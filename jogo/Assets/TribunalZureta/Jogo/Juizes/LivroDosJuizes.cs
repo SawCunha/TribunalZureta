@@ -173,7 +173,7 @@ namespace TribunalZureta
             _relogio += segundos;
             _chegada = Mathf.Min(1f, _chegada + segundos / 0.3f);
             _pagina.style.opacity = _chegada;
-            _pagina.Mover(0f, 14f * (1f - Animacao.Suave(_chegada)));
+            _pagina.Mover(0f, 14f * (1f - Animacao.Suave(Animacao.Salto(_chegada))));
 
             var ficha = _fichas[_escolhido];
             if (!ficha.Encontrado) return;

@@ -70,8 +70,9 @@ namespace TribunalZureta
         public void Animar(float relogio)
         {
             if (!Aberta) return;
-            var saida = Animacao.Suave(Animacao.Parte(relogio, _recuou, Recuo));
-            if (relogio >= _recuou) _camera = Entre(_deOndeRecua, Inteira, saida);
+            var saida = Animacao.Suave(Animacao.Salto(Animacao.Parte(relogio, _recuou, Recuo)));
+            if (MenosMovimento.Ligado) _camera = Inteira;
+            else if (relogio >= _recuou) _camera = Entre(_deOndeRecua, Inteira, saida);
             else
             {
                 var passado = (relogio - _comecou) / _ritmo;
@@ -83,7 +84,7 @@ namespace TribunalZureta
             _cima.Mover(0f, -Tarja * saida);
             _baixo.Mover(0f, Tarja * saida);
             var chegou = Animacao.Mola(Animacao.Parte(relogio, _comecou + 0.7f, 0.5f));
-            _cartaz.Mover(-FugaDoCartaz * (1f - chegou + Animacao.Suave(Animacao.Parte(relogio, _recuou + Recuo * 0.6f, 0.4f))), 0f);
+            _cartaz.Mover(-FugaDoCartaz * (1f - chegou + Animacao.Suave(Animacao.Salto(Animacao.Parte(relogio, _recuou + Recuo * 0.6f, 0.4f)))), 0f);
             if (relogio >= _recuou + Recuo + Final) Acabar();
         }
 

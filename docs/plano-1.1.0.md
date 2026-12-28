@@ -22,6 +22,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 24, conferir o PC e copiar diagnóstico:** feito em 28/12/2026; compila, falta rodar os testes e medir com a LLM.
+- **Item 20, som, conforto e acessibilidade:** feito em 28/12/2026; compila, falta rodar os testes e ouvir os sons.
 - **Item 9, primeira partida guiada:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 21, conquistas:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 15, testar som e microfone:** pronto em 28/12/2026, com EditMode 493 de 493 e PlayMode 113 de 116 (3 pulados usam as IAs de verdade). Falta testar com microfone.
@@ -34,7 +35,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
 | 23 | Ramo `wip/item-23` | Em andamento |
-| 20 | Ramo `wip/item-20` | Em andamento |
+| 19 | Ramo `wip/item-19` | Em andamento |
 | 14 | Ramo `wip/item-14` | Em andamento |
 | 13 | Ramo `wip/item-13` | Em andamento |
 
@@ -735,25 +736,35 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 **P1. [Usuário]** pediu mais qualidade; a lista foi sugerida pelo Claude e **[Aprovado]** inteira.
 
 **Som.** O jogo inteiro tem uma música e sete efeitos, e o martelo toca o mesmo som do botão Confirmar.
-- [ ] Som próprio de martelo, em três forças
-- [ ] Música de julgamento, mais baixa e calma, que fica tensa quando a paciência acaba
-- [ ] Música curta para o recurso e para a Pena Suprema
-- [ ] Mais sons de plateia: murmúrio, riso e aplauso. O "Ooooh" vem no item 8
-- [ ] Tudo por `arte/som/gerar_som.py`
+- [x] Som próprio de martelo, em três forças
+- [x] Música de julgamento, mais baixa e calma, que fica tensa quando a paciência acaba
+- [x] Música curta para o recurso e para a Pena Suprema
+- [x] Mais sons de plateia: murmúrio, riso e aplauso. O "Ooooh" vem no item 8
+- [x] Tudo por `arte/som/gerar_som.py`
 
 **Conforto**
 - As abas das Opções (Som, Tela e Jogo) são feitas no item 15, porque ele já precisa delas
-- [ ] **Histórico da conversa:** reler o que o juiz e você disseram, com um botão na partida
-- [ ] **Corrigir a transcrição:** depois de falar, 2 segundos para apertar "Falar de novo" antes de o juiz receber. Evita perder a jogada porque o microfone entendeu errado
-- [ ] **Pausa de verdade:** abrir o menu para o relógio do silêncio
+- [x] **Histórico da conversa:** reler o que o juiz e você disseram, com um botão na partida
+- [x] **Corrigir a transcrição:** depois de falar, 2 segundos para apertar "Falar de novo" antes de o juiz receber. Evita perder a jogada porque o microfone entendeu errado
+- [x] **Pausa de verdade:** abrir o menu para o relógio do silêncio
 
 **Acessibilidade**
-- [ ] Tamanho da legenda: normal, grande e enorme
-- [ ] Velocidade da legenda para quem joga sem voz
-- [ ] "Menos movimento": sem tremor, passeio de câmera nem partículas
-- [ ] Medidores com símbolo além da cor, porque verde e vermelho se confundem para parte das pessoas
+- [x] Tamanho da legenda: normal, grande e enorme
+- [x] Velocidade da legenda para quem joga sem voz
+- [x] "Menos movimento": sem tremor, passeio de câmera nem partículas
+- [x] Medidores com símbolo além da cor, porque verde e vermelho se confundem para parte das pessoas
 
 **Pronto quando** uma partida inteira pode ser jogada só com teclado, sem som e com a legenda enorme, sem texto cortado nos quatro idiomas.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes**, ouvir os sons e jogar uma partida inteira só com teclado. Decisões do Claude:
+- As opções ficam numa quarta aba, "Conforto". Uma quinta aba não cabe.
+- A música segue só a paciência do juiz, que já está na tela. Outra conta poderia revelar o lado da testemunha oculta.
+- **"Falar de novo" soma 2 segundos a toda resposta por voz** de quem não faz nada; no modo texto, zero. O número é `TempoParaRefazer`.
+- Na pausa, a voz, a legenda e o relógio do silêncio param; a LLM e a transcrição terminam por trás e esperam. Aberturas e desfechos não pausam: Esc as pula.
+- Voz no volume zero conta como sem voz: a legenda segue o ritmo de quem lê.
+
+**Limites:** as opções de conforto só mudam no menu. Depois de sair e continuar, o histórico traz só a conversa com o juiz atual.
+**Defeito visto na prévia, para o item 19:** com a legenda normal cheia, ela cobre parte do carimbo da boa jogada, e o carimbo invade a borda do painel.
 
 ## 21. Conquistas
 **P1. [Usuário]:** "quero também adicionar novas conquistas e atualizar as que tem". Todas entram. Nomes, metas e textos são rascunho até o usuário aprovar.
