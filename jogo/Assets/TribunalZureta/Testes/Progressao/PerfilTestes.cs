@@ -275,7 +275,7 @@ namespace TribunalZureta.Testes
         }
 
         [Test]
-        public void SaveDaVersao6_ContinuaOJulgamento_SemDesvios()
+        public void SaveDaVersao6_Abre_MasOJulgamentoDe34FalasNaoContinua()
         {
             Directory.CreateDirectory(_pasta);
             File.Copy("Assets/TribunalZureta/Testes/Fixtures/perfil_v6.json", _repo.Caminho(1));
@@ -283,27 +283,18 @@ namespace TribunalZureta.Testes
             Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
             var diario = p.Andamento("02-pombo-aluguel").Diario;
             Assert.IsFalse(diario.Desvios);
-            var regras = RegrasDoTribunal.Ler(File.ReadAllText("Assets/TribunalZureta/Resources/Dados/regras-do-tribunal.json"));
-            var j = Julgamento.Abrir(regras, diario);
-            // Os números que o jogo daquela versão tinha ao salvar.
-            Assert.AreEqual((Fase.Interrogatorio, 26, 4, 9, 7, 3), (j.Fase, j.Fala, j.Nivel, j.Paciencia, j.Provas, j.Humor));
-            while (j.Fase == Fase.Interrogatorio)
-            {
-                j.Jogar("Nada a declarar", Jogada.Improvisar);
-                j.Reagir(ReacaoDoJuiz.Indiferente);
-                Assert.IsFalse(j.PodeInventarRegra);
-            }
-            Assert.AreEqual((Fase.DefesaFinal, (TrocaDeFase?)null), (j.Fase, j.Troca));
+            Assert.AreEqual((26, true), (diario.Fala, diario.Passos.Count > 0));
+            Assert.Throws<FormatException>(() => Julgamento.Abrir(Regras(), diario));
         }
 
         private static RegrasDoTribunal Regras() => RegrasDoTribunal.Ler(File.ReadAllText("Assets/TribunalZureta/Resources/Dados/regras-do-tribunal.json"));
 
         [Test]
-        public void SaveDaVersao7_GuardaACarreira_EContinuaOJulgamento()
+        public void SaveDaVersao7_GuardaACarreira_MesmoSemContinuarOJulgamento()
         {
             Directory.CreateDirectory(_pasta);
             File.Copy("Assets/TribunalZureta/Testes/Fixtures/perfil_v7.json", _repo.Caminho(1));
-            for (var vez = 0; vez < 2; vez++) // a segunda já é da versão 8
+            for (var vez = 0; vez < 3; vez++) // a segunda já é da versão 8, e a terceira, depois de esquecer o julgamento
             {
                 var p = Abrir();
                 Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
@@ -312,12 +303,16 @@ namespace TribunalZureta.Testes
                 Assert.IsTrue(p.Conquistou("bandido-suborno-aceito"));
 
                 var partida = p.Andamento("02-pombo-aluguel");
+                if (vez == 2)
+                {
+                    Assert.IsNull(partida);
+                    break;
+                }
                 Assert.AreEqual(((FormaDeResposta?)null, false, (CasoInventado)null, (double?)null), (partida.Resposta, partida.SemFiltro, partida.Caso, partida.Diario.Absolve));
                 Assert.AreEqual("Prossiga, réu.", partida.Sessao.Conversa[1].Texto);
-                var j = Julgamento.Abrir(Regras(), partida.Diario);
-                // Os números que o jogo daquela versão tinha ao salvar.
-                Assert.AreEqual((Fase.Interrogatorio, 24, 5, 12, 3, 3), (j.Fase, j.Fala, j.Nivel, j.Paciencia, j.Provas, j.Humor));
-                Assert.AreEqual(((TrocaDeFase?)TrocaDeFase.DefesaPrimeiro, 1), (j.Troca, j.RegrasInventadas.Count));
+                Assert.AreEqual((24, true), (partida.Diario.Fala, partida.Diario.Passos.Count > 0));
+                Assert.Throws<FormatException>(() => Julgamento.Abrir(Regras(), partida.Diario), "O roteiro era o de 34 falas.");
+                if (vez == 1) p.EsquecerAndamento("02-pombo-aluguel");
                 Assert.IsTrue(p.Salvar(out _));
             }
             StringAssert.Contains("\"versao\": 8", File.ReadAllText(_repo.Caminho(1)));

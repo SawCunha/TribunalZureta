@@ -124,7 +124,9 @@ namespace TribunalZureta
                 foreach (var passo in diario.Passos) julgamento.Refazer(passo);
                 // Um diário ainda em branco não sabe que o juiz já começou pela defesa final.
                 if (diario.Passos.Count == 0 && diario.Fase == Fase.Interrogatorio && diario.Fala == 1) return julgamento;
-                if (julgamento._pendente == null && julgamento.Fase == diario.Fase && julgamento.Fala == diario.Fala) return julgamento;
+                // Sem comparar o que apareceu, quem parou cedo continuaria com provas e testemunhas que nunca viu.
+                if (julgamento._pendente == null && julgamento.Fase == diario.Fase && julgamento.Fala == diario.Fala
+                    && (diario.Passos.Count == 0 || julgamento.Mostrado() == diario.Mostrado)) return julgamento;
             }
             catch (Exception e) when (e is InvalidOperationException || e is ArgumentException || e is NullReferenceException)
             {
@@ -158,8 +160,11 @@ namespace TribunalZureta
         public DiarioDoJulgamento Diario() => new DiarioDoJulgamento
         {
             Id = _origem.Id, CasoId = _origem.CasoId, JuizId = _origem.JuizId, Papel = _origem.Papel, Idioma = _origem.Idioma,
-            Depoimento = _origem.Depoimento, Semente = _origem.Semente, Desvios = _origem.Desvios, Absolve = _origem.Absolve, Passos = new List<Passo>(_passos), Fase = Fase, Fala = Fala
+            Depoimento = _origem.Depoimento, Semente = _origem.Semente, Desvios = _origem.Desvios, Absolve = _origem.Absolve, Passos = new List<Passo>(_passos), Fase = Fase, Fala = Fala,
+            Mostrado = Mostrado()
         };
+
+        private string Mostrado() => string.Join(" ", _apresentados.Select(e => $"{e.Fala}:{e.Tipo}{e.Numero}"));
 
         private (Lance, RespostaADesculpa?) Refazer(Passo passo)
         {

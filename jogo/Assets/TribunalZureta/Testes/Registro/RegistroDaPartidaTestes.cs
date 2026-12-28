@@ -54,7 +54,7 @@ namespace TribunalZureta.Testes
             Assert.AreEqual((0, 3, 3, 4), (contestou.Antes.Provas, contestou.Depois.Provas, contestou.Antes.Nivel, contestou.Depois.Nivel));
             Assert.AreEqual((true, 20), (contestou.BoaJogada.Value, contestou.Letras.Value));
             Assert.AreEqual(j.Total, falas.Last().Depois.Total);
-            Assert.AreEqual((falas.Count, falas.Count, 34), (falas.Last().Fala.Value, falas.Last().NaFase.Value, falas.Last().DaFase.Value));
+            Assert.AreEqual((falas.Count, falas.Count, Regras.Balanco.Falas), (falas.Last().Fala.Value, falas.Last().NaFase.Value, falas.Last().DaFase.Value));
 
             // Cada evento vem logo antes da fala que ele antecede.
             var oculta = r.Linhas.FindIndex(l => l.Evento == TipoDeEvento.TestemunhaOculta);

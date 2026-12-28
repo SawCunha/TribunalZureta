@@ -1,6 +1,6 @@
 ---
 id: T006
-estado: fila
+estado: fazendo
 entrega: E03
 skills: a escolher
 ---

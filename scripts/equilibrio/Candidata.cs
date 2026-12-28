@@ -7,7 +7,7 @@ using TribunalZureta;
 
 /// <summary>
 /// Um conjunto de regras a testar: o arquivo do jogo com as diferenças de outro por cima. O segundo pode ter só o que muda.
-/// Modela aqui o que o Nucleo ainda não tem (itens 6 e 7 do plano da 1.1.0), com estas chaves opcionais em "balanco":
+/// Modela aqui o que o Nucleo ainda não tem (item 6 do plano da 1.1.0), com estas chaves opcionais em "balanco":
 ///   "absolvePorCaso": { "07-sofa-velocidade": 6 }           limite de absolvição do caso, no lugar de "absolve"
 ///   "ajudaPorDerrota": { "desconto": 1, "minimo": 4 }       quanto o limite cai a cada derrota no caso, e até onde
 /// O Nucleo ignora as duas: cada limite vira uma cópia das regras com outro "absolve", que também vale no recurso.

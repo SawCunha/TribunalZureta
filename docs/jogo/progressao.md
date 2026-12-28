@@ -21,6 +21,7 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 conquistas e a
 |---|---|---|
 | `andamentos.<caso>.resposta` | 22 | `Voz`, `Texto` ou null (guardado antes da versão 8: vale a opção atual) |
 | `andamentos.<caso>.diario.absolve` | 6 | Limite de absolvição da partida; null usa o normal. As regras ainda não o leem |
+| `andamentos.<caso>.diario.mostrado` | 7 | Provas, assuntos e testemunhas que já apareceram; null nos antigos, que recomeçam com aviso |
 | `andamentos.<caso>.caso` | 17 | `CasoInventado`: o caso inteiro criado pela IA, ou null |
 | `andamentos.<caso>.semFiltro` e `semFiltro` | 27 | O modo em que a partida começou e a escolha do jogador |
 | `guiaVisto` | 9 | Ids dos avisos já vistos ou pulados |
