@@ -98,3 +98,10 @@ O ponto em que o trabalho parou, as pendências e as etapas estão em `docs/plan
 As skills de gamedev ficam em `.agents/skills/`; `.claude/skills/` contém apenas links simbólicos para lá. Quase todas vêm de `gamedev-skills/awesome-gamedev-agent-skills`; `create-ui`, `sprite-editor`, `optimize-audio`, `project-auditor-fixes`, `analyze-profiler-captures` e `unity-pipeline` vêm de `Unity-Technologies/skills`. Todas têm commit e hash fixados em `skills-lock.json`, então edições locais divergem do lockfile.
 
 O conjunto cobre várias engines (Godot, Unity, Unreal, Phaser, Roblox etc.). Este projeto usa só Unity: prefira as `unity-*`, as oficiais acima e as neutras de engine.
+
+<!-- skills-jogo:inicio -->
+## Skills de jogo
+Para qualquer tarefa deste jogo, siga a skill `jogo-maestro`. O estado do projeto está em `docs/`.
+As skills de outros autores ficam em `.skills-jogo/biblioteca/`. Ache a certa com
+`uv run .claude/skills/jogo-maestro/scripts/rota.py buscar "assunto" --engine unity`, sem abrir uma por uma.
+<!-- skills-jogo:fim -->
