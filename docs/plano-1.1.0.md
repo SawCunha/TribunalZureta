@@ -16,6 +16,18 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 3, elogio a uma peça:** pronto em português em 27/12/2026; inglês e espanhol seguem no item 25.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
+**Parado em 27/12/2026, a pedido do usuário.** Nenhum subagente rodando. Etapa 1: faltam os itens 2, 15, 22 e 25.
+
+| Item | Onde está | O que falta |
+|---|---|---|
+| 2 | Ramo `wip/item-2`, e as mesmas mudanças sem commit na pasta principal | Rodar o PlayMode completo (foi interrompido), ouvir os nomes, documentar e fazer o commit |
+| 25 | Ramo `wip/item-25`, na cópia `.claude/worktrees/agent-adf730c35fff9c861` | Medir a segunda versão dos textos, conferir as respostas, rodar os testes e juntar |
+
+- **Item 2:** código, textos nos idiomas e testes escritos. EditMode passou, 474 de 474, já com o texto novo do item 3. Dos testes PlayMode novos, os 2 que falharam na primeira vez passaram depois de corrigidos. Na transcrição dos nomes em português, só "o cone" saiu errado ("Koni"); "o ípsilon" virou "o Y". A página para ouvir é `item2/index.html`, na pasta abaixo.
+- **Item 25:** o código conta as perguntas e dá até 4 frases ao juiz. A primeira versão dos textos já respondia mais perguntas em português, mas piorou o reconhecimento das jogadas de 104 para 99 em 108. A segunda versão está nos arquivos e **ainda não foi medida**. Falta também o "antes" em espanhol da Espanha. Os testes novos nunca rodaram na Unity.
+- **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária desta sessão: trocar o caminho antes de usar.
+- **Depois deles:** item 22, que sobe o save para a versão 8, e item 15; então as etapas seguintes, em "Ordem".
+
 ## Resumo
 
 | # | Item | Prioridade | Origem |
