@@ -45,11 +45,30 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | 25 | Junto na `versao-1.1.0`; recusa a quem pesca a resposta, também | Medir de novo em português e inglês; perguntas novas ainda vazam às vezes |
 | 27 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário ler uma amostra |
 | 26 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário aprovar os textos |
-| 10 | Código junto na `versao-1.1.0`; medições no ramo `wip/item-10` | Medir com a LLM e o usuário aprovar as fichas |
-| 17 | Ramo `wip/item-17` | Protótipo pronto; criando os casos para o usuário ler |
+| 10 | Código junto na `versao-1.1.0`; as fichas esperam a medição | Medir com a LLM e o usuário aprovar as fichas |
+| 17 | Protótipo junto na `versao-1.1.0`; nada no jogo ainda | Refazer o lote, interrompido em 15 de 20 casos em português |
 | 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
 | 18 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre |
 | 14 | Junto na `versao-1.1.0` | O usuário ouvir e aprovar |
+
+**Parado em 28/12/2026, a pedido do usuário.** Nada rodando. Para retomar, nesta ordem, uma coisa por vez na placa de vídeo:
+1. Item 17: `python3 scripts/testes-ia/criar-casos.py --tudo`, ler os casos e mostrar ao usuário. Os 15 do lote interrompido estão em `estado-1.1.0/item17/lote/casos-pt-BR.md`, sem revisão.
+2. Item 25: medir de novo em português e inglês, `scripts/motor -- julgar pt-BR perguntas --grupo prova` e `jogadas`.
+3. Item 26: `scripts/motor -- memoria pt-BR SAIDA.md`.
+4. Item 10: `scripts/testes-ia/medir-fichas.sh SAIDA base`, depois cada candidata.
+5. Itens 27 (`scripts/motor -- sem-filtro pt-BR SAIDA.md`), 6 (`adiantou`), 24 e 18 (`pedidos`).
+6. O modo do item 17 no jogo, se o protótipo passar; EditMode e PlayMode completos, porque **nenhum teste da Unity rodou desde o item 7**; itens 11 e 12.
+
+**Perguntas ao usuário, sem resposta:**
+- Item 19: o vídeo novo da abertura (`estado-1.1.0/item19/lado-a-lado.mp4`) agrada? Cinco personagens não piscam: Automácio, Cronúncio, Dubitônio, Sortêncio e Microfônio.
+- Item 14: aprovar as vozes (`estado-1.1.0/item14/index.html`), com a mesma voz do narrador nos dois espanhóis.
+- Item 27: aprovar o nome "Tribunal sem filtro".
+- Item 18: apagar também os dois modelos de cena sem uso em `jogo/Assets/Settings/`?
+- Item 20: "Falar de novo" espera 2 segundos; manter, 1 segundo ou só o botão?
+- Item 21: aprovar os nomes das conquistas e o som da medalha.
+- Item 8: a plateia começa contra o réu; manter?
+- Item 25: aceitar assim ou tentar outra rodada? E aprovar as recusas.
+- Item 26: na condenação, o juiz cita a pior fala, e a ata mostra a melhor; manter?
 
 - **Item 25:** entrou em 28/12/2026, a pedido do usuário, e a recusa a quem pesca a resposta, depois. Ainda vaza às vezes; números na seção 25.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
@@ -694,10 +713,15 @@ Quatro só deste modo, no item 21. As da carreira não avançam aqui.
 
 ### Tarefas
 **Primeiro, o protótipo, sem Unity**
-- [ ] `scripts/testes-ia/criar-casos.py`: sorteio, 6 etapas, conferência e tempo por etapa
+- [x] `scripts/testes-ia/criar-casos.py`: sorteio, 6 etapas, conferência e tempo por etapa
 - [ ] Criar 20 casos com a Maritaca, e o usuário ler todos
 - [ ] Repetir em inglês e espanhol com o Qwen, 10 em cada
 - [ ] **Só seguir se**, em português, 16 de 20 passarem na conferência em até 60 segundos, 16 tiverem uma contradição justa e o usuário achar graça em pelo menos 10. Se não, mostrar o resultado ao usuário e decidir com ele o que ajustar ou simplificar
+
+**Situação do protótipo (28/12/2026):** pronto, com 54 testes sem LLM (`conferir-criar-casos.py`). Foram seis rodadas de ajuste. O lote parou em 15 de 20 casos em português, sem leitura; inglês e espanhol não começaram.
+- O jogo sorteia, e não a IA: a prova falsa, o lado da testemunha oculta, os tipos de contradição e a Pena Suprema.
+- A IA escreve primeiro os dois trechos que se contradizem, e a gramática os põe no depoimento. O segredo não vai para as etapas seguintes.
+- No jogo, `TextosDoCaso.Ler` precisa de uma leitura própria: o caso criado tem 1 depoimento oculto, 1 juiz e nenhuma defesa.
 
 **Depois, no jogo**
 - [ ] `Nucleo/Criacao/`: sorteio, etapas e conferência em C# puro, com testes de LLM falsa: formato errado, demora, cancelamento e palavrão

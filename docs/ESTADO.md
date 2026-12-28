@@ -20,6 +20,9 @@ As listas completas, "Decidido pelo usuário", estão em [plano.md](plano.md) e 
 | 2026-12-28 | Entra o item 28: Vulkan no desenho e 30 quadros com contornos suavizados | Decisão do usuário |
 | 2026-12-27 | O que ficar em aberto, o Claude decide com as skills e registra | Decisão do usuário |
 
+## Onde parou
+Em 28/12/2026, a pedido do usuário. O que fazer ao retomar e as perguntas sem resposta estão em "Andamento", no [plano-1.1.0.md](plano-1.1.0.md).
+
 ## Dúvidas abertas
 - Onde publicar: o pacote com as IAs tem 12,6 GB. Decidir antes da entrega E07.
 - A partida inteira é engraçada e justa? Falta o usuário jogar na Unity, e depois três pessoas.
