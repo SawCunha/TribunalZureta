@@ -21,6 +21,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 13, ata do julgamento:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 23, resolução e modo de tela:** feito em 28/12/2026; compila, falta rodar os testes e trocar a tela de verdade.
 - **Item 24, conferir o PC e copiar diagnóstico:** feito em 28/12/2026; compila, falta rodar os testes e medir com a LLM.
 - **Item 20, som, conforto e acessibilidade:** feito em 28/12/2026; compila, falta rodar os testes e ouvir os sons.
@@ -35,10 +36,10 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | Item | Onde está | O que falta |
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
+| 27 | Ramo `wip/item-27` | Em andamento; conferir com a LLM fica para depois |
 | 28 | Ramo `wip/item-28` | Em andamento; as medidas esperam a placa livre |
 | 19 | Ramo `wip/item-19` | Em andamento |
 | 14 | Ramo `wip/item-14` | Em andamento |
-| 13 | Ramo `wip/item-13` | Em andamento |
 
 - **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
@@ -480,6 +481,14 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 
 - A melhor fala do réu sai de `FatosParaResumo`, que já ordena as jogadas por interesse. A do juiz é a resposta àquela fala; hoje o jogo não guarda esse par, e precisa guardar.
 - O filtro de palavrão vale para a imagem, mesmo no modo livre.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes**. Os PNG de exemplo foram gerados pelo jogo, no editor. Decisões do Claude:
+- **A solução do caso nunca sai na ata:** ficam fora as jogadas que a revelam e as falas com palavras do segredo, das brechas ou da testemunha oculta. Sem resposta liberada, sai "O escrivão preferiu não anotar." De 135 pares reais, 115 passaram. Uma paráfrase com palavras muito comuns ainda pode escapar.
+- **Sem palavrão**, mesmo no modo livre.
+- PNG de 1600x1200 em `atas/`, na pasta dos saves; nunca sobrescreve. A ata sai no idioma do julgamento.
+- O item 26 escolhe a fala por `FalasMarcantes`.
+
+**Falta ver:** Windows (orientação e cores da imagem), Vulkan, jogo compilado, atas de absolvição, Pena Suprema e recurso, a placa com 5 medalhas e a primeira ata da sessão, que chegou a 95 ms num quadro.
 
 ## 14. Vozes nativas
 **P1.** Em inglês, as vozes dos juízes erram 14% das palavras, contra 4% do narrador. Escolher uma voz nativa masculina e uma feminina por idioma, refazer os 20 tons e medir. O espanhol ainda nem foi medido.

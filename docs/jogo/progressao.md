@@ -68,6 +68,9 @@ Ficam em `Resources/Dados/conquistas.json`; nomes e descrições, em `textos.jso
 
 Estas são as 10 primeiras, com nomes aprovados pelo usuário em 27/12/2026. Nas raras, vale ter o resultado ao menos uma vez em cada crime, em partidas diferentes, e a Pena Suprema conta como condenação. Os 20 casos já estão em `conteudo.json`.
 
+## Atas
+O julgamento guardado leva `respostas`, o que o juiz disse a cada fala: campo opcional, sem versão nova do save. As imagens ficam em `atas/`, na pasta dos saves, e o jogo nunca apaga nem troca uma.
+
 ## Tela de saves
 - Jogar abre os 3 saves: novo jogo, continuar ou apagar. Apagar pede confirmação, com a seleção em "Manter".
 - Olhar a lista nunca altera arquivos. Save danificado aparece com "Começar de novo", que guarda os arquivos ruins à parte; save de versão mais nova só pode ser apagado.

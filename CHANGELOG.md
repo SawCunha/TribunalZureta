@@ -6,6 +6,7 @@
 - O jogo confere se o PC roda bem a IA, e as Opções têm "Copiar diagnóstico" para pedir ajuda.
 - Música no julgamento, que fica tensa quando a paciência acaba, e mais sons de martelo e plateia.
 - Pausa de verdade, histórico da conversa e "Falar de novo" depois da transcrição.
+- Ata do julgamento: uma imagem com a sentença, a sua melhor fala e a resposta do juiz, para guardar e mostrar.
 - Aba Tela: tela cheia ou janela, e a resolução. A troca volta sozinha se você não confirmar em 15 segundos.
 - Aba Conforto: tamanho e ritmo da legenda e "Menos movimento".
 - Só vale falar de prova ou depoimento que já apareceu: adivinhar antes da hora só deixa o juiz confuso.

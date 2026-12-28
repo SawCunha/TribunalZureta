@@ -38,6 +38,7 @@ Arte e som do menu são gerados por script; edite o script, não o arquivo expor
 - `arte/personagens/gerar_personagens.py --unity`: Narrador e juízes, copiados para `Resources/Personagens/<id>/` como `<expressao>.svg` (boca fechada) e `<expressao>-fala.svg` (boca aberta). Cada um tem `<id>/desenho.py` e `<id>/svg/`; as peças de todos ficam em `comum/`
 - `arte/menu/gerar_menu.py`: atalhos do menu (livro dos juízes e status) e símbolos dos vereditos, copiados para `Jogo/Menu/Arte/`
 - `arte/historia/gerar_historia.py`: retrato e folha da história do juiz, copiados para `Jogo/Historia/Arte/`
+- `arte/ata/gerar_ata.py`: papel timbrado da ata, copiado para `Jogo/Ata/Arte/`
 - `arte/comum/traco.py`: cores e formas usadas por vários desses scripts
 - `arte/som/gerar_som.py`: música e efeitos, pelo SoundCraft. Os tempos do som da abertura seguem os quadros do vídeo, e o martelo do menu segue as batidas da música (112 por minuto, também em `MenuInicial.cs`). Rode só a parte que mudou, com o nome dela como argumento (`plateia`, `medalha`, `martelos`, `julgamento`, `recurso`, `suprema`, `sala`...), para não regravar as outras
 - `scripts/gerar-fala-do-teste.py`: a fala do Microfônio no teste de som, `Resources/Personagens/narrador/teste-<idioma>.wav`; rode de novo se mudar `teste.fala`

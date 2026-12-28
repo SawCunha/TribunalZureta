@@ -13,6 +13,7 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 - **20 casos** absurdos, nunca graves, abertos em sequência.
 - **20 juízes**, cada um com o seu caso, a sua mania e uma história que ele só conta depois de absolver você.
 - **Microfônio Vozeirão:** o narrador, um microfone de rádio antigo que sobe de trás do balcão para contar cada caso e lê o depoimento de quem não fala.
+- **Ata do julgamento:** guarde a sentença, a sua melhor fala e a resposta do juiz numa imagem para mostrar aos amigos, sem entregar a solução do caso.
 - **Tela cheia ou janela**, na resolução que você escolher, de 1280x720 para cima.
 - **Jogue do seu jeito:** legenda em três tamanhos, menos movimento, pausa de verdade, histórico da conversa e "Falar de novo" quando o microfone entende errado.
 - **Primeira partida guiada:** o Microfônio dá quatro dicas, cada uma na hora certa. Dá para pular e rever.

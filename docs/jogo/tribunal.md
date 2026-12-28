@@ -108,6 +108,8 @@ Na cena, `TribunalEmCena.Acoes.Ligar(AcaoRapida.X, metodo)` acende um botão da 
 
 **Na tela:** `Jogo/Tribunal/JulgamentoEmCena.cs` conduz a partida do começo ao resultado e `QuadroDoJulgamento.cs` mostra legenda, painel do juiz, papéis e perguntas. O tribunal só julga se `Partida.Depoimento` vier preenchido pela seleção. Voz de cada um, expressão e o que agrada ou irrita ficam em `Resources/Dados/atores.json`; as vozes de lá são provisórias. A IA julga no idioma do jogo; um julgamento guardado continua no idioma em que começou, e a tela avisa. Nos testes, `JulgamentoEmCena.CriarMotor` troca a IA por uma de mentira.
 
+**Ata do julgamento:** na placa de resultado, "Ver a ata" mostra uma folha com o caso, a sentença, a melhor fala do réu e a resposta que ela teve, e "Guardar imagem" salva um PNG em `atas/`. Ela é feita para quem ainda não jogou: `SigiloDoCaso` barra palavrão, a solução do caso, o segredo e a testemunha oculta, e na dúvida barra. `FalasMarcantes` é o único lugar que escolhe falas; as respostas do juiz ficam em `SessaoDoTribunal.Respostas`.
+
 **Pausa:** Esc ou voltar abre "Julgamento em pausa" (`JulgamentoEmPausa.cs`). Param a voz, a legenda e o relógio do silêncio; a LLM e a transcrição terminam por trás, e o que trouxerem espera. Tempo de partida se mede com `Agora`, nunca com `Time.realtimeSinceStartup`, e quem abre placa ou começa fala nova chama `EsperarPausaAsync` antes.
 
 **Falar de novo e Conversa** (`JulgamentoComHistorico.cs`): depois da transcrição, o jogador tem 2 segundos para repetir, sem gastar a fala nem contar silêncio. A ação Conversa (tecla H) mostra o que já foi dito.
