@@ -17,6 +17,7 @@ from moveis import TRIBUNAL, SELECAO, capa, cortina
 from livro import LIVRO
 from suprema import suprema
 from plateia import ESTADOS, plateia, seta
+from efeitos import EFEITOS
 import traco
 
 AQUI = Path(__file__).parent.resolve()
@@ -48,6 +49,8 @@ POS_TRIBUNAL = {"cenario": (960, 540, 1920, 1080, 0), "vida": (960, 380, 1920, 7
                 "testemunha": (410, 500, 380, 380, 0), "palanque": (410, 806, 440, 320, 0), "mesa-provas": (1510, 824, 460, 290, 0), "objeto": (1510, 549, 340, 340, 0),
                 "cortina-esq": (5, 540, 350, 1080, 0), "cortina-dir": (1915, 540, 350, 1080, 0), "bambolina": (960, 65, 1920, 130, 0),
                 "narrador": (118, 744, 420, 462, 0), "plateia": (1805, 765, 230, 420, 0), "balcao": (960, 1000, 1920, 170, 0)}
+# Criados pelo código, só quando aparecem (EfeitosDaSala.cs).
+POS_EFEITOS = {"sombra-testemunha": (410, 694, 330, 40, 0), "sombra-objeto": (1510, 720, 290, 28, 0), "sombra-narrador": (150, 943, 330, 26, 0), "luz": (960, 540, 1920, 1080, 0), "balao": (1204, 172, 152, 112, 0)}
 GIROS = (-3, 2, -2, 4, -4, 3, -1, 2, -3, 1)
 
 
@@ -102,7 +105,7 @@ def piscando(desenho, palpebra):
     return olhos_fechados if olhos_fechados != aberto else None
 
 # Peças que giram ou esticam a partir de um ponto que não é o centro: x e y, em partes do tamanho.
-EIXOS = {"martelo": (.5, .955), "juiz": (.5, 1), "testemunha": (.5, 1), "narrador": (.5, 1), "plateia": (.5, 1), "cortina-esq": (0, .5), "cortina-dir": (1, .5)}
+EIXOS = {"martelo": (.5, .955), "juiz": (.5, 1), "testemunha": (.5, 1), "narrador": (.5, 1), "plateia": (.5, 1), "cortina-esq": (0, .5), "cortina-dir": (1, .5), "balao": (.1, .9)}
 
 def regra(nome, p, imagem=None):
     x, y, w, h, g = p
@@ -118,6 +121,7 @@ def estilos():
     for nome, p in POS_TRIBUNAL.items():
         arte = MENU / f"{'martelo-zureta' if nome == 'martelo' else nome}.svg" if nome in ("cortina-esq", "cortina-dir", "balcao", "martelo") else JOGO / f"Jogo/Tribunal/Arte/{nome}.svg" if nome in TRIBUNAL else None
         s += regra(nome, p, arte)
+    for nome, p in POS_EFEITOS.items(): s += regra(nome, p, JOGO / f"Resources/Comum/Efeitos/{nome.partition('-')[0]}.svg")
     gravar(JOGO / "Jogo/Tribunal/Posicoes.uss", s)
     s = aviso
     for nome, p in pos_selecao().items():
@@ -168,6 +172,7 @@ def gerar():
     for nome, (w, h, desenho) in LIVRO.items(): svg(f"livro/{nome}.svg", w, h, desenho(), JOGO / (f"Resources/Regulamento/{nome}.svg" if w == h and nome != "lacre" else f"Jogo/Regulamento/Arte/{nome}.svg"))
     for estado, humores in ESTADOS.items():
         for sufixo, espanto in (("", False), ("-ooh", True)): svg(f"plateia/{estado}{sufixo}.svg", 230, 420, plateia(humores, espanto), JOGO / f"Resources/Comum/Plateia/{estado}{sufixo}.svg")
+    for nome, (w, h, desenho) in EFEITOS.items(): svg(f"efeitos/{nome}.svg", w, h, desenho(), JOGO / f"Resources/Comum/Efeitos/{nome}.svg")
     svg("tribunal/seta-queda.svg", 48, 48, seta(), JOGO / "Jogo/Tribunal/Arte/seta-queda.svg")
     svg("cortina.svg", 980, 1080, cortina(), JOGO / "Resources/Comum/cortina.svg")
     gravar(JOGO / "Resources/Dados/cenas.json", json.dumps({id_: cena(id_, caso) for id_, caso in CASOS.items()}, indent=1) + "\n")

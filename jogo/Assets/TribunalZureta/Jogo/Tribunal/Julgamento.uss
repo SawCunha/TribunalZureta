@@ -293,11 +293,12 @@
 }
 
 /* Entre o juiz e a legenda. */
+/* Entre o queixo do juiz e a legenda cheia, em qualquer tamanho dela, e à esquerda do painel. */
 .carimbo-lugar {
     position: absolute;
-    left: 360px;
-    top: 540px;
-    width: 1200px;
+    left: 560px;
+    top: 392px;
+    width: 724px;
     height: 120px;
     align-items: center;
     justify-content: center;
@@ -305,7 +306,7 @@
 
 .carimbo {
     margin: 0;
-    padding: 14px 44px;
+    padding: 8px 30px;
     border-width: 8px;
     border-radius: 20px;
     border-color: var(--tinta);
@@ -313,5 +314,5 @@
     color: var(--tinta);
     -unity-font-definition: var(--fonte-titulo);
     -unity-text-align: middle-center;
-    font-size: 58px;
+    font-size: 44px;
 }

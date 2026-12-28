@@ -12,6 +12,7 @@ namespace TribunalZureta
     internal sealed class AberturaDoTribunal
     {
         private const float Parada = 1.7f, Percurso = 0.7f, Recuo = 1f, Final = 1.1f, Aproxima = 0.05f;
+        private const float Fundura = 0.15f; // o fundo acompanha a câmera nesta parte: parece mais longe que os móveis
         private const float MeiaLargura = 960f, MeiaAltura = 540f, Tarja = 96f, FugaDoCartaz = 1100f;
 
         private struct Pose { public float X, Y, Zoom; }
@@ -88,13 +89,17 @@ namespace TribunalZureta
             if (relogio >= _recuou + Recuo + Final) Acabar();
         }
 
+        /// <param name="fundo">O que fica atrás de todos: anda mais devagar que o resto.</param>
         /// <param name="balanco">Quanto a sala treme com o martelo.</param>
-        public void Filmar(VisualElement sala, float balanco)
+        public void Filmar(VisualElement sala, VisualElement[] fundo, float balanco)
         {
             float z = _camera.Zoom, folgaX = MeiaLargura * (z - 1f), folgaY = MeiaAltura * (z - 1f);
             sala.Escalar(z, z);
             // Nunca mostra o que fica fora da sala.
-            sala.Mover(Mathf.Clamp((MeiaLargura - _camera.X) * z, -folgaX, folgaX), Mathf.Clamp((MeiaAltura - _camera.Y) * z, -folgaY, folgaY) + balanco);
+            float x = Mathf.Clamp((MeiaLargura - _camera.X) * z, -folgaX, folgaX), y = Mathf.Clamp((MeiaAltura - _camera.Y) * z, -folgaY, folgaY);
+            sala.Mover(x, y + balanco);
+            // Vai para o lado da câmera e, por isso, nunca descobre a borda. Só para os lados: para cima, a bambolina taparia o céu.
+            foreach (var camada in fundo) camada.Mover(-x / z * Fundura, 0f);
         }
 
         private void Acabar()
@@ -122,7 +127,10 @@ namespace TribunalZureta
             Peca.Testemunha => new Pose { X = 420f, Y = 560f, Zoom = 1.9f },
             Peca.Objeto => new Pose { X = 1500f, Y = 600f, Zoom = 1.9f },
             Peca.Juiz => new Pose { X = 960f, Y = 350f, Zoom = 1.9f },
-            _ => new Pose { X = quadro.X, Y = quadro.Y, Zoom = quadro.Zoom }
+            // Mira um ponto do fundo, que também anda.
+            _ => new Pose { X = NoFundo(quadro.X), Y = quadro.Y, Zoom = quadro.Zoom }
         };
+
+        private static float NoFundo(float x) => MeiaLargura + (x - MeiaLargura) / (1f - Fundura);
     }
 }

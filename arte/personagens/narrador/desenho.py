@@ -41,7 +41,7 @@ def desenhar(exp, fala):
         for x in (418, 582):
             c += f'<path d="M{x - 58} 396 H{x + 58} Q{x + 54} 456 {x} 456 Q{x - 54} 456 {x - 58} 396 Z" fill="none" stroke="{TINTA}" stroke-width="22" stroke-linejoin="round"/><path d="M{x - 58} 396 H{x + 58} Q{x + 54} 456 {x} 456 Q{x - 54} 456 {x - 58} 396 Z" fill="none" stroke="{OURO}" stroke-width="8" stroke-linejoin="round"/>'
         c += traco("M476 398 Q500 386 524 398", 20) + traco("M476 398 Q500 386 524 398", 8, OURO)
-    c += (forma("M456 536 Q500 520 544 536 Q540 582 500 584 Q460 582 456 536 Z", TINTA, 8) + mancha("M474 570 Q500 552 526 570 Q500 582 474 570 Z", ROSA)) if fala else traco("M456 548 H544", 12)
+    c += (forma("M456 536 Q500 520 544 536 Q540 582 500 584 Q460 582 456 536 Z", TINTA, 8) + mancha("M474 570 Q500 552 526 570 Q500 582 474 570 Z", ROSA)) if fala is True else forma("M462 544 Q500 532 538 544 Q534 568 500 569 Q466 568 462 544 Z", TINTA, 8) + mancha("M482 563 Q500 552 518 563 Q500 569 482 563 Z", ROSA) if fala else traco("M456 548 H544", 12)
     s += f'<g transform="rotate({5 if lendo else 0} 500 690)">{c}</g>'
     for x in (296, 704): s += bola(x, 420, 30, OURO) + traco(f"M{x - 12} 420 H{x + 12}", 8)
     # Cravo na lapela.
