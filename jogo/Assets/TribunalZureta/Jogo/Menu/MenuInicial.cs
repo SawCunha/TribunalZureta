@@ -48,6 +48,7 @@ namespace TribunalZureta
         private Cortina _cortina;
         private bool _saindo;
         private TelaDeOpcoes _controlesDeOpcoes;
+        private LinhasDeConforto _conforto;
         private TelaDeBotoes _escolhaDeBotoes;
         private TesteDeSom _testeDeSom;
         private IMicrofone _microfone;
@@ -176,6 +177,7 @@ namespace TribunalZureta
             _escolhaDeBotoes = new TelaDeBotoes(_botoesDaPartida, () => _efeitos.PlayOneShot(somDeFoco));
             Traduzir();
             _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma, () => PrepararIA());
+            _conforto = new LinhasDeConforto(_opcoes, AoMudarSom);
             LinhaDoGuia.Ligar(_opcoes, () => PerfilEmUso, (titulo, texto, origem) =>
             {
                 _aviso.PlaceInFront(_opcoes);
@@ -261,7 +263,7 @@ namespace TribunalZureta
             _testeDeSom.Atualizar(segundos);
             _relogio += Time.unscaledDeltaTime;
             AcertarRelogio();
-            AnimarFundo(_relogio);
+            AnimarFundo(MenosMovimento.Ligado ? 0f : _relogio);
         }
 
         // A posição do áudio só anda a cada bloco mixado: o relógio segue os quadros e corrige só o desvio.
@@ -425,6 +427,7 @@ namespace TribunalZureta
             PrepararIA();
             Traduzir();
             _controlesDeOpcoes.Traduzir();
+            _conforto.Traduzir();
             _efeitos.PlayOneShot(somDeFoco);
         }
 

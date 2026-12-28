@@ -46,7 +46,7 @@ namespace TribunalZureta
 
         private void Aplicar()
         {
-            var fora = Largura * Animacao.Suave(_aberta);
+            var fora = Largura * Animacao.Suave(Animacao.Salto(_aberta));
             _esquerda.Mover(-fora, 0f);
             _direita.Mover(fora, 0f);
             _raiz.style.display = _aberta >= 1f ? DisplayStyle.None : DisplayStyle.Flex;

@@ -180,7 +180,7 @@ namespace TribunalZureta.Testes
                 Assert.IsFalse(Ficha(acao).canGrabFocus, acao.ToString());
                 yield return Enviar(NavigationSubmitEvent.GetPooled(), Ficha(acao));
             }
-            foreach (var tecla in new[] { Key.V, Key.T, Key.P, Key.C, Key.G }) yield return Apertar(tecla);
+            foreach (var tecla in new[] { Key.V, Key.T, Key.P, Key.C, Key.G, Key.H }) yield return Apertar(tecla);
             Assert.IsFalse(LivroAberto);
 
             var falou = 0;

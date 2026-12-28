@@ -90,10 +90,10 @@ namespace TribunalZureta
             }
             var virou = Animacao.Mola(Animacao.Parte(_relogio, _publicou, Virada));
             _noticia.Escalar(0.9f + 0.1f * virou, 0.9f + 0.1f * virou);
-            _folha.Girar(-0.8f + 0.25f * Mathf.Sin(_relogio * 0.8f));
+            _folha.Girar(MenosMovimento.Ligado ? -0.8f : -0.8f + 0.25f * Mathf.Sin(_relogio * 0.8f));
             if (!_fechando) return;
             var saiu = Animacao.Parte(_relogio, _fechou, Saida);
-            _raiz.Mover(0f, -Altura * Animacao.Suave(saiu));
+            _raiz.Mover(0f, -Altura * Animacao.Suave(Animacao.Salto(saiu)));
             if (saiu < 1f) return;
             _fechando = false;
             _raiz.style.display = DisplayStyle.None;

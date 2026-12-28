@@ -48,6 +48,8 @@ namespace TribunalZureta.Testes
             public IReconhecimentoDeVoz Ouvido { get; private set; }
             public float Nivel => 0f;
             public void Calar() { }
+            public bool Pausado;
+            public void Pausar(bool pausada) => Pausado = pausada;
 
             public Task GerarAsync(IReadOnlyList<Mensagem> mensagens, OpcoesDeGeracao opcoes, Func<string, bool> aoReceber, CancellationToken cancelar)
             {
@@ -303,7 +305,7 @@ namespace TribunalZureta.Testes
             var palco = Peca("palco").worldBound;
             Assert.IsTrue(ultima.worldBound.yMax <= Peca("papel-rolo").worldBound.yMin + 1f && Peca("escolha-0").worldBound.yMax <= palco.yMax && Peca("papel-titulo").worldBound.yMin >= palco.yMin, "A placa não coube.");
             yield return Cancelar();
-            Assert.AreEqual("Sair do julgamento?", Texto("papel-titulo"));
+            Assert.AreEqual("Julgamento em pausa", Texto("papel-titulo"));
             yield return null;
             Assert.IsFalse(Visivel("medalhas-ganhas"), "As medalhas são só do resultado.");
             yield return Confirmar(Peca("escolha-0"));
@@ -358,7 +360,7 @@ namespace TribunalZureta.Testes
             Assert.AreEqual("Aceitar ou recorrer?", Texto("papel-titulo"));
             var primeiro = Texto("painel-nome");
             yield return Cancelar();
-            Assert.AreEqual("Sair do julgamento?", Texto("papel-titulo"));
+            Assert.AreEqual("Julgamento em pausa", Texto("papel-titulo"));
             yield return Confirmar(Peca("escolha-0"));
             Assert.AreEqual("Aceitar ou recorrer?", Texto("papel-titulo"), "Ficar volta à escolha.");
 
@@ -638,7 +640,7 @@ namespace TribunalZureta.Testes
             yield return Cancelar();
             yield return Ate(() => !Visivel("livro-fundo"), "o livro fechar");
             yield return Cancelar();
-            Assert.AreEqual("Sair do julgamento?", Texto("papel-titulo"));
+            Assert.AreEqual("Julgamento em pausa", Texto("papel-titulo"));
             yield return Confirmar(Peca("escolha-0"));
             Assert.IsTrue(NarradorNaSala);
 
@@ -711,7 +713,7 @@ namespace TribunalZureta.Testes
             yield return Cancelar();
             Assert.IsFalse(PlacaAberta);
             yield return Cancelar();
-            Assert.AreEqual("Sair do julgamento?", Texto("papel-titulo"));
+            Assert.AreEqual("Julgamento em pausa", Texto("papel-titulo"));
             Assert.IsFalse(_cena.Saindo);
             yield return Confirmar(Peca("escolha-1"));
             Assert.IsTrue(_cena.Saindo);
@@ -1106,7 +1108,7 @@ namespace TribunalZureta.Testes
             _microfone.Existe = false;
             yield return FalarSemConseguir("partida.sem-microfone");
             yield return Cancelar();
-            Assert.AreEqual("Sair do julgamento?", Texto("papel-titulo"));
+            Assert.AreEqual("Julgamento em pausa", Texto("papel-titulo"));
             yield return Confirmar(Peca("escolha-0"));
             Assert.AreEqual(Textos.De("partida.sem-voz"), Texto("papel-titulo"));
 

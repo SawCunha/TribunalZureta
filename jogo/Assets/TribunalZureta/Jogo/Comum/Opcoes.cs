@@ -3,6 +3,11 @@ using UnityEngine;
 
 namespace TribunalZureta
 {
+    public enum TamanhoDaLegenda { Normal, Grande, Enorme }
+
+    /// <summary>Quanto a legenda espera quem joga sem voz.</summary>
+    public enum RitmoDaLegenda { Lento, Normal, Rapido }
+
     /// <summary>Opções deste computador. Ficam fora do save: valem para todos os perfis.</summary>
     public static class Opcoes
     {
@@ -19,6 +24,9 @@ namespace TribunalZureta
         private const string ChaveResposta = "resposta";
         private const string ChavePalavrao = "palavrao-livre";
         private const string ChaveRegistro = "guardar-registro";
+        private const string ChaveLegenda = "legenda";
+        private const string ChaveRitmo = "legenda.ritmo";
+        private const string ChaveMovimento = "menos-movimento";
 
         public static int VolumeMusica
         {
@@ -69,6 +77,29 @@ namespace TribunalZureta
         {
             get => PlayerPrefs.GetInt(ChaveRegistro, 0) == 1;
             set => PlayerPrefs.SetInt(ChaveRegistro, value ? 1 : 0);
+        }
+
+        public static TamanhoDaLegenda Legenda
+        {
+            get => (TamanhoDaLegenda)Mathf.Clamp(PlayerPrefs.GetInt(ChaveLegenda, 0), 0, 2);
+            set => PlayerPrefs.SetInt(ChaveLegenda, (int)value);
+        }
+
+        public static RitmoDaLegenda RitmoDaLegenda
+        {
+            get => (RitmoDaLegenda)Mathf.Clamp(PlayerPrefs.GetInt(ChaveRitmo, (int)TribunalZureta.RitmoDaLegenda.Normal), 0, 2);
+            set => PlayerPrefs.SetInt(ChaveRitmo, (int)value);
+        }
+
+        /// <summary>Quem anima consulta <see cref="TribunalZureta.MenosMovimento.Ligado"/>, que segue esta opção.</summary>
+        public static bool MenosMovimento
+        {
+            get => PlayerPrefs.GetInt(ChaveMovimento, 0) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(ChaveMovimento, value ? 1 : 0);
+                TribunalZureta.MenosMovimento.Ligado = value;
+            }
         }
 
         /// <summary>Nome do microfone, ou vazio para o padrão do sistema. Para gravar, use <see cref="Microfones.ParaGravar"/>.</summary>

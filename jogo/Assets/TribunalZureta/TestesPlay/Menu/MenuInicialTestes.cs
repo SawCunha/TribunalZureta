@@ -478,7 +478,12 @@ namespace TribunalZureta.Testes
             foreach (var (direcao, foco, painel) in new[]
             {
                 (NavigationMoveEvent.Direction.Up, "aba-som", "painel-som"), (NavigationMoveEvent.Direction.Left, "aba-som", "painel-som"),
-                (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"), (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"), (NavigationMoveEvent.Direction.Right, "aba-conforto", "painel-conforto"),
+                (NavigationMoveEvent.Direction.Right, "aba-conforto", "painel-conforto"), (NavigationMoveEvent.Direction.Down, "legenda-tamanho", "painel-conforto"),
+                (NavigationMoveEvent.Direction.Down, "legenda-ritmo", "painel-conforto"), (NavigationMoveEvent.Direction.Down, "menos-movimento", "painel-conforto"),
+                (NavigationMoveEvent.Direction.Down, "opcoes-voltar", "painel-conforto"), (NavigationMoveEvent.Direction.Up, "menos-movimento", "painel-conforto"),
+                (NavigationMoveEvent.Direction.Up, "legenda-ritmo", "painel-conforto"), (NavigationMoveEvent.Direction.Up, "legenda-tamanho", "painel-conforto"),
+                (NavigationMoveEvent.Direction.Up, "aba-conforto", "painel-conforto"), (NavigationMoveEvent.Direction.Left, "aba-jogo", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "resposta", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "registro", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "abrir-registros", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "botoes-da-partida", "painel-jogo"),
@@ -511,7 +516,7 @@ namespace TribunalZureta.Testes
             {
                 Opcoes.Idioma = idioma;
                 _menu.SendMessage("Traduzir");
-                foreach (var aba in new[] { "aba-som", "aba-jogo" })
+                foreach (var aba in new[] { "aba-som", "aba-jogo", "aba-conforto" })
                 {
                     yield return Apertar(aba);
                     var paineis = _menu.Tela.Q("opcoes-paineis").worldBound;

@@ -5,6 +5,7 @@
     <ui:Style src="Tribunal.uss" />
     <ui:Style src="Julgamento.uss" />
     <ui:Style src="Cenas.uss" />
+    <ui:Style src="Legenda.uss" />
     <ui:Style src="Jornal.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
     <ui:Template name="TesteDeSom" src="../Menu/TesteDeSom.uxml" />
@@ -88,7 +89,7 @@
                 <ui:Label name="legenda-quem" class="legenda-quem" picking-mode="Ignore" />
                 <ui:Label name="legenda-texto" class="legenda-texto" picking-mode="Ignore" />
             </ui:VisualElement>
-            <ui:VisualElement class="carimbo-lugar" picking-mode="Ignore">
+            <ui:VisualElement name="carimbo-lugar" class="carimbo-lugar" picking-mode="Ignore">
                 <ui:Label name="carimbo" class="carimbo" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:Button name="pular" text="#partida.pular" class="botao pular-leitura" />

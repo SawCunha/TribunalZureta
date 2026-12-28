@@ -236,7 +236,7 @@
 }
 
 .aba {
-    width: 280px;
+    width: 208px;
     height: 74px;
     margin: 0 10px;
     padding: 0;
@@ -247,7 +247,7 @@
     color: var(--tinta);
     -unity-font-definition: var(--fonte-titulo);
     -unity-text-align: middle-center;
-    font-size: 36px;
+    font-size: 30px;
     transition-property: background-color;
     transition-duration: 120ms;
 }
@@ -393,6 +393,29 @@
     display: none;
 }
 
+/* Mostra na hora o tamanho escolhido para a legenda. */
+.conforto-amostra {
+    margin: 14px 0 0 0;
+    padding: 14px 24px;
+    border-width: 6px;
+    border-radius: 26px;
+    border-color: var(--tinta);
+    background-color: var(--creme);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-left;
+    font-size: 31px;
+    white-space: normal;
+}
+
+.conforto-amostra--grande {
+    font-size: 40px;
+}
+
+.conforto-amostra--enorme {
+    font-size: 52px;
+}
+
 .volume .unity-base-field__input {
     height: 56px;
     margin: 0;
@@ -536,7 +559,7 @@
 }
 
 .acao {
-    height: 90px;
+    height: 80px;
     flex-direction: row;
     align-items: center;
 }
@@ -561,7 +584,7 @@
 
 .campo {
     width: 320px;
-    height: 84px;
+    height: 76px;
     margin: 0 0 0 16px;
     padding: 0;
     flex-shrink: 0;

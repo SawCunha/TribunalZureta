@@ -6,6 +6,7 @@ namespace TribunalZureta
     /// <summary>Folhas, bolhas, aves: o que passa pelo cenário de cada caso.</summary>
     internal sealed class PecinhasDoCenario
     {
+        private readonly VisualElement _area;
         private readonly VisualElement[] _pecas;
         private readonly float _largura, _altura, _tamanho;
         private Trajeto _trajeto;
@@ -13,6 +14,7 @@ namespace TribunalZureta
         public PecinhasDoCenario(VisualElement area, float largura, float altura, float tamanho, int quantas)
         {
             (_largura, _altura, _tamanho) = (largura, altura, tamanho);
+            _area = area;
             area.style.overflow = Overflow.Hidden;
             _pecas = new VisualElement[quantas];
             for (var i = 0; i < quantas; i++)
@@ -36,6 +38,8 @@ namespace TribunalZureta
         // Cada peça tem ritmo e lugar próprios, tirados do número dela: não precisa de sorteio nem de memória.
         public void Animar(float t)
         {
+            _area.style.visibility = MenosMovimento.Ligado ? Visibility.Hidden : Visibility.Visible;
+            if (MenosMovimento.Ligado) return;
             for (var i = 0; i < _pecas.Length; i++)
             {
                 var caminho = Mathf.Repeat(t / (9f + i % 3 * 2f) + i * 0.618f, 1f);
