@@ -6,7 +6,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 
 **Como ler**
 - **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo.
-- **Os 24 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
+- **Os 25 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
 - Os caminhos partem de `jogo/Assets/TribunalZureta/`, salvo quando começam por `docs/`, `scripts/` ou `arte/`.
 
 ## Resumo
@@ -37,6 +37,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | 22 | Voz ou texto: uma escolha só por partida | P0 | Usuário |
 | 23 | Resolução e modo de tela | P1 | Usuário |
 | 24 | Conferir o PC e copiar diagnóstico | P1 | Aprovado |
+| 25 | O juiz responde a todas as perguntas da fala | P0 | Usuário |
 
 ## Decidido pelo usuário em 27/12/2026
 
@@ -53,7 +54,8 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | Voz ou texto | Uma escolha só: quem joga por texto não usa a voz durante a partida | 22 |
 | Ajuda a quem perde | O tribunal amolece a cada derrota no mesmo caso | 6 |
 | Dicas no resultado | **Não entram.** O jogo não diz o que faltou | 6 |
-| Perguntas à IA | Uma pergunta só, com duas ou mais respostas de uma vez | 18 |
+| Várias perguntas numa fala | O juiz entende e responde todas, não só uma | 25 |
+| Reconhecer a fala | Perguntas internas à IA feitas ao mesmo tempo, se a medição mostrar ganho | 18 |
 | Resolução | O jogador escolhe, nas Opções | 23 |
 | PC e diagnóstico | Conferir o PC na primeira abertura e botão "Copiar diagnóstico" | 24 |
 | Tamanho da versão | Entra tudo na 1.1.0, sem deixar nada para a 1.2.0 | todos |
@@ -554,11 +556,7 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 - [ ] **Não carregar o ouvido para quem joga por texto.** `MotorDeIA.LigarAsync` sempre carrega tudo. Com "Responder por: Texto", economiza cerca de 1 GB de RAM. Ele só carrega quando o jogador muda a opção para voz (item 22)
 - [ ] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
 - [ ] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
-- [ ] **Uma pergunta só, várias respostas. [Usuário]** Hoje, antes de o juiz falar, a IA responde de duas a quatro perguntas em fila: qual foi a jogada, se usou ou quebrou cada regra inventada, que artigo citou e como o juiz reage. Juntar numa pergunta que devolve tudo de uma vez, com gramática (exemplo: `jogada=H regra1=C reacao=A`)
-  - A reação hoje depende da jogada; junta, ela é sempre respondida, e o jogo só usa quando precisa
-  - **Risco já visto:** com todas as regras inventadas na mesma pergunta, a IA errou quase metade (comentário em `Reconhecedor.RegraAsync`). Testar em passos: jogada e reação; depois, com uma regra; depois, com duas
-  - Plano B, se errar mais: manter perguntas separadas e mandar duas ao mesmo tempo, porque o servidor atende dois pedidos por vez
-  - **Só entra se** acertar tanto quanto hoje (103 de 108 nas jogadas; mesmas contas nas reações) e for mais rápido. Medir na Maritaca e no Qwen
+- [ ] **Reconhecer a fala mais rápido. [Aprovado]** Antes de o juiz falar, a IA responde de duas a quatro perguntas em fila: qual foi a jogada, se usou ou quebrou cada regra inventada, que artigo citou e como o juiz reage. As duas primeiras não dependem uma da outra, e o servidor atende dois pedidos por vez: mandar juntas. Pode poupar uns 0,2 s por regra inventada. **Medir antes:** pode disputar a memória da conversa e sair pior
 - [ ] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset`, e as três cenas ainda têm uma luz. O jogo é todo interface. Libera um pouco de VRAM
 - [ ] **Continuar carregando com o jogo em segundo plano.** `runInBackground` está desligado: quem troca de janela durante o carregamento para o jogo. Ligar só enquanto a IA carrega ou cria um caso
 - [ ] **Parar de animar o que está coberto:** com livro, jornal ou placa na frente, congelar cenário e pecinhas
@@ -785,6 +783,43 @@ O save já tem esses dados.
 
 **Pronto quando** alguém com outro PC copia o diagnóstico, cola numa mensagem, e dá para entender o problema sem perguntar mais nada.
 
+## 25. O juiz responde a todas as perguntas da fala
+**P0. [Usuário]:** a IA "recebe várias perguntas e só responde uma"; ela deve "entender as 2 perguntas e responder as 2 ou mais".
+
+**Causa, no código.** O juiz recebe a fala inteira, mas é empurrado para uma resposta só:
+- As instruções e o fim de toda direção pedem "uma ou duas frases", com no máximo 35 palavras.
+- `Conversa` corta a resposta em `Interprete.MaxFrases`, mesmo que a IA escreva mais.
+- Cada fala vira **uma** jogada, e a direção manda o juiz tratar só dela.
+
+**Exemplo.** "De quem é essa assinatura? E por que o pombo não veio depor?"
+
+| Hoje | Depois |
+|---|---|
+| Responde sobre a assinatura e ignora o resto | Uma frase para a assinatura, outra para o pombo, e só então a pergunta dele |
+
+**Como fica**
+- O jogo conta quantas perguntas a fala tem. Primeiro pelos pontos de interrogação; se a transcrição vier sem pontuação, a IA conta.
+- Com **duas ou três**, o juiz responde cada uma, na ordem, com uma frase curta para cada. O limite sobe para 4 frases e umas 70 palavras, só nessa fala.
+- Com **quatro ou mais**, responde as três primeiras e reclama do interrogatório, do jeito dele: quem faz perguntas ali é ele.
+- Com uma ou nenhuma, nada muda: as falas curtas continuam curtas.
+- O juiz continua sem contar o que não sabe: segredo, brechas e lado da testemunha oculta. Se perguntarem, desconversa, mas **responde**.
+- A resposta mais longa não demora mais para começar, porque a voz sai frase a frase.
+
+**Pontos.** A fala continua valendo uma jogada só, a melhor dela, para o equilíbrio não mudar. Se o réu apontar duas coisas boas de uma vez, o juiz comenta as duas, e a outra ainda pode ser usada depois. Hoje a IA escolhe qualquer uma; passar a pedir a mais forte, na ordem que `Julgamento.Interesse` já usa.
+
+**Tarefas**
+- [ ] `LeituraDaFala`: contar perguntas, com testes nos três idiomas ("¿" e "?" contam uma vez só; "né?" e "certo?" não contam)
+- [ ] `Conversa.ResponderAsync`: limite de frases por fala, em vez de fixo no `Interprete`; conferir também o limite de tokens
+- [ ] `direcao-<idioma>.json`: complemento "variasPerguntas", no lugar do "fim" de uma ou duas frases, nos quatro idiomas
+- [ ] Reconhecimento: com mais de uma jogada na fala, escolher a mais forte; medir sem piorar as 103 de 108
+- [ ] 30 falas de teste com duas ou três perguntas, metade para ajustar e metade para conferir, em `scripts/testes-ia/`
+- [ ] Medir na Maritaca e no Qwen
+
+**Pronto quando**
+- Nas 15 falas de conferência, o juiz responde todas as perguntas em pelo menos 12
+- Falas com uma pergunta continuam em até duas frases
+- Nenhuma resposta entrega o segredo, uma brecha ou o lado da testemunha
+
 ---
 
 ## Teste com pessoas
@@ -807,7 +842,7 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 
 | Etapa | Itens | Termina quando |
 |---|---|---|
-| 1. Correções | 1, 2, 3, 15, 22 | O Microfônio aparece, anuncia o depoimento, elogio é elogio, dá para testar som e microfone, e cada partida usa só voz ou só texto |
+| 1. Correções | 1, 2, 3, 15, 22, 25 | O Microfônio aparece, anuncia o depoimento, elogio é elogio, dá para testar som e microfone, cada partida usa só voz ou só texto, e o juiz responde a tudo o que foi perguntado |
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7 | O simulador passa nos critérios e o usuário joga de novo |
 | 4. Clareza | 8, 9, 10, 16 | Três pessoas jogam e as metas são atingidas |
@@ -815,7 +850,7 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 6. Novo modo | 17 | O protótipo passa na medição e uma partida criada pela IA vai até o fim |
 | 7. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
 
-**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 24 itens, esperar o fim para jogar esconderia os problemas.
+**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 25 itens, esperar o fim para jogar esconderia os problemas.
 
 **Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) e limite de absolvição da partida (6). Uma migração e um fixture.
 
@@ -836,4 +871,4 @@ Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes Edi
 | Mudança de regra descartar partida guardada | Avisar na tela e nas novidades |
 | A IA criar casos sem graça ou incoerentes | Medir no protótipo antes de mexer na Unity (item 17) |
 | O novo modo atrasar o resto | Ele vem depois das etapas 1 a 5, que já fazem uma versão completa |
-| A versão demorar por ter 24 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
+| A versão demorar por ter 25 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
