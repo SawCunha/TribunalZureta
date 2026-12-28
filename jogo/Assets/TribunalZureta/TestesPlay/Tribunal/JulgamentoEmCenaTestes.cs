@@ -288,6 +288,25 @@ namespace TribunalZureta.Testes
             Assert.IsTrue(Visivel("desfecho"));
             StringAssert.Contains("de nuvem", Texto("legenda-texto"));
             StringAssert.Contains("Caso vencido.", Texto("papel-texto"));
+
+            var medalhas = Peca("medalhas-ganhas");
+            Assert.That(medalhas.childCount, Is.InRange(2, 5));
+            Assert.AreEqual("bandido-primeiro-julgamento", medalhas[0].name);
+            var ultima = medalhas[medalhas.childCount - 1];
+            Assert.AreEqual(Visibility.Hidden, ultima.resolvedStyle.visibility, "Caem uma de cada vez.");
+            yield return Ate(() => ultima.resolvedStyle.visibility == Visibility.Visible, "a última medalha cair");
+            yield return new WaitForSecondsRealtime(0.8f);
+            Assert.AreEqual(0f, ultima.resolvedStyle.translate.y, 0.5f);
+            var palco = Peca("palco").worldBound;
+            Assert.IsTrue(ultima.worldBound.yMax <= Peca("papel-rolo").worldBound.yMin + 1f && Peca("escolha-0").worldBound.yMax <= palco.yMax && Peca("papel-titulo").worldBound.yMin >= palco.yMin, "A placa não coube.");
+            yield return Cancelar();
+            Assert.AreEqual("Sair do julgamento?", Texto("papel-titulo"));
+            yield return null;
+            Assert.IsFalse(Visivel("medalhas-ganhas"), "As medalhas são só do resultado.");
+            yield return Confirmar(Peca("escolha-0"));
+            yield return null;
+            Assert.IsTrue(Visivel("medalhas-ganhas"));
+
             var perfil = ServicoPerfil.Abrir(1);
             Assert.IsTrue(perfil.CasoVencido(Papel.Bandido, _caso.Id), "O resultado não foi para o save.");
             yield return Confirmar(Peca("escolha-0"));

@@ -512,8 +512,8 @@ namespace TribunalZureta.Testes
             Assert.IsEmpty(Julgar("c1", "j1", Veredito.Absolvido));
             Assert.IsEmpty(Julgar("c2", "j2", Veredito.Absolvido));
             Assert.IsEmpty(Julgar("c3", "j3", Veredito.Condenado));
-            Assert.IsEmpty(Julgar("c3", "j3", Veredito.Absolvido, "j1"));
-            CollectionAssert.AreEqual(new[] { "bandido-tres-juizes" }, Julgar("c3", "j3", Veredito.Absolvido));
+            CollectionAssert.AreEqual(new[] { "bandido-absolvido-no-recurso" }, Julgar("c3", "j3", Veredito.Absolvido, "j1"));
+            Assert.IsEmpty(Julgar("c3", "j3", Veredito.Absolvido), "Três juízes já não bastam: ver ConquistasTestes.");
         }
 
         [Test]

@@ -278,6 +278,18 @@ namespace TribunalZureta.Testes
         }
 
         [Test]
+        public void UsarARegra_FicaNoResultado_MesmoDepoisDoRecurso()
+        {
+            var j = ComRegra();
+            j.Jogar("A sua regra diz que ele é doutor.", Jogada.CitarArtigo, new Citacao(null, null, true, 1));
+            Fases(j);
+            j.Recorrer(Recurso.Reducao);
+            Assert.IsEmpty(j.RegrasInventadas);
+            while (j.Fase == Fase.SegundaInstancia) Passar(j);
+            Assert.IsTrue(j.Resultado().UsouRegraInventada);
+        }
+
+        [Test]
         public void NoRecurso_AsRegrasDoOutroJuizNaoValem_ENinguemDesvia()
         {
             var j = Novo(Com(1, 1));

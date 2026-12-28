@@ -13,6 +13,7 @@ namespace TribunalZureta
             public string[] Escolhas;
             public Action<int> AoEscolher;
             public Action AoCancelar;
+            public bool Medalhas;
         }
 
         private const float PassoDoRolo = 90f;
@@ -206,10 +207,11 @@ namespace TribunalZureta
 
         /// <summary>Põe uma placa na frente das outras. Escolher ou cancelar devolve a de trás.</summary>
         /// <param name="aoCancelar">Null: Esc não fecha esta placa.</param>
-        public void Mostrar(string titulo, string texto, string[] escolhas, Action<int> aoEscolher, Action aoCancelar)
+        /// <param name="medalhas">Abre espaço para as conquistas do resultado.</param>
+        public void Mostrar(string titulo, string texto, string[] escolhas, Action<int> aoEscolher, Action aoCancelar, bool medalhas = false)
         {
             if (!TemPlaca && !Escrevendo) _antes = _cena.Tela.focusController.focusedElement;
-            _placas.Add(new Placa { Titulo = titulo, Texto = texto, Escolhas = escolhas, AoEscolher = aoEscolher, AoCancelar = aoCancelar });
+            _placas.Add(new Placa { Titulo = titulo, Texto = texto, Escolhas = escolhas, AoEscolher = aoEscolher, AoCancelar = aoCancelar, Medalhas = medalhas });
             Montar();
         }
 
@@ -254,6 +256,7 @@ namespace TribunalZureta
             _rolo.scrollOffset = UnityEngine.Vector2.zero;
             _escolhas.Clear();
             _papel[0].EnableInClassList("papel--largo", placa.Escolhas.Length > 2);
+            _papel[0].EnableInClassList("papel--medalhas", placa.Medalhas);
             for (var i = 0; i < placa.Escolhas.Length; i++)
             {
                 var escolha = i;

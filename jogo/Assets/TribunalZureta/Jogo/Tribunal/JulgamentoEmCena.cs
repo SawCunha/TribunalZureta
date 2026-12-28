@@ -493,7 +493,8 @@ namespace TribunalZureta
             if (absolvido) linhas.Add(r.OponenteId == responsavel ? Textos.De("resultado.vencido") : string.Format(Textos.De("resultado.nao-vence"), NomeDe(responsavel)));
             if (resumo.HistoriaLiberada != null) linhas.Add(string.Format(Textos.De("resultado.novo-juiz"), NomeDe(resumo.HistoriaLiberada)));
             if (resumo.CasoLiberado != null) linhas.Add(string.Format(Textos.De("resultado.novo-caso"), Textos.De($"caso.{resumo.CasoLiberado.Id}.nome")));
-            foreach (var conquista in resumo.NovasConquistas) linhas.Add(string.Format(Textos.De("resultado.conquista"), Textos.De($"conquista.{conquista.Id}.nome")));
+            // As primeiras caem na placa; as que não cabem vão por escrito.
+            foreach (var conquista in resumo.NovasConquistas.Skip(MedalhasGanhas.Maximo)) linhas.Add(string.Format(Textos.De("resultado.conquista"), Textos.De($"conquista.{conquista.Id}.nome")));
             if (!resumo.Salvo)
             {
                 Debug.LogWarning("O resultado não foi salvo: " + resumo.ErroAoSalvar);
@@ -501,8 +502,8 @@ namespace TribunalZureta
             }
 
             await MostrarDesfechoAsync();
-            await EscolherAsync(absolvido ? "resultado.absolvido" : r.Veredito == Veredito.PenaSuprema ? "resultado.suprema" : "resultado.condenado",
-                string.Join("\n\n", linhas), "resultado.continuar");
+            await MostrarResultadoAsync(absolvido ? "resultado.absolvido" : r.Veredito == Veredito.PenaSuprema ? "resultado.suprema" : "resultado.condenado",
+                string.Join("\n\n", linhas), resumo.NovasConquistas);
             if (resumo.HistoriaLiberada == null)
             {
                 _cena.SairParaSelecao();
@@ -908,6 +909,18 @@ namespace TribunalZureta
             Sinal.Register(() => escolha.TrySetCanceled());
             _quadro.Mostrar(Textos.De(titulo), texto, escolhas.Select(Textos.De).ToArray(), i => escolha.TrySetResult(i), null);
             return escolha.Task;
+        }
+
+        private async Task MostrarResultadoAsync(string titulo, string texto, IReadOnlyList<Conquista> conquistas)
+        {
+            var continuou = new TaskCompletionSource<bool>();
+            using (Sinal.Register(() => continuou.TrySetCanceled()))
+            {
+                _cena.MostrarMedalhas(conquistas);
+                _quadro.Mostrar(Textos.De(titulo), texto, new[] { Textos.De("resultado.continuar") }, _ => continuou.TrySetResult(true), null, conquistas.Count > 0);
+                await continuou.Task;
+            }
+            _cena.MostrarMedalhas(Array.Empty<Conquista>()); // as que ainda cairiam não tocam mais
         }
 
         private void GuardarArtigos()

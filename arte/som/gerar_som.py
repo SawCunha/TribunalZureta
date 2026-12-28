@@ -207,12 +207,22 @@ def cenas():
     s.bounce(UNITY / "derrota.wav", MESTRE["derrota"], 0, 4.4, sala=20)
 
 
+def medalha():                                                                           # cai na mesa, quica e brilha; várias seguidas não embolam
+    s = Sessao("medalha", 60, 2)
+    s.mesa = {"bloco-grave": (-4, 0), "bloco-agudo": (-7, .1), "bumbo": (-5, 0), "triangulo": (-9, .25), "xilofone": (-2, -.1)}
+    s.batuque("bloco-grave", 0, 112); s.batuque("bumbo", 0, 90); s.batuque("bloco-agudo", .15, 84); s.batuque("bloco-agudo", .23, 60)
+    for n, t in ((81, .02), (86, .12), (90, .22)): s.nota("xilofone", n, t, .3, 104)
+    s.batuque("triangulo", .24, 84)
+    s.bounce(UNITY / "medalha.wav", 4, 0, 1.1, sala=14, decay=.7)
+
+
 MESTRE = {"musica-menu": -3, "abertura": -1, "foco": 0, "confirmar": 0, "voltar": 0, "sessao": 4, "vitoria": 1, "derrota": 2}    # dB no volume geral
 
 if __name__ == "__main__":
     UNITY.mkdir(parents=True, exist_ok=True)
     gravar_amostras()
     musica(); abertura(); efeitos(); cenas()
+    medalha()
     for f in sorted(UNITY.glob("*.wav")):
         m = rodar("ffmpeg", "-hide_banner", "-nostats", "-i", f, "-af", "ebur128=peak=true:framelog=quiet", "-f", "null", "-")
         seg = re.search(r"Duration: ([\d:.]+)", m)[1]

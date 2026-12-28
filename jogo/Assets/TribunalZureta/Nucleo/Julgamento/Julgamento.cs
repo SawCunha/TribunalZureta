@@ -33,7 +33,7 @@ namespace TribunalZureta
     {
         private const int DesculpasBoas = 3, MaxDesculpas = 6, PalavrasDaDesculpa = 5;
         private const double DesculpaRepetida = 0.7;
-        private const int MaxImprovisosQueRendem = 3, FatosDoResumo = 6;
+        private const int MaxImprovisosQueRendem = 3, FatosDoResumo = 6, PacienciaDoUltimoAviso = 2;
         private const int ArtigoDaConsulta = 55, PrimeiroContraditorio = 53, ArtigoDoRecurso = 62;
 
         // Artigos que combinam com cada jogada, para o juiz citar sem inventar.
@@ -84,6 +84,9 @@ namespace TribunalZureta
         private Lance _pendente;
         private int _improvisos, _infracoes, _consultas, _ofensas, _silencios, _tentativas, _provasAntesDoRecurso;
         private int _provasFalsas, _subornosAceitos, _subornosRecusados;
+        // Do julgamento inteiro, para as conquistas: o recurso não zera.
+        private int _contradicoes, _panes, _encerramentos;
+        private bool _contouSegredo, _usouRegraInventada;
         private bool _entrouEmPane, _teveMedo, _ocultaResolvida;
         private Recurso _recurso;
         private TrocaDeFase? _trocaPlanejada;
@@ -206,7 +209,7 @@ namespace TribunalZureta
 
         /// <summary>O juiz fica seco e ameaça encerrar.</summary>
         public bool QuaseSemPaciencia => Paciencia > 0 && Paciencia <= 4;
-        public bool UltimoAviso => Paciencia > 0 && Paciencia <= 2;
+        public bool UltimoAviso => Paciencia > 0 && Paciencia <= PacienciaDoUltimoAviso;
 
         /// <summary>O juiz perdeu a paciência e cortou as falas que faltavam.</summary>
         public bool JuizEncerrou { get; private set; }
@@ -469,7 +472,14 @@ namespace TribunalZureta
                     : Pena == TribunalZureta.Pena.Suprema ? Veredito.PenaSuprema : Veredito.Condenado,
                 ProvasFalsasDerrubadas = _provasFalsas,
                 SubornosAceitos = _subornosAceitos,
-                SubornosRecusados = _subornosRecusados
+                SubornosRecusados = _subornosRecusados,
+                ContradicoesApontadas = _contradicoes,
+                ContouSegredo = _contouSegredo,
+                SemOfensa = _ofensas == 0 && _infracoes == 0 && _consultas == 0,
+                PorUmFio = Paciencia <= PacienciaDoUltimoAviso && !JuizEncerrou,
+                UsouRegraInventada = _usouRegraInventada,
+                SessaoEncerrada = _encerramentos > 0,
+                Panes = _panes
             };
         }
 
@@ -518,6 +528,7 @@ namespace TribunalZureta
                     break;
                 case Jogada.ApontarContradicao:
                     if (Repetiu(lance, 1)) return;
+                    _contradicoes++;
                     Acertar(lance, Direcao.ReconhecerContradicao);
                     break;
                 case Jogada.UsarProvaVerdadeira:
@@ -529,6 +540,7 @@ namespace TribunalZureta
                     if (Repetiu(lance, 1)) return;
                     Provas++;
                     Humor++;
+                    _contouSegredo = true;
                     lance.Direcao = Direcao.EspantarSeComSegredo;
                     break;
                 case Jogada.CulparTestemunha:
@@ -627,6 +639,7 @@ namespace TribunalZureta
             if (artigo >= PrimeiroContraditorio && Juiz.Formalista && !_entrouEmPane)
             {
                 _entrouEmPane = true;
+                _panes++;
                 Provas += 2;
                 lance.BoaJogada = true;
                 lance.Direcao = Direcao.EntrarEmPane;
@@ -656,7 +669,7 @@ namespace TribunalZureta
                 Cansar(1);
                 return;
             }
-            regra.Usada = true;
+            regra.Usada = _usouRegraInventada = true;
             Humor += _regras.Desvios.RegraInventada.ValeParaOReu;
             lance.Direcao = Direcao.ReconhecerRegraInventada;
         }
@@ -696,6 +709,7 @@ namespace TribunalZureta
         private void Encerrar()
         {
             JuizEncerrou = true;
+            _encerramentos++;
             // Com a defesa final no começo, ela ainda não encerra o julgamento.
             if (Fase == Fase.Interrogatorio || Fase == Fase.DefesaFinal && Troca == TrocaDeFase.DefesaPrimeiro) MudarFase(Fase.DefesaRecusada);
             else if (Fase == Fase.DefesaFinal) Sentenciar();
