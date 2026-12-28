@@ -68,6 +68,9 @@ Ficam em `Resources/Dados/conquistas.json`; nomes e descrições, em `textos.jso
 
 Estas são as 10 primeiras, com nomes aprovados pelo usuário em 27/12/2026. Nas raras, vale ter o resultado ao menos uma vez em cada crime, em partidas diferentes, e a Pena Suprema conta como condenação. Os 20 casos já estão em `conteudo.json`.
 
+## Modo sem filtro
+Abre quando o save venceu e também perdeu cada um dos 20 casos, pelas mesmas contas de Ficha Limpa e Ficha Completa. `semFiltro` guarda se o jogador o ligou e `semFiltroAvisado`, se ele já soube: o aviso sai uma vez, no resultado ou ao abrir o save. São campos opcionais, sem versão nova do save.
+
 ## Atas
 O julgamento guardado leva `respostas`, o que o juiz disse a cada fala: campo opcional, sem versão nova do save. As imagens ficam em `atas/`, na pasta dos saves, e o jogo nunca apaga nem troca uma.
 
