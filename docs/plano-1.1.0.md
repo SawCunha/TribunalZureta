@@ -21,6 +21,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 9, primeira partida guiada:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 21, conquistas:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 15, testar som e microfone:** pronto em 28/12/2026, com EditMode 493 de 493 e PlayMode 113 de 116 (3 pulados usam as IAs de verdade). Falta testar com microfone.
 - **Item 22, voz ou texto:** pronto em 28/12/2026, com EditMode 482 de 482 e PlayMode 99 de 102 (3 pulados usam as IAs de verdade). O save já está na versão 8. Falta testar com ouvido e microfone de verdade.
@@ -32,7 +33,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
 | 24 | Ramo `wip/item-24` | Em andamento |
-| 9 | Ramo `wip/item-9` | Em andamento |
+| 20 | Ramo `wip/item-20` | Em andamento |
 | 14 | Ramo `wip/item-14` | Em andamento |
 | 13 | Ramo `wip/item-13` | Em andamento |
 
@@ -430,6 +431,14 @@ Falta o usuário ouvir o "Ooooh" (`plateia-ooh.wav`) e dizer se gosta da plateia
 - **Tarefas:** textos nos idiomas, uma marca no save e testes de que não aparece de novo.
 
 **Pronto quando** alguém novo termina o caso 1 sem ajuda de fora.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes** e ver no jogo aberto. Decisões do Claude:
+- O aviso só sai com a vez do réu fechada e ninguém falando: não gasta fala nem conta silêncio. Sai um por vez.
+- O guia acaba no fim do primeiro julgamento, mesmo que falte algum aviso.
+- Save antigo com algum julgamento terminado não recebe o guia. Exceção: save já aberto num pacote de teste da 1.1.0, que o verá uma vez.
+- "Rever dicas" divide a última linha da aba Jogo com "Botões da partida".
+
+Falta o usuário ler os textos (`guia.*`, em `textos.json`) e ouvi-los na voz do Microfônio, e alguém novo jogar o caso 1.
 
 ## 10. Juízes
 **P1.** Uma mudança por vez. Só entra a que melhora nas frases de conferência sem piorar os outros juízes.
