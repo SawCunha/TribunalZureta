@@ -44,7 +44,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | 24 | Conferir o PC e copiar diagnóstico | P1 | Aprovado |
 | 25 | O juiz responde a todas as perguntas da fala | P0 | Usuário |
 | 26 | Juiz com memória, sentença pessoal e pular a fala | P1 | Aprovado |
-| 27 | Modo sem filtro, liberado ao vencer os 20 casos | P1 | Usuário |
+| 27 | Modo sem filtro, liberado ao vencer e perder os 20 casos | P1 | Usuário |
 
 ## Decidido pelo usuário em 27/12/2026
 
@@ -62,7 +62,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | Ajuda a quem perde | O tribunal amolece a cada derrota no mesmo caso | 6 |
 | Simulador | O do item 5 vira a referência do equilíbrio, no lugar das tabelas antigas | 5 |
 | Só subornar | Pode vencer às vezes, depois de várias derrotas, mas não sempre: senão fica fácil demais | 6 |
-| Modo sem filtro | Libera o palavrão e solta a língua de todos os juízes; só abre depois dos 20 casos principais | 27 |
+| Modo sem filtro | Libera o palavrão e solta a língua de todos os juízes; só abre depois de vencer e também perder cada um dos 20 casos principais | 27 |
 | Dicas no resultado | **Não entram.** O jogo não diz o que faltou | 6 |
 | Várias perguntas numa fala | O juiz entende e responde todas, não só uma | 25 |
 | Reconhecer a fala | Perguntas internas à IA feitas ao mesmo tempo, se a medição mostrar ganho | 18 |
@@ -887,7 +887,7 @@ Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
 - Um texto pulado aparece inteiro na legenda
 
 ## 27. Modo sem filtro
-**P1. [Usuário]:** "quero um modo que além de desabilitar o palavrão reduz os filtros de todos os juízes. E esse modo só é liberado ao fazer os 20 casos principais".
+**P1. [Usuário]:** "quero um modo que além de desabilitar o palavrão reduz os filtros de todos os juízes. E esse modo só é liberado ao fazer os 20 casos principais". Depois, completou: "os 20 casos e perde em todos".
 
 **Hoje.** A opção "palavrão livre" já deixa o juiz xingar, mas ele continua contido: xinga quando é ofendido ou perde a paciência e, fora disso, solta um palavrão de vez em quando.
 
@@ -904,14 +904,15 @@ Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
 - O Microfônio não muda: os textos dele são escritos e servem a todos os modos.
 
 **Como abre**
-- Ao vencer os 20 casos principais, a mesma conta da conquista Ficha Limpa. Quem já venceu os 20 recebe na hora.
-- É por save, porque depende da carreira dele. Antes, a opção aparece com cadeado e "Vença os 20 casos para liberar".
+- É preciso **vencer os 20 casos principais e também ser condenado, ao menos uma vez, em cada um**. A ordem não importa. São as contas das conquistas Ficha Limpa e Ficha Completa juntas, que o save já guarda: quem já tem as duas recebe na hora.
+- Só perder não basta, porque o caso seguinte só abre com a vitória. Vale a decisão final, depois do recurso, com qualquer juiz.
+- É por save, porque depende da carreira dele. Antes, a opção aparece com cadeado e "Vença e perca os 20 casos para liberar", com as duas contagens (ex.: 20 de 20 vencidos, 12 de 20 perdidos).
 - Depois de aberto, liga e desliga nas Opções; começa desligado. Ligado, libera o palavrão, seja qual for a opção de palavrão.
 - Vale para os 20 casos, para o recurso e para o caso criado pela IA (item 17).
 - A partida guarda o modo em que começou, para sair e continuar sem mudar o tom.
 
 **Tarefas**
-- [ ] Núcleo: o modo está aberto para este `Perfil`?, com testes em 19 e 20 casos vencidos e em save antigo
+- [ ] Núcleo: o modo está aberto para este `Perfil`?, com testes em 19 e 20 vencidos, 19 e 20 perdidos e em save antigo
 - [ ] `direcao-<idioma>.json`: complemento "semFiltro", no lugar do trecho do palavrão livre, nos quatro idiomas
 - [ ] `Interprete.PalavraoLivre` ligado pelo modo, sem tocar em `Grave`
 - [ ] Opção com cadeado, aviso na tela de resultado quando abrir e textos nos idiomas; nome a aprovar (rascunho: "Tribunal sem filtro")
@@ -919,7 +920,7 @@ Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
 - [ ] O usuário ler uma amostra antes de entrar
 
 **Pronto quando**
-- Com 19 casos vencidos, está fechado; com 20, abre e avisa
+- Com 20 vencidos e 19 perdidos, ou o contrário, está fechado; com 20 e 20, abre e avisa
 - Nas 100 falas medidas em cada modelo, nenhuma ofensa grave chega à tela ou à voz, e o jogador não fica sem resposta porque a fala foi barrada
 - As mesmas jogadas dão os mesmos pontos e a mesma pena com o modo ligado e desligado
 - O usuário reconhece cada juiz pela fala e acha graça
