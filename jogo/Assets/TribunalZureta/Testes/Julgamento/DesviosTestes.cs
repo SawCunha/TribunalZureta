@@ -143,7 +143,7 @@ namespace TribunalZureta.Testes
             var j = Novo(Com(1, 0), SementeDe(TrocaDeFase.PularDefesa));
             Assert.IsNull(j.Troca, "Só conta quando acontece.");
             CollectionAssert.AreEqual(new[] { Fase.Interrogatorio, Fase.Sentenca }, Fases(j));
-            Assert.AreEqual((34, true), (j.Diario().Passos.Count(p => p.Tipo == TipoDePasso.Jogar), j.DispensouDefesaFinal));
+            Assert.AreEqual((Regras().Balanco.Falas, true), (j.Diario().Passos.Count(p => p.Tipo == TipoDePasso.Jogar), j.DispensouDefesaFinal));
         }
 
         [Test]
@@ -224,8 +224,9 @@ namespace TribunalZureta.Testes
                 Assert.Throws<InvalidOperationException>(() => j.InventarRegra(Regra));
             }
             Assert.AreEqual(2, falas.Count);
-            Assert.GreaterOrEqual(falas[0], 6);
-            Assert.GreaterOrEqual(falas[1] - falas[0], 6);
+            var intervalo = Regras().Desvios.RegraInventada.Intervalo;
+            Assert.GreaterOrEqual(falas[0], intervalo);
+            Assert.GreaterOrEqual(falas[1] - falas[0], intervalo);
             CollectionAssert.AreEqual(new[] { 1, 2 }, j.RegrasInventadas.Select(r => r.Numero));
         }
 
@@ -314,7 +315,7 @@ namespace TribunalZureta.Testes
         public void Regras_RecusamCorteAntesDasTestemunhas()
         {
             var json = JObject.Parse(Numeros());
-            json["desvios"]["trocaDeFase"]["falasDoCorte"] = new JArray(20);
+            json["desvios"]["trocaDeFase"]["falasDoCorte"] = new JArray(Regras().Roteiro.TestemunhaOculta.Max());
             Assert.Throws<FormatException>(() => RegrasDoTribunal.Ler(json.ToString()));
         }
 

@@ -22,7 +22,7 @@ TEXTO = (RAIZ / "docs/casos" / CASO / "pt-BR.md").read_text()
 PASTA = J.BASE / "prototipo"
 ARTIGOS = {int(n): t for n, t in re.findall(r"^(\d+)\. (.+)", (RAIZ / "docs/jogo/regulamento.md").read_text(), re.M)}
 
-BALANCO = {"turnos": 34, "revisao": 4, "reducao": 3, "absolve": 6.0, "minima": 2.5, "maxima": -0.5}
+BALANCO = {"turnos": 22, "revisao": 4, "reducao": 3, "absolve": 6.0, "minima": 2.5, "maxima": -0.5}
 # (lado da testemunha oculta, jogada) -> pontos e direcao. L = desmente, M = usa a favor
 OCULTA = {("Contra", "L"): (3, "O réu tem razão: a testemunha oculta se contradisse. Descarte o depoimento dela, do seu jeito."),
           ("Contra", "M"): (0, "O réu tentou usar a testemunha oculta, mas ela depôs CONTRA ele. Zombe disso."),
@@ -41,10 +41,10 @@ ASSUNTOS = ["como o réu conheceu o pombo", "a senhora que só queria descansar 
 
 def agenda():
     """O que acontece antes de cada fala do interrogatorio, em ordem diferente a cada partida."""
-    vagas = [4, 7, 10, 15, 19, 22, 25, 28, 31]
+    vagas = [2, 4, 6, 8, 11, 13, 16, 18, 20]
     extras = [("prova", n) for n in range(len(PROVAS))] + [("assunto", a) for a in ASSUNTOS]
     random.shuffle(extras)
-    return dict(zip(vagas, extras)) | {random.choice((11, 12, 13)): ("carta", None), random.choice((14, 16, 17, 18, 20)): ("oculta", None)}
+    return dict(zip(vagas, extras)) | {7: ("carta", None), random.choice((9, 10, 12)): ("oculta", None)}
 
 
 TETO = {"K": 3, "H": 2, "F": 2}  # quantas vezes cada jogada pode render ponto

@@ -52,5 +52,8 @@ namespace TribunalZureta
         /// <summary>Onde o julgamento estava, para notar se as regras do jogo mudaram desde então.</summary>
         public Fase Fase { get; set; }
         public int Fala { get; set; } = 1;
+
+        /// <summary>As provas, os assuntos e as testemunhas que já tinham aparecido, pelo mesmo motivo. Null nos julgamentos guardados antes do roteiro de 22 falas.</summary>
+        public string Mostrado { get; set; }
     }
 }

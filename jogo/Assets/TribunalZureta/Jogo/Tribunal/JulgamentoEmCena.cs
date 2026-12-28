@@ -192,6 +192,7 @@ namespace TribunalZureta
             {
                 // As regras mudaram com uma atualização do jogo: não dá para refazer.
                 Debug.LogWarning("O julgamento guardado foi descartado: " + e.Message);
+                await EscolherAsync("partida.prescreveu", Textos.De("partida.prescreveu.texto"), "partida.recomecar");
                 _perfil.EsquecerAndamento(Partida.CasoId);
                 Salvar();
                 return null;
