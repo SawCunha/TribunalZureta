@@ -39,7 +39,7 @@ Arte e som do menu são gerados por script; edite o script, não o arquivo expor
 - `arte/comum/traco.py`: cores e formas usadas por vários desses scripts
 - `arte/som/gerar_som.py`: música e efeitos, pelo SoundCraft. Os tempos do som da abertura seguem os quadros do vídeo, e o martelo do menu segue as batidas da música (112 por minuto, também em `MenuInicial.cs`)
 
-Código em `jogo/Assets/TribunalZureta/`: `Nucleo/` é C# puro, sem `UnityEngine`; `Jogo/` liga o núcleo à Unity; `Testes/` são testes EditMode e `TestesPlay/`, PlayMode (`--mode PlayMode`). Crie, mova e apague arquivos junto com o `.meta`. Nenhum `.cs` fica solto na raiz dessas pastas: cada um vai na subpasta do assunto (`Progressao/`, `Conteudo/`, `Julgamento/`, `Conversa/`, `Voz/`, `Comum/`...), e os testes repetem a mesma divisão.
+Código em `jogo/Assets/TribunalZureta/`: `Nucleo/` é C# puro, sem `UnityEngine`; `Jogo/` liga o núcleo à Unity; `Testes/` são testes EditMode e `TestesPlay/`, PlayMode (`-testPlatform PlayMode`). Crie, mova e apague arquivos junto com o `.meta`. Nenhum `.cs` fica solto na raiz dessas pastas: cada um vai na subpasta do assunto (`Progressao/`, `Conteudo/`, `Julgamento/`, `Conversa/`, `Voz/`, `Comum/`...), e os testes repetem a mesma divisão.
 
 Cada caso e cada personagem tem a sua pasta, com o id dele, em `docs/`, `arte/` e `Resources/`. A história do juiz, contada na primeira absolvição, fica em `Resources/Personagens/<id>/historia.json` e aparece por `Jogo/Historia/QuadroDaHistoria.cs`. Em `docs/`, as regras do jogo ficam em `jogo/` e a parte técnica, em `tecnico/`; em `scripts/testes-ia/`, os testes da IA e o protótipo por texto.
 
@@ -56,9 +56,12 @@ Build de Linux e Windows: `python3 scripts/build.py`, em `dist/`, mesmo com o ed
 Testes, a partir da raiz do repositório e com o editor fechado neste projeto (cerca de 1 minuto):
 
 ```bash
-unity test "$PWD/jogo" --mode EditMode --output /tmp/edit.xml
-unity test "$PWD/jogo" --mode EditMode --filter Andamento_ParaNaMeta --output /tmp/edit.xml  # um único teste
+UNITY=~/Unity/Hub/Editor/6000.7.1f1/Editor/Unity
+"$UNITY" -batchmode -runTests -projectPath "$PWD/jogo" -testPlatform EditMode -testResults /tmp/edit.xml -logFile /tmp/edit.log
+"$UNITY" -batchmode -runTests -projectPath "$PWD/jogo" -testPlatform EditMode -testFilter Andamento_ParaNaMeta -testResults /tmp/edit.xml -logFile /tmp/edit.log  # um único teste
 ```
+
+**Nunca use o comando `unity`** (`unity test`, `unity open`...), nem em subagentes: a cada uso, ele guarda e lê o login da Unity pelo `systemd-creds`, e o Linux abre várias janelas pedindo a senha do usuário. Chame o editor direto, como acima, e sem `-quit`, que o fecha antes dos testes. Não mude polkit, chaveiro nem login para contornar isso.
 
 Use sempre o caminho absoluto: com o relativo, numa cópia do repositório, a Unity pode abrir o projeto da outra.
 

@@ -69,7 +69,7 @@ As vozes são geradas por IA, a partir das que vêm com o ZONOS3-Mini.
 **Testes**, com o editor fechado:
 
 ```bash
-unity test "$PWD/jogo" --mode EditMode --output /tmp/edit.xml
+~/Unity/Hub/Editor/6000.7.1f1/Editor/Unity -batchmode -runTests -projectPath "$PWD/jogo" -testPlatform EditMode -testResults /tmp/edit.xml -logFile /tmp/edit.log
 ```
 
 **Gerar o jogo** para Linux e Windows, em `dist/` ([detalhes](docs/tecnico/compilar.md)):

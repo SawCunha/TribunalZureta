@@ -63,6 +63,7 @@ dotnet run --project scripts/motor                         # modelos de verdade,
 dotnet run --project scripts/motor -- conversar            # conversa por texto e salva a voz em .wav
 dotnet run --project scripts/motor -- --jogo <pasta>       # as IAs de um pacote do jogo já extraído
 dotnet run --project scripts/motor -- julgar en jogadas artigos reacoes   # os juízes, sem voz; também "partida"; ver Juizes.cs
-unity test jogo --mode EditMode --filter ConversaTestes --output /tmp/edit.xml          # sem modelos
-unity test jogo --mode PlayMode --filter Motor_ConversaOuveEFechaTudo --output /tmp/play.xml  # modelos de verdade, na Unity
+UNITY=~/Unity/Hub/Editor/6000.7.1f1/Editor/Unity   # o comando `unity` pede senha; ver CLAUDE.md
+"$UNITY" -batchmode -runTests -projectPath "$PWD/jogo" -testPlatform EditMode -testFilter ConversaTestes -testResults /tmp/edit.xml -logFile /tmp/edit.log  # sem modelos
+"$UNITY" -batchmode -runTests -projectPath "$PWD/jogo" -testPlatform PlayMode -testFilter Motor_ConversaOuveEFechaTudo -testResults /tmp/play.xml -logFile /tmp/play.log  # modelos de verdade, na Unity
 ```
