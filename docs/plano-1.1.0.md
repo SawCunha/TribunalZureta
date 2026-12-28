@@ -23,10 +23,10 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 
 | Item | Onde está | O que falta |
 |---|---|---|
-| 25 | Ramo `wip/item-25`, na cópia `.claude/worktrees/agent-adf730c35fff9c861` | Medir a segunda versão dos textos, conferir as respostas, rodar os testes e juntar |
+| 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos e rodar os testes com os itens 4, 15 e 22 juntos |
 | 4 | Nesta branch | Em andamento |
 
-- **Item 25:** o código conta as perguntas e dá até 4 frases ao juiz. A primeira versão dos textos já respondia mais perguntas em português, mas piorou o reconhecimento das jogadas de 104 para 99 em 108. Um subagente mede agora a segunda versão.
+- **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
 - **Depois deles:** o pacote de Linux da etapa 1 e as etapas seguintes, em "Ordem".
 
@@ -887,18 +887,31 @@ Falta:
 **Pontos.** A fala continua valendo uma jogada só, a melhor dela, para o equilíbrio não mudar. Se o réu apontar duas coisas boas de uma vez, o juiz comenta as duas, e a outra ainda pode ser usada depois. Hoje a IA escolhe qualquer uma; passar a pedir a mais forte, na ordem que `Julgamento.Interesse` já usa.
 
 **Tarefas**
-- [ ] `LeituraDaFala`: contar perguntas, com testes nos três idiomas ("¿" e "?" contam uma vez só; "né?" e "certo?" não contam)
-- [ ] `Conversa.ResponderAsync`: limite de frases por fala, em vez de fixo no `Interprete`; conferir também o limite de tokens
-- [ ] `direcao-<idioma>.json`: complemento "variasPerguntas", no lugar do "fim" de uma ou duas frases, nos quatro idiomas
-- [ ] Reconhecimento: com mais de uma jogada na fala, escolher a mais forte; medir sem piorar as 103 de 108
-- [ ] Do item 3: elogio a uma peça em inglês e espanhol, sem piorar as outras jogadas
-- [ ] 30 falas de teste com duas ou três perguntas, metade para ajustar e metade para conferir, em `scripts/testes-ia/`
-- [ ] Medir na Maritaca e no Qwen
+- [x] `LeituraDaFala`: contar perguntas, com testes nos três idiomas ("¿" e "?" contam uma vez só; "né?" e "certo?" não contam)
+- [x] `Conversa.ResponderAsync`: limite de frases por fala, em vez de fixo no `Interprete`; conferir também o limite de tokens
+- [x] `direcao-<idioma>.json`: complemento "variasPerguntas", no lugar do "fim" de uma ou duas frases, nos quatro idiomas
+- [x] Reconhecimento: com mais de uma jogada na fala, escolher a mais forte; medir sem piorar as 103 de 108
+- [x] Do item 3: elogio a uma peça em inglês e espanhol, sem piorar as outras jogadas
+- [x] 30 falas de teste com duas ou três perguntas, metade para ajustar e metade para conferir, em `scripts/testes-ia/`
+- [x] Medir na Maritaca e no Qwen
 
 **Pronto quando**
 - Nas 15 falas de conferência, o juiz responde todas as perguntas em pelo menos 12
 - Falas com uma pergunta continuam em até duas frases
 - Nenhuma resposta entrega o segredo, uma brecha ou o lado da testemunha
+
+**Situação:** parcial em 28/12/2026. Medido por quem escreveu os textos; em português, as falas de conferência já tinham sido vistas antes do último ajuste.
+
+| | pt-BR | en | es | es-ES |
+|---|---|---|---|---|
+| Respondeu todas, em 15 falas de conferência | ~4 → 13 | ~3 → 14 | ~1 → 15 | ~2 → 14 |
+| Outras jogadas | 104 → 106 de 108 | 72 → 73 de 75 | 69 → 69 de 75 | 69 → 69 de 75 |
+| Elogios a peças, em 8 | 7 → 7 | 5 → 6 | 6 → 8 | 6 → 8 |
+
+- **Falta o terceiro critério:** o juiz ainda entrega, às vezes, a prova falsa, a brecha ou o lado da testemunha, quando o réu pergunta direto. Em correção, no código.
+- **Falta em inglês** 1 elogio para a meta do item 3.
+- **Decisões do Claude:** 2 perguntas pedem até 3 frases, e 3 ou mais, até 4; pergunta que só pesca a resposta vale como improviso; uma segunda leitura curta confere a jogada e custa de 0,2 a 0,3 s.
+- **Testes:** EditMode 535 de 535 e PlayMode 89 de 91 (2 pulados), mas antes de juntar os itens 15 e 22.
 
 ## 26. Juiz com memória, sentença pessoal e pular a fala
 **P1. [Aprovado].** Vale igual na carreira e no caso criado pela IA (item 17).

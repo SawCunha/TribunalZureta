@@ -28,6 +28,8 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 - A voz dela é sempre disfarçada, para não ser identificada: `new Voz(..., disfarcada: true)`. Som aprovado pelo usuário em 27/12/2026.
 - Decidido pelo usuário: o lado nunca é revelado; o jogador deduz pelo depoimento.
 
+**Várias perguntas numa fala:** o juiz responde a todas, uma frase para cada (até 3 frases com duas perguntas e até 4 com três ou mais). A partir de quatro, responde as três primeiras e reclama do interrogatório. A fala continua valendo uma jogada só, e perguntar "qual prova é falsa?" não conta como contestação.
+
 **Improviso (decidido pelo usuário):** em alguns momentos o jogo deixa aberto, e a IA avalia se aceita ou não o que o réu disse, mesmo que seja inventado. A ideia é virar zoeira. Como funciona (aprovado):
 - **Jogadas do caso**, como contestar a foto falsa ou apontar a contradição: o efeito é fixo, para a boa jogada sempre valer.
 - **Improviso**, como inventar testemunha, desculpa ou história: o juiz decide na hora entre aceitar, recusar ou desconfiar, conforme a personalidade e o nível.

@@ -152,6 +152,13 @@ Qwen3.5-9B, pelo mesmo código da partida, com os textos de `direcao-en.json`, `
 
 **"O cone", na voz do narrador (28/12/2026):** o ouvido do jogo escreveu "Koni", mas acertou com outra semente e em outras frases. Escrever "cône" ou "côni" para a voz não deu ganho claro, então o texto ficou como está.
 
+## Várias perguntas numa fala (28/12/2026)
+- **Respondeu todas**, em 15 falas de conferência, lidas uma a uma: português ~4 → 13, inglês ~3 → 14, espanhol ~1 → 15, espanhol da Espanha ~2 → 14. Em português, as falas já tinham sido vistas antes do último ajuste.
+- **Jogadas:** 106 de 108 em português, 73 de 75 em inglês e 69 de 75 nos dois espanhóis. Nenhuma piorou.
+- **Primeira frase**, em mediana: de 2,1 a 2,7 s.
+- **Vazamentos, em correção:** à pergunta "a foto ou o contrato, qual é falsa?", Bravúrdio diz que é a foto, em inglês e espanhol. Teoremundo entrega a frase contraditória do depoimento, em espanhol. Pavílio e Funérea sugerem o lado da testemunha oculta.
+- Mudar a pergunta principal do reconhecimento para corrigir elogios e perguntas piorava as outras jogadas; uma segunda leitura separada resolveu.
+
 ## Fala de 5 minutos
 - **Ouvido:** áudios sintéticos de 5 a 6 minutos. Palavras erradas: 1,9% em português, 2,2% em inglês, 0,6% em espanhol. Ao vivo, medido em português, o texto fica pronto 0,11 s depois do fim da fala; pico de 1,1 GB de RAM. Falta com microfone e gente de verdade.
 - **LLM:** duas partidas inteiras, com recurso, só com falas desse tamanho (Dramélio, Maritaca e Qwen): 9 falas em cada, sem falha, maior pedido de 13,8 mil letras. VRAM da placa até 6,5 GB, sem o jogo aberto.
