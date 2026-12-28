@@ -13,19 +13,21 @@ namespace TribunalZureta
     /// <summary>O tribunal do caso escolhido: cenário, testemunha, objeto do crime e o personagem da IA.</summary>
     public sealed class TribunalEmCena : TelaDeCena
     {
-        private const float EntradaDaTestemunha = 0.6f, EntradaDoObjeto = 0.9f, EntradaDoJuiz = 1.3f, PrimeiraMartelada = 2f, EntreMarteladas = 0.35f;
+        private const float EntradaDaTestemunha = 0.6f, EntradaDoObjeto = 0.9f, EntradaDoJuiz = 1.3f, PrimeiraMartelada = 2f, EntreMarteladas = 0.35f, AntesDaBatida = 0.35f;
         private const float GiroDoMartelo = 96f; // igual a Posicoes.uss
         private const float SubidaDoNarrador = 0.45f, DescidaDoNarrador = 0.3f;
         private const float NarradorEscondido = 430f; // px abaixo do lugar dele: some atrás do balcão
         internal const float MusicaNoJulgamento = 0.25f; // parte do volume do jogador
         private const int ArtigoDaConsulta = 55; // proíbe ler o regulamento durante o julgamento
 
-        [SerializeField] private AudioClip somDaAbertura, somDeVitoria, somDeDerrota;
+        [SerializeField] private AudioClip somDaAbertura, somDeVitoria, somDeDerrota, somDaPlateia;
 
         private VisualElement _sala, _lugarDaTestemunha, _lugarDoObjeto, _lugarDoJuiz, _lugarDoNarrador, _martelo, _cortinaEsq, _cortinaDir;
         private Boneco _testemunha, _objeto, _juiz, _narrador;
         private PecinhasDoCenario _vida;
-        private int _marteladas;
+        private PlateiaNaSala _plateia;
+        private CarimboNaTela _carimbo;
+        private int _marteladas, _quantasMarteladas;
         private float _primeiraMartelada, _entrouATestemunha, _entrouOObjeto, _entrouOJuiz;
         private string _roupaDoNarrador;
         private bool _chamouONarrador, _narradorEmPe;
@@ -59,6 +61,7 @@ namespace TribunalZureta
             Partida.OponenteId ??= catalogo.Personagens.First(p => p.Papel != Partida.Papel).Id;
             var cena = _dados = CenaDoCaso.LerTodas(ServicoPerfil.LerTexto("Dados/cenas"))[Partida.CasoId];
             _marteladas = 0;
+            _quantasMarteladas = 2;
             _primeiraMartelada = PrimeiraMartelada;
             _entrouATestemunha = EntradaDaTestemunha;
             _entrouOObjeto = EntradaDoObjeto;
@@ -94,6 +97,8 @@ namespace TribunalZureta
             _narrador = new Boneco(_lugarDoNarrador) { Movimento = Movimento.Respira };
             _narrador.VestirPersonagem("narrador", _roupaDoNarrador = "calmo");
             _lugarDoNarrador.style.display = DisplayStyle.None;
+            _plateia = new PlateiaNaSala(Tela);
+            _carimbo = new CarimboNaTela(Tela);
             Falando = Boca.Ninguem;
             _chamouONarrador = _narradorEmPe = false;
             _narradorMudou = float.NegativeInfinity;
@@ -129,6 +134,7 @@ namespace TribunalZureta
         internal void Entrar()
         {
             _marteladas = 0;
+            _quantasMarteladas = 2;
             _entrouATestemunha = Relogio + EntradaDaTestemunha;
             _entrouOObjeto = Relogio + EntradaDoObjeto;
             _entrouOJuiz = Relogio + EntradaDoJuiz;
@@ -177,6 +183,7 @@ namespace TribunalZureta
                     else if (quadros[i].Peca == Peca.Objeto) _entrouOObjeto = chega;
                 }
                 _marteladas = 0;
+                _quantasMarteladas = 2;
                 _primeiraMartelada = _abertura.Chegada(quadros.Count) + 1f;
             }
         }
@@ -223,10 +230,26 @@ namespace TribunalZureta
             Expressar("calmo");
         }
 
-        public void BaterMartelo()
+        public void BaterMartelo(int vezes = 2)
         {
             _marteladas = 0;
-            _primeiraMartelada = Relogio + 0.35f;
+            _quantasMarteladas = vezes;
+            _primeiraMartelada = Relogio + AntesDaBatida;
+        }
+
+        /// <summary>Boa jogada: uma martelada, o carimbo com ela e o espanto da plateia logo depois.</summary>
+        internal void Festejar(string carimbo)
+        {
+            BaterMartelo(1);
+            _carimbo.Bater(carimbo, Relogio + AntesDaBatida);
+            _plateia.Festejar(Relogio + AntesDaBatida + 0.1f);
+        }
+
+        /// <param name="opiniao">Null tira a plateia da sala.</param>
+        internal void MostrarPlateia(OpiniaoDaPlateia? opiniao)
+        {
+            _plateia.Mostrar(opiniao);
+            if (opiniao == null) _carimbo.Tirar();
         }
 
         internal void Selecionar(Focusable alvo) => FocarSemSom(alvo);
@@ -322,6 +345,8 @@ namespace TribunalZureta
             var aberta = Mathf.Repeat(relogio, 0.24f) < 0.13f;
             _juiz.Trocar(Falando == Boca.Juiz && aberta);
             AnimarNarrador(relogio, Falando == Boca.Narrador && aberta);
+            if (_plateia.Animar(relogio)) Tocar(somDaPlateia);
+            _carimbo.Animar(relogio);
             _vida.Animar(relogio);
             _cortinaEsq.Escalar(1f + 0.02f * Mathf.Sin(relogio * 0.9f), 1f);
             _cortinaDir.Escalar(1f + 0.02f * Mathf.Sin(relogio * 0.9f + 1.4f), 1f);
@@ -361,14 +386,15 @@ namespace TribunalZureta
         // Devolve o quanto a sala treme.
         private float Martelar(float relogio)
         {
-            var angulo = Mathf.Max(Levantado(relogio, _primeiraMartelada), Levantado(relogio, _primeiraMartelada + EntreMarteladas));
+            var angulo = Mathf.Max(Levantado(relogio, _primeiraMartelada), _quantasMarteladas < 2 ? 0f : Levantado(relogio, _primeiraMartelada + EntreMarteladas));
             _martelo.Girar(GiroDoMartelo - 42f * angulo);
             var batida = _primeiraMartelada + (_marteladas == 0 ? 0f : EntreMarteladas);
-            if (_marteladas < 2 && relogio >= batida)
+            if (_marteladas < _quantasMarteladas && relogio >= batida)
             {
                 _marteladas++;
                 TocarConfirmar();
             }
+            if (MenosMovimento.Ligado) return 0f;
             var desde = _marteladas == 0 ? 1f : relogio - _primeiraMartelada - (_marteladas == 1 ? 0f : EntreMarteladas);
             return desde < 0.25f ? -5f * (1f - desde * 4f) * Mathf.Abs(Mathf.Cos(desde * 60f)) : 0f;
         }

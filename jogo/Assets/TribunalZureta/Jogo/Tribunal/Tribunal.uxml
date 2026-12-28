@@ -27,6 +27,8 @@
                 <ui:VisualElement name="cortina-dir" picking-mode="Ignore" />
                 <ui:VisualElement name="bambolina" picking-mode="Ignore" />
                 <ui:VisualElement name="narrador" picking-mode="Ignore" />
+                <ui:VisualElement name="plateia" picking-mode="Ignore" />
+                <ui:Label name="plateia-plaqueta" class="plateia-plaqueta" picking-mode="Ignore" />
                 <ui:VisualElement name="balcao" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:Label name="aviso" text="#partida.sem-caso" class="aviso-da-sala" picking-mode="Ignore" />
@@ -35,14 +37,17 @@
                 <ui:VisualElement class="painel-linha">
                     <ui:Label text="#partida.paciencia" class="painel-rotulo" />
                     <ui:VisualElement class="medidor"><ui:VisualElement name="paciencia" class="medidor-cheio medidor-cheio--paciencia" /></ui:VisualElement>
+                    <ui:VisualElement name="paciencia-seta" class="medidor-seta" />
                 </ui:VisualElement>
                 <ui:VisualElement class="painel-linha">
                     <ui:Label text="#partida.regras" class="painel-rotulo" />
                     <ui:VisualElement class="medidor"><ui:VisualElement name="regras" class="medidor-cheio" /></ui:VisualElement>
+                    <ui:VisualElement name="regras-seta" class="medidor-seta" />
                 </ui:VisualElement>
                 <ui:VisualElement class="painel-linha">
                     <ui:Label text="#partida.irritacao" class="painel-rotulo" />
                     <ui:VisualElement class="medidor"><ui:VisualElement name="irritacao" class="medidor-cheio medidor-cheio--irritacao" /></ui:VisualElement>
+                    <ui:VisualElement name="irritacao-seta" class="medidor-seta medidor-seta--sobe" />
                 </ui:VisualElement>
                 <ui:Label name="painel-fala" class="painel-fala" />
                 <ui:Label name="painel-fase" class="painel-nota painel-nota--fase" />
@@ -82,6 +87,9 @@
             <ui:VisualElement name="legenda" class="legenda" picking-mode="Ignore">
                 <ui:Label name="legenda-quem" class="legenda-quem" picking-mode="Ignore" />
                 <ui:Label name="legenda-texto" class="legenda-texto" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="carimbo-lugar" picking-mode="Ignore">
+                <ui:Label name="carimbo" class="carimbo" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:Button name="pular" text="#partida.pular" class="botao pular-leitura" />
             <ui:VisualElement name="comandos" class="camada" picking-mode="Ignore">

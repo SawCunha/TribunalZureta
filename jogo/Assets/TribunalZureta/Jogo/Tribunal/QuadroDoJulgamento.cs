@@ -25,6 +25,7 @@ namespace TribunalZureta
         private readonly TextField _campo;
         private readonly ScrollView _rolo;
         private readonly List<Placa> _placas = new List<Placa>();
+        private readonly PiscaDosMedidores _pisca;
         private readonly int _letras;
         private Focusable _antes;
         private Action _aoPular;
@@ -45,6 +46,7 @@ namespace TribunalZureta
             _paciencia = tela.Q("paciencia");
             _regras = tela.Q("regras");
             _irritacao = tela.Q("irritacao");
+            _pisca = new PiscaDosMedidores(tela);
             _legenda = tela.Q("legenda");
             _quem = tela.Q<Label>("legenda-quem");
             _texto = tela.Q<Label>("legenda-texto");
@@ -102,8 +104,12 @@ namespace TribunalZureta
             _texto.text = texto != null && texto.Length > _letras ? "..." + texto.Substring(texto.Length - _letras) : texto;
         }
 
-        public void Atualizar(Julgamento j, string nome)
+        public void Animar(float segundos) => _pisca.Animar(segundos);
+
+        /// <param name="avisar">Ver <see cref="PiscaDosMedidores.Conferir"/>.</param>
+        public void Atualizar(Julgamento j, string nome, bool avisar = true)
         {
+            _pisca.Conferir(j, avisar);
             _painel.style.display = DisplayStyle.Flex;
             _nome.text = nome;
             _paciencia.Escalar((float)j.Paciencia / j.Juiz.Paciencia, 1f);

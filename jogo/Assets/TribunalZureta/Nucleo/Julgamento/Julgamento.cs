@@ -254,7 +254,9 @@ namespace TribunalZureta
         public Pena? PenaAntesDoRecurso { get; private set; }
 
         /// <summary>Prova pesa mais com juiz correto; humor pesa mais com juiz torto, mas sempre vale algo.</summary>
-        public double Total => (20 * Nivel * Provas + (120 - 16 * Nivel) * Humor) / 100.0;
+        public double Total => Somar(Nivel, Provas, Humor);
+
+        internal static double Somar(int nivel, int provas, int humor) => (20 * nivel * provas + (120 - 16 * nivel) * humor) / 100.0;
 
         /// <summary>Quanto cada prova e cada ponto de humor somam ao <see cref="Total"/> com o juiz neste nível.</summary>
         public static double PesoDaProva(int nivel) => 20 * nivel / 100.0;

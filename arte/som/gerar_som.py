@@ -17,6 +17,7 @@ INSTRUMENTOS = {
     "tuba": (58, 38, 2.5), "pizz-grave": (45, 50, 1.5), "pizz-agudo": (45, 65, 1.2), "fagote": (70, 53, 3), "clarinete": (71, 74, 3),
     "xilofone": (13, 79, 1.2), "orgao": (19, 57, 4), "timpano": (47, 45, 2.5),
     "bloco-agudo": (None, 76, .6), "bloco-grave": (None, 77, .6), "bumbo": (None, 35, 1.2), "caixa": (None, 38, .8), "prato": (None, 49, 2.5),
+    "vozes": (53, 62, 3),
     "triangulo": (None, 81, 1.5), "maraca": (None, 70, .4), "cuica": (None, 79, .8), "cuica-curta": (None, 78, .5), "vibraslap": (None, 58, 2),
 }
 
@@ -64,7 +65,7 @@ class Sessao:
                 ("track.new", {"rows": [{"kind": "instrument", "format": "stereo", "name": n, "timebase": "ticks"} for n in nomes] + [{"kind": "master", "format": "stereo", "name": "Mestre"}]})]
         for n in nomes:
             prog, raiz, _ = INSTRUMENTOS[n]
-            sustenta = n in ("fagote", "clarinete", "tuba", "orgao")
+            sustenta = n in ("fagote", "clarinete", "tuba", "orgao", "vozes")
             par = {"root_note": raiz if prog is not None else 60, "key_track": 1 if prog is not None else 0, "velocity": 85,
                    "play_mode": 0 if sustenta else 1, "release": 90 if sustenta else 400, "attack": 4 if n == "clarinete" else 1}
             cmds.append(("mix.sampler_load", {"track": n, "path": str(AMOSTRAS / f"{n}.wav"), "params": par}))
@@ -207,12 +208,23 @@ def cenas():
     s.bounce(UNITY / "derrota.wav", MESTRE["derrota"], 0, 4.4, sala=20)
 
 
-MESTRE = {"musica-menu": -3, "abertura": -1, "foco": 0, "confirmar": 0, "voltar": 0, "sessao": 4, "vitoria": 1, "derrota": 2}    # dB no volume geral
+def plateia():
+    s = Sessao("plateia-ooh", 60, 3)                                                     # sobe de susto, segura e desce, com cada um atrasado
+    s.mesa = {"vozes": (0, 0), "fagote": (-14, .2)}
+    for k, (ini, base) in enumerate(((0, 57), (.03, 62), (.05, 53), (.08, 65), (.06, 60))):
+        for passo, (t, d, sobe) in enumerate(((0, .13, 0), (.11, .13, 2), (.22, .5, 4), (.7, .16, 2), (.84, .3, -1))):
+            s.nota("vozes", base + sobe, ini + t, d, (74, 88, 106, 84, 62)[passo] - 3 * k)
+    s.nota("fagote", 45, .22, .5, 70)
+    s.bounce(UNITY / "plateia-ooh.wav", MESTRE["plateia-ooh"], 0, 1.6, sala=26, decay=.9)
+
+
+MESTRE = {"plateia-ooh": -7, "musica-menu": -3, "abertura": -1, "foco": 0, "confirmar": 0, "voltar": 0, "sessao": 4, "vitoria": 1, "derrota": 2}    # dB no volume geral
 
 if __name__ == "__main__":
     UNITY.mkdir(parents=True, exist_ok=True)
     gravar_amostras()
-    musica(); abertura(); efeitos(); cenas()
+    partes = {"musica": musica, "abertura": abertura, "efeitos": efeitos, "cenas": cenas, "plateia": plateia}
+    for parte in sys.argv[1:] or partes: partes[parte]()    # `plateia` como argumento compõe só essa parte
     for f in sorted(UNITY.glob("*.wav")):
         m = rodar("ffmpeg", "-hide_banner", "-nostats", "-i", f, "-af", "ebur128=peak=true:framelog=quiet", "-f", "null", "-")
         seg = re.search(r"Duration: ([\d:.]+)", m)[1]

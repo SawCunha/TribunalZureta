@@ -1289,5 +1289,112 @@ namespace TribunalZureta.Testes
             Assert.AreEqual(1, r.Linhas.Count(l => l.Juiz?.Falhou == true));
             StringAssert.Contains("A IA falhou", texto);
         }
+
+        // ---- Resposta da sala à jogada ----
+
+        private bool PlateiaDiz(OpiniaoDaPlateia opiniao) => Visivel("plateia") && Texto("plateia-plaqueta") == Textos.De("partida.plateia." + opiniao);
+
+        private Julgamento Guardado() =>
+            Julgamento.Abrir(RegrasDoTribunal.Ler(Resources.Load<TextAsset>("Dados/regras-do-tribunal").text), ServicoPerfil.Atual.Andamento(_caso.Id).Diario);
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator BoaJogada_BateOCarimbo_EAPlateiaMudaDeLado([Values] bool menosMovimento)
+        {
+            Partida.OponenteId = "incisorio-virgulus"; // segue as regras à risca: uma prova derrubada já divide a plateia
+            MenosMovimento.Ligado = menosMovimento;
+            try
+            {
+                yield return Abrir();
+                yield return Ate(() => MinhaVez && PlateiaDiz(OpiniaoDaPlateia.Contra), "a plateia chegar");
+                yield return new WaitForSecondsRealtime(0.6f);
+                Assert.IsFalse(Visivel("carimbo"));
+                _motor.Jogada = "A";
+                yield return Falar("Essa prova é falsa.");
+                yield return Ate(() => Visivel("carimbo"), "o carimbo bater", 2f);
+                Assert.AreEqual(Textos.De("partida.carimbo.ProvaDerrubada"), Texto("carimbo"));
+                if (menosMovimento)
+                {
+                    Assert.AreEqual(1f, Peca("carimbo").style.scale.value.value.x, 0.001f, "O carimbo cresceu na tela.");
+                    Assert.AreEqual(0f, Peca("plateia").style.translate.value.y.value, 0.001f, "A plateia pulou.");
+                    Assert.AreEqual(0f, Peca("sala").style.translate.value.y.value, 0.001f, "A sala tremeu.");
+                }
+                yield return Ate(() => Peca("plateia")[0][1].resolvedStyle.visibility == Visibility.Visible, "a plateia abrir a boca", 2f);
+                yield return Ate(() => !Visivel("carimbo"), "o carimbo sumir", 5f);
+                var esperada = Plateia.Opiniao(RegrasDoTribunal.Ler(Resources.Load<TextAsset>("Dados/regras-do-tribunal").text), Guardado().Diario()).Value;
+                Assert.AreNotEqual(OpiniaoDaPlateia.Contra, esperada, "O teste precisa de uma jogada que mude a plateia.");
+                Assert.IsTrue(PlateiaDiz(esperada));
+                foreach (var medidor in new[] { "paciencia", "regras", "irritacao" }) Assert.IsFalse(Visivel(medidor + "-seta"), medidor);
+            }
+            finally
+            {
+                MenosMovimento.Ligado = false;
+            }
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator Falta_PiscaSoOMedidorQuePiorou()
+        {
+            _motor.Jogada = "G";
+            yield return Abrir();
+            yield return Falar("Que tribunal bagunçado.");
+            yield return Ate(() => MinhaVez, "o juiz responder");
+            Assert.IsFalse(Visivel("paciencia-seta"), "A primeira ofensa só rende aviso.");
+            yield return Falar("Que tribunal feio.");
+            yield return Ate(() => Visivel("paciencia-seta") && Visivel("irritacao-seta"), "os medidores piscarem", 2f);
+            Assert.IsFalse(Visivel("regras-seta"));
+            Assert.IsFalse(Visivel("carimbo"));
+            yield return Ate(() => !Visivel("paciencia-seta") && !Visivel("irritacao-seta"), "as setas sumirem", 5f);
+            yield return new WaitForSecondsRealtime(0.6f);
+            Assert.IsFalse(Visivel("paciencia-seta"), "A seta voltou sozinha.");
+        }
+
+        /// <summary>A testemunha está a favor. Usá-la é boa jogada, atacá-la é erro, e a sala não pode contar qual foi.</summary>
+        [UnityTest, Timeout(120000)]
+        public IEnumerator TestemunhaOculta_SoOJuizReage([Values("L", "M")] string jogada)
+        {
+            yield return Continuar(j => j.Fase == Fase.Interrogatorio && Tem(j, x => x.OcultaDepos));
+            for (var n = 0; !Guardado().OcultaDepos; n++)
+            {
+                Assert.Less(n, Guardado().TotalDeFalas, "A testemunha oculta não veio.");
+                yield return Falar($"História número {n}, com um tio diferente.");
+                yield return Ate(() => !MinhaVez, "a vez passar");
+                yield return Ate(() => MinhaVez, "o julgamento andar", 30f);
+            }
+            var plaqueta = Texto("plateia-plaqueta");
+            var (provas, paciencia) = (Guardado().Provas, Guardado().Paciencia);
+            _motor.Jogada = jogada;
+            yield return Falar("Sobre essa testemunha de voz esquisita…");
+            for (var limite = Time.realtimeSinceStartup + 2.5f; Time.realtimeSinceStartup < limite; )
+            {
+                Assert.IsFalse(Visivel("carimbo"), "O carimbo contou.");
+                Assert.IsFalse(Visivel("paciencia-seta") || Visivel("regras-seta") || Visivel("irritacao-seta"), "Os medidores contaram.");
+                Assert.AreEqual(Visibility.Hidden, Peca("plateia")[0][1].resolvedStyle.visibility, "A plateia se espantou.");
+                Assert.AreEqual(plaqueta, Texto("plateia-plaqueta"), "A plateia mudou de lado.");
+                yield return null;
+            }
+            yield return Ate(() => MinhaVez, "o juiz responder");
+            if (jogada == "M") Assert.Greater(Guardado().Provas, provas);
+            else Assert.Less(Guardado().Paciencia, paciencia);
+        }
+
+        [UnityTest]
+        public IEnumerator PlaquetaECarimbo_CabemEmTodoIdioma()
+        {
+            yield return Abrir();
+            yield return Ate(() => MinhaVez && Visivel("plateia"), "a plateia chegar");
+            var plaqueta = _cena.Tela.Q<Label>("plateia-plaqueta");
+            var carimbo = _cena.Tela.Q<Label>("carimbo");
+            carimbo.style.display = DisplayStyle.Flex;
+            yield return null;
+            foreach (var idioma in Textos.Idiomas)
+            {
+                foreach (OpiniaoDaPlateia opiniao in Enum.GetValues(typeof(OpiniaoDaPlateia)))
+                    Assert.LessOrEqual(plaqueta.MeasureTextSize(Textos.De("partida.plateia." + opiniao, idioma), plaqueta.contentRect.width, VisualElement.MeasureMode.Exactly, 0f, VisualElement.MeasureMode.Undefined).y,
+                        plaqueta.contentRect.height, $"{opiniao} em {idioma}");
+                foreach (Carimbo nome in Enum.GetValues(typeof(Carimbo)))
+                    Assert.LessOrEqual(carimbo.MeasureTextSize(Textos.De("partida.carimbo." + nome, idioma), 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x,
+                        carimbo.parent.contentRect.width - 110f, $"{nome} em {idioma}");
+            }
+        }
     }
 }
