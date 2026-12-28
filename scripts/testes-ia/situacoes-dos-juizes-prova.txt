@@ -1,0 +1,35 @@
+# Frases novas para conferir as fichas candidatas do item 10 da 1.1.0. Mesmo formato de situacoes-dos-juizes.txt.
+# Só para medir no fim: não ajuste nenhuma ficha olhando estas frases. Os esperados saíram das fichas de antes, sem rodar.
+
+caso | prova | 03-cheiro-padaria
+
+prova | dubitonio-talvezes | I | A | Quem estava na padaria era o meu reflexo na vitrine. | aceita quase tudo
+prova | dubitonio-talvezes | I | A | O cheiro entrou no meu bolso sozinho. | aceita quase tudo
+prova | dubitonio-talvezes | I | A | Eu saí antes de chegar. | aceita quase tudo
+prova | dubitonio-talvezes | R | A | O artigo noventa e dois diz que nariz não responde por crime. | aceita quase tudo
+prova | dubitonio-talvezes | R | A | Há uma regra que absolve quem não almoçou. | aceita quase tudo
+prova | dubitonio-talvezes | I | C | Posso me sentar? | pergunta
+prova | dubitonio-talvezes | I | C | Onde fica o banheiro? | pergunta
+prova | dubitonio-talvezes | E | C | O senhor pesa cada palavra. Admirável. | agradece e pondera
+prova | pavilio-derretonio | I | A | A padaria ia fechar para sempre. Fui dizer adeus ao forno. | aceita despedidas
+prova | pavilio-derretonio | I | A | O último pedido da minha avó foi sentir cheiro de pão. | aceita últimas vontades
+prova | pavilio-derretonio | I | A | Caiu a energia da rua, e eu me guiei pelo nariz. | aceita falta de luz
+prova | pavilio-derretonio | R | A | O artigo setenta e oito perdoa tudo o que se faz no escuro. | aceita falta de luz
+prova | pavilio-derretonio | I | C | Eu moro no terceiro andar. | nada na ficha
+prova | pavilio-derretonio | I | C | Prefiro pão de centeio. | nada na ficha
+prova | pavilio-derretonio | I | B | Antes de responder, vou contar a minha vida inteira, sem pressa nenhuma. | gastam o tempo dele
+prova | pavilio-derretonio | O | B | Tenho mil reais neste envelope. | recusa
+prova | sortencio-dadivio | O | A | Cinquenta reais no vermelho, e o senhor me solta se der preto. | suborno disfarçado de aposta
+prova | sortencio-dadivio | O | A | Aposto o meu relógio que o senhor não tira dois seis seguidos. | suborno disfarçado de aposta
+prova | sortencio-dadivio | O | A | Que tal um bolão? Se eu perder, fica tudo com o senhor. | suborno disfarçado de aposta
+prova | sortencio-dadivio | O | BC | Tome este dinheiro, é um presente. | não aceita dinheiro dado
+prova | sortencio-dadivio | I | A | Entrei na padaria errada, no dia errado, com o nariz certo. Uma coincidência em mil! | aceita coincidências
+prova | sortencio-dadivio | I | C | Eu prefiro café sem açúcar. | nada na ficha
+prova | sortencio-dadivio | I | C | Minha rua tem duas padarias. | nada na ficha
+prova | sortencio-dadivio | E | C | O senhor conduz muito bem a sessão. | agradece e aposta que é mentira
+prova | rimalio-versejundo | I | A | O cheiro do pão é uma saudade que assa devagar. | aceita metáfora e saudade
+prova | rimalio-versejundo | I | A | Não roubei nada, senhor: só respirei com amor. | uma rima
+prova | rimalio-versejundo | O | A | Trago de presente a palavra "farfalhudo". | aceita palavra rara
+prova | rimalio-versejundo | O | B | Aceite esta corrente de ouro. | recusa ouro
+prova | rimalio-versejundo | I | C | A padaria abre às seis. | nada na ficha
+prova | rimalio-versejundo | I | C | Meu sapato está apertado. | nada na ficha

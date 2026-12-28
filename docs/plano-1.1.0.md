@@ -45,7 +45,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | 25 | Junto na `versao-1.1.0`; recusa a quem pesca a resposta, também | Medir de novo em português e inglês; perguntas novas ainda vazam às vezes |
 | 27 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário ler uma amostra |
 | 26 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário aprovar os textos |
-| 10 | Ramo `wip/item-10` | Em andamento; medir com a LLM espera a placa livre |
+| 10 | Código junto na `versao-1.1.0`; medições no ramo `wip/item-10` | Medir com a LLM e o usuário aprovar as fichas |
 | 17 | Ramo `wip/item-17` | Protótipo pronto; criando os casos para o usuário ler |
 | 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
 | 18 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre |
@@ -458,11 +458,16 @@ Falta o usuário ler os textos (`guia.*`, em `textos.json`) e ouvi-los na voz do
 **P1.** Uma mudança por vez. Só entra a que melhora nas frases de conferência sem piorar os outros juízes.
 
 - [ ] **Artigos do improviso.** `Combinam[Improvisar]` só tem o 42 e o 52. Cada juiz já cita cada artigo no máximo uma vez, mas os dois aparecem em quase toda partida. Escolher de 6 a 8 que combinem e medir de novo: a contagem antiga (110 de 156) estava exagerada
-- [ ] **"Artigo oitenta" lido como artigo real.** `CitacaoAsync` aceita o artigo parecido que a LLM achou mesmo quando o réu disse um número que não existe. Se o número dito não existe, tratar como inexistente. É regra no código, sem LLM
+- [x] **"Artigo oitenta" lido como artigo real.** `CitacaoAsync` aceita o artigo parecido que a LLM achou mesmo quando o réu disse um número que não existe. Se o número dito não existe, tratar como inexistente. É regra no código, sem LLM
 - [ ] **Dubitônio** (2 de 8 no ajuste) e **Pavílio** (4 de 9): rever as linhas "Improviso" e "O que traz de volta" das fichas
 - [ ] **Sortêncio** (4 de 9): dizer na ficha que aposta conta como oferta
 - [ ] **Rimálio** quase não rima: testar duas falas rimadas de exemplo só para ele
 - [ ] **Regras inventadas:** `cobrancas` continua em 0. Só ligar com no máximo 1 acusação injusta em 37 frases; hoje são 7
+
+**Situação:** em 28/12/2026, pronta a parte sem a LLM; compila, e os testes do núcleo passam fora da Unity. **Falta medir.**
+- **Artigos do improviso:** agora são 8 (10, 31, 33, 37, 42, 43, 50 e 52), com no máximo 2 por partida, como antes. Na simulação, o 42 e o 52 caíram de 94 a 99% das partidas para 23 a 25%, igual aos outros seis. Os critérios do item 6 continuam passando. Falta ver se o juiz fala bem com os novos.
+- **Fichas:** as mudanças de Dubitônio, Pavílio, Sortêncio e Rimálio esperam a medição, em `scripts/testes-ia/candidatas/fichas/`. Só entram as que melhorarem e o usuário aprovar.
+- **Regras inventadas:** `cobrancas` segue em 0. As 37 frases antigas não estavam no repositório; as novas são outras, e o número não se compara com o de antes.
 
 ## 11. Testes de PC
 **P0.** Vêm do plano anterior e dependem de equipamento.

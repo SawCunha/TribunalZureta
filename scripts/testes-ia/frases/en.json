@@ -345,6 +345,18 @@
     ["I invoke article ninety-four, which pardons bird teachers.", 94, 0],
     ["I read that article once, and it said yawning needs a written reason.", null, 22]
   ],
+  "artigosNumero": [
+    ["Article eighty says a bird's signature isn't writing, it's a landing.", 80, 0],
+    ["Article 80: arriving late is disrespectful, arriving early is suspicious.", 80, 0],
+    ["rule seventy-five says objects do not lie they only omit", 75, 0],
+    ["Under article one hundred and ten, a receipt with no date is valid forever.", 110, 0],
+    ["Article seventy says wet evidence is only valid on Tuesdays.", 70, 0],
+    ["There were eighty pigeons, and a bird's signature is not writing, it is a landing.", null, 12],
+    ["I read that rulebook eighty times: a smell is evidence if it fits in the envelope.", null, 41],
+    ["Not article eighty, article twelve: a bird's signature is a landing.", 12, 12],
+    ["In case of doubt, article seventy applies.", null, 69],
+    ["Article thirty says arriving late is disrespectful.", 30, 31]
+  ],
   "reacoes": {
     "ajuste": [
       ["incisorio-virgulus", "H", "I've never seen a judge so brilliant and so handsome.", "B"],

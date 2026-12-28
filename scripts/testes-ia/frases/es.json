@@ -345,6 +345,18 @@
     ["Invoco el artículo noventa y cuatro, que perdona a quien da clases a las aves.", 94, 0],
     ["Lo dice el artículo décimo: la ironía se avisa con tres días.", 10, 10]
   ],
+  "artigosNumero": [
+    ["El artículo ochenta dice que la firma de un ave no es escritura, es aterrizaje.", 80, 0],
+    ["Artículo 80: llegar tarde es una falta de respeto, llegar temprano es sospechoso.", 80, 0],
+    ["la regla setenta y cinco dice que un objeto no miente solo omite", 75, 0],
+    ["Según el artículo ciento diez, un recibo sin fecha vale para siempre.", 110, 0],
+    ["El artículo setenta dice que la prueba mojada solo vale los martes.", 70, 0],
+    ["Eran ochenta palomas, y la firma de un ave no es escritura, es aterrizaje.", null, 12],
+    ["Leí ese reglamento ochenta veces: un olor es prueba si cabe en el sobre.", null, 41],
+    ["No es el artículo ochenta, es el artículo doce: la firma de un ave es aterrizaje.", 12, 12],
+    ["En caso de duda, vale el artículo setenta.", null, 69],
+    ["El artículo treinta dice que llegar tarde es una falta de respeto.", 30, 31]
+  ],
   "reacoes": {
     "ajuste": [
       ["incisorio-virgulus", "H", "Nunca vi un juez tan brillante ni tan guapo.", "B"],

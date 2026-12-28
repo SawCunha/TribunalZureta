@@ -106,6 +106,34 @@ internal sealed class Relatorios
         return tudo;
     }
 
+    /// <summary>Quanto o juiz cita por conta própria, e o que se repete de uma partida para outra. Com recurso (revisão).</summary>
+    public void Artigos(Candidata candidata, IEnumerable<Jogador> jogadores)
+    {
+        foreach (var p in jogadores)
+        {
+            var casos = _simulador.Jogar(candidata, p, Recurso.Revisao);
+            var todas = casos.SelectMany(d => d).ToList();
+            var artigos = todas.SelectMany(d => d.Sugeridos).Where(s => s.Artigo != null).GroupBy(s => s.Artigo.Value).OrderByDescending(g => g.Count()).ThenBy(g => g.Key);
+            _saida.WriteLine($"## {p.Id}\n| Artigo | Jogadas | % das partidas em que sai |\n|---|---|---|");
+            // Cada artigo sai no máximo uma vez por partida: contar as citações é contar as partidas.
+            foreach (var g in artigos) _saida.WriteLine($"| {g.Key} | {string.Join(", ", g.Select(s => s.Jogada).Distinct().OrderBy(j => j))} | {100.0 * g.Count() / todas.Count:0.0} |");
+
+            _saida.WriteLine("\n| Juiz do caso | Citações por partida | No improviso | % dos improvisos com artigo | Artigo mais comum, % das partidas |\n|---|---|---|---|---|");
+            for (var c = 0; c < casos.Length; c++) LinhaDosArtigos(_simulador.Casos[c].Juiz, casos[c]);
+            LinhaDosArtigos("todos", todas);
+            _saida.WriteLine();
+        }
+    }
+
+    private void LinhaDosArtigos(string nome, IReadOnlyCollection<Desfecho> partidas)
+    {
+        var citou = partidas.SelectMany(d => d.Sugeridos).Where(s => s.Artigo != null).ToList();
+        var improvisos = partidas.SelectMany(d => d.Sugeridos).Where(s => s.Jogada == Jogada.Improvisar).ToList();
+        var comArtigo = improvisos.Count(s => s.Artigo != null);
+        var comum = citou.GroupBy(s => s.Artigo.Value).OrderByDescending(g => g.Count()).First();
+        _saida.WriteLine($"| {nome} | {1.0 * citou.Count / partidas.Count:0.0} | {1.0 * comArtigo / partidas.Count:0.0} | {100.0 * comArtigo / improvisos.Count:0.0} | {comum.Key}: {100.0 * comum.Count() / partidas.Count:0.0} |");
+    }
+
     /// <summary>As tabelas de docs/plano-1.1.0.md. Os números do plano estão copiados aqui para comparar.</summary>
     public void TabelasDoPlano(Candidata com34, Candidata com22, Candidata com15, Candidata nova)
     {

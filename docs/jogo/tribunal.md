@@ -122,6 +122,8 @@ Na cena, `TribunalEmCena.Acoes.Ligar(AcaoRapida.X, metodo)` acende um botão da 
 
 **Memória e citação:** `MemoriaDoJuiz` tira os fatos do histórico do save, `FalasMarcantes.Pior` e `Melhor` escolhem a fala, e `SessaoPessoal.cs` monta o pedido. A fala do jogador vai como citação, limpa e curta, nunca como ordem. Pular fica em `JulgamentoPulado.cs`, sobre `Conversa.Pular`.
 
+**Número de artigo:** `ArtigosDaFala` lê os números ditos. Se nenhum existe no regulamento, a citação não vale, mesmo que um artigo de verdade diga algo parecido; a exceção é "na dúvida, vale o artigo setenta", que é o texto do 69. No improviso, o juiz sorteia entre 8 artigos e cita no máximo 2 por partida. Contar quanto cada um sai: `dotnet run --project scripts/equilibrio -- artigos`.
+
 **Música e sons** (`TrilhaDoJulgamento.cs`): a versão calma e a tensa tocam juntas, e a passagem segue só a paciência. Nenhum som pode seguir algo que o jogo esconde, como o lado da testemunha oculta. Tudo abaixa enquanto alguém fala e quase some com o microfone aberto. Martelo fraco em aberturas e broncas, médio na boa jogada e forte na sentença.
 
 **Primeira partida guiada:** `GuiaDaPartida` decide qual aviso serve agora, e `JulgamentoGuiado.cs` o lê na voz do Microfônio. Chame `GuiarAsync` só entre falas, com a vez do réu fechada. O guia ensina que existem prova falsa e furo no depoimento, mas nunca diz quais. Modo que não passe por `Perfil.RegistrarJulgamento` precisa chamar `Perfil.EncerrarGuia` no fim.

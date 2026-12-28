@@ -15,7 +15,8 @@ using TribunalZureta;
 ///   partida roteiro.txt saida.md --juiz id [--caso id] [--rodadas N]
 ///       joga as falas do roteiro, uma por linha, e conta as palavras que o juiz repete
 /// --palavras balde,pano conta em quantas falas da partida cada uma aparece.
-/// Nos dois, --direcao arquivo.json troca só as partes escritas nele (ver scripts/testes-ia/candidatas/), sem mexer na direção do jogo.
+/// Nos dois, --direcao arquivo.json troca só as partes escritas nele (ver scripts/testes-ia/candidatas/), sem mexer na direção do jogo,
+/// e --ficha arquivo.json faz o mesmo com a ficha de um juiz (ver FichasCandidatas.cs).
 /// </summary>
 internal sealed class Medicao
 {
@@ -30,9 +31,14 @@ internal sealed class Medicao
     private readonly StringBuilder _saida = new StringBuilder();
 
     private readonly string _direcao;
+    private readonly FichasCandidatas _fichas;
+    // Improvisos em que o jogo mandou citar um artigo, e em quantos o juiz citou.
+    private readonly List<(int Artigo, bool Citou)> _sugeridos = new List<(int, bool)>();
+    private int _improvisos;
 
-    private Medicao(ILinguagem llm, Idioma idioma, string direcao)
+    private Medicao(ILinguagem llm, Idioma idioma, string direcao, string fichas)
     {
+        _fichas = new FichasCandidatas(fichas);
         _llm = new Gravador(llm);
         _idioma = idioma;
         _codigo = idioma == Idioma.Ingles ? "en" : idioma == Idioma.Espanhol ? "es" : "pt-BR";
@@ -57,7 +63,7 @@ internal sealed class Medicao
         using (var llm = new ServidorLlm(arquivos, idioma, controle))
         {
             await llm.LigarAsync(CancellationToken.None);
-            var medicao = new Medicao(llm, idioma, Opcao("direcao", null));
+            var medicao = new Medicao(llm, idioma, Opcao("direcao", null), Opcao("ficha", null));
             if (args[comando] == "reacoes") await medicao.Reacoes(linhas, int.Parse(Opcao("rodadas", "0")), Opcao("grupo", null), Opcao("juiz", null));
             else await medicao.Partidas(linhas, Opcao("juiz", null) ?? throw new ArgumentException("Falta --juiz."), Opcao("caso", "02-pombo-aluguel"), int.Parse(Opcao("rodadas", "1")), Opcao("palavras", "").Split(',', StringSplitOptions.RemoveEmptyEntries));
             File.WriteAllText(args[comando + 2], medicao._saida.ToString());
@@ -90,7 +96,11 @@ internal sealed class Medicao
                     // Uma semente por fala: com a mesma, o juiz sortearia sempre os mesmos artigos para citar.
                     var sessao = Sessao(causa, casos[grupo], id, n * 1000 + contas.Count);
                     var dito = await Responder(sessao, fala);
-                    Escrever($"    - [{dito.lance.Jogada}, {dito.lance.Direcao}{dito.reacao}] {dito.resposta}");
+                    var artigo = dito.lance.ArtigoSugerido;
+                    Escrever($"    - [{dito.lance.Jogada}, {dito.lance.Direcao}{dito.reacao}{(artigo == null ? "" : $", artigo {artigo}")}] {dito.resposta}");
+                    if (dito.lance.Jogada != Jogada.Improvisar) continue;
+                    _improvisos++;
+                    if (artigo != null) _sugeridos.Add((artigo.Value, Citou(dito.resposta, artigo.Value)));
                 }
             }
         }
@@ -102,6 +112,16 @@ internal sealed class Medicao
                 string.Join(", ", firmes.GroupBy(c => c.tipo).Select(t => $"{t.Key} {t.Count(c => c.certa)}/{t.Count()}")));
             Escrever("  " + string.Join("; ", firmes.GroupBy(c => c.juiz).Select(j => $"{j.Key} {j.Count(c => c.certa)}/{j.Count()}")));
         }
+        if (_improvisos > 0)
+            Escrever($"- artigos no improviso: pedidos em {_sugeridos.Count} de {_improvisos} respostas; citados em {_sugeridos.Count(s => s.Citou)}. Citados de pedidos, por artigo: "
+                + string.Join(", ", _sugeridos.GroupBy(s => s.Artigo).OrderBy(g => g.Key).Select(g => $"{g.Key}: {g.Count(s => s.Citou)}/{g.Count()}")));
+    }
+
+    /// <summary>Pelo número ou por duas palavras compridas do texto. É aproximado: confira lendo.</summary>
+    private bool Citou(string resposta, int artigo)
+    {
+        var ditas = new HashSet<string>(LeituraDaFala.Palavras(resposta));
+        return LeituraDaFala.NumeroDeArtigo(resposta) == artigo || LeituraDaFala.Palavras(_tabela.De("artigo." + artigo, _codigo)).Where(p => p.Length > 4).Distinct().Count(ditas.Contains) > 1;
     }
 
     private async Task Partidas(List<string> falas, string juizId, string casoId, int rodadas, string[] procuradas)
@@ -159,7 +179,7 @@ internal sealed class Medicao
         return causa;
     }
 
-    private FichaDoJuiz Ficha(string id) => FichaDoJuiz.Ler(Texto(FichaDoJuiz.Caminho(id, _codigo)));
+    private FichaDoJuiz Ficha(string id) => _fichas.Ler(Texto(FichaDoJuiz.Caminho(id, _codigo)), id, _codigo);
     private static string Texto(string caminho) => File.ReadAllText(Recursos + caminho + ".json");
 
     private void Escrever(string linha)

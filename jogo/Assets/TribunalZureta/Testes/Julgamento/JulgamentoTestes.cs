@@ -270,6 +270,28 @@ namespace TribunalZureta.Testes
         }
 
         [Test]
+        public void ArtigosDoImproviso_VariamEntrePartidas_ENoMaximoDoisEmCada()
+        {
+            var vistos = new HashSet<int>();
+            for (var semente = 1; semente <= 100; semente++)
+            {
+                var j = new Julgamento(Regras(), Pombo, Incisorio, Papel.Bandido, Idioma.Portugues, LadoDaTestemunha.Contra, new Random(semente));
+                var naPartida = new List<int>();
+                while (j.Fase == Fase.Interrogatorio)
+                {
+                    if (j.Jogar(Neutra, Jogada.Improvisar).ArtigoSugerido is int artigo) naPartida.Add(artigo);
+                    j.Reagir(ReacaoDoJuiz.Indiferente);
+                }
+                Assert.LessOrEqual(naPartida.Count, 2);
+                CollectionAssert.AllItemsAreUnique(naPartida);
+                vistos.UnionWith(naPartida);
+            }
+            Assert.That(vistos.Count, Is.InRange(6, 8));
+            // Citar um contraditório ensinaria a travar o formalista.
+            Assert.Less(vistos.Max(), 53);
+        }
+
+        [Test]
         public void ArtigoDoSetentaEmDiante_SoOFormalistaAceitaSempre()
         {
             var formalista = Novo(Incisorio);

@@ -169,13 +169,24 @@ namespace TribunalZureta
             return int.TryParse(resposta, out var numero) ? (numero, Array.Empty<string>()) : throw new FalhaDeMotorException($"Contagem inválida: \"{resposta}\".");
         }
 
-        /// <summary>Que artigo o réu citou, pelo número e pelo conteúdo, e se ele serve ao caso.</summary>
+        /// <summary>Que artigo o réu citou, pelo número e pelo conteúdo, e se ele serve ao caso. Número que o regulamento não tem nunca vira um artigo parecido.</summary>
         public async Task<Citacao> CitacaoAsync(string fala, CancellationToken cancelar)
         {
             var textos = _causa.Textos.Artigo;
+            var ditos = ArtigosDaFala.Numeros(fala);
+            var soInexistentes = ArtigosDaFala.SoInexistentes(ditos);
+            // "Artigo oitenta" não existe, e a LLM acharia um parecido pelo conteúdo.
+            if (soInexistentes && !ArtigosDaFala.PodeSerOUltimo(fala, ditos)) return new Citacao(ditos[0], null, false);
             var resposta = await PerguntarAsync(_artigos, $"\"{Limpa(fala)}\" ->", "root ::= \"0\" | [1-9] | [1-6] [0-9]", cancelar).ConfigureAwait(false);
             if (!int.TryParse(resposta, out var numero)) throw new FalhaDeMotorException($"Artigo inválido: \"{resposta}\".");
-            var dito = LeituraDaFala.NumeroDeArtigo(fala);
+            // Com dois números, vale o que bate com o conteúdo; senão, o primeiro que existe.
+            var dito = ditos.Contains(numero) ? numero : ditos.Where(Regulamento.Existe).Concat(ditos).Select(n => (int?)n).FirstOrDefault();
+            if (soInexistentes)
+            {
+                if (numero != Regulamento.Artigos) return new Citacao(dito, null, false);
+                // O setenta é do texto do artigo, e não o número que ele citou.
+                dito = null;
+            }
             if (!Regulamento.Existe(numero)) return new Citacao(dito, null, false);
 
             var serve = await PerguntarAsync(

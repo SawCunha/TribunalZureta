@@ -173,6 +173,12 @@ Qwen3.5-9B, pelo mesmo código da partida, com os textos de `direcao-en.json`, `
 - Repetir: `dotnet run --project scripts/motor -- julgar pt-BR perguntas --grupo alvos-prova4`.
 - Mudar a pergunta principal do reconhecimento para corrigir elogios e perguntas piorava as outras jogadas; uma segunda leitura separada resolveu.
 
+## Mudar a ficha de um juiz
+Experimente sem tocar no jogo: ponha a mudança em `scripts/testes-ia/candidatas/fichas/`, meça a base e depois a candidata.
+- `bash scripts/testes-ia/medir-fichas.sh SAIDA base`, depois `... SAIDA dubitonio-improviso`.
+- Rimas do Rimálio: `scripts/testes-ia/contar-rimas.py`. Regras inventadas, em 37 frases: `julgar pt-BR regras`.
+- Só entra a mudança que melhora na conferência sem piorar no ajuste.
+
 ## Fala de 5 minutos
 - **Ouvido:** áudios sintéticos de 5 a 6 minutos. Palavras erradas: 1,9% em português, 2,2% em inglês, 0,6% em espanhol. Ao vivo, medido em português, o texto fica pronto 0,11 s depois do fim da fala; pico de 1,1 GB de RAM. Falta com microfone e gente de verdade.
 - **LLM:** duas partidas inteiras, com recurso, só com falas desse tamanho (Dramélio, Maritaca e Qwen): 9 falas em cada, sem falha, maior pedido de 13,8 mil letras. VRAM da placa até 6,5 GB, sem o jogo aberto.

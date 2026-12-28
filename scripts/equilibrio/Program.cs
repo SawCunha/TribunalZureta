@@ -13,6 +13,7 @@ using TribunalZureta;
 ///   dotnet run --project scripts/equilibrio -- juizes        o mesmo, por juiz e por perfil
 ///   dotnet run --project scripts/equilibrio -- carreira      partidas até vencer cada caso
 ///   dotnet run --project scripts/equilibrio -- criterios     os "Pronto quando" do item 6 do plano da 1.1.0
+///   dotnet run --project scripts/equilibrio -- artigos       em quantas partidas o juiz cita cada artigo por conta própria
 ///   dotnet run --project scripts/equilibrio -- tabelas       as tabelas do plano, ao lado do que está escrito nele
 /// Opções:
 ///   --regras ARQUIVO   candidata; pode ter só o que muda (ver Candidata.cs e candidatas/)
@@ -80,6 +81,7 @@ internal static class Program
                 case "juizes": relatorios.PorJuiz(candidata, escolhidos); break;
                 case "carreira": relatorios.Carreira(candidata, ids.Count == 0 ? new List<Jogador> { Perfil("iniciante"), Perfil("atento"), Perfil("veterano") } : escolhidos); break;
                 case "criterios": ok = relatorios.Criterios(candidata); break;
+                case "artigos": relatorios.Artigos(candidata, ids.Count == 0 ? new List<Jogador> { Perfil("iniciante"), Perfil("atento"), Perfil("veterano") } : escolhidos); break;
                 case "tabelas":
                     if (regras != null) throw new ArgumentException("\"tabelas\" usa as candidatas do plano, sem --regras.");
                     relatorios.TabelasDoPlano(Ler(Pasta + "candidatas/34-falas.json", false), Ler(Pasta + "candidatas/22-falas.json", false), Ler(Pasta + "candidatas/15-falas.json", false), Ler(null, true));

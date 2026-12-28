@@ -34,10 +34,6 @@ namespace TribunalZureta
 
         private static readonly Regex Regulamento = new Regex(@"\b(?:regulamento|reglamento|regulations?|rule ?book)\b", Opcoes);
 
-        // "Regra doze" é jeito comum de citar em inglês e espanhol. A palavra diz o idioma, e com ele o que é número: "once" é onze só em espanhol.
-        private static readonly Regex Artigo = new Regex(
-            @"\b(?:(?<pt>artigos?)|(?<es>articulos?|regla|norma)|(?<en>articles?|rule)|art\b\.?)\s+(?:(?:numero|number|n[.oº°]*)\s+)?(?:(?<algarismo>\d+)|(?=(?<extenso>[a-z]+(?:[\s-]+[a-z]+){0,2})))", Opcoes);
-
         // Menos palavras do que isto não dão duas perguntas.
         private const int PalavrasDeDuasPerguntas = 6;
 
@@ -60,28 +56,6 @@ namespace TribunalZureta
             + @"|(?:eu )?(?:so )?(?:quero|queria|gostaria de|preciso|quiero|quisiera|me gustaria|necesito) (?:saber|entender|uma dica|una pista)"
             + @"|(?:diga|di|cuente|cuenta|de|da|revele|revela|muestre|muestra|explique|explica|ayude|ayuda|senale|senala)(?:me|nos)\b"
             + @"|(?:just )?(?:tell|give|show|help|let) (?:me|us)|reveal|explain|name (?:the|one)|point (?:out|to|me)|i(?: just)? (?:want|need)(?:ed)? to know|i(?:'d| would)(?: just)? like to know)", Opcoes);
-
-        private static readonly Dictionary<string, int> EmPortugues = Numerar(
-            (1, "zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove"),
-            (1, "- uma - - - - - - - - - - - - catorze"),
-            (1, "- primeiro segundo terceiro quarto quinto sexto setimo oitavo nono decimo"),
-            (10, "- - vinte trinta quarenta cinquenta sessenta setenta oitenta noventa cem"));
-
-        private static readonly Dictionary<string, int> EmEspanhol = Numerar(
-            (1, "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve"),
-            (1, "- primero segundo tercero cuarto quinto sexto septimo octavo noveno decimo undecimo duodecimo"),
-            (1, "- primer - tercer"),
-            (10, "- - veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien"));
-
-        private static readonly Dictionary<string, int> EmIngles = Numerar(
-            (1, "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen"),
-            (1, "- first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth"),
-            (10, "- - twenty thirty forty fifty sixty seventy eighty ninety hundred"),
-            (10, "- - twentieth thirtieth fortieth fiftieth sixtieth seventieth eightieth ninetieth hundredth"));
-
-        // "Art." não diz o idioma. Em português primeiro, como sempre foi.
-        private static readonly Dictionary<string, int> EmQualquerUm = EmPortugues.Concat(EmEspanhol).Concat(EmIngles)
-            .GroupBy(p => p.Key).ToDictionary(g => g.Key, g => g.First().Value, StringComparer.Ordinal);
 
         /// <summary>
         /// As perguntas que a fala faz, pelos pontos de interrogação. "Né?" e "certo?" no fim não contam,
@@ -179,35 +153,8 @@ namespace TribunalZureta
             return null;
         }
 
-        /// <summary>O número depois de "artigo", em algarismo ou por extenso, ou null.</summary>
-        public static int? NumeroDeArtigo(string fala)
-        {
-            // Pula "o artigo tal diz..." e segue procurando.
-            foreach (Match m in Artigo.Matches(SemAcento(fala)))
-            {
-                if (m.Groups["algarismo"].Success)
-                {
-                    if (int.TryParse(m.Groups["algarismo"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var numero)) return numero;
-                    continue;
-                }
-                var numeros = m.Groups["pt"].Success ? EmPortugues : m.Groups["es"].Success ? EmEspanhol : m.Groups["en"].Success ? EmIngles : EmQualquerUm;
-                var porExtenso = PorExtenso(m.Groups["extenso"].Value.Split(new[] { ' ', '-', '\t', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries), numeros);
-                if (porExtenso != null) return porExtenso;
-            }
-            return null;
-        }
-
-        private static int? PorExtenso(string[] palavras, Dictionary<string, int> numeros)
-        {
-            if (!numeros.TryGetValue(palavras[0], out var numero)) return null;
-            // "One hundred" é cem, e não um.
-            if (numero == 1 && palavras.Length > 1 && palavras[1] == "hundred") return 100;
-            if (numero < 20 || numero >= 100 || numero % 10 != 0) return numero;
-
-            // Depois da dezena, só a unidade: "sessenta e nove", "sixty-nine".
-            var i = palavras.Length > 2 && (palavras[1] == "e" || palavras[1] == "y") ? 2 : 1;
-            return i < palavras.Length && numeros.TryGetValue(palavras[i], out var unidade) && unidade >= 1 && unidade <= 9 ? numero + unidade : numero;
-        }
+        /// <summary>O primeiro número de artigo que a fala diz, em algarismo ou por extenso, ou null. Todos, em <see cref="ArtigosDaFala"/>.</summary>
+        public static int? NumeroDeArtigo(string fala) => ArtigosDaFala.Numeros(fala).Select(n => (int?)n).FirstOrDefault();
 
         /// <summary>O réu sugere que alguém escuta, grava ou anota.</summary>
         public static bool SugereEscuta(string fala) => Escuta.IsMatch(SemAcento(fala));
@@ -238,20 +185,7 @@ namespace TribunalZureta
             (16, new Regex(@"\.\.\.|…", Opcoes))
         };
 
-        /// <summary>O valor é a posição na lista, vezes o peso dela; "-" pula uma posição.</summary>
-        private static Dictionary<string, int> Numerar(params (int Peso, string Palavras)[] listas)
-        {
-            var valores = new Dictionary<string, int>(StringComparer.Ordinal);
-            foreach (var (peso, lista) in listas)
-            {
-                var palavras = lista.Split(' ');
-                for (var i = 0; i < palavras.Length; i++)
-                    if (palavras[i] != "-") valores[palavras[i]] = i * peso;
-            }
-            return valores;
-        }
-
-        private static string SemAcento(string texto)
+        internal static string SemAcento(string texto)
         {
             var saida = new StringBuilder(texto.Length);
             foreach (var c in texto.ToLowerInvariant().Normalize(NormalizationForm.FormD))
