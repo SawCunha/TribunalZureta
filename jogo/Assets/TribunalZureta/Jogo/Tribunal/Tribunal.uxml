@@ -25,6 +25,7 @@
                 <ui:VisualElement name="cortina-esq" picking-mode="Ignore" />
                 <ui:VisualElement name="cortina-dir" picking-mode="Ignore" />
                 <ui:VisualElement name="bambolina" picking-mode="Ignore" />
+                <ui:VisualElement name="narrador" picking-mode="Ignore" />
                 <ui:VisualElement name="balcao" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:Label name="aviso" text="#partida.sem-caso" class="aviso-da-sala" picking-mode="Ignore" />

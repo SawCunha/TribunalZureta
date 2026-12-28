@@ -13,4 +13,5 @@
 #cortina-esq { position: absolute; left: -170.0px; top: 0.0px; width: 350px; height: 1080px; transform-origin: 0% 50%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/cortina-esq.svg"); }
 #cortina-dir { position: absolute; left: 1740.0px; top: 0.0px; width: 350px; height: 1080px; transform-origin: 100% 50%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/cortina-dir.svg"); }
 #bambolina { position: absolute; left: 0.0px; top: 0.0px; width: 1920px; height: 130px; transform-origin: 50% 50%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Jogo/Tribunal/Arte/bambolina.svg"); }
+#narrador { position: absolute; left: -92.0px; top: 513.0px; width: 420px; height: 462px; transform-origin: 50% 100%; rotate: 0deg; }
 #balcao { position: absolute; left: 0.0px; top: 915.0px; width: 1920px; height: 170px; transform-origin: 50% 50%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/balcao.svg"); }

@@ -309,6 +309,127 @@ namespace TribunalZureta.Testes
             JulgamentoEmCena.Leitura = 0f;
         }
 
+        private bool NarradorNaSala => Visivel("narrador");
+
+        /// <summary>Um desenho dele está à mostra: 0 é a boca fechada e 1, a aberta.</summary>
+        private bool NarradorMostra(int quadro) => Peca("narrador")[0][quadro].resolvedStyle.visibility == Visibility.Visible;
+
+        private bool QuemLe(string chave) => Visivel("legenda") && Texto("legenda-quem") == Textos.De(chave);
+
+        /// <summary>Abre sem jornal, mas com as leituras durando o bastante para olhar a tela, e adianta a abertura.</summary>
+        private IEnumerator AbrirLendo(float leitura)
+        {
+            _motor.Demora = new TaskCompletionSource<bool>();
+            yield return Abrir();
+            Assert.IsFalse(NarradorNaSala, "Ele só vem quando tem o que ler.");
+            JulgamentoEmCena.Leitura = leitura;
+            _motor.Demora.SetResult(true);
+            yield return Ate(() => Visivel("abertura"), "a abertura começar");
+            yield return Cancelar();
+            yield return Ate(() => QuemLe("partida.narrador"), "a narração começar");
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator Narrador_SobeParaLer_MexeABoca_ESaiQuandoOutroFala()
+        {
+            yield return AbrirLendo(0.4f);
+            yield return Ate(() => NarradorNaSala, "o narrador aparecer");
+            bool fechou = false, abriu = false;
+            yield return Ate(() =>
+            {
+                fechou |= NarradorMostra(0);
+                abriu |= NarradorMostra(1);
+                return fechou && abriu;
+            }, "ele mexer a boca");
+
+            var narrou = true;
+            yield return Ate(() =>
+            {
+                if (QuemLe("partida.narrador")) Assert.IsTrue(narrou && NarradorNaSala, "Ele desceu entre uma leitura e outra.");
+                else narrou = false;
+                return !narrou;
+            }, "o juiz assumir", 60f);
+            yield return Ate(() => !NarradorNaSala, "o narrador descer", 1f);
+            yield return Ate(() =>
+            {
+                Assert.IsFalse(NarradorNaSala, "Ele voltou na fala do juiz.");
+                return MinhaVez;
+            }, "chegar a vez do réu", 60f);
+            yield return null;
+            Assert.IsFalse(NarradorNaSala);
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator Narrador_LeODepoimento_ESaiAntesDaTestemunhaOculta()
+        {
+            yield return Continuar(j => j.Fase == Fase.Interrogatorio && Tem(j, x => x.Fala > 21));
+            bool leu = false, anunciou = false, ouviu = false;
+            for (var n = 0; !ouviu; n++)
+            {
+                Assert.Less(n, 25, "A testemunha oculta não veio.");
+                JulgamentoEmCena.Leitura = 0.15f;
+                yield return Falar($"História número {n}, com um tio diferente.");
+                yield return Ate(() => !MinhaVez, "a vez passar");
+                var saiu = 0f;
+                yield return Ate(() =>
+                {
+                    if (QuemLe("partida.narrador"))
+                    {
+                        saiu = Time.realtimeSinceStartup;
+                        if (!NarradorNaSala) return MinhaVez; // chega no quadro seguinte
+                        if (Peca("acao-depoimento").enabledSelf) anunciou = true;
+                        else leu = true;
+                    }
+                    else if (Time.realtimeSinceStartup > saiu + 0.6f)
+                    {
+                        Assert.IsFalse(NarradorNaSala, "Ele ficou na sala depois de ler.");
+                        ouviu |= QuemLe("partida.oculta");
+                    }
+                    return MinhaVez;
+                }, "o julgamento andar", 60f);
+            }
+            Assert.IsTrue(leu, "Ele não apareceu no depoimento.");
+            Assert.IsTrue(anunciou, "Ele não apresentou a testemunha oculta.");
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator Narrador_NaoFicaPreso_AoPularAbrirOLivroOuSair()
+        {
+            // Quem já jogou o caso pode pular a narração.
+            ServicoPerfil.Atual.RegistrarJulgamento(new ResultadoJulgamento { CasoId = _caso.Id, OponenteId = _caso.Juiz, Papel = Papel.Bandido, Veredito = Veredito.Condenado });
+            yield return AbrirLendo(1f);
+            yield return Ate(() => NarradorNaSala, "o narrador aparecer");
+            yield return Apertar(Key.R);
+            Assert.IsTrue(Visivel("livro-fundo"));
+            Assert.IsTrue(NarradorNaSala, "O livro não interrompe a narração.");
+            yield return Cancelar();
+            yield return Ate(() => !Visivel("livro-fundo"), "o livro fechar");
+            yield return Cancelar();
+            Assert.AreEqual("Sair do julgamento?", Texto("papel-titulo"));
+            yield return Confirmar(Peca("escolha-0"));
+            Assert.IsTrue(NarradorNaSala);
+
+            JulgamentoEmCena.Leitura = 0f;
+            yield return Confirmar(Peca("pular"));
+            yield return Ate(() => !NarradorNaSala, "o narrador descer", 2f);
+            yield return Ate(() => MinhaVez, "chegar a vez do réu");
+            Assert.IsFalse(NarradorNaSala);
+
+            yield return SairEVoltar();
+            yield return Confirmar(Peca("escolha-0"));
+            yield return Ate(() => MinhaVez, "continuar");
+            Assert.IsFalse(NarradorNaSala, "Quem continua um julgamento não ouve a narração de novo.");
+
+            // Sair no meio da narração, com a tela ainda viva atrás da cortina.
+            ServicoPerfil.Atual.EsquecerAndamento(_caso.Id);
+            Partida.Depoimento = DepoimentoOculto.Todos[0];
+            yield return AbrirLendo(1f);
+            yield return Ate(() => NarradorNaSala, "o narrador aparecer de novo");
+            yield return Cancelar();
+            yield return Confirmar(Peca("escolha-1"));
+            Assert.IsTrue(_cena.Saindo);
+        }
+
         [UnityTest]
         public IEnumerator AbrirOLivroNaVez_IrritaOJuiz_SemGastarAFala()
         {

@@ -12,6 +12,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 ## Andamento
 Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o README são atualizados e sai um commit.
 
+- **Item 1, Microfônio aparece:** pronto em 27/12/2026; falta ver a boca com a voz de verdade.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
 ## Resumo
@@ -143,16 +144,20 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 | Desfecho | não aparece: a cena do final ocupa a tela |
 
 **Tarefas**
-- [ ] `arte/casos/gerar_casos.py`: posição `narrador` em `POS_TRIBUNAL` e eixo nos pés. O `Posicoes.uss` é gerado; não editar à mão
-- [ ] `Tribunal.uxml`: elemento `narrador` depois de `objeto` e antes de `balcao`, para sair de trás dele
-- [ ] `TribunalEmCena.cs`: um `Boneco` para ele, com entrar, sair e falar, só com `translate`, `scale` e `rotate`
-- [ ] `JulgamentoEmCena.cs`: `LerAsync` recebe a expressão do narrador; separar "quem mexe a boca" em juiz, narrador ou ninguém
-- [ ] Conferir se não cobre legenda, testemunha e barra de ações nos 20 casos
+- [x] `arte/casos/gerar_casos.py`: posição `narrador` em `POS_TRIBUNAL` e eixo nos pés. O `Posicoes.uss` é gerado; não editar à mão
+- [x] `Tribunal.uxml`: elemento `narrador` depois de `objeto` e antes de `balcao`, para sair de trás dele
+- [x] `TribunalEmCena.cs`: um `Boneco` para ele, com entrar, sair e falar, só com `translate`, `scale` e `rotate`
+- [x] `JulgamentoEmCena.cs`: `LerAsync` recebe a expressão do narrador; separar "quem mexe a boca" em juiz, narrador ou ninguém
+- [x] Conferir se não cobre legenda, testemunha e barra de ações nos 20 casos
 
 **Pronto quando**
 - Teste PlayMode: visível durante a narração e o depoimento; escondido na fala do juiz, na da testemunha oculta e na vez do jogador
 - Pular a narração, abrir o livro, sair no meio e continuar um julgamento guardado não o deixam preso na tela
 - Mantém 60 quadros por segundo
+
+**Situação:** pronto em 27/12/2026, com testes PlayMode para os dois primeiros critérios. Falta conferir:
+- a boca com a voz de verdade, numa partida
+- os 60 quadros com as IAs ligadas, no jogo compilado. No editor e sem IA, a mediana é a mesma com e sem ele (16,7 ms); o pior quadro foi de 25 ms com ele e de 20 ms sem
 
 ## 2. Microfônio anuncia o depoimento
 **P0. [Usuário]:** "quando for narrar o depoimento, ele deve falar que é um depoimento e falar que está fazendo o depoimento".

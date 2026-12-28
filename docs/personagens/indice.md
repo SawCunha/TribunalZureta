@@ -32,7 +32,7 @@ Prévia com todas em `arte/personagens/previa.svg` e só com o rosto calmo em `p
 | Incisório | `calmo`, `feliz` (burocracia), `irritado` (amassa), `sentenca` |
 | Dramélio | `calmo`, `emocionado` (transborda), `ofendido` (ferve), `sentenca` |
 | Corúncio | `calmo`, `desconfiado`, `gelado` (sob pressão), `sentenca` |
-| Narrador | `calmo`, `lendo` (narração e cartas) |
+| Narrador | `calmo` (narração e avisos), `lendo` (depoimento, pena e resumo do recurso) |
 
 **Narrador, Microfônio Vozeirão** (nome escolhido pelo usuário em 27/12/2026)**:** microfone de rádio antigo, de terno e gravata-borboleta, com cara séria. Voz feminina em todos os idiomas: Leonor, Savannah (inglês) e Ximena (espanhol).
 

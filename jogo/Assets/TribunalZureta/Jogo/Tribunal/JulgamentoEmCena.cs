@@ -52,7 +52,8 @@ namespace TribunalZureta
         private readonly List<string> _provas = new List<string>();
         private string _depoimentos;
         private string _quemFala;
-        private bool _juizFala, _lendo;
+        private Boca _boca;
+        private bool _lendo;
         private float _comecouAFalar;
 
         private bool _minhaVez, _consultou, _apertouFalar;
@@ -109,7 +110,7 @@ namespace TribunalZureta
         {
             _historia?.Animar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
             _jornal?.Animar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
-            if (_cena != null) _cena.Falando = _juizFala && (_temVoz ? _motor.Nivel > NivelDaBoca : _lendo);
+            if (_cena != null) _cena.Falando = (_temVoz ? _motor.Nivel > NivelDaBoca : _lendo) ? _boca : Boca.Ninguem;
         }
 
         private void OnDestroy()
@@ -278,7 +279,7 @@ namespace TribunalZureta
             _cena.Acoes.Ligar(AcaoRapida.Segredo, () => MostrarPapel("partida.segredo", _caso.Segredo));
             if (!_continuando)
             {
-                await LerAsync("partida.narrador", _caso.Narracao, VozDe("narrador"), _perfil.Jogado(Partida.CasoId));
+                await LerAsync("partida.narrador", _caso.Narracao, VozDe("narrador"), _perfil.Jogado(Partida.CasoId), "calmo");
                 if (J.Troca != null) await ContarTrocaAsync();
                 await DizerBordaoAsync(_sessao.Juiz.Abertura);
                 await JuizAsync(_sessao.AbrirAsync);
@@ -353,17 +354,17 @@ namespace TribunalZureta
         }
 
         /// <summary>O narrador avisa que a ordem mudou de propósito, antes de o juiz dar o motivo dele.</summary>
-        private Task ContarTrocaAsync() => LerAsync("partida.narrador", new[] { Textos.De("partida.troca." + J.Troca, _idioma) }, VozDe("narrador"), false);
+        private Task ContarTrocaAsync() => LerAsync("partida.narrador", new[] { Textos.De("partida.troca." + J.Troca, _idioma) }, VozDe("narrador"), false, "calmo");
 
         private async Task ApresentarAsync(EventoDoRoteiro evento)
         {
             if (evento.Tipo == TipoDeEvento.Depoimento)
             {
-                await LerAsync("partida.narrador", _caso.Depoimento, VozDe("narrador"), _perfil.Jogado(Partida.CasoId));
+                await LerAsync("partida.narrador", _caso.Depoimento, VozDe("narrador"), _perfil.Jogado(Partida.CasoId), "lendo");
             }
             else if (evento.Tipo == TipoDeEvento.TestemunhaOculta)
             {
-                await LerAsync("partida.narrador", new[] { _caso.Ocultas[_depoimento.Testemunha - 1].Entrada }, VozDe("narrador"), false);
+                await LerAsync("partida.narrador", new[] { _caso.Ocultas[_depoimento.Testemunha - 1].Entrada }, VozDe("narrador"), false, "calmo");
                 await LerAsync("partida.oculta", _caso.Oculta(_depoimento).Texto, VozDe("testemunha-oculta", disfarcada: true), false);
                 _perfil.OuvirDepoimento(Partida.CasoId, _depoimento);
                 Salvar();
@@ -396,7 +397,7 @@ namespace TribunalZureta
             }
             _cena.Expressar("sentenca");
             _cena.BaterMartelo();
-            await LerAsync("partida.narrador", new[] { TextoDaPena() }, VozDe("narrador"), false);
+            await LerAsync("partida.narrador", new[] { TextoDaPena() }, VozDe("narrador"), false, "lendo");
             await JuizAsync(_sessao.ComentarSentencaAsync);
             await DizerBordaoAsync(_sessao.Juiz.Sentenca);
         }
@@ -409,7 +410,7 @@ namespace TribunalZureta
             GuardarArtigos();
             await AbrirSessaoAsync(J.Juiz.Id);
             AtualizarPainel();
-            await LerAsync("partida.narrador", new[] { resumo }, VozDe("narrador"), false);
+            await LerAsync("partida.narrador", new[] { resumo }, VozDe("narrador"), false, "lendo");
             await DizerBordaoAsync(_sessao.Juiz.Abertura);
             await JuizAsync(_sessao.AssumirRecursoAsync);
             await JulgarRecursoAsync();
@@ -617,10 +618,12 @@ namespace TribunalZureta
 
         /// <summary>Lê um texto pronto, com voz ou só na legenda.</summary>
         /// <param name="quem">Chave do nome, ou null para o juiz.</param>
-        private async Task LerAsync(string quem, IEnumerable<string> paragrafos, Voz voz, bool podePular)
+        /// <param name="narrador">Expressão com que o narrador aparece na sala. Null se quem lê é outro ou se uma cena ocupa a tela.</param>
+        private async Task LerAsync(string quem, IEnumerable<string> paragrafos, Voz voz, bool podePular, string narrador = null)
         {
             _quemFala = quem == null ? _sessao.Juiz.Nome : Textos.De(quem);
-            _juizFala = quem == null;
+            _boca = quem == null ? Boca.Juiz : narrador != null ? Boca.Narrador : Boca.Ninguem;
+            _cena.MostrarNarrador(narrador);
             using (var pular = CancellationTokenSource.CreateLinkedTokenSource(Sinal))
             {
                 if (podePular) _quadro.PermitirPular(pular.Cancel);
@@ -638,11 +641,12 @@ namespace TribunalZureta
                 catch (FalhaDeMotorException e)
                 {
                     PerderVoz(e);
-                    if (!Saiu) await LerAsync(quem, paragrafos, null, podePular);
+                    if (!Saiu) await LerAsync(quem, paragrafos, null, podePular, narrador);
                 }
                 finally
                 {
-                    _juizFala = false;
+                    _boca = Boca.Ninguem;
+                    if (!Saiu) _cena.MostrarNarrador(null);
                     if (podePular && !Saiu) _quadro.PermitirPular(null);
                 }
             }
@@ -655,7 +659,7 @@ namespace TribunalZureta
             _dizendo.Clear();
             _comecouAFalar = 0f;
             _quadro.Avisar("partida.pensando");
-            _juizFala = true;
+            _boca = Boca.Juiz;
             try
             {
                 await falar(AoFalar(true), Sinal);
@@ -670,7 +674,7 @@ namespace TribunalZureta
             }
             finally
             {
-                _juizFala = false;
+                _boca = Boca.Ninguem;
             }
             AtualizarPainel();
             GuardarArtigos();

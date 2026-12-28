@@ -12,6 +12,7 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 
 - **20 casos** absurdos, nunca graves, abertos em sequência.
 - **20 juízes**, cada um com o seu caso, a sua mania e uma história que ele só conta depois de absolver você.
+- **Microfônio Vozeirão:** o narrador, um microfone de rádio antigo que sobe de trás do balcão para contar cada caso.
 - **Pare quando quiser:** o julgamento fica guardado, e você continua de onde parou.
 - **Diário Zureta:** cada caso abre com um jornal de manchetes absurdas, escritas na hora pela IA.
 - **69 artigos** no regulamento, que você descobre e coleciona.

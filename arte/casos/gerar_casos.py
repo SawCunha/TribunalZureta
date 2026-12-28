@@ -45,7 +45,8 @@ ESPACO = uuid.UUID("5f0c2b1e-7f0a-4b52-9f5e-3d1a5a8c2e77")  # guid sempre igual 
 # Centro, tamanho e giro de cada peça na tela de 1920x1080. No tribunal, a ordem é a de desenho, de trás para a frente.
 POS_TRIBUNAL = {"cenario": (960, 540, 1920, 1080, 0), "vida": (960, 380, 1920, 760, 0), "tapete": (960, 915, 1200, 330, 0), "cadeira": (960, 344, 396, 486, 0), "juiz": (960, 325, 400, 440, 0), "bancada": (960, 672, 900, 440, 0), "martelo": (1255, 452, 134, 179, 96),
                 "testemunha": (410, 500, 380, 380, 0), "palanque": (410, 806, 440, 320, 0), "mesa-provas": (1510, 824, 460, 290, 0), "objeto": (1510, 549, 340, 340, 0),
-                "cortina-esq": (5, 540, 350, 1080, 0), "cortina-dir": (1915, 540, 350, 1080, 0), "bambolina": (960, 65, 1920, 130, 0), "balcao": (960, 1000, 1920, 170, 0)}
+                "cortina-esq": (5, 540, 350, 1080, 0), "cortina-dir": (1915, 540, 350, 1080, 0), "bambolina": (960, 65, 1920, 130, 0),
+                "narrador": (118, 744, 420, 462, 0), "balcao": (960, 1000, 1920, 170, 0)}
 GIROS = (-3, 2, -2, 4, -4, 3, -1, 2, -3, 1)
 
 
@@ -100,7 +101,7 @@ def piscando(desenho, palpebra):
     return olhos_fechados if olhos_fechados != aberto else None
 
 # Peças que giram ou esticam a partir de um ponto que não é o centro: x e y, em partes do tamanho.
-EIXOS = {"martelo": (.5, .955), "juiz": (.5, 1), "testemunha": (.5, 1), "cortina-esq": (0, .5), "cortina-dir": (1, .5)}
+EIXOS = {"martelo": (.5, .955), "juiz": (.5, 1), "testemunha": (.5, 1), "narrador": (.5, 1), "cortina-esq": (0, .5), "cortina-dir": (1, .5)}
 
 def regra(nome, p, imagem=None):
     x, y, w, h, g = p
@@ -178,11 +179,12 @@ def peca(arquivo, p):
     corpo = re.sub(r"^<svg[^>]*>|</svg>\s*$", "", texto)
     return f'<g transform="translate({x} {y}) rotate({g})"><svg x="{-lw / 2}" y="{-lh / 2}" width="{lw}" height="{lh}" viewBox="0 0 {w:g} {h:g}" preserveAspectRatio="none">{corpo}</svg></g>'
 
-def tela_tribunal(id_):
+def tela_tribunal(id_, narrador="calmo"):
     s = ""
     for nome, p in POS_TRIBUNAL.items():
         if nome in ("juiz", "vida"): continue
         if nome in ("cortina-esq", "cortina-dir", "balcao", "martelo"): arq = MENU / f"{'martelo-zureta' if nome == 'martelo' else nome}.svg"
+        elif nome == "narrador": arq = AQUI.parent / "personagens/narrador/svg" / f"{narrador}.svg"
         else: arq = origem(f"{id_ if nome in ('cenario', 'testemunha', 'objeto', *proprias(CASOS[id_])) else 'tribunal'}/{nome}.svg")
         if nome == "testemunha" and hasattr(CASOS[id_], "carta"): arq = origem(f"{id_}/carta.svg")
         s += peca(arq, p)

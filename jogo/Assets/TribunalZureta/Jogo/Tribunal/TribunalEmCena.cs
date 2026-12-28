@@ -7,20 +7,28 @@ using UnityEngine.UIElements;
 
 namespace TribunalZureta
 {
+    /// <summary>Quem mexe a boca na sala.</summary>
+    internal enum Boca { Ninguem, Juiz, Narrador }
+
     /// <summary>O tribunal do caso escolhido: cenário, testemunha, objeto do crime e o personagem da IA.</summary>
     public sealed class TribunalEmCena : TelaDeCena
     {
         private const float EntradaDaTestemunha = 0.6f, EntradaDoObjeto = 0.9f, EntradaDoJuiz = 1.3f, PrimeiraMartelada = 2f, EntreMarteladas = 0.35f;
         private const float GiroDoMartelo = 96f; // igual a Posicoes.uss
+        private const float SubidaDoNarrador = 0.45f, DescidaDoNarrador = 0.3f;
+        private const float NarradorEscondido = 430f; // px abaixo do lugar dele: some atrás do balcão
         private const int ArtigoDaConsulta = 55; // proíbe ler o regulamento durante o julgamento
 
         [SerializeField] private AudioClip somDaAbertura, somDeVitoria, somDeDerrota;
 
-        private VisualElement _sala, _lugarDaTestemunha, _lugarDoObjeto, _lugarDoJuiz, _martelo, _cortinaEsq, _cortinaDir;
-        private Boneco _testemunha, _objeto, _juiz;
+        private VisualElement _sala, _lugarDaTestemunha, _lugarDoObjeto, _lugarDoJuiz, _lugarDoNarrador, _martelo, _cortinaEsq, _cortinaDir;
+        private Boneco _testemunha, _objeto, _juiz, _narrador;
         private PecinhasDoCenario _vida;
         private int _marteladas;
         private float _primeiraMartelada, _entrouATestemunha, _entrouOObjeto, _entrouOJuiz;
+        private string _roupaDoNarrador;
+        private bool _chamouONarrador, _narradorEmPe;
+        private float _narradorMudou, _narradorSaiuDe, _alturaDoNarrador;
         private CenaDoCaso _dados;
         private AberturaDoTribunal _abertura;
         private QuadroDoDesfecho _desfecho;
@@ -39,8 +47,8 @@ namespace TribunalZureta
 
         public bool LivroAberto => _livro.Aberto;
 
-        /// <summary>Enquanto for verdade, o personagem da IA abre e fecha a boca.</summary>
-        public bool Falando { get; set; }
+        /// <summary>Quem abre e fecha a boca agora.</summary>
+        internal Boca Falando { get; set; }
 
         protected override void Montar()
         {
@@ -81,7 +89,15 @@ namespace TribunalZureta
             _lugarDoJuiz = Tela.Q("juiz");
             _juiz = new Boneco(_lugarDoJuiz);
             Expressar("calmo");
-            foreach (var peca in new[] { _sala, _martelo, _cortinaEsq, _cortinaDir, _lugarDaTestemunha, _lugarDoObjeto, _lugarDoJuiz }) peca.usageHints = UsageHints.DynamicTransform;
+            _lugarDoNarrador = Tela.Q("narrador");
+            _narrador = new Boneco(_lugarDoNarrador) { Movimento = Movimento.Respira };
+            _narrador.VestirPersonagem("narrador", _roupaDoNarrador = "calmo");
+            _lugarDoNarrador.style.display = DisplayStyle.None;
+            Falando = Boca.Ninguem;
+            _chamouONarrador = _narradorEmPe = false;
+            _narradorMudou = float.NegativeInfinity;
+            _narradorSaiuDe = _alturaDoNarrador = NarradorEscondido;
+            foreach (var peca in new[] { _sala, _martelo, _cortinaEsq, _cortinaDir, _lugarDaTestemunha, _lugarDoObjeto, _lugarDoJuiz, _lugarDoNarrador }) peca.usageHints = UsageHints.DynamicTransform;
 
             var voltar = Tela.Q<Button>("voltar");
             voltar.clicked += AoCancelar;
@@ -228,6 +244,17 @@ namespace TribunalZureta
         public void Expressar(string expressao) =>
             _juiz.VestirPersonagem(_juizNaCena, expressao);
 
+        /// <summary>
+        /// Chama o narrador para o canto da sala ou o manda embora. Só vale no quadro seguinte: quem termina uma leitura
+        /// e já começa outra não o faz descer e subir.
+        /// </summary>
+        /// <param name="expressao">"calmo" ou "lendo". Null esconde.</param>
+        internal void MostrarNarrador(string expressao)
+        {
+            if (expressao != null && expressao != _roupaDoNarrador) _narrador.VestirPersonagem("narrador", _roupaDoNarrador = expressao);
+            _chamouONarrador = expressao != null;
+        }
+
         protected override void AoCancelar()
         {
             if (Saindo) return;
@@ -289,7 +316,9 @@ namespace TribunalZureta
             _objeto.Mexer(relogio + 0.7f);
             _objeto.Piscar(relogio + 2.1f);
             _juiz.Mexer(relogio * 0.8f);
-            _juiz.Trocar(Falando && Mathf.Repeat(relogio, 0.24f) < 0.13f);
+            var aberta = Mathf.Repeat(relogio, 0.24f) < 0.13f;
+            _juiz.Trocar(Falando == Boca.Juiz && aberta);
+            AnimarNarrador(relogio, Falando == Boca.Narrador && aberta);
             _vida.Animar(relogio);
             _cortinaEsq.Escalar(1f + 0.02f * Mathf.Sin(relogio * 0.9f), 1f);
             _cortinaDir.Escalar(1f + 0.02f * Mathf.Sin(relogio * 0.9f + 1.4f), 1f);
@@ -305,6 +334,24 @@ namespace TribunalZureta
             }
             if (Saindo) Acoes.Suspender();
             Acoes.Atualizar();
+        }
+
+        private void AnimarNarrador(float relogio, bool bocaAberta)
+        {
+            if (_narradorEmPe != _chamouONarrador)
+            {
+                _narradorEmPe = _chamouONarrador;
+                _narradorMudou = relogio;
+                _narradorSaiuDe = _alturaDoNarrador; // pode mudar de ideia no meio do caminho
+            }
+            var parte = Animacao.Parte(relogio, _narradorMudou, _narradorEmPe ? SubidaDoNarrador : DescidaDoNarrador);
+            var naSala = _narradorEmPe || parte < 1f;
+            _lugarDoNarrador.style.display = naSala ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!naSala) return;
+            _alturaDoNarrador = Mathf.LerpUnclamped(_narradorSaiuDe, _narradorEmPe ? 0f : NarradorEscondido, _narradorEmPe ? Animacao.Mola(parte) : Animacao.Suave(parte));
+            _lugarDoNarrador.Mover(0f, _alturaDoNarrador);
+            _narrador.Mexer(relogio * 0.8f);
+            _narrador.Trocar(bocaAberta);
         }
 
         // Levanta devagar, bate de uma vez, e a sala sente. Só para cima, e pouco: o balcão sobra 5 px embaixo da tela.
