@@ -21,6 +21,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 14, vozes nativas:** feito em 28/12/2026; compila, faltam os testes e o usuário ouvir.
 - **Item 27, modo sem filtro:** código feito em 28/12/2026; compila, faltam os testes, a medição com a LLM e o usuário ler uma amostra.
 - **Item 28, Vulkan e 30 quadros:** código feito em 28/12/2026; compila, faltam os testes, as medidas no pacote e o usuário aprovar o movimento.
 - **Item 19, qualidade gráfica:** feito em 28/12/2026; compila, falta rodar os testes e o usuário comparar os vídeos.
@@ -43,7 +44,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
 | 16 | Ramo `wip/item-16` | Em andamento |
 | 18 | Ramo `wip/item-18` | Em andamento; medir fica para depois |
-| 14 | Ramo `wip/item-14` | Em andamento |
+| 14 | Junto na `versao-1.1.0` | O usuário ouvir e aprovar |
 
 - **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
@@ -496,6 +497,12 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 
 ## 14. Vozes nativas
 **P1.** Em inglês, as vozes dos juízes erram 14% das palavras, contra 4% do narrador. Escolher uma voz nativa masculina e uma feminina por idioma, refazer os 20 tons e medir. O espanhol ainda nem foi medido.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes e o usuário ouvir e aprovar**. Página com antes e depois: `~/.local/share/tribunal-zureta/estado-1.1.0/item14/index.html`.
+- **Vozes:** Savannah e Wyatt em inglês; Ximena e Rodrigo em espanhol. Vêm com o ZONOS3-Mini, sem custo. O português não mudou.
+- **Palavras erradas**, em textos fora do ajuste: inglês de 9,3% para 1,2%; espanhol da América Latina de 27,5% para 1,5%; da Espanha de 29,2% para 1,3%. Os 14% antigos não se repetiram: a conta pode ter sido outra.
+- **Só há um par de vozes em espanhol** no modelo. **O usuário decide** se aceita a mesma voz para os dois países.
+- **Ouvir primeiro:** em espanhol, Rimálio, Estrelúcia e Cochílio (os que mais erram), Vetústia, Bisbilhúncia e Dramélio (mais graves que antes) e, em sequência, Rimálio, Dubitônio, Corúncio, Automácio e Sortêncio (parecidos); em inglês, Cronúncio.
 
 ---
 
