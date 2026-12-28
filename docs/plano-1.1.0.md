@@ -45,6 +45,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | 25 | Junto na `versao-1.1.0`; recusa a quem pesca a resposta, também | Medir de novo em português e inglês; perguntas novas ainda vazam às vezes |
 | 27 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário ler uma amostra |
 | 26 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário aprovar os textos |
+| 10 | Ramo `wip/item-10` | Em andamento; medir com a LLM espera a placa livre |
 | 17 | Ramo `wip/item-17` | Protótipo pronto; criando os casos para o usuário ler |
 | 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
 | 18 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre |
