@@ -132,6 +132,8 @@ namespace TribunalZureta
             t.WriteLine($"  Sentença de {r.NomeDoJuiz}: {Dizer(sentenca.Pena.Value)}.");
             t.WriteLine($"  A conta: {Conta(sentenca.Depois)}.");
             t.WriteLine($"  A régua: {Regua(r.Regras)}.");
+            if (r.Regras.Absolve < r.Regras.AbsolveNormal)
+                t.WriteLine($"  O limite normal deste caso é {Numero(r.Regras.AbsolveNormal.Value)}; o tribunal amoleceu porque o réu já tinha perdido este caso.");
             if (r.PassouDoLimiteNaFala == null) t.WriteLine($"  O total nunca chegou a {Numero(r.Regras.Absolve)}: faltaram {Numero(r.Regras.Absolve - sentenca.Depois.Total)}.");
             else if (r.GanhaNaFala == r.PassouDoLimiteNaFala) t.WriteLine($"  O total chegou a {Numero(r.Regras.Absolve)} na fala {r.GanhaNaFala} e não caiu mais.");
             else t.WriteLine($"  O total chegou a {Numero(r.Regras.Absolve)} na fala {r.PassouDoLimiteNaFala}, mas caiu depois"
@@ -256,7 +258,8 @@ namespace TribunalZureta
             t.WriteLine(titulo);
 
             if (l.Texto != null) t.WriteLine($"  {(l.Tipo == TipoDeLinha.RegraInventada ? "Regra" : "Réu")}: “{NumaLinha(l.Texto)}”");
-            if (l.Jogada != null) t.WriteLine($"  O jogo entendeu: {Dizer(l.Jogada.Value)}{(l.Vezes > 1 ? $", pela {l.Vezes}ª vez" : "")}"
+            if (l.Adiantada != null) t.WriteLine($"  O jogo entendeu: {Dizer(l.Adiantada.Value)}. Isso ainda nem tinha aparecido na partida, e a fala valeu como improviso.");
+            else if (l.Jogada != null) t.WriteLine($"  O jogo entendeu: {Dizer(l.Jogada.Value)}{(l.Vezes > 1 ? $", pela {l.Vezes}ª vez" : "")}"
                 + (l.JaApareceu == false ? ". Isso ainda nem tinha aparecido na partida" : "") + ".");
             if (l.Desculpa != null) t.WriteLine($"  Resultado: {Dizer(l.Desculpa.Value)}.");
             if (l.Direcao != null) t.WriteLine($"  O juiz {Reagiu(l)}.");
@@ -292,7 +295,10 @@ namespace TribunalZureta
             var feito = Dizer(l.Direcao.Value);
             if (l.Reacao != null) feito += l.Reacao == ReacaoDoJuiz.Agrada ? " e gostou" : l.Reacao == ReacaoDoJuiz.Irrita ? " e se irritou" : " e não ligou";
             // Histórias, elogios, subornos e artigos só somam nas primeiras vezes. Sem isto, "gostou" e "nada mudou" pareceriam erro.
-            var esgotou = l.Reacao == ReacaoDoJuiz.Agrada && l.Antes.Humor == l.Depois.Humor || l.Direcao == Direcao.ReconhecerArtigo && l.Antes.Provas == l.Depois.Provas;
+            var semHumor = l.Reacao == ReacaoDoJuiz.Agrada && l.Antes.Humor == l.Depois.Humor;
+            var suborno = l.Direcao == Direcao.ReagirAOferta;
+            if (semHumor && suborno) feito += ", mas o suborno não rendeu humor: cada um vale menos que o anterior";
+            var esgotou = semHumor && !suborno || l.Direcao == Direcao.ReconhecerArtigo && l.Antes.Provas == l.Depois.Provas;
             if (esgotou) feito += ", mas isso já rendeu o máximo e não soma mais";
             if (l.Artigo != null) feito += $" (artigo {l.Artigo})";
             if (l.RegraUsada != null) feito += $" (“{l.RegraUsada}”)";
@@ -302,7 +308,7 @@ namespace TribunalZureta
         /// <summary>O que a linha foi, em poucas palavras, para a lista do que mais pesou.</summary>
         private static string Feito(LinhaDoRegistro l) => l.Tipo switch
         {
-            TipoDeLinha.Fala => $"{Dizer(l.Jogada.Value)}; o juiz {Reagiu(l)}",
+            TipoDeLinha.Fala => $"{Dizer(l.Jogada.Value)}{(l.Adiantada == null ? "" : ", porque falou antes da hora")}; o juiz {Reagiu(l)}",
             TipoDeLinha.Consulta => "abriu o regulamento",
             TipoDeLinha.Silencio => "ficou calado",
             _ => l.Tipo.ToString()

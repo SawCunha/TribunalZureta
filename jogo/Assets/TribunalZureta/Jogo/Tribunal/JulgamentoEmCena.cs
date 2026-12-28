@@ -235,6 +235,9 @@ namespace TribunalZureta
                 CasoId = Partida.CasoId, JuizId = Partida.OponenteId, Papel = Partida.Papel, Idioma = idioma,
                 Depoimento = _depoimento.Id, Semente = new System.Random().Next(), Desvios = true
             };
+            // Quem continua já traz os dois, a não ser que ainda não tenha dito nada num jogo mais antigo.
+            diario.ProvaFalsa ??= _caso.NumeroDaFalsa;
+            diario.Absolve ??= _regras.Limite(diario.CasoId, _perfil.DerrotasQueAmolecem(diario.Papel, diario.CasoId, diario.JuizId));
             var julgamento = Julgamento.Abrir(_regras, diario);
             _sessao = new SessaoDoTribunal(julgamento, _motor.Llm, causa,
                 id => FichaDoJuiz.Ler(ServicoPerfil.LerTexto(FichaDoJuiz.Caminho(id, _idioma))),
@@ -326,7 +329,9 @@ namespace TribunalZureta
             _cena.Acoes.Ligar(AcaoRapida.Segredo, () => MostrarPapel("partida.segredo", _caso.Segredo));
             if (!_continuando)
             {
-                await LerAsync("partida.narrador", _caso.Narracao, VozDe("narrador"), _perfil.Jogado(Partida.CasoId), "calmo");
+                // Quem já perdeu este caso ouve uma piada, e só: o jogo não conta que o limite baixou.
+                var narracao = J.Amoleceu ? _caso.Narracao.Prepend(Textos.De("partida.conhecido", _idioma)) : _caso.Narracao;
+                await LerAsync("partida.narrador", narracao, VozDe("narrador"), _perfil.Jogado(Partida.CasoId), "calmo");
                 if (J.Troca != null) await ContarTrocaAsync();
                 await DizerBordaoAsync(_sessao.Juiz.Abertura);
                 await JuizAsync(_sessao.AbrirAsync);

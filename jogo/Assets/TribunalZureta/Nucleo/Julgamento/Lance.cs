@@ -95,6 +95,11 @@ namespace TribunalZureta
         public Jogada? Jogada { get; }
         public string Fala { get; }
 
+        /// <summary>
+        /// O que a LLM reconheceu, se era sobre prova ou depoimento que ainda não apareceu. A fala valeu como improviso, e o juiz estranha.
+        /// </summary>
+        public Jogada? Adiantada { get; internal set; }
+
         public Direcao Direcao { get; internal set; }
 
         /// <summary>O artigo de que a direção trata, ou null.</summary>

@@ -43,10 +43,16 @@ namespace TribunalZureta
         public bool Desvios { get; set; }
 
         /// <summary>
-        /// Total mínimo para absolver, fixado quando o julgamento começa. Null usa o <see cref="Balanco.Absolve"/>.
-        /// As regras ainda não o leem.
+        /// Total mínimo para absolver, fixado quando o julgamento começa: perder ou vencer o caso depois não muda este.
+        /// Null usa o normal do caso, de <see cref="RegrasDoTribunal.Limite"/>. Com passos e sem limite, é de um jogo mais antigo.
         /// </summary>
         public double? Absolve { get; set; }
+
+        /// <summary>
+        /// Número da prova falsa; ver <see cref="TextosDoCaso.NumeroDaFalsa"/>. Com ele, só vale jogada sobre o que já apareceu.
+        /// Null deixa jogar antes da hora: a cena sempre o preenche.
+        /// </summary>
+        public int? ProvaFalsa { get; set; }
         public List<Passo> Passos { get; set; } = new List<Passo>();
 
         /// <summary>Onde o julgamento estava, para notar se as regras do jogo mudaram desde então.</summary>

@@ -94,6 +94,16 @@ namespace TribunalZureta
         public bool CasoVencido(Papel papel, string casoId) =>
             _dados.Do(papel).Casos.TryGetValue(casoId, out var placar) && (papel == Papel.Juiz || placar.Vencido);
 
+        /// <summary>
+        /// Quantas vezes o juiz responsável já condenou o jogador neste caso, contando a decisão final. O tribunal amolece a cada uma;
+        /// ver <see cref="RegrasDoTribunal.Limite"/>. Zero depois da vitória, que abre o caso seguinte, e contra qualquer outro juiz.
+        /// </summary>
+        public int DerrotasQueAmolecem(Papel papel, string casoId, string oponenteId)
+        {
+            if (papel != Papel.Bandido || CasoVencido(papel, casoId) || _catalogo.Casos.FirstOrDefault(c => c.Id == casoId)?.Juiz != oponenteId) return 0;
+            return _dados.Historico.Count(r => r.Papel == papel && r.CasoId == casoId && r.OponenteId == oponenteId && r.Veredito != Veredito.Absolvido);
+        }
+
         /// <summary>Já foi absolvido por este oponente. Absolvição no recurso não conta para nenhum dos dois juízes.</summary>
         public bool Venceu(Papel papel, string oponenteId) =>
             _dados.Do(papel).Oponentes.TryGetValue(oponenteId, out var placar) && placar.Absolvicoes > 0;

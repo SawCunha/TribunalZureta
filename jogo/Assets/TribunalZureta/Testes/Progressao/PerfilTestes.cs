@@ -327,7 +327,7 @@ namespace TribunalZureta.Testes
             for (var i = 0; i < contas.Count; i++) contas[i].SetValue(dados.Bandido, i + 1);
             var textos = TextosDoCaso.Ler(File.ReadAllText($"Assets/TribunalZureta/Resources/{TextosDoCaso.Caminho(Caso, "pt-BR")}.json"), Regras());
             textos.Desfechos = null; // um caso da IA pode não ter todos os textos de um do catálogo
-            var diario = new DiarioDoJulgamento { CasoId = "ia-1", JuizId = "incisorio-virgulus", Depoimento = "Contra 1", Semente = 3, Desvios = true, Absolve = 6.5 };
+            var diario = new DiarioDoJulgamento { CasoId = "ia-1", JuizId = "incisorio-virgulus", Depoimento = "Contra 1", Semente = 3, Desvios = true, Absolve = 6.5, ProvaFalsa = 2 };
             dados.Andamentos["ia-1"] = new PartidaSalva
             {
                 Diario = Julgamento.Abrir(Regras(), diario).Diario(), Sessao = new EstadoDaSessao(), Idioma = "pt-BR", Resposta = FormaDeResposta.Texto, SemFiltro = true,
@@ -342,6 +342,7 @@ namespace TribunalZureta.Testes
             for (var i = 0; i < contas.Count; i++) Assert.AreEqual(i + 1, contas[i].GetValue(carga.Dados.Bandido), contas[i].Name);
             var partida = carga.Dados.Andamentos["ia-1"];
             Assert.AreEqual(((FormaDeResposta?)FormaDeResposta.Texto, true, (double?)6.5), (partida.Resposta, partida.SemFiltro, partida.Diario.Absolve), "O diário perdeu o limite ao ser refeito.");
+            Assert.AreEqual(2, partida.Diario.ProvaFalsa);
             Assert.AreEqual(("O cone que fugiu", Caso, "02-pombo-aluguel", "05-meias-diferentes"), (partida.Caso.Nome, partida.Caso.Testemunha, partida.Caso.Objeto, partida.Caso.Cenario));
             Assert.AreEqual((textos.Crime, textos.PenaSuprema), (partida.Caso.Textos.Crime, partida.Caso.Textos.PenaSuprema));
             CollectionAssert.AreEqual(textos.Provas.Select(x => (x.Nome, x.Falsa)), partida.Caso.Textos.Provas.Select(x => (x.Nome, x.Falsa)));
@@ -421,6 +422,35 @@ namespace TribunalZureta.Testes
             Assert.IsNull(p.RegistrarJulgamento(DoCaso("c1", "j1", Veredito.Condenado)).CasoLiberado);
             Assert.IsTrue(p.CasoVencido(Papel.Bandido, "c1"), "Perder depois não desfaz a vitória.");
             Assert.IsFalse(p.Liberado("nao-existe"));
+        }
+
+        [Test]
+        public void TribunalAmolece_SoComDerrotaFinalParaOResponsavel_ESoAteAVitoria()
+        {
+            Perfil Reabrir() => Perfil.Abrir(_repo, Catalogo.Ler(ConteudoDeTeste, "[]"), 1);
+            var p = Reabrir();
+            int Derrotas(string caso, string juiz) => p.DerrotasQueAmolecem(Papel.Bandido, caso, juiz);
+            Assert.AreEqual(0, Derrotas("c1", "j1"));
+
+            p.RegistrarJulgamento(DoCaso("c1", "j1", Veredito.Condenado));
+            p.RegistrarJulgamento(DoCaso("c1", "j1", Veredito.Condenado, "j3"));
+            p.RegistrarJulgamento(DoCaso("c1", "j1", Veredito.PenaSuprema));
+            p = Reabrir();
+            Assert.AreEqual((3, 0, 0), (Derrotas("c1", "j1"), Derrotas("c2", "j2"), p.DerrotasQueAmolecem(Papel.Juiz, "c1", "j1")));
+
+            p.RegistrarJulgamento(DoCaso("c1", "j1", Veredito.Absolvido));
+            Assert.AreEqual(0, Derrotas("c1", "j1"), "Depois da vitória, volta ao normal.");
+            p.RegistrarJulgamento(DoCaso("c1", "j1", Veredito.Condenado));
+            Assert.AreEqual(0, Derrotas("c1", "j1"), "Quem já venceu não precisa de ajuda.");
+
+            p.RegistrarJulgamento(DoCaso("c2", "j1", Veredito.Condenado));
+            Assert.AreEqual((0, 0), (Derrotas("c2", "j1"), Derrotas("c2", "j2")), "Perder para outro juiz não conta.");
+            p.RegistrarJulgamento(DoCaso("c2", "j2", Veredito.Condenado));
+            Assert.AreEqual((0, 1), (Derrotas("c2", "j1"), Derrotas("c2", "j2")));
+
+            // Absolvido por outro juiz não vence o caso: a ajuda continua.
+            p.RegistrarJulgamento(DoCaso("c2", "j1", Veredito.Absolvido));
+            Assert.AreEqual(1, Derrotas("c2", "j2"));
         }
 
         [Test]
