@@ -39,6 +39,9 @@ internal struct Desfecho
 
     /// <summary>Fala a partir da qual o total ficou no limite até a sentença; 0 se não foi absolvido.</summary>
     public int GanhaNaFala;
+
+    /// <summary>O artigo que o jogo mandou o juiz citar por conta própria em cada fala do réu, ou null; com o recurso.</summary>
+    public List<(Jogada Jogada, int? Artigo)> Sugeridos;
 }
 
 /// <summary>Joga uma partida com o <see cref="Julgamento"/> do jogo.</summary>
@@ -82,6 +85,7 @@ internal static class Partida
             d.EncerrouNoRecurso = j.JuizEncerrou;
         }
         d.Final = j.Pena.Value;
+        d.Sugeridos = defesa.Sugeridos;
         return d;
     }
 
@@ -130,6 +134,8 @@ internal static class Partida
         private int _verdadeiras;
         private bool _resolveuOculta;
 
+        public List<(Jogada, int?)> Sugeridos { get; } = new List<(Jogada, int?)>();
+
         public Defesa(Julgamento j, Jogador jogador, LadoDaTestemunha lado, Random sorteio)
         {
             (_j, _jogador, _sorteio) = (j, jogador, sorteio);
@@ -140,6 +146,7 @@ internal static class Partida
         {
             var jogada = _sorteio.NextDouble() < _jogador.BoaJogada ? Boa() : _jogador.Resto;
             var lance = _j.Jogar(Fala, jogada);
+            Sugeridos.Add((lance.Jogada.Value, lance.ArtigoSugerido));
             // Falou antes da hora: ainda pode usar a jogada depois.
             if (lance.Adiantada != null) Desfazer(lance.Adiantada.Value);
             if (!lance.PedeReacao) return;

@@ -1,0 +1,20 @@
+{
+  "dubitonio-talvezes": {
+    "pt-BR": {
+      "antes": "- Improviso: aceita quase tudo e, na fala seguinte, o contrário.",
+      "depois": "- Improviso: aceita quase toda história ou regra, mesmo inventada, porque pode ser verdade; na fala seguinte, acha que o contrário também pode."
+    },
+    "en": {
+      "antes": "- Improvisation: accepts nearly anything and, in the next line, the opposite.",
+      "depois": "- Improvisation: accepts nearly any story or rule, even a made-up one, because it could be true; in the next line, so could the opposite."
+    },
+    "es": {
+      "antes": "- Improvisación: acepta casi todo y, en la frase siguiente, lo contrario.",
+      "depois": "- Improvisación: acepta casi cualquier historia o regla, aunque sea inventada, porque puede ser verdad; en la frase siguiente, lo contrario también puede serlo."
+    },
+    "es-ES": {
+      "antes": "- Improvisación: acepta casi todo y, en la frase siguiente, lo contrario.",
+      "depois": "- Improvisación: acepta casi cualquier historia o norma, aunque sea inventada, porque podría ser verdad; en la frase siguiente, lo contrario también podría serlo."
+    }
+  }
+}

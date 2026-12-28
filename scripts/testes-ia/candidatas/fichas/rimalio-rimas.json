@@ -1,0 +1,20 @@
+{
+  "rimalio-versejundo": {
+    "pt-BR": {
+      "antes": "que solta rimas curtas no meio da frase.",
+      "depois": "que solta rimas curtas no meio da frase, como \"Prossiga com calma, que a prosa também tem alma.\" ou \"A história é bela, mas entra vento por ela.\""
+    },
+    "en": {
+      "antes": "slipping short rhymes into his sentences.",
+      "depois": "slipping short rhymes into his sentences, such as \"A lovely tale, though a little stale.\" or \"Speak on, take your time, but do try to rhyme.\""
+    },
+    "es": {
+      "antes": "con cadencia de recital y rimas breves dentro de la frase.",
+      "depois": "con cadencia de recital y rimas breves dentro de la frase, como \"Siga con calma, que la prosa también tiene alma.\" o \"La historia es bella, pero entra viento por ella.\""
+    },
+    "es-ES": {
+      "antes": "con cadencia de recital y pareados que se le escapan.",
+      "depois": "con cadencia de recital y pareados que se le escapan, como \"Siga usted, sin prisa, que la verdad no avisa.\" o \"Bonita coartada, aunque algo ventilada.\""
+    }
+  }
+}

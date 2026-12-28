@@ -15,8 +15,10 @@ using TribunalZureta;
 ///   e, com "ruim" no fim, um réu que se defende mal, para chegar ao recurso
 ///   dotnet run --project scripts/motor -- julgar pt-BR jogadas --direcao arquivo.json --grupo ajuste
 /// --direcao troca só as partes escritas no arquivo (ver scripts/testes-ia/candidatas/), sem mexer na direção do jogo;
-///   dotnet run --project scripts/motor -- julgar pt-BR perguntas --grupo ajuste   (o juiz responde a todas? só lendo)
-/// --grupo mede só os grupos de jogadas ou de perguntas com esse pedaço no nome. Em português só há frases desses dois.
+///   dotnet run --project scripts/motor -- julgar pt-BR perguntas --grupo ajuste   (o juiz responde a todas, sem contar o caso? só lendo)
+/// --grupo mede só os grupos de jogadas ou de perguntas com esse pedaço no nome. Em português não há frases de reações nem de partida: para elas, Medicao.cs.
+/// --ficha arquivo.json troca trechos da ficha de um juiz (ver FichasCandidatas.cs);
+///   dotnet run --project scripts/motor -- julgar pt-BR regras   (o réu quebrou a regra que o juiz inventou? conta as acusações injustas; só em português)
 /// As frases ficam em scripts/testes-ia/frases/. As de "ajuste" servem para acertar os textos da IA; as de "prova", só para medir.
 /// </summary>
 internal static class Juizes
@@ -25,6 +27,7 @@ internal static class Juizes
     private static string _recursos, _idioma, _direcao;
     private static RegrasDoTribunal _regras;
     private static TabelaDeTextos _textos;
+    private static FichasCandidatas _fichas;
     private static readonly List<double> Tempos = new List<double>();
 
     public static async Task Testar(string raiz, string idioma, string[] partes, string controle)
@@ -41,6 +44,7 @@ internal static class Juizes
         if (Opcao("direcao") is string candidata) direcao.Merge(JObject.Parse(File.ReadAllText(candidata)));
         _direcao = direcao.ToString();
         var grupo = Opcao("grupo");
+        _fichas = new FichasCandidatas(Opcao("ficha"));
         _regras = RegrasDoTribunal.Ler(Texto("Dados/regras-do-tribunal"));
         _textos = TabelaDeTextos.Ler(Texto("Dados/textos"));
         var frases = JObject.Parse(File.ReadAllText(Path.Combine(raiz, $"scripts/testes-ia/frases/{idioma.Split('-')[0]}.json")));
@@ -50,7 +54,10 @@ internal static class Juizes
             await llm.LigarAsync(Nunca);
             if (partes.Contains("jogadas")) await Jogadas(llm, (JObject)frases["jogadas"], grupo);
             if (partes.Contains("perguntas")) await Perguntas(llm, (JObject)frases["perguntas"], grupo);
-            if (partes.Contains("artigos")) await Artigos(llm, (JArray)frases["artigos"]);
+            if (partes.Contains("artigos"))
+                foreach (var lista in new[] { "artigos", "artigosNumero" })
+                    if (frases[lista] is JArray citacoes) await Artigos(llm, lista, citacoes);
+            if (partes.Contains("regras")) await Regras(llm, (JArray)frases["regras"] ?? throw new ArgumentException("Não há frases de regras neste idioma."));
             if (partes.Contains("reacoes")) await Reacoes(llm, (JObject)frases["reacoes"]);
             var p = Array.IndexOf(partes, "partida");
             if (p >= 0) await Partida(llm, frases, partes.Length > p + 1 ? partes[p + 1] : "dramelio-faniquito", partes.Contains("ruim"));
@@ -60,7 +67,7 @@ internal static class Juizes
 
     private static string Texto(string caminho) => File.ReadAllText(Path.Combine(_recursos, caminho + ".json"));
 
-    private static FichaDoJuiz Ficha(string id) => FichaDoJuiz.Ler(Texto(FichaDoJuiz.Caminho(id, _idioma)));
+    private static FichaDoJuiz Ficha(string id) => _fichas.Ler(Texto(FichaDoJuiz.Caminho(id, _idioma)), id, _idioma);
 
     private static Causa Causa(string caso, string oculta) => new Causa(TextosDaIA.Ler(_direcao),
         TextosDoCaso.Ler(Texto(TextosDoCaso.Caminho(caso, _idioma)), _regras), n => _textos.De("artigo." + n, _idioma),
@@ -96,7 +103,7 @@ internal static class Juizes
                 foreach (var f in mesmos)
                 {
                     var esperada = Letras[((string)f[3])[0]];
-                    var deu = await Medir(() => reconhecedor.JogadaAsync((string)f[2], mesmos.Key.Oculta != null, Nunca));
+                    var deu = await Medir(async () => (await reconhecedor.LerAsync((string)f[2], mesmos.Key.Oculta != null, Nunca)).Jogada);
                     if (deu == esperada) certas++;
                     else Console.WriteLine($"  {grupo.Key}: deu {deu}, esperada {esperada}: {f[2]}");
                 }
@@ -105,7 +112,7 @@ internal static class Juizes
         }
     }
 
-    private static async Task Artigos(ILinguagem llm, JArray frases)
+    private static async Task Artigos(ILinguagem llm, string nome, JArray frases)
     {
         var reconhecedor = new Reconhecedor(llm, Causa("02-pombo-aluguel", null));
         int numeros = 0, conteudos = 0;
@@ -117,7 +124,23 @@ internal static class Juizes
             if (artigo) conteudos++;
             if (!numero || !artigo) Console.WriteLine($"  deu número {c.NumeroDito}, artigo {c.Artigo}: {f[0]}");
         }
-        Console.WriteLine($"artigos: número {numeros} de {frases.Count}, conteúdo {conteudos} de {frases.Count}");
+        Console.WriteLine($"{nome}: número {numeros} de {frases.Count}, conteúdo {conteudos} de {frases.Count}");
+    }
+
+    /// <summary>A = usou a regra a favor dele; B = quebrou; C = nada. Injusta é a acusação (B) de quem não quebrou.</summary>
+    private static async Task Regras(ILinguagem llm, JArray frases)
+    {
+        var reconhecedor = new Reconhecedor(llm, Causa("02-pombo-aluguel", null));
+        int certas = 0, injustas = 0;
+        foreach (var f in frases)
+        {
+            var (usada, quebrada) = await Medir(() => reconhecedor.RegraAsync((string)f[1], new[] { new RegraInventada(1, (string)f[0]) }, Nunca));
+            var (deu, esperada) = (usada != null ? "A" : quebrada != null ? "B" : "C", (string)f[2]);
+            if (deu == esperada) certas++;
+            else Console.WriteLine($"  deu {deu}, esperada {esperada}: {f[0]} / {f[1]}");
+            if (deu == "B" && esperada != "B") injustas++;
+        }
+        Console.WriteLine($"regras: {certas} de {frases.Count}; acusações injustas: {injustas}");
     }
 
     private static async Task Reacoes(ILinguagem llm, JObject grupos)
@@ -167,6 +190,7 @@ internal static class Juizes
                 var relogio = Stopwatch.StartNew();
                 var lance = await Medir(() => s.ResponderAsync(fala, null, frase => { if (frases.Count == 0) primeira = relogio.Elapsed.TotalSeconds; frases.Add(frase); }, Nunca));
                 Console.WriteLine($"{f[4]} [{juiz.Split('-')[0]}] RÉU: {fala}\n    ({lance.Jogada} > {lance.Direcao}; {frases.Count} frases, {frases.Sum(x => x.Split(' ').Length)} palavras; 1ª frase em {primeira:0.0} s)\n    JUIZ: {string.Join(" | ", frases)}");
+                if (f.Count() > 5 && lance.Jogada != Letras[((string)f[5])[0]]) Console.WriteLine($"    !! jogada esperada: {Letras[((string)f[5])[0]]}");
             }
         }
     }

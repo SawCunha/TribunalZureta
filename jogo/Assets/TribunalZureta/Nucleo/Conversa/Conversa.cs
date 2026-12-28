@@ -57,6 +57,7 @@ namespace TribunalZureta
         private readonly List<Mensagem> _historico = new List<Mensagem>();
         private string _semResposta;
         private int _ocupada;
+        private volatile FalaPulavel _falaDeAgora;
 
         /// <param name="locutor">Null para jogar só com texto.</param>
         public Conversa(ILinguagem llm, Interprete interprete, Locutor locutor = null)
@@ -71,18 +72,24 @@ namespace TribunalZureta
         /// <summary>Lembra uma conversa guardada, antes da primeira fala.</summary>
         public void Lembrar(IEnumerable<Mensagem> historico) => _historico.AddRange(historico);
 
+        /// <summary>Cala a voz e mostra já o texto desta resposta. A LLM continua escrevendo, e o histórico fica inteiro. Entre respostas, não faz nada.</summary>
+        public void Pular() => _falaDeAgora?.Pular();
+
         /// <param name="fala">O que o jogador disse, por voz ou texto. Null quando a IA fala primeiro.</param>
         /// <param name="direcao">Ordem do jogo para esta fala: fase, emoção, o que revelar. O jogador não vê.</param>
         /// <param name="tom">Voz desta fala; null usa a do intérprete.</param>
         /// <param name="aoFalar">Recebe cada frase quando ela começa a ser ouvida, ou quando fica pronta se não houver voz. Chamado na thread principal.</param>
         /// <param name="cancelar">Interrompe LLM, voz e áudio juntos. O histórico guarda só o que chegou a ser dito.</param>
         /// <param name="maxFrases">Limite só desta resposta; null usa o do intérprete. O espaço em tokens cresce junto.</param>
-        public async Task<Resposta> ResponderAsync(string fala, string direcao, Voz tom, Action<string> aoFalar, CancellationToken cancelar, int? maxFrases = null)
+        /// <param name="prontas">Frases do jogo, ditas antes das da LLM e fora do limite. Ela escreve enquanto a primeira é falada.</param>
+        /// <param name="semHistorico">Se houver, a LLM só lê isto: nem as instruções, nem a conversa, nem a fala. A direção só fica no histórico.</param>
+        public async Task<Resposta> ResponderAsync(string fala, string direcao, Voz tom, Action<string> aoFalar, CancellationToken cancelar, int? maxFrases = null,
+            IReadOnlyList<string> prontas = null, IReadOnlyList<Mensagem> semHistorico = null)
         {
             if (Interlocked.Exchange(ref _ocupada, 1) == 1) throw new InvalidOperationException("A IA ainda está respondendo.");
             try
             {
-                return await ResponderUmaVezAsync(fala, direcao, tom ?? _interprete.Voz, aoFalar, maxFrases ?? _interprete.MaxFrases, cancelar).ConfigureAwait(false);
+                return await ResponderUmaVezAsync(fala, direcao, tom ?? _interprete.Voz, aoFalar, maxFrases ?? _interprete.MaxFrases, prontas ?? Array.Empty<string>(), semHistorico, cancelar).ConfigureAwait(false);
             }
             finally
             {
@@ -90,21 +97,24 @@ namespace TribunalZureta
             }
         }
 
-        private async Task<Resposta> ResponderUmaVezAsync(string fala, string direcao, Voz voz, Action<string> aoFalar, int maxFrases, CancellationToken cancelar)
+        private async Task<Resposta> ResponderUmaVezAsync(string fala, string direcao, Voz voz, Action<string> aoFalar, int maxFrases, IReadOnlyList<string> prontas,
+            IReadOnlyList<Mensagem> semHistorico, CancellationToken cancelar)
         {
             var pedido = MontarPedido(fala, direcao);
             var lembrado = MontarPedido(Encurtar(fala), direcao);
-            var mensagens = MontarMensagens(pedido, pedido.Length - lembrado.Length);
+            var mensagens = semHistorico ?? MontarMensagens(pedido, pedido.Length - lembrado.Length);
             var ditas = new List<string>();
             var aceitas = 0;
             // "Que horas eram? Dez da noite." é uma resposta só: o eco vai junto com a frase seguinte e não gasta o limite.
-            var juntaEcos = maxFrases > _interprete.MaxFrases;
+            var juntaEcos = maxFrases > _interprete.MaxFrases || prontas.Count > 0;
             var palavrasDaFala = new HashSet<string>(LeituraDaFala.Palavras(fala ?? ""));
             var eco = "";
             Exception erroDeVoz = null;
             var falando = Task.CompletedTask;
             // Sem voz, as frases saem da thread da rede; a tela só pode ser mexida na principal.
             var contexto = SynchronizationContext.Current;
+            var pulavel = new FalaPulavel(_locutor);
+            _falaDeAgora = pulavel;
 
             void Mostrar(string frase)
             {
@@ -127,7 +137,7 @@ namespace TribunalZureta
                 void MostrarUmaVez() { if (Interlocked.Exchange(ref mostrada, 1) == 0) Mostrar(frase); }
                 try
                 {
-                    await _locutor.DizerAsync(frase, voz, pausa, MostrarUmaVez, parar).ConfigureAwait(false);
+                    await pulavel.DizerAsync(frase, voz, pausa, MostrarUmaVez, parar).ConfigureAwait(false);
                 }
                 catch (Exception e) when (!(e is OperationCanceledException))
                 {
@@ -138,6 +148,7 @@ namespace TribunalZureta
                 }
             }
 
+            using (pulavel)
             using (var tudo = CancellationTokenSource.CreateLinkedTokenSource(cancelar))
             {
                 void Aceitar(string frase)
@@ -151,16 +162,17 @@ namespace TribunalZureta
                     }
                     if (eco.Length > 0) frase = eco + " " + frase;
                     eco = "";
-                    falando = FalarDepoisDe(falando, frase, aceitas == 0 ? 0 : Locutor.PausaEntreFrases, tudo.Token);
+                    falando = FalarDepoisDe(falando, frase, aceitas == 0 && prontas.Count == 0 ? 0 : Locutor.PausaEntreFrases, tudo.Token);
                     aceitas++;
                 }
 
                 try
                 {
+                    for (var i = 0; i < prontas.Count; i++) falando = FalarDepoisDe(falando, prontas[i], i == 0 ? 0 : Locutor.PausaEntreFrases, tudo.Token);
                     for (var tentativa = 0; tentativa < Tentativas && aceitas == 0; tentativa++)
                     {
                         var separador = new SeparadorDeFrases();
-                        await _llm.GerarAsync(mensagens, OpcoesDaTentativa(tentativa, maxFrases), pedaco =>
+                        await _llm.GerarAsync(mensagens, OpcoesDaTentativa(tentativa, maxFrases, semHistorico != null), pedaco =>
                         {
                             foreach (var frase in separador.Juntar(pedaco)) Aceitar(frase);
                             return aceitas < maxFrases;
@@ -173,7 +185,7 @@ namespace TribunalZureta
                     }
 
                     await falando.ConfigureAwait(false);
-                    if (_locutor != null && aceitas > 0) await _locutor.EsperarFimAsync(tudo.Token).ConfigureAwait(false);
+                    if (_locutor != null && aceitas + prontas.Count > 0) await _locutor.EsperarFimAsync(tudo.Token).ConfigureAwait(false);
                 }
                 catch (Exception e)
                 {
@@ -206,13 +218,15 @@ namespace TribunalZureta
             else if (foiInterrompida) _semResposta = pedido;
         }
 
-        private OpcoesDeGeracao OpcoesDaTentativa(int tentativa, int maxFrases)
+        private OpcoesDeGeracao OpcoesDaTentativa(int tentativa, int maxFrases, bool avulsa)
         {
             var g = _interprete.Geracao;
             return new OpcoesDeGeracao
             {
                 Temperatura = g.Temperatura, TopP = g.TopP, MaxTokens = g.MaxTokens * Math.Max(maxFrases, _interprete.MaxFrases) / _interprete.MaxFrases, Gramatica = g.Gramatica,
-                Semente = g.Semente + tentativa
+                Semente = g.Semente + tentativa,
+                // Outra memória: a da conversa continua pronta para a próxima fala.
+                Avulsa = avulsa
             };
         }
 

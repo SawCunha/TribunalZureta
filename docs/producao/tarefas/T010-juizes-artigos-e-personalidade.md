@@ -1,8 +1,8 @@
 ---
 id: T010
-estado: fila
+estado: fazendo
 entrega: E04
-skills: a escolher
+skills: jogo-tarefa, gd-balanceamento, codigo-testes-unity
 ---
 # T010 Juízes: artigos e personalidade
 

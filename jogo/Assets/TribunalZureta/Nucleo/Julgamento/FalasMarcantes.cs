@@ -12,6 +12,9 @@ namespace TribunalZureta
         public string Texto { get; set; }
     }
 
+    /// <summary>O que uma fala teve contra o réu, da mais leve à mais grave.</summary>
+    public enum Falta { Nenhuma, Repeticao, HistoriaRecusada, SubornoRecusado, Ofensa }
+
     /// <summary>Uma fala do réu, com a resposta que ela teve.</summary>
     public sealed class FalaMarcante
     {
@@ -26,6 +29,8 @@ namespace TribunalZureta
 
         /// <summary>Rendeu prova ou humor ao réu.</summary>
         public bool Ajudou { get; set; }
+
+        public Falta Falta { get; set; }
 
         /// <summary>A testemunha oculta já tinha deposto.</summary>
         public bool DepoisDaOculta { get; set; }
@@ -43,16 +48,24 @@ namespace TribunalZureta
 
             var falas = new List<FalaMarcante>();
             var (acao, provas, humor, oculta, juiz) = (0, 0, 0, false, "");
-            foreach (var (j, passo, _, _) in Julgamento.Rever(regras, diario))
+            foreach (var (j, passo, lance, _) in Julgamento.Rever(regras, diario))
             {
                 var ajudou = j.Provas > provas || j.Humor > humor;
                 if (passo?.Tipo == TipoDePasso.Jogar)
                     falas.Add(new FalaMarcante
                     {
                         Jogada = passo.Jogada.Value, Texto = passo.Fala, Resposta = porAcao.TryGetValue(acao, out var resposta) ? resposta : null,
-                        JuizId = juiz, Ajudou = ajudou, DepoisDaOculta = oculta
+                        JuizId = juiz, Ajudou = ajudou, DepoisDaOculta = oculta,
+                        Falta = lance.Palavrao || lance.Jogada == Jogada.Ofender ? Falta.Ofensa : lance.Direcao == Direcao.ReclamarDeRepeticao ? Falta.Repeticao : Falta.Nenhuma
                     });
-                else if (passo?.Tipo == TipoDePasso.Reagir) falas[falas.Count - 1].Ajudou |= ajudou;
+                else if (passo?.Tipo == TipoDePasso.Reagir)
+                {
+                    var fala = falas[falas.Count - 1];
+                    fala.Ajudou |= ajudou;
+                    var recusa = fala.Jogada == Jogada.Oferecer ? (passo.Reacao != ReacaoDoJuiz.Agrada ? Falta.SubornoRecusado : Falta.Nenhuma)
+                        : fala.Jogada != Jogada.Elogiar && passo.Reacao == ReacaoDoJuiz.Irrita ? Falta.HistoriaRecusada : Falta.Nenhuma;
+                    if (recusa > fala.Falta) fala.Falta = recusa;
+                }
                 if (passo != null && Julgamento.EhAcao(passo.Tipo)) acao++;
                 (provas, humor, oculta, juiz) = (j.Provas, j.Humor, j.OcultaDepos, j.Juiz.Id);
             }
@@ -67,5 +80,11 @@ namespace TribunalZureta
         public static FalaMarcante Melhor(IEnumerable<FalaMarcante> falas, Func<FalaMarcante, bool> serve = null) =>
             falas.Where(f => serve == null || serve(f)).OrderByDescending(f => f.Ajudou).ThenBy(f => Julgamento.InteresseDe(f.Jogada))
                 .ThenByDescending(f => f.Texto.Length).FirstOrDefault();
+
+        /// <summary>A que mais pesou contra o réu, na ordem de <see cref="Falta"/>; no empate, a mais longa.</summary>
+        /// <param name="serve">Deixa de fora o que quem chama não pode citar.</param>
+        /// <returns>Null se ele não cometeu nenhuma falta que sirva.</returns>
+        public static FalaMarcante Pior(IEnumerable<FalaMarcante> falas, Func<FalaMarcante, bool> serve = null) =>
+            falas.Where(f => f.Falta != Falta.Nenhuma && (serve == null || serve(f))).OrderByDescending(f => f.Falta).ThenByDescending(f => f.Texto.Length).FirstOrDefault();
     }
 }

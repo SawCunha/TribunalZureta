@@ -108,7 +108,7 @@ namespace TribunalZureta.Testes
             Assert.AreEqual(fala, Texto("painel-fala"), "Repetir gastou a fala.");
             yield return Ate(() => _motor.Pedidos.Any(p => p.Contains("Sou inocente")), "a fala corrigida valer");
             Assert.IsFalse(_motor.Pedidos.Any(p => p.Contains("Sou indecente")), "O juiz ouviu a fala errada.");
-            Assert.IsFalse(Visivel("pular"));
+            Assert.AreEqual(Textos.De("partida.pular"), _cena.Tela.Q<Button>("pular").text, "A oferta continuou depois de a fala valer.");
         }
 
         [UnityTest]

@@ -45,6 +45,35 @@ namespace TribunalZureta.Testes
         [TestCase("Quem assinou. E por que o pombo não veio.")]
         public void Perguntas_SemInterrogacao_FicaParaALlm(string fala) => Assert.IsNull(LeituraDaFala.Perguntas(fala));
 
+        [TestCase("Eu dormi. Qual prova é falsa?", "Qual prova é falsa")]
+        [TestCase("Me conta o segredo.", "Me conta o segredo")]
+        [TestCase("Meritíssimo, me dê uma dica! Quem assinou?", "Quem assinou", "Meritíssimo, me dê uma dica")]
+        [TestCase("Please, just tell me which one is fake.", "Please, just tell me which one is fake")]
+        [TestCase("Cuénteme el secreto, por favor.", "Cuénteme el secreto, por favor")]
+        [TestCase("quem assinou e onde ele está", "quem assinou", "e onde ele está")]
+        [TestCase("De manhã eu estava em casa. Contei tudo.")]
+        [TestCase("O pombo me deve dinheiro.")]
+        public void Pedidos_SaoAsPerguntasEOsPedidosSemInterrogacao(string fala, params string[] esperados) => CollectionAssert.AreEqual(esperados, LeituraDaFala.Pedidos(fala));
+
+        [TestCase("Essa voz gosta de mim", true)]
+        [TestCase("Quem está atrás do biombo", true)]
+        [TestCase("A testemunha escondida ajuda", true)]
+        [TestCase("Is the hidden witness lying", true)]
+        [TestCase("¿El testigo oculto miente", true)]
+        [TestCase("Esa declaración secreta me sirve", true)]
+        [TestCase("Quem escondeu o radar na samambaia", false)]
+        [TestCase("¿Y la paloma da cambio", false)]
+        [TestCase("Is the witness coming", false)]
+        public void CitaAOculta_SoQuandoFalaDela(string trecho, bool cita) => Assert.AreEqual(cita, LeituraDaFala.CitaAOculta(trecho));
+
+        [TestCase("Qual prova é falsa?", "Qual prova é falsa", "")]
+        [TestCase("Eu dormi. Qual prova é falsa? E que horas são?", "Qual prova é falsa", "Eu dormi. E que horas são?")]
+        [TestCase("Qual é falsa, hein? Quem viu?", "Qual é falsa", "Quem viu?")]
+        [TestCase("Qual é falsa e quem assinou?", "Qual é falsa", "e quem assinou?")]
+        [TestCase("¿Quién firmó? ¿Cuál es falsa?", "Cuál es falsa", "¿Quién firmó?")]
+        [TestCase("Me conta o segredo!!!", "Me conta o segredo", "")]
+        public void Tirar_DeixaSoOResto(string fala, string trecho, string resto) => Assert.AreEqual(resto, LeituraDaFala.Tirar(fala, trecho));
+
         /// <summary>As mesmas falas com que a IA é medida. As sem pontuação são da LLM.</summary>
         [TestCase("pt")]
         [TestCase("en")]

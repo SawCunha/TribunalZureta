@@ -34,6 +34,8 @@ namespace TribunalZureta
         private const int DesculpasBoas = 3, MaxDesculpas = 6, PalavrasDaDesculpa = 5;
         private const double DesculpaRepetida = 0.7;
         private const int MaxImprovisosQueRendem = 3, FatosDoResumo = 6, PacienciaDoUltimoAviso = 2;
+        // O improviso é quase toda a partida: sem este teto, mais opções virariam o triplo de citações.
+        private const int MaxArtigosNoImproviso = 2;
         private const int ArtigoDaConsulta = 55, PrimeiroContraditorio = 53, ArtigoDoRecurso = 62;
 
         // Artigos que combinam com cada jogada, para o juiz citar sem inventar.
@@ -48,7 +50,8 @@ namespace TribunalZureta
             [Jogada.Ofender] = new[] { 26, 2 },
             [Jogada.Elogiar] = new[] { 28, 8 },
             [Jogada.PedirDesculpa] = new[] { 3, 25 },
-            [Jogada.Improvisar] = new[] { 42, 52 }
+            // Os que servem a quase toda história inventada. Nenhum contraditório: ele ensinaria a travar o formalista.
+            [Jogada.Improvisar] = new[] { 10, 31, 33, 37, 42, 43, 50, 52 }
         };
 
         // Da jogada que melhor conta a história à que menos conta.
@@ -508,6 +511,8 @@ namespace TribunalZureta
                 JuizDoRecursoId = JuizAnterior == null ? null : Juiz.Id,
                 Veredito = Pena == TribunalZureta.Pena.Absolvido ? Veredito.Absolvido
                     : Pena == TribunalZureta.Pena.Suprema ? Veredito.PenaSuprema : Veredito.Condenado,
+                Pena = Pena,
+                PenaAntesDoRecurso = PenaAntesDoRecurso,
                 ProvasFalsasDerrubadas = _provasFalsas,
                 SubornosAceitos = _subornosAceitos,
                 SubornosRecusados = _subornosRecusados,
@@ -927,7 +932,7 @@ namespace TribunalZureta
         {
             if (_sorteio.NextDouble() >= Juiz.ChanceDeCitar) return null;
             var livres = Combinam[jogada].Where(a => !_artigosDoJuiz.Contains(a)).ToList();
-            if (livres.Count == 0) return null;
+            if (livres.Count == 0 || jogada == Jogada.Improvisar && Combinam[jogada].Length - livres.Count >= MaxArtigosNoImproviso) return null;
             var artigo = livres[_sorteio.Next(livres.Count)];
             _artigosDoJuiz.Add(artigo);
             return artigo;

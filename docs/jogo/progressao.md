@@ -13,7 +13,7 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 primeiras conq
 - A gravação usa arquivo temporário e guarda o save anterior em `.bak`. Se o principal estragar, o jogo usa o `.bak`.
 - Arquivo estragado é guardado com final `.corrompido-*`, nunca apagado.
 - Save de uma versão mais nova do jogo não é aberto nem sobrescrito.
-- O save guarda também os artigos descobertos e, por caso, os depoimentos ocultos já ouvidos (versão 3), se foi vencido (versão 4) e cada julgamento terminado, com data, caso, juiz, recurso e veredito (versão 5, `Perfil.Historico`). Os julgamentos de saves antigos continuam só nos totais.
+- O save guarda também os artigos descobertos e, por caso, os depoimentos ocultos já ouvidos (versão 3), se foi vencido (versão 4) e cada julgamento terminado, com data, caso, juiz, recurso, veredito (versão 5, `Perfil.Historico`) e, desde a 1.1.0, a pena de cada juiz, opcional. Os julgamentos de saves antigos continuam só nos totais.
 - Também guarda um julgamento pela metade por caso (versão 6; ver abaixo). Na versão 7, ele pode ter fases trocadas e regras inventadas; os da versão 6 continuam sem.
 - **Versão 8 (1.1.0):** guarda como o jogador responde e já traz, vazios, os campos dos próximos itens do [plano](../plano-1.1.0.md):
 

@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -19,10 +20,12 @@ namespace TribunalZureta
             LigarHistorico();
         }
 
-        /// <summary>Quem continua um julgamento guardado relê a conversa com o juiz atual.</summary>
+        /// <summary>Quem continua um julgamento guardado relê tudo, até o que disse ao juiz de antes do recurso.</summary>
         private void LembrarConversa()
         {
-            _conversado.Lembrar(_sessao.Guardar().Conversa, Textos.De("partida.voce"), _sessao.Juiz.Nome);
+            // Um save antigo não tem as respostas: nele, vale só a conversa guardada.
+            var falas = _sessao.Respostas.Count > 0 ? ListarFalas() : Array.Empty<FalaMarcante>();
+            HistoricoGuardado.Lembrar(_conversado, falas, _sessao.Guardar().Conversa, J.Juiz.Id, Textos.De("partida.voce"), id => id == J.Juiz.Id ? _sessao.Juiz.Nome : NomeDe(id));
             if (!_conversado.Vazio) LigarHistorico();
         }
 

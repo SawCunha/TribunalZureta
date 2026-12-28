@@ -101,6 +101,9 @@ namespace TribunalZureta
         /// <summary>Uma fala em andamento; ver <see cref="LegendaNaTela.Ler"/>.</summary>
         public void LegendarFala(string quem, string texto, int novo, bool ouvindo, float porLetra) => _legenda.Ler(quem, texto, novo, ouvindo, porLetra);
 
+        /// <summary>Ver <see cref="LegendaNaTela.VirarPagina"/>.</summary>
+        public bool VirarPagina() => _legenda.VirarPagina();
+
         public void AnimarLegenda(float segundos) => _legenda.Animar(segundos);
 
         public void Animar(float segundos) => _pisca.Animar(segundos);
@@ -134,6 +137,8 @@ namespace TribunalZureta
             var tinhaFoco = _pular.focusController?.focusedElement == _pular;
             _aoPular = aoPular;
             _pular.style.display = aoPular == null ? DisplayStyle.None : DisplayStyle.Flex;
+            // Quem está com um papel ou o livro na frente continua nele.
+            if (aoPular != null && (TemPlaca || Escrevendo || _cena.LivroAberto)) return;
             if (aoPular != null) _cena.Selecionar(_pular);
             else if (tinhaFoco) SelecionarAlgo();
         }

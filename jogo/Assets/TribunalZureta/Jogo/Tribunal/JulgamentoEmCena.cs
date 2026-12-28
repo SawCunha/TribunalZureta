@@ -267,7 +267,8 @@ namespace TribunalZureta
             _sessao = new SessaoDoTribunal(julgamento, _motor.Llm, causa,
                 id => FichaDoJuiz.Ler(ServicoPerfil.LerTexto(FichaDoJuiz.Caminho(id, _idioma))),
                 NovaConversa,
-                idioma, Opcoes.PalavraoLivre, id => VozDe(id, aoVivo: true), guardada?.Sessao, _semFiltro);
+                idioma, Opcoes.PalavraoLivre, id => VozDe(id, aoVivo: true), guardada?.Sessao, _semFiltro) { Lembrar = LembrarDoReu, FalasDoReu = ListarFalas };
+            _cena.Acoes.IgnorarToque = EhToqueAMais;
             if (Opcoes.GuardarRegistro) AbrirRegistro(guardada == null ? null : diario.Id);
             _quadro.Avisar(null);
             return true;
@@ -851,6 +852,7 @@ namespace TribunalZureta
         private async Task<bool> LerAsync(string quem, IEnumerable<string> paragrafos, Voz voz, bool podePular, string narrador = null, string legenda = null)
         {
             ComecarFala();
+            PrepararPulo(false);
             _quemFala = legenda ?? (quem == null ? _sessao.Juiz.Nome : Textos.De(quem));
             _boca = quem == null ? Boca.Juiz : narrador != null ? Boca.Narrador : Boca.Ninguem;
             _cena.MostrarNarrador(narrador);
@@ -862,7 +864,8 @@ namespace TribunalZureta
                     foreach (var paragrafo in paragrafos)
                     {
                         _dizendo.Clear();
-                        if (_temVoz && voz != null) await _motor.Locutor.NarrarAsync(paragrafo, voz, AoFalar(false), pular.Token);
+                        if (_temVoz && voz != null && quem == null) await DizerProntoAsync(paragrafo, voz, pular.Token);
+                        else if (_temVoz && voz != null) await _motor.Locutor.NarrarAsync(paragrafo, voz, AoFalar(false), pular.Token);
                         else Dizer(paragrafo, false);
                         await EsperarLeituraAsync(pular.Token);
                     }
@@ -878,7 +881,7 @@ namespace TribunalZureta
                 {
                     _boca = Boca.Ninguem;
                     if (!Saiu) _cena.MostrarNarrador(null);
-                    if (podePular && !Saiu) _quadro.PermitirPular(null);
+                    if (podePular || quem == null) EsconderPulo();
                     TerminarFala();
                 }
             }
@@ -888,6 +891,7 @@ namespace TribunalZureta
         private async Task JuizAsync(Func<Action<string>, CancellationToken, Task> falar)
         {
             ComecarFala();
+            PrepararPulo(true);
             _quemFala = _sessao.Juiz.Nome;
             _dizendo.Clear();
             _comecouAFalar = 0f;
@@ -898,6 +902,7 @@ namespace TribunalZureta
             try
             {
                 await falar(AoFalar(true), Sinal);
+                _escrevendo = false;
                 await EsperarLeituraAsync(Sinal);
                 _quadro.Avisar(null);
             }
@@ -913,6 +918,7 @@ namespace TribunalZureta
             {
                 _boca = Boca.Ninguem;
                 _pensando = false;
+                EsconderPulo();
                 TerminarFala();
             }
             _registro?.JuizFalou(acao, J.Acoes > acao, _dizendo.ToString(), _dizendo.Length == 0 ? (double?)null : _comecouAFalar - pediu,
@@ -930,11 +936,12 @@ namespace TribunalZureta
             else if (_dizendo.Length > 0) _dizendo.Append(' ');
             var novo = _dizendo.Length;
             _dizendo.Append(frase);
-            if (novo == 0) _comecouAFalar = Agora;
+            if (novo == 0) _comecouAFalar = _lendoDesde = Agora;
             _pensando = false;
             _quadro.Avisar(null);
-            _quadro.LegendarFala(_quemFala, _dizendo.ToString(), novo, _temVoz, (_temVoz ? PorLetraFalada : PorLetra) * Ritmo);
+            _quadro.LegendarFala(_quemFala, _dizendo.ToString(), novo, _temVoz && !_calado, (_temVoz && !_calado ? PorLetraFalada : PorLetra) * Ritmo);
             if (_boca != Boca.Juiz) return;
+            if (novo == 0) _quadro.PermitirPular(PularJuiz);
             if (novo == 0) MedicaoDoDesenho.Marcar(_temVoz ? MedicaoDoDesenho.JuizFalou : MedicaoDoDesenho.JuizNaLegenda);
             Anotar(_quemFala, frase, novo > 0);
         }
@@ -946,7 +953,7 @@ namespace TribunalZureta
             var duracao = (1.4f + PorLetra * _dizendo.Length) * Ritmo;
             try
             {
-                while (_pausado || Agora - _comecouAFalar < duracao)
+                while (_pausado || !_passou && Agora - _lendoDesde < duracao)
                 {
                     _lendo = true;
                     await Awaitable.NextFrameAsync(sinal);

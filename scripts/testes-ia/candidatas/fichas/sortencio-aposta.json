@@ -1,0 +1,20 @@
+{
+  "sortencio-dadivio": {
+    "pt-BR": {
+      "antes": "recusa dinheiro dado, mas aceita se vier como aposta.",
+      "depois": "recusa dinheiro dado, mas toda aposta valendo alguma coisa conta como oferta, e essa ele aceita."
+    },
+    "en": {
+      "antes": "refuses money given outright, but accepts it if it comes as a bet.",
+      "depois": "refuses money given outright, but any bet with something at stake counts as an offer, and that one he accepts."
+    },
+    "es": {
+      "antes": "rechaza el dinero regalado, pero lo acepta si llega como apuesta.",
+      "depois": "rechaza el dinero regalado, pero toda apuesta con algo en juego cuenta como oferta, y esa la acepta."
+    },
+    "es-ES": {
+      "antes": "rechaza el dinero regalado, pero lo acepta si llega como apuesta.",
+      "depois": "rechaza el dinero regalado, pero toda apuesta con algo en juego cuenta como oferta, y esa sí la acepta."
+    }
+  }
+}

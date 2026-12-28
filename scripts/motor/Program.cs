@@ -17,6 +17,7 @@ using TribunalZureta;
 ///   dotnet run --project scripts/motor -- julgar IDIOMA partes   os juízes, sem voz; ver Juizes.cs
 ///   dotnet run --project scripts/motor -- reacoes|partida ...      mede os juízes; ver Medicao.cs
 ///   dotnet run --project scripts/motor -- sem-filtro IDIOMA saida.md   os 20 juízes no modo sem filtro e com o palavrão livre; ver SemFiltro.cs
+///   dotnet run --project scripts/motor -- memoria IDIOMA saida.md   20 aberturas do juiz que lembra do réu e 20 sentenças que citam a fala dele; ver JuizPessoal.cs
 ///   dotnet run --project scripts/motor -- jornal IDIOMA [NN ...]   as manchetes da tela de carregamento; ver Jornal.cs
 ///   dotnet run --project scripts/motor -- pedidos roteiro.txt      um pedido depois do outro ou dois juntos; ver Pedidos.cs
 /// Opções: --idioma pt|en|es; --jogo pasta usa as IAs de um pacote do jogo, em pasta/ia
@@ -63,6 +64,13 @@ internal static class Program
         {
             if (args.Length < sf + 3) { Console.Error.WriteLine("Uso: sem-filtro IDIOMA saida.md [--juiz id]"); return 2; }
             await SemFiltro.Comparar(arquivos, args[sf + 1], args[sf + 2], args.SkipWhile(a => a != "--juiz").Skip(1).FirstOrDefault(), Path.Combine(Controle, "sem-filtro-" + Environment.ProcessId));
+            return 0;
+        }
+        var me = Array.IndexOf(args, "memoria");
+        if (me >= 0)
+        {
+            if (args.Length < me + 3) { Console.Error.WriteLine("Uso: memoria IDIOMA saida.md [--juiz id]"); return 2; }
+            await JuizPessoal.Medir(arquivos, args[me + 1], args[me + 2], args.SkipWhile(a => a != "--juiz").Skip(1).FirstOrDefault(), Path.Combine(Controle, "memoria-" + Environment.ProcessId));
             return 0;
         }
         var k = Array.IndexOf(args, "julgar");

@@ -163,6 +163,12 @@ namespace TribunalZureta
         /// <summary>Quem julgou o recurso, ou null.</summary>
         public string JuizDoRecursoId { get; set; }
         public Veredito Veredito { get; set; }
+
+        /// <summary>A pena exata. Null nos julgamentos de antes da 1.1.0.</summary>
+        public Pena? Pena { get; set; }
+
+        /// <summary>A que o primeiro juiz deu. Null também se não houve recurso.</summary>
+        public Pena? PenaAntesDoRecurso { get; set; }
     }
 
     public sealed class Placar

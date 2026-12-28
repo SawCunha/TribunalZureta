@@ -21,6 +21,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 26, juiz com memória:** código feito em 28/12/2026; compila, faltam os testes da Unity e a medição com a LLM.
 - **Item 18, desempenho:** código feito em 28/12/2026; compila, faltam os testes e as medidas no pacote.
 - **Item 16, VSync:** feito em 28/12/2026; compila, faltam os testes e conferir num monitor de verdade.
 - **Item 14, vozes nativas:** feito em 28/12/2026; compila, faltam os testes e o usuário ouvir.
@@ -37,19 +38,20 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 22, voz ou texto:** pronto em 28/12/2026, com EditMode 482 de 482 e PlayMode 99 de 102 (3 pulados usam as IAs de verdade). O save já está na versão 8. Falta testar com ouvido e microfone de verdade.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
-**Retomado em 28/12/2026.** Etapa 1: falta o item 25. Etapa 2: faltam as 3 partidas do usuário. Etapa 3: feita, falta rodar os testes. Vários itens andam ao mesmo tempo, cada um na sua cópia, em `.claude/worktrees/`.
+**Retomado em 28/12/2026.** Etapa 1: o item 25 está parcial. Etapa 2: faltam as 3 partidas do usuário. Etapa 3: feita, falta rodar os testes. Vários itens andam ao mesmo tempo, cada um na sua cópia, em `.claude/worktrees/`.
 
 | Item | Onde está | O que falta |
 |---|---|---|
-| 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
+| 25 | Junto na `versao-1.1.0`; recusa a quem pesca a resposta, também | Medir de novo em português e inglês; perguntas novas ainda vazam às vezes |
 | 27 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário ler uma amostra |
-| 26 | Ramo `wip/item-26` | Em andamento; medir com a LLM fica para depois |
-| 17 | Ramo `wip/item-17` | Protótipo sendo escrito; criar os casos espera a placa livre |
+| 26 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário aprovar os textos |
+| 10 | Código junto na `versao-1.1.0`; medições no ramo `wip/item-10` | Medir com a LLM e o usuário aprovar as fichas |
+| 17 | Ramo `wip/item-17` | Protótipo pronto; criando os casos para o usuário ler |
 | 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
 | 18 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre |
 | 14 | Junto na `versao-1.1.0` | O usuário ouvir e aprovar |
 
-- **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
+- **Item 25:** entrou em 28/12/2026, a pedido do usuário, e a recusa a quem pesca a resposta, depois. Ainda vaza às vezes; números na seção 25.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
 - **Depois deles:** o pacote de Linux da etapa 1 e as etapas seguintes, em "Ordem".
 
@@ -456,11 +458,16 @@ Falta o usuário ler os textos (`guia.*`, em `textos.json`) e ouvi-los na voz do
 **P1.** Uma mudança por vez. Só entra a que melhora nas frases de conferência sem piorar os outros juízes.
 
 - [ ] **Artigos do improviso.** `Combinam[Improvisar]` só tem o 42 e o 52. Cada juiz já cita cada artigo no máximo uma vez, mas os dois aparecem em quase toda partida. Escolher de 6 a 8 que combinem e medir de novo: a contagem antiga (110 de 156) estava exagerada
-- [ ] **"Artigo oitenta" lido como artigo real.** `CitacaoAsync` aceita o artigo parecido que a LLM achou mesmo quando o réu disse um número que não existe. Se o número dito não existe, tratar como inexistente. É regra no código, sem LLM
+- [x] **"Artigo oitenta" lido como artigo real.** `CitacaoAsync` aceita o artigo parecido que a LLM achou mesmo quando o réu disse um número que não existe. Se o número dito não existe, tratar como inexistente. É regra no código, sem LLM
 - [ ] **Dubitônio** (2 de 8 no ajuste) e **Pavílio** (4 de 9): rever as linhas "Improviso" e "O que traz de volta" das fichas
 - [ ] **Sortêncio** (4 de 9): dizer na ficha que aposta conta como oferta
 - [ ] **Rimálio** quase não rima: testar duas falas rimadas de exemplo só para ele
 - [ ] **Regras inventadas:** `cobrancas` continua em 0. Só ligar com no máximo 1 acusação injusta em 37 frases; hoje são 7
+
+**Situação:** em 28/12/2026, pronta a parte sem a LLM; compila, e os testes do núcleo passam fora da Unity. **Falta medir.**
+- **Artigos do improviso:** agora são 8 (10, 31, 33, 37, 42, 43, 50 e 52), com no máximo 2 por partida, como antes. Na simulação, o 42 e o 52 caíram de 94 a 99% das partidas para 23 a 25%, igual aos outros seis. Os critérios do item 6 continuam passando. Falta ver se o juiz fala bem com os novos.
+- **Fichas:** as mudanças de Dubitônio, Pavílio, Sortêncio e Rimálio esperam a medição, em `scripts/testes-ia/candidatas/fichas/`. Só entram as que melhorarem e o usuário aprovar.
+- **Regras inventadas:** `cobrancas` segue em 0. As 37 frases antigas não estavam no repositório; as novas são outras, e o número não se compara com o de antes.
 
 ## 11. Testes de PC
 **P0.** Vêm do plano anterior e dependem de equipamento.
@@ -1061,7 +1068,11 @@ Falta:
 | Outras jogadas | 104 → 106 de 108 | 72 → 73 de 75 | 69 → 69 de 75 | 69 → 69 de 75 |
 | Elogios a peças, em 8 | 7 → 7 | 5 → 6 | 6 → 8 | 6 → 8 |
 
-- **Falta o terceiro critério:** o juiz ainda entrega, às vezes, a prova falsa, a brecha ou o lado da testemunha, quando o réu pergunta direto. Em correção, no código.
+- **Terceiro critério, ainda não atingido.** Agora, quem só pede a resposta do caso recebe uma recusa pronta, e o juiz nem lê o pedido. As perguntas conhecidas não vazam mais. Em 7 perguntas inéditas por idioma, o juiz contou ou opinou em 3 em português e 2 em cada um dos outros; antes, nas mesmas, em cerca de 5, 5, 4 e 3 (leitura do Claude).
+- **Custo:** de 0,2 a 0,7 s a mais até a primeira frase, e algumas perguntas inocentes recusadas. "Respondeu todas" foi a 12, 14, 12 e 12 de 15, ainda na meta.
+- **Medir de novo em português e inglês:** um texto da leitura estava em espanhol nos dois durante a medição. Corrigido, com teste.
+- **Próxima tentativa, se o usuário quiser:** recusar no código toda pergunta que cite uma prova sem apontar a brecha.
+- **Aprovar:** as frases de recusa, em "recusas" de `direcao-<idioma>.json`.
 - **Falta em inglês** 1 elogio para a meta do item 3.
 - **Decisões do Claude:** 2 perguntas pedem até 3 frases, e 3 ou mais, até 4; pergunta que só pesca a resposta vale como improviso; uma segunda leitura curta confere a jogada e custa de 0,2 a 0,3 s.
 - **Testes:** EditMode 535 de 535 e PlayMode 89 de 91 (2 pulados); depois, junto com os itens 4, 15 e 22, também sem falhas.
@@ -1092,17 +1103,23 @@ Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
 - Continua valendo a regra de não pular a narração e o depoimento na primeira vez de cada caso.
 
 ### Tarefas
-- [ ] Núcleo: resumo do histórico por juiz, com teste para save sem histórico
-- [ ] Núcleo: escolha da pior fala, com testes
-- [ ] `direcao-<idioma>.json`: complementos "jaSeConhecem" e "falaMarcante", nos quatro idiomas
-- [ ] `Conversa` e `Locutor`: calar sem cancelar, com teste de que o histórico guarda o texto inteiro
-- [ ] `JulgamentoEmCena`: botão Pular nas falas do juiz, por teclado e controle, sem tirar o foco da ação do jogador na vez dele
+- [x] Núcleo: resumo do histórico por juiz, com teste para save sem histórico
+- [x] Núcleo: escolha da pior fala, com testes
+- [x] `direcao-<idioma>.json`: complementos "jaSeConhecem" e "falaMarcante", nos quatro idiomas
+- [x] `Conversa` e `Locutor`: calar sem cancelar, com teste de que o histórico guarda o texto inteiro
+- [x] `JulgamentoEmCena`: botão Pular nas falas do juiz, por teclado e controle, sem tirar o foco da ação do jogador na vez dele
 - [ ] Medir 20 aberturas e 20 sentenças: a IA não pode inventar um caso ou resultado que não aconteceu
 
 **Pronto quando**
 - Na segunda partida com o mesmo juiz, ele cita o caso e o resultado certos em pelo menos 18 de 20
 - Pular todas as falas não muda pontos, pena nem o que o juiz lembra
 - Um texto pulado aparece inteiro na legenda
+
+**Situação:** código feito em 28/12/2026; compila, e os testes do núcleo passam fora da Unity. **Faltam** EditMode e PlayMode, medir com a LLM e o usuário aprovar os textos ("lembranca", "falaQueAjudou", "falaQuePesou" e vizinhos, em `direcao-<idioma>.json`).
+- **Medir**, um idioma por vez: `dotnet run --project scripts/motor -- memoria pt-BR SAIDA.md`. É preciso ler o arquivo: o comando só acusa o que é fácil de ver.
+- **Quem o juiz lembra:** conta toda sentença que ele deu, também a condenação de que o réu recorreu.
+- **Diferente do plano:** na condenação, o juiz cita a pior fala, e a ata continua com a melhor. **O usuário decide** se prefere a mesma nas duas.
+- **Pular:** com voz, um toque cala e mostra o texto, e outro passa. Lendo, basta um. Por 0,45 s, um toque a mais não aciona nenhuma ação do réu.
 
 ## 27. Modo sem filtro
 **P1. [Usuário]:** "quero um modo que além de desabilitar o palavrão reduz os filtros de todos os juízes. E esse modo só é liberado ao fazer os 20 casos principais". Depois, completou: "os 20 casos e perde em todos".
