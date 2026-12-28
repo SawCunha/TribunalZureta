@@ -32,6 +32,7 @@ Situação: proposta de 27/12/2026. "Medido" = no PC de desenvolvimento (Ryzen 5
 - **Total: 6,8 a 8,7 GB.** Está no limite. Se não couber, o jogo carrega ouvir e falar um de cada vez.
 
 ## Falta validar
+- Limites de "Conferir o PC" (bom até 2 s, lento até 5 s para uma resposta curta): são provisórios.
 - Tudo ligado ao mesmo tempo com 8 GB de RAM, no Windows. No Linux, com a memória limitada, também falta medir.
 - GPU AMD e uma GPU mais fraca de 8 GB.
 - **Modo leve para RX 580 8 GB:** adiado pelo usuário para depois da primeira versão. Escolhido sozinho pelo jogo ao medir a placa; muda só a IA, nunca a imagem. Deve rodar com a Maritaca Q4 (2,8 GB) e respostas curtas, em 3 a 6 s (estimativa); o Qwen3.5-9B deve ser lento demais.
