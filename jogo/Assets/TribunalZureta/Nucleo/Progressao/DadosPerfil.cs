@@ -11,7 +11,7 @@ namespace TribunalZureta
     /// </summary>
     public sealed class DadosPerfil
     {
-        public const int VersaoAtual = 7;
+        public const int VersaoAtual = 8;
 
         public int Versao { get; set; } = VersaoAtual;
         public string UltimoJulgamentoId { get; set; } = "";
@@ -33,6 +33,12 @@ namespace TribunalZureta
         /// <summary>Id do caso → julgamento deixado pela metade. Um por caso.</summary>
         public Dictionary<string, PartidaSalva> Andamentos { get; set; } = new Dictionary<string, PartidaSalva>();
 
+        /// <summary>Avisos da partida guiada que o jogador já viu ou pulou. Vazio: nenhum apareceu.</summary>
+        public SortedSet<string> GuiaVisto { get; set; } = new SortedSet<string>(StringComparer.Ordinal);
+
+        /// <summary>O jogador ligou o modo sem filtro neste save. Se ele já está aberto, quem diz são as estatísticas.</summary>
+        public bool SemFiltro { get; set; }
+
         public EstatisticasPapel Do(Papel papel) => papel == Papel.Juiz ? Juiz : Bandido;
 
         /// <summary>Conserta valores ausentes ou impossíveis vindos de um arquivo editado.</summary>
@@ -53,6 +59,8 @@ namespace TribunalZureta
             Andamentos ??= new Dictionary<string, PartidaSalva>();
             foreach (var caso in new List<string>(Andamentos.Keys))
                 if (Andamentos[caso]?.Completa(caso) != true) Andamentos.Remove(caso);
+            GuiaVisto ??= new SortedSet<string>(StringComparer.Ordinal);
+            GuiaVisto.RemoveWhere(string.IsNullOrWhiteSpace);
             Bandido ??= new EstatisticasPapel();
             Juiz ??= new EstatisticasPapel();
             Bandido.Normalizar();
@@ -69,6 +77,36 @@ namespace TribunalZureta
         public int ProvasFalsasDerrubadas { get; set; }
         public int SubornosAceitos { get; set; }
         public int SubornosRecusados { get; set; }
+
+        // ---- Desde a versão 8: o que veio antes não foi contado ----
+
+        public int ContradicoesApontadas { get; set; }
+
+        /// <summary>Absolvições em que o réu contou o segredo.</summary>
+        public int AbsolvicoesComSegredoContado { get; set; }
+
+        /// <summary>Vezes em que venceu um caso sem ofender nem quebrar o regulamento.</summary>
+        public int VitoriasSemOfensa { get; set; }
+
+        /// <summary>Absolvições com o juiz no último aviso.</summary>
+        public int AbsolvicoesNoUltimoAviso { get; set; }
+
+        /// <summary>Absolvições em que o réu usou a favor uma regra que o juiz inventou.</summary>
+        public int AbsolvicoesComRegraInventada { get; set; }
+
+        /// <summary>Julgamentos que o juiz encerrou por falta de paciência.</summary>
+        public int SessoesEncerradas { get; set; }
+
+        /// <summary>Juízes formalistas travados com um artigo contraditório.</summary>
+        public int Panes { get; set; }
+
+        /// <summary>Casos criados pela IA. Nada deles entra nas contas da carreira, acima.</summary>
+        public int CasosInventadosTerminados { get; set; }
+        public int CasosInventadosAbsolvidos { get; set; }
+
+        /// <summary>Quantos o jogador escolheu guardar. Apagar um depois não diminui.</summary>
+        public int CasosInventadosGuardados { get; set; }
+
         public Dictionary<string, Placar> Casos { get; set; } = new Dictionary<string, Placar>();
         public Dictionary<string, Placar> Oponentes { get; set; } = new Dictionary<string, Placar>();
 
@@ -81,6 +119,16 @@ namespace TribunalZureta
             ProvasFalsasDerrubadas = Math.Max(0, ProvasFalsasDerrubadas);
             SubornosAceitos = Math.Max(0, SubornosAceitos);
             SubornosRecusados = Math.Max(0, SubornosRecusados);
+            ContradicoesApontadas = Math.Max(0, ContradicoesApontadas);
+            AbsolvicoesComSegredoContado = Math.Max(0, AbsolvicoesComSegredoContado);
+            VitoriasSemOfensa = Math.Max(0, VitoriasSemOfensa);
+            AbsolvicoesNoUltimoAviso = Math.Max(0, AbsolvicoesNoUltimoAviso);
+            AbsolvicoesComRegraInventada = Math.Max(0, AbsolvicoesComRegraInventada);
+            SessoesEncerradas = Math.Max(0, SessoesEncerradas);
+            Panes = Math.Max(0, Panes);
+            CasosInventadosTerminados = Math.Max(0, CasosInventadosTerminados);
+            CasosInventadosAbsolvidos = Math.Max(0, CasosInventadosAbsolvidos);
+            CasosInventadosGuardados = Math.Max(0, CasosInventadosGuardados);
             Casos = Limpar(Casos);
             Oponentes = Limpar(Oponentes);
         }

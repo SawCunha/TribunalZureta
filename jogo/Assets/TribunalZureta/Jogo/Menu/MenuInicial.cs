@@ -53,6 +53,9 @@ namespace TribunalZureta
         /// <summary>De onde vem o andamento da IA. Os testes trocam, para não carregar os modelos.</summary>
         public static System.Func<CargaDaIA> LerCarga { get; set; } = () => MotorDoJogo.Carga;
 
+        /// <summary>Carrega na IA o que as opções pedem. Os testes trocam, para não carregar os modelos.</summary>
+        public static System.Action PrepararIA { get; set; } = MotorDoJogo.Preparar;
+
         /// <summary>Raiz da tela atual, para testes.</summary>
         public VisualElement Tela { get; private set; }
 
@@ -63,7 +66,7 @@ namespace TribunalZureta
 
         private void Awake()
         {
-            MotorDoJogo.Preparar();
+            PrepararIA();
             _video = GetComponent<VideoPlayer>();
             _quadroDoVideo = new RenderTexture(1920, 1080, 0);
             _video.playOnAwake = false;
@@ -159,7 +162,7 @@ namespace TribunalZureta
             Tela.Q<Button>("conquistas-voltar").clicked += FecharPlaca;
             _escolhaDeBotoes = new TelaDeBotoes(_botoesDaPartida, () => _efeitos.PlayOneShot(somDeFoco));
             Traduzir();
-            _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma);
+            _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma, () => PrepararIA());
             _listaDeConquistas = new TelaDeConquistas(_conquistas, LigarFoco);
             _carreira = new TelaDeStatus(_status, LigarFoco);
 
@@ -384,7 +387,7 @@ namespace TribunalZureta
 
         private void AoMudarIdioma()
         {
-            MotorDoJogo.Preparar();
+            PrepararIA();
             Traduzir();
             _controlesDeOpcoes.Traduzir();
             _efeitos.PlayOneShot(somDeFoco);

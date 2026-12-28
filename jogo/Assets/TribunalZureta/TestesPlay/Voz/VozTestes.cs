@@ -132,6 +132,51 @@ namespace TribunalZureta.Testes
             }
         }
 
+        [UnityTest, Explicit("Usa a GPU e os modelos de verdade; leva cerca de 40 s."), Timeout(180000)]
+        public IEnumerator Motor_SoCarregaOOuvidoDeQuemFala()
+        {
+            var respostaDoJogador = Opcoes.Resposta;
+            MotorDoJogo.LigaComOJogo = true;
+            try
+            {
+                Opcoes.Resposta = FormaDeResposta.Texto;
+                MotorDoJogo.Preparar();
+                var motor = MotorDoJogo.DoJogoTodo;
+                for (var limite = Time.realtimeSinceStartup + 120f; motor.Motor == null && Time.realtimeSinceStartup < limite;) yield return null;
+                Assert.IsNotNull(motor.Motor, "A IA não ligou.");
+                Assert.IsNull(motor.Ouvido, "O ouvido carregou para quem escreve.");
+                Assert.IsNotNull(motor.Motor.Voz, "O juiz fala nos dois modos.");
+                var (llm, semOuvido) = (motor.Motor.PidDaLlm, MegasDoProcesso());
+
+                Opcoes.Resposta = FormaDeResposta.Voz;
+                MotorDoJogo.Preparar();
+                for (var limite = Time.realtimeSinceStartup + 60f; motor.Ouvido == null && Time.realtimeSinceStartup < limite;) yield return null;
+                Assert.IsNotNull(motor.Ouvido, "O ouvido não carregou.");
+                Assert.AreEqual(CargaDaIA.Parada, MotorDoJogo.Carga, "Só o ouvido não abre a tela de carregamento.");
+                var comOuvido = MegasDoProcesso();
+
+                Opcoes.Resposta = FormaDeResposta.Texto;
+                MotorDoJogo.Preparar();
+                for (var limite = Time.realtimeSinceStartup + 10f; motor.Ouvido != null && Time.realtimeSinceStartup < limite;) yield return null;
+                Assert.IsNull(motor.Ouvido, "O ouvido não saiu.");
+                yield return new WaitForSecondsRealtime(1f);
+                UnityEngine.Debug.Log($"MEDIDA RAM do jogo: {semOuvido} MB sem ouvido, {comOuvido} MB com ele, {MegasDoProcesso()} MB depois de soltar");
+                Assert.AreEqual(llm, motor.Motor.PidDaLlm, "Trocar a resposta religou a LLM.");
+                UnityEngine.Object.Destroy(motor.gameObject);
+                yield return null;
+            }
+            finally
+            {
+                MotorDoJogo.LigaComOJogo = false;
+                Opcoes.Resposta = respostaDoJogador;
+            }
+        }
+
+        private static long MegasDoProcesso()
+        {
+            using (var processo = System.Diagnostics.Process.GetCurrentProcess()) return processo.WorkingSet64 / (1024 * 1024);
+        }
+
         private static bool Vivo(int pid)
         {
             try { return !System.Diagnostics.Process.GetProcessById(pid).HasExited; }

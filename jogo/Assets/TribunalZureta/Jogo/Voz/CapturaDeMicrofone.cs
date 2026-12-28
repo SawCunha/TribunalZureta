@@ -3,7 +3,7 @@ using UnityEngine;
 namespace TribunalZureta
 {
     /// <summary>Leva o som do microfone para uma escuta enquanto o jogador segura o botão de falar.</summary>
-    public sealed class CapturaDeMicrofone : MonoBehaviour
+    public sealed class CapturaDeMicrofone : MonoBehaviour, IMicrofone
     {
         private const int Taxa = 16000;
         private const int SegundosDeFolga = 10;
@@ -13,15 +13,17 @@ namespace TribunalZureta
         private Reamostrador _reamostrador;
         private string _aparelho;
         private int _lido;
+        private bool _gravou;
 
         public bool Gravando => _gravacao != null;
+        public bool Perdido { get; private set; }
 
-        /// <param name="aparelho">Null usa o microfone padrão.</param>
-        /// <returns>Falso se não há microfone: o jogo segue por texto.</returns>
         public bool Comecar(IEscuta escuta, string aparelho = null)
         {
             Parar();
-            if (Microphone.devices.Length == 0) return false;
+            Perdido = _gravou = false;
+            // Sem nenhum microfone, o Linux ainda lista o "padrão", que gravaria silêncio ou o som das caixas.
+            if (Microfones.Listar().Count == 0) return false;
 
             Microphone.GetDeviceCaps(aparelho, out var minima, out var maxima);
             // Zero nas duas quer dizer que aceita qualquer taxa.
@@ -40,7 +42,7 @@ namespace TribunalZureta
         public void Parar()
         {
             if (_gravacao == null) return;
-            Entregar();
+            if (Microphone.IsRecording(_aparelho)) Entregar();
             Microphone.End(_aparelho);
             Destroy(_gravacao);
             _gravacao = null;
@@ -49,7 +51,11 @@ namespace TribunalZureta
 
         private void Update()
         {
-            if (_gravacao != null) Entregar();
+            if (_gravacao == null) return;
+            var gravando = Microphone.IsRecording(_aparelho);
+            _gravou |= gravando;
+            Perdido = _gravou && !gravando;
+            if (gravando) Entregar();
         }
 
         private void OnDestroy() => Parar();

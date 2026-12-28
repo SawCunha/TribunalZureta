@@ -15,18 +15,19 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 1, Microfônio aparece:** pronto em 27/12/2026; falta ver a boca com a voz de verdade.
 - **Item 2, Microfônio anuncia o depoimento:** pronto em 28/12/2026, com EditMode 474 de 474 e PlayMode 89 de 91 (os 2 pulados usam as IAs de verdade). Falta o usuário ouvir os nomes.
 - **Item 3, elogio a uma peça:** pronto em português em 27/12/2026; inglês e espanhol seguem no item 25.
+- **Item 22, voz ou texto:** pronto em 28/12/2026, com EditMode 482 de 482 e PlayMode 99 de 102 (3 pulados usam as IAs de verdade). O save já está na versão 8. Falta testar com ouvido e microfone de verdade.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
-**Retomado em 28/12/2026.** Etapa 1: faltam os itens 15, 22 e 25.
+**Retomado em 28/12/2026.** Etapa 1: faltam os itens 15 e 25.
 
 | Item | Onde está | O que falta |
 |---|---|---|
 | 25 | Ramo `wip/item-25`, na cópia `.claude/worktrees/agent-adf730c35fff9c861` | Medir a segunda versão dos textos, conferir as respostas, rodar os testes e juntar |
-| 22 | Nesta branch | Em andamento |
+| 15 | Nesta branch | Em andamento |
 
 - **Item 25:** o código conta as perguntas e dá até 4 frases ao juiz. A primeira versão dos textos já respondia mais perguntas em português, mas piorou o reconhecimento das jogadas de 104 para 99 em 108. Um subagente mede agora a segunda versão.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
-- **Depois deles:** item 15, o pacote de Linux da etapa 1 e as etapas seguintes, em "Ordem".
+- **Depois deles:** o pacote de Linux da etapa 1 e as etapas seguintes, em "Ordem".
 
 ## Resumo
 
@@ -610,7 +611,7 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 | Do início ao menu pronto, depois de ligar o PC | até 50 s (hoje, 31 a 50 s) |
 
 **O que fazer, do maior ganho para o menor**
-- [ ] **Não carregar o ouvido para quem joga por texto.** `MotorDeIA.LigarAsync` sempre carrega tudo. Com "Responder por: Texto", economiza cerca de 1 GB de RAM. Ele só carrega quando o jogador muda a opção para voz (item 22)
+- [x] **Não carregar o ouvido para quem joga por texto** (feito no item 22; falta medir a RAM). Com "Responder por: Texto", economiza cerca de 1 GB de RAM. Ele só carrega quando o jogador muda a opção para voz (item 22)
 - [ ] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
 - [ ] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
 - [ ] **Reconhecer a fala mais rápido. [Aprovado]** Antes de o juiz falar, a IA responde de duas a quatro perguntas em fila: qual foi a jogada, se usou ou quebrou cada regra inventada, que artigo citou e como o juiz reage. As duas primeiras não dependem uma da outra, e o servidor atende dois pedidos por vez: mandar juntas. Pode poupar uns 0,2 s por regra inventada. **Medir antes:** pode disputar a memória da conversa e sair pior
@@ -770,18 +771,28 @@ O save já tem esses dados.
 **Única exceção: a voz não funciona.** Sem microfone, ou se o ouvido da IA falhar, o jogo oferece "Continuar por texto" ou "Tentar de novo". Quem aceita fica em texto até o fim da partida. Sem isso, o jogador ficaria preso sem poder responder.
 
 **Tarefas**
-- [ ] `AbrirVez` e `FecharVez`: ligar só a ação do modo; esconder a outra na barra, em vez de apagá-la
-- [ ] `PartidaSalva`: guardar o modo. É aqui que o save sobe de versão (ver "Save", em Ordem)
-- [ ] Placa da exceção, no lugar dos avisos `partida.sem-microfone`, que hoje manda escrever
-- [ ] `partida.sua-vez`: um texto por modo, nos idiomas
-- [ ] Opções: mudar "Responder por" para voz carrega o ouvido; para texto, solta
-- [ ] Os testes PlayMode respondem escrevendo: fixar o modo texto neles e criar os do modo voz, com ouvido falso
-- [ ] Atualizar `docs/jogo/progressao.md`, o README e o `CLAUDE.md`
+- [x] `AbrirVez` e `FecharVez`: ligar só a ação do modo; esconder a outra na barra, em vez de apagá-la
+- [x] `PartidaSalva`: guardar o modo. É aqui que o save sobe de versão (ver "Save", em Ordem)
+- [x] Placa da exceção, no lugar dos avisos `partida.sem-microfone`, que hoje manda escrever
+- [x] `partida.sua-vez`: um texto por modo, nos idiomas
+- [x] Opções: mudar "Responder por" para voz carrega o ouvido; para texto, solta
+- [x] Os testes PlayMode respondem escrevendo: fixar o modo texto neles e criar os do modo voz, com ouvido falso
+- [x] Atualizar `docs/jogo/progressao.md`, o README e o `CLAUDE.md`
 
 **Pronto quando**
 - No modo texto, apertar a tecla de falar não liga o microfone; no modo voz, a de escrever não abre o campo
 - Sair e continuar mantém o modo, mesmo depois de mudar a opção
 - Tirar o microfone no meio da partida leva à placa, e dá para terminar por texto
+
+**Situação:** pronto em 28/12/2026, com IA, ouvido e microfone falsos nos testes. Decisões do Claude:
+- Na placa, "Tentar de novo" vem selecionado, porque passar para texto não tem volta naquela partida. Aceitar o texto não muda a opção.
+- Duas tentativas seguidas sem ouvir nada também abrem a placa: com o microfone no mudo, o jogador ficaria preso.
+- No Linux, quando só existem "padrão" e "Monitor of", o jogo considera que não há microfone. Um PC em que o microfone só apareça como "padrão" cairia na placa: conferir no item 11.
+
+Falta:
+- rodar `Motor_SoCarregaOOuvidoDeQuemFala` (PlayMode), que usa o ouvido de verdade e mede a RAM
+- microfone de verdade, inclusive desligado no meio da fala, no Linux e no Windows (item 11)
+- o usuário ler os textos novos `partida.sem-voz`, `sem-microfone`, `sem-ouvido`, `mudo` e `por-texto`
 
 ## 23. Resolução e modo de tela
 **P1. [Usuário]:** "quero também poder escolher a resolução".
@@ -987,7 +998,7 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 
 **Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 27 itens, esperar o fim para jogar esconderia os problemas.
 
-**Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) limite de absolvição da partida (6) e modo sem filtro, no save e na partida pela metade (27). Uma migração e um fixture.
+**Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) limite de absolvição da partida (6) e modo sem filtro, no save e na partida pela metade (27). Uma migração e um fixture. **Feito no item 22**; os campos estão em [progressao.md](jogo/progressao.md). A ata (item 13) ainda precisa de um campo para o par fala e resposta: opcional e vazio por padrão, não pede versão nova.
 
 Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes EditMode e PlayMode passando.
 

@@ -15,6 +15,18 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 conquistas e a
 - Save de uma versão mais nova do jogo não é aberto nem sobrescrito.
 - O save guarda também os artigos descobertos e, por caso, os depoimentos ocultos já ouvidos (versão 3), se foi vencido (versão 4) e cada julgamento terminado, com data, caso, juiz, recurso e veredito (versão 5, `Perfil.Historico`). Os julgamentos de saves antigos continuam só nos totais.
 - Também guarda um julgamento pela metade por caso (versão 6; ver abaixo). Na versão 7, ele pode ter fases trocadas e regras inventadas; os da versão 6 continuam sem.
+- **Versão 8 (1.1.0):** guarda como o jogador responde e já traz, vazios, os campos dos próximos itens do [plano](../plano-1.1.0.md):
+
+| Campo | Item | O que é |
+|---|---|---|
+| `andamentos.<caso>.resposta` | 22 | `Voz`, `Texto` ou null (guardado antes da versão 8: vale a opção atual) |
+| `andamentos.<caso>.diario.absolve` | 6 | Limite de absolvição da partida; null usa o normal. As regras ainda não o leem |
+| `andamentos.<caso>.caso` | 17 | `CasoInventado`: o caso inteiro criado pela IA, ou null |
+| `andamentos.<caso>.semFiltro` e `semFiltro` | 27 | O modo em que a partida começou e a escolha do jogador |
+| `guiaVisto` | 9 | Ids dos avisos já vistos ou pulados |
+| Contagens em `EstatisticasPapel` | 21 | Contradições, segredo, ofensas, último aviso, regras inventadas, sessões encerradas, panes e casos da IA |
+
+- **Voz ou texto:** "Responder por", nas Opções, vale para a partida inteira, inclusive o recurso e a Pena Suprema. Na barra, só aparece a ação do modo. Quem sai e continua segue no mesmo modo. Se a voz não funciona (sem microfone, ouvido da IA com falha ou duas tentativas mudas), uma placa oferece "Tentar de novo" ou "Continuar por texto", só até o fim daquele julgamento.
 - Mudou o formato? Suba `DadosPerfil.VersaoAtual`, crie a migração em `Migracoes` e guarde um save da versão antiga em `Testes/Fixtures/`.
 - Trocar `companyName` ou `productName` na Unity muda a pasta e "some" com os saves. Decidir antes de lançar.
 

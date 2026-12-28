@@ -16,7 +16,7 @@ namespace TribunalZureta.Testes
 {
     public class JulgamentoEmCenaTestes
     {
-        /// <summary>IA de mentira: responde na hora, sem voz nem ouvido.</summary>
+        /// <summary>IA de mentira: responde na hora e sem voz. O ouvido, também de mentira, só existe se a partida o pedir.</summary>
         private sealed class MotorFalso : IMotorDaPartida, ILinguagem
         {
             public string Jogada = "J", Reacao = "C", Frase = "Prossiga, réu.", Regra = "O réu deve rimar com guarda-chuva.", Conferida = "C", Instrucoes;
@@ -24,14 +24,28 @@ namespace TribunalZureta.Testes
             public bool FalhaAoReconhecer;
             public readonly List<string> Pedidos = new List<string>();
 
-            public Task LigarAsync(Idioma idioma, CancellationToken cancelar) =>
-                FalhasAoLigar-- > 0 ? Task.FromException(new FalhaDeMotorException("sem placa")) : Demora?.Task ?? Task.CompletedTask;
+            public Task LigarAsync(Idioma idioma, bool comOuvido, CancellationToken cancelar)
+            {
+                if (FalhasAoLigar-- > 0) return Task.FromException(new FalhaDeMotorException("sem placa"));
+                PedirOuvidoAsync(comOuvido, cancelar);
+                return Demora?.Task ?? Task.CompletedTask;
+            }
+
+            public Task PedirOuvidoAsync(bool ligado, CancellationToken cancelar)
+            {
+                if (ligado && Ouvido == null) Ouvido = FalhasDoOuvido-- > 0 ? null : OuvidoPronto;
+                else if (!ligado) Ouvido = null;
+                return Task.CompletedTask;
+            }
+
+            public readonly OuvidoFalso OuvidoPronto = new OuvidoFalso();
+            public int FalhasDoOuvido;
 
             public TaskCompletionSource<bool> Demora;
 
             public ILinguagem Llm => this;
             public Locutor Locutor => null;
-            public IReconhecimentoDeVoz Ouvido => null;
+            public IReconhecimentoDeVoz Ouvido { get; private set; }
             public float Nivel => 0f;
             public void Calar() { }
 
@@ -47,9 +61,55 @@ namespace TribunalZureta.Testes
             }
         }
 
+        /// <summary>Entende sempre <see cref="Fala"/>, sem ouvir nada.</summary>
+        private sealed class OuvidoFalso : IReconhecimentoDeVoz
+        {
+            public string Fala = "Sou inocente";
+            public bool Quebrado, Demora;
+            public int Abertas;
+
+            public IEscuta Escutar(Idioma idioma)
+            {
+                if (Quebrado) throw new InvalidOperationException("quebrou");
+                Abertas++;
+                return new Escuta(this);
+            }
+
+            private sealed class Escuta : IEscuta
+            {
+                private readonly OuvidoFalso _dono;
+                public Escuta(OuvidoFalso dono) => _dono = dono;
+                public string Parcial => _dono.Fala;
+                public bool Falou => _dono.Fala.Length > 0;
+                public bool FimDaFala => !_dono.Demora;
+                public void Receber(float[] amostras) { }
+                public Task<string> TerminarAsync(CancellationToken cancelar) => Task.FromResult(_dono.Fala);
+                public void Dispose() => _dono.Abertas--;
+            }
+        }
+
+        private sealed class MicrofoneFalso : IMicrofone
+        {
+            public bool Existe = true, Gravando;
+            public int Gravacoes;
+            public bool Perdido { get; set; }
+
+            public bool Comecar(IEscuta escuta, string aparelho = null)
+            {
+                Perdido = false;
+                if (!Existe) return false;
+                Gravacoes++;
+                return Gravando = true;
+            }
+
+            public void Parar() => Gravando = false;
+        }
+
         private string _pasta, _idiomaDoJogador;
+        private FormaDeResposta _respostaDoJogador;
         private BotoesFalsos _botoes;
         private MotorFalso _motor;
+        private MicrofoneFalso _microfone;
         private TribunalEmCena _cena;
         private Caso _caso;
 
@@ -61,6 +121,8 @@ namespace TribunalZureta.Testes
             ServicoPerfil.Pasta = _pasta;
             _idiomaDoJogador = PlayerPrefs.HasKey("idioma") ? Opcoes.Idioma : null;
             Opcoes.Idioma = "pt-BR";
+            _respostaDoJogador = Opcoes.Resposta;
+            Opcoes.Resposta = FormaDeResposta.Texto;
             ServicoPerfil.Abrir(1);
             _caso = ServicoPerfil.LerCatalogo().Casos[0];
             Partida.CasoId = _caso.Id;
@@ -69,6 +131,8 @@ namespace TribunalZureta.Testes
             _botoes = new BotoesFalsos();
             _motor = new MotorFalso();
             JulgamentoEmCena.CriarMotor = _ => _motor;
+            _microfone = new MicrofoneFalso();
+            JulgamentoEmCena.CriarMicrofone = _ => _microfone;
             JulgamentoEmCena.Leitura = 0f;
         }
 
@@ -76,6 +140,8 @@ namespace TribunalZureta.Testes
         public void Limpar()
         {
             JulgamentoEmCena.CriarMotor = null;
+            JulgamentoEmCena.CriarMicrofone = null;
+            Opcoes.Resposta = _respostaDoJogador;
             JulgamentoEmCena.Leitura = 1f;
             _botoes.Dispose();
             if (_idiomaDoJogador == null) PlayerPrefs.DeleteKey("idioma");
@@ -557,7 +623,7 @@ namespace TribunalZureta.Testes
         {
             yield return Abrir();
             yield return Ate(() => MinhaVez, "chegar a vez do réu");
-            Assert.AreSame(Peca("acao-escrever"), Foco, "Sem ouvido, a vez começa em Escrever.");
+            Assert.AreSame(Peca("acao-escrever"), Foco, "No modo texto, a vez começa em Escrever.");
             yield return Apertar(Key.T);
             var campo = _cena.Tela.Q<TextField>("campo");
             yield return Ate(() => campo.focusController.focusedElement is VisualElement e && (e == campo || campo.Contains(e)), "o campo receber a seleção");
@@ -797,6 +863,234 @@ namespace TribunalZureta.Testes
             yield return Falar("Foi o vento de novo");
             yield return Ate(() => MinhaVez, "o juiz responder de novo");
             Assert.AreEqual(paciencia, Peca("paciencia").style.scale.value.value.x, 0.001f, "A cobrança está desligada nas regras: a LLM ainda acusa quem não quebrou nada.");
+        }
+
+        // ---- Voz ou texto ----
+
+        private bool MinhaVezDeFalar => Peca("acao-falar").enabledSelf;
+
+        private IEnumerator AbrirPorVoz()
+        {
+            Opcoes.Resposta = FormaDeResposta.Voz;
+            yield return Abrir();
+            yield return Ate(() => MinhaVezDeFalar, "chegar a vez do réu");
+        }
+
+        /// <summary>Aperta Falar com a voz quebrada e espera a saída.</summary>
+        private IEnumerator FalarSemConseguir(string motivo)
+        {
+            yield return Apertar(Key.V);
+            yield return Ate(() => PlacaAberta, "oferecer o texto");
+            Assert.AreEqual(Textos.De("partida.sem-voz"), Texto("papel-titulo"));
+            Assert.AreEqual(Textos.De(motivo), Texto("papel-texto"));
+            Assert.AreSame(Peca("escolha-0"), Foco, "Tentar de novo vem selecionado: a outra escolha não tem volta.");
+            Assert.IsFalse(_microfone.Gravando);
+            Assert.AreEqual(0, _motor.OuvidoPronto.Abertas, "A escuta ficou aberta.");
+        }
+
+        [UnityTest]
+        public IEnumerator ModoTexto_SoEscreve_ENuncaLigaOMicrofone()
+        {
+            yield return Abrir();
+            yield return Ate(() => MinhaVez, "chegar a vez do réu");
+            Assert.IsNull(_motor.Ouvido, "O ouvido carregou para quem escreve.");
+            Assert.IsFalse(Visivel("acao-falar"));
+            Assert.IsFalse(MinhaVezDeFalar);
+            Assert.AreEqual("É a sua vez. Escreva.", Texto("aviso"));
+            yield return Apertar(Key.V);
+            InputSystem.QueueStateEvent(_botoes.Controle, new GamepadState { rightTrigger = 1f });
+            yield return null;
+            InputSystem.QueueStateEvent(_botoes.Controle, new GamepadState());
+            yield return null;
+            yield return Confirmar(Peca("acao-falar"));
+            Assert.AreEqual((0, false), (_microfone.Gravacoes, PlacaAberta));
+            Assert.AreEqual("É a sua vez. Escreva.", Texto("aviso"));
+            yield return Falar("Sou inocente.");
+            yield return Ate(() => MinhaVez, "o juiz responder");
+            Assert.AreEqual("Fala 2 de 34", Texto("painel-fala"));
+        }
+
+        [UnityTest]
+        public IEnumerator ModoVoz_SoFala_EMostraOQueOuve()
+        {
+            _motor.OuvidoPronto.Demora = true;
+            yield return AbrirPorVoz();
+            Assert.IsFalse(Visivel("acao-escrever"));
+            Assert.AreSame(Peca("acao-falar"), Foco);
+            Assert.AreEqual("É a sua vez. Fale.", Texto("aviso"));
+            yield return Apertar(Key.T);
+            InputSystem.QueueStateEvent(_botoes.Controle, new GamepadState(GamepadButton.North));
+            yield return null;
+            InputSystem.QueueStateEvent(_botoes.Controle, new GamepadState());
+            yield return null;
+            yield return Confirmar(Peca("acao-escrever"));
+            Assert.IsFalse(Visivel("escrever"), "A tecla de escrever abriu o campo.");
+            Assert.AreEqual(0, _microfone.Gravacoes, "O microfone ligou antes de o jogador falar.");
+
+            yield return Apertar(Key.V);
+            yield return Ate(() => QuemLe("partida.voce"), "mostrar o que ouve");
+            Assert.IsTrue(_microfone.Gravando);
+            Assert.AreEqual("Sou inocente", Texto("legenda-texto"));
+            yield return Apertar(Key.V);
+            yield return Ate(() => MinhaVezDeFalar && Texto("painel-fala") == "Fala 2 de 34", "o juiz responder");
+            Assert.IsFalse(_microfone.Gravando);
+            Assert.IsTrue(_motor.Pedidos.Any(p => p.Contains("Sou inocente")));
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator ModoVoz_ValeNoRecurso()
+        {
+            _motor.Jogada = "G";
+            yield return AbrirPorVoz();
+            for (var recurso = 0; recurso < 2; recurso++)
+            {
+                for (var n = 0; !PlacaAberta; n++)
+                {
+                    Assert.Less(n, 60, "O julgamento não andou.");
+                    Assert.IsFalse(Visivel("acao-escrever"));
+                    _motor.OuvidoPronto.Fala = $"Que tribunal bagunçado, número {n}, de verdade mesmo";
+                    yield return Apertar(Key.V);
+                    yield return Ate(() => !MinhaVezDeFalar || PlacaAberta, "a vez passar");
+                    yield return Ate(() => MinhaVezDeFalar || PlacaAberta, "o julgamento andar");
+                }
+                if (recurso == 1) break;
+                Assert.AreEqual("Aceitar ou recorrer?", Texto("papel-titulo"));
+                yield return Confirmar(Peca("escolha-2"));
+                yield return Ate(() => MinhaVezDeFalar, "o novo juiz assumir");
+                Assert.AreEqual("É a sua vez. Fale.", Texto("aviso"));
+            }
+            Assert.AreEqual(1, ServicoPerfil.Abrir(1).TotalJulgamentos);
+        }
+
+        [UnityTest]
+        public IEnumerator QuemContinua_SegueNoMesmoModo_MesmoMudandoAOpcao([Values] FormaDeResposta modo)
+        {
+            var outro = modo == FormaDeResposta.Voz ? FormaDeResposta.Texto : FormaDeResposta.Voz;
+            var (minha, outra) = modo == FormaDeResposta.Voz ? ("acao-falar", "acao-escrever") : ("acao-escrever", "acao-falar");
+            Opcoes.Resposta = modo;
+            yield return Abrir();
+            yield return Ate(() => Peca(minha).enabledSelf, "chegar a vez do réu");
+            Assert.AreEqual(modo, ServicoPerfil.Abrir(1).Andamento(_caso.Id).Resposta);
+
+            Opcoes.Resposta = outro;
+            _motor = new MotorFalso();
+            yield return SairEVoltar();
+            yield return Confirmar(Peca("escolha-0"));
+            yield return Ate(() => Peca(minha).enabledSelf, "continuar");
+            Assert.IsFalse(Visivel(outra));
+            Assert.AreEqual(modo == FormaDeResposta.Voz, _motor.Ouvido != null);
+
+            yield return SairEVoltar();
+            yield return Confirmar(Peca("escolha-1"));
+            yield return Ate(() => Peca(outra).enabledSelf, "começar de novo com a opção atual");
+            Assert.IsFalse(Visivel(minha));
+        }
+
+        [UnityTest]
+        public IEnumerator JulgamentoDeAntesDaEscolha_UsaAOpcaoAtual()
+        {
+            yield return Continuar(j => j.Fase == Fase.Interrogatorio); // guardado sem a forma de responder
+            Assert.IsFalse(Visivel("acao-falar"));
+            Assert.AreEqual(FormaDeResposta.Texto, ServicoPerfil.Abrir(1).Andamento(_caso.Id).Resposta);
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator SemMicrofoneNoMeio_DaParaTentarDeNovo_OuTerminarPorTexto()
+        {
+            yield return AbrirPorVoz();
+            var fala = Texto("painel-fala");
+            _microfone.Existe = false;
+            yield return FalarSemConseguir("partida.sem-microfone");
+            yield return Cancelar();
+            Assert.AreEqual("Sair do julgamento?", Texto("papel-titulo"));
+            yield return Confirmar(Peca("escolha-0"));
+            Assert.AreEqual(Textos.De("partida.sem-voz"), Texto("papel-titulo"));
+
+            _microfone.Existe = true;
+            yield return Confirmar(Peca("escolha-0"));
+            yield return Ate(() => MinhaVezDeFalar, "devolver a vez");
+            Assert.AreEqual(fala, Texto("painel-fala"), "A tentativa gastou a fala.");
+            Assert.AreSame(Peca("acao-falar"), Foco);
+            _motor.OuvidoPronto.Demora = true;
+            yield return Apertar(Key.V);
+            yield return Ate(() => _microfone.Gravando, "voltar a ouvir");
+
+            _microfone.Perdido = true; // tirou da tomada enquanto falava
+            yield return Ate(() => PlacaAberta, "oferecer o texto");
+            Assert.AreEqual(Textos.De("partida.sem-microfone"), Texto("papel-texto"));
+            Assert.IsFalse(_microfone.Gravando);
+            yield return Confirmar(Peca("escolha-1"));
+            yield return Ate(() => MinhaVez, "passar para o texto");
+            Assert.AreEqual(fala, Texto("painel-fala"));
+            Assert.IsFalse(Visivel("acao-falar"));
+            Assert.AreSame(Peca("acao-escrever"), Foco);
+            Assert.IsNull(_motor.Ouvido, "O ouvido ficou na memória sem uso.");
+            Assert.AreEqual(FormaDeResposta.Voz, Opcoes.Resposta, "A saída vale só para esta partida.");
+            yield return Falar("Sou inocente.");
+            yield return Ate(() => MinhaVez, "o juiz responder");
+
+            yield return SairEVoltar();
+            yield return Confirmar(Peca("escolha-0"));
+            yield return Ate(() => MinhaVez, "continuar por texto");
+            yield return FalarAteAPlaca(n => $"História número {n}, com um tio diferente.");
+            Assert.AreEqual("Aceitar ou recorrer?", Texto("papel-titulo"));
+            Assert.AreEqual(1, _microfone.Gravacoes);
+        }
+
+        [UnityTest]
+        public IEnumerator OuvidoQueFalha_ReligaAoTentarDeNovo()
+        {
+            _motor.FalhasDoOuvido = 1;
+            yield return AbrirPorVoz();
+            yield return FalarSemConseguir("partida.sem-ouvido");
+            yield return Confirmar(Peca("escolha-0"));
+            yield return Ate(() => MinhaVezDeFalar, "devolver a vez");
+            Assert.IsNotNull(_motor.Ouvido);
+
+            _motor.OuvidoPronto.Quebrado = true; // carregou, mas quebra ao ouvir
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("ouvido da IA falhou"));
+            yield return FalarSemConseguir("partida.sem-ouvido");
+            _motor.OuvidoPronto.Quebrado = false;
+            yield return Confirmar(Peca("escolha-0"));
+            yield return Ate(() => MinhaVezDeFalar, "devolver a vez de novo");
+            yield return Apertar(Key.V);
+            yield return Ate(() => Texto("painel-fala") == "Fala 2 de 34", "ouvir");
+        }
+
+        [UnityTest]
+        public IEnumerator MicrofoneNoMudo_OfereceOTextoNaSegundaVez()
+        {
+            _motor.OuvidoPronto.Fala = "";
+            yield return AbrirPorVoz();
+            yield return Apertar(Key.V);
+            yield return Ate(() => Texto("aviso") == Textos.De("partida.nao-ouvi"), "avisar que não ouviu");
+            Assert.IsFalse(PlacaAberta);
+            yield return FalarSemConseguir("partida.mudo");
+            Assert.AreEqual("Fala 1 de 34", Texto("painel-fala"));
+        }
+
+        [UnityTest]
+        public IEnumerator PlacaDaVoz_CabeNosQuatroIdiomas()
+        {
+            _microfone.Existe = false;
+            foreach (var idioma in Textos.Idiomas)
+            {
+                Opcoes.Idioma = idioma;
+                Partida.Depoimento = DepoimentoOculto.Todos[0];
+                ServicoPerfil.Atual.EsquecerAndamento(_caso.Id);
+                yield return AbrirPorVoz();
+                yield return FalarSemConseguir("partida.sem-microfone");
+                yield return null;
+                yield return null;
+                Assert.LessOrEqual(Peca("papel-escolhas").Children().Sum(b => b.layout.width + 20f), Peca("papel-escolhas").layout.width, idioma);
+                foreach (var chave in new[] { "partida.sem-microfone", "partida.sem-ouvido", "partida.mudo" })
+                {
+                    ((Label)Peca("papel-texto")).text = Textos.De(chave);
+                    yield return null;
+                    yield return null;
+                    Assert.LessOrEqual(Peca("papel-texto").layout.height, Peca("papel-rolo").layout.height + 1f, $"{idioma}: {chave} precisa rolar.");
+                }
+            }
         }
 
         [UnityTest]

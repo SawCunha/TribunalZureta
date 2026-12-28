@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Newtonsoft.Json;
 
 namespace TribunalZureta
 {
@@ -79,7 +80,7 @@ namespace TribunalZureta
         /// <summary>Notícias da tela de carregamento, para quando a LLM ainda não pode escrever. Null na tradução que ainda não as tem.</summary>
         public List<Manchete> Jornal { get; set; }
         /// <summary>A frase da abertura da segunda instância.</summary>
-        public string AberturaDoRecurso => Desfechos["recurso"];
+        [JsonIgnore] public string AberturaDoRecurso => Desfechos["recurso"];
 
         /// <summary>Caminho em Resources. Nas opções do jogo, "es" é o espanhol da América Latina.</summary>
         public static string Caminho(string casoId, string idioma) => $"Casos/{casoId}/texto-{(idioma == "es" ? "es-419" : idioma)}";

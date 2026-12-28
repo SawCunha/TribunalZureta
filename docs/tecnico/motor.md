@@ -21,14 +21,14 @@ No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O 
 
 ## Como usar numa cena
 1. Um objeto com `MotorDoJogo` (traz junto `SaidaDeVoz` e `AudioSource`). Ele não pode ter outro `AudioSource` nem o `AudioListener`.
-2. O motor liga quando o jogo abre: `MenuInicial` chama `MotorDoJogo.Preparar()`, que carrega o idioma das opções sem travar o menu (de 7 a 11 s). Ao trocar de idioma, a LLM antiga fecha e a do novo idioma carrega, 1,5 s depois da última troca; entre os dois espanhóis, nada muda.
-   Na partida: `await MotorDoJogo.DoJogoTodo.LigarAsync(Idiomas.DoCodigo(idioma))`. Volta na hora se já está ligado, espera se está carregando e religa se um servidor caiu. O motor atravessa as cenas e só fecha com o jogo.
+2. O motor liga quando o jogo abre: `MenuInicial` chama `MotorDoJogo.Preparar()`, que carrega o idioma das opções sem travar o menu (de 7 a 11 s). Ao trocar de idioma, a LLM antiga fecha e a do novo idioma carrega, 1,5 s depois da última troca; entre os dois espanhóis, nada muda. O ouvido só carrega para quem responde por voz; ao mudar "Responder por", ele entra ou sai da memória sozinho, sem religar a LLM (`Motor/OuvidoSobDemanda.cs`).
+   Na partida: `await MotorDoJogo.DoJogoTodo.LigarAsync(Idiomas.DoCodigo(idioma), comOuvido)`. Volta na hora se já está ligado, espera se está carregando e religa se um servidor caiu. O motor atravessa as cenas e só fecha com o jogo.
 3. Narração: `motor.Locutor.NarrarAsync(texto, voz, mostrarFrase, cancelar)`.
    - Para o timbre não mudar de uma frase para outra, a voz do narrador leva `alturaFixa` (em `atores.json`, `altura`, em Hz): o `Locutor` refaz a frase que foge mais de 0,8 semitom e iguala o volume. Medido em 18 frases: a altura variava 6,2 semitons e passou a 1,8; o volume, 11,3 dB e passou a 0,5. Cada frase leva mais tempo para ficar pronta, então só serve para textos prontos. Trocou a voz? Meça a altura nova com `MedidorDeVoz.Altura`.
    - Personagens: `Ator.CriarVoz` monta a voz a partir de `atores.json`. Sob pressão, `pressao` entra por cima de `tom` e a altura é `alturaSobPressao`; na partida, `SessaoDoTribunal.Tom` troca a voz do juiz irritado.
    - Na conversa, use `aoVivo: true`: a voz sai enquanto é gerada, sem refazer frases. Medido em 10 falas de 5 juízes: começa em 0,2 a 1,2 s (média 0,4), contra 0,4 a 2,2 s (média 1,4) refazendo; o volume varia 2,7 dB, contra 0,9.
 4. Conversa: `motor.NovaConversa(interprete)` e depois `ResponderAsync(fala, direcao, tom, mostrarFrase, cancelar)`. O `Interprete` diz o papel (Juiz ou Bandido), as instruções e a voz.
-5. Microfone: `var escuta = motor.Motor.Ouvido.Escutar(idioma)`, `microfone.Comecar(escuta)`, `microfone.Parar()` e `await escuta.TerminarAsync(cancelar)`. `escuta.Parcial` mostra o texto durante a fala.
+5. Microfone (`motor.Ouvido` é null para quem joga por texto; `PedirOuvidoAsync(true, cancelar)` o carrega): `var escuta = motor.Motor.Ouvido.Escutar(idioma)`, `microfone.Comecar(escuta)`, `microfone.Parar()` e `await escuta.TerminarAsync(cancelar)`. `escuta.Parcial` mostra o texto durante a fala.
 6. Jogada do réu: `Classificador.EscolherAsync(motor.Motor.Llm, ...)` devolve uma opção da lista.
 7. Boca do personagem: `SaidaDeVoz.Nivel`, de 0 a 1. Volume: `AudioSource.volume = Opcoes.Ganho(Opcoes.VolumeVoz)`.
 
@@ -36,7 +36,7 @@ No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O 
 - Cada frase passa pelo filtro de palavrão **antes** da tela e da voz. Se nada passar em 3 tentativas, `Resposta.Texto` vem vazio, e o jogo deve usar uma fala pronta.
 - A legenda aparece quando a frase começa a ser ouvida.
 - Cancelar interrompe LLM, voz e áudio juntos; o histórico guarda só o que foi dito.
-- Se a LLM ou a voz cair, religa no pedido seguinte. Sem voz ou ouvido, o jogo segue por texto; ver `ErroDaVoz` e `ErroDoOuvido`.
+- Se a LLM ou a voz cair, religa no pedido seguinte. Sem voz, o jogo segue com legendas. Sem ouvido, no modo voz, uma placa oferece tentar de novo ou continuar por texto; ver `ErroDaVoz` e `ErroDoOuvido`.
 - Os servidores só atendem este PC, com chave sorteada, e fecham com o jogo. Se o jogo travar, os que sobrarem são encerrados na próxima vez.
 - Fala longa por voz (até 5 minutos, umas 4.300 letras): a LLM a lê inteira uma vez; no histórico, nas histórias aceitas e no resumo do recurso ficam as primeiras 500 letras, e só as 6 últimas histórias são citadas. Os dois espaços da LLM dividem 8.192 tokens (`--kv-unified`), então `Conversa` reserva lugar para a mesma fala nas perguntas avulsas. Medido em partidas inteiras só com falas assim: 9 falas, sem falha, pedido de até 13,8 mil letras (`testes-ia.md`).
 - O jogador não consegue se passar pela `[DIREÇÃO: ...]`: os colchetes são trocados.

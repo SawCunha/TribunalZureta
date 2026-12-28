@@ -10,18 +10,19 @@ namespace TribunalZureta
     {
         private readonly VisualElement _raiz;
         private readonly Action _aoMudarVolume;
-        private readonly Action _aoMudarIdioma;
+        private readonly Action _aoMudarIdioma, _aoMudarResposta;
         private readonly Seletor _resposta, _palavrao, _microfone, _saida;
         private bool _trocandoSaida;
         private IReadOnlyList<string> _microfones = Array.Empty<string>();
         private IReadOnlyList<DispositivoDeSom> _saidas = Array.Empty<DispositivoDeSom>();
 
-        /// <param name="aoMudarVolume">Também chamado quando a resposta muda, para dar um retorno sonoro.</param>
-        public TelaDeOpcoes(VisualElement raiz, Action aoMudarVolume, Action aoMudarIdioma)
+        /// <param name="aoMudarVolume">Também chamado quando outra opção muda, para dar um retorno sonoro.</param>
+        public TelaDeOpcoes(VisualElement raiz, Action aoMudarVolume, Action aoMudarIdioma, Action aoMudarResposta)
         {
             _raiz = raiz;
             _aoMudarVolume = aoMudarVolume;
             _aoMudarIdioma = aoMudarIdioma;
+            _aoMudarResposta = aoMudarResposta;
 
             LigarVolume("volume-musica", Opcoes.VolumeMusica, v => Opcoes.VolumeMusica = v);
             LigarVolume("volume-efeitos", Opcoes.VolumeEfeitos, v => Opcoes.VolumeEfeitos = v);
@@ -39,6 +40,7 @@ namespace TribunalZureta
             _resposta.Mudou += i =>
             {
                 Opcoes.Resposta = (FormaDeResposta)i;
+                _aoMudarResposta();
                 _aoMudarVolume();
             };
             _palavrao = raiz.Q<Seletor>("palavrao");

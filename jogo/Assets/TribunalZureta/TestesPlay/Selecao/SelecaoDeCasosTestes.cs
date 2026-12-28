@@ -15,7 +15,8 @@ namespace TribunalZureta.Testes
         private sealed class MotorQueNaoLiga : IMotorDaPartida
         {
             public void Calar() { }
-            public System.Threading.Tasks.Task LigarAsync(Idioma idioma, System.Threading.CancellationToken cancelar) => System.Threading.Tasks.Task.Delay(-1, cancelar);
+            public System.Threading.Tasks.Task LigarAsync(Idioma idioma, bool comOuvido, System.Threading.CancellationToken cancelar) => System.Threading.Tasks.Task.Delay(-1, cancelar);
+            public System.Threading.Tasks.Task PedirOuvidoAsync(bool ligado, System.Threading.CancellationToken cancelar) => System.Threading.Tasks.Task.CompletedTask;
             public ILinguagem Llm => null;
             public Locutor Locutor => null;
             public IReconhecimentoDeVoz Ouvido => null;

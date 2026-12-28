@@ -3,13 +3,6 @@ using UnityEngine;
 
 namespace TribunalZureta
 {
-    /// <summary>Como o jogador prefere responder. O texto continua disponível nos dois casos.</summary>
-    public enum FormaDeResposta
-    {
-        Voz,
-        Texto
-    }
-
     /// <summary>Opções deste computador. Ficam fora do save: valem para todos os perfis.</summary>
     public static class Opcoes
     {
@@ -56,6 +49,7 @@ namespace TribunalZureta
             set => PlayerPrefs.SetString(ChaveIdioma, value);
         }
 
+        /// <summary>Vale para o próximo julgamento que começar; o que está pela metade segue como começou.</summary>
         public static FormaDeResposta Resposta
         {
             get => PlayerPrefs.GetInt(ChaveResposta, 0) == 1 ? FormaDeResposta.Texto : FormaDeResposta.Voz;

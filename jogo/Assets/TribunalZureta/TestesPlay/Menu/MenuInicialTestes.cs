@@ -491,9 +491,19 @@ namespace TribunalZureta.Testes
                 _menu.Tela.Query<TextElement>().ForEach(t => Assert.IsFalse(t.text.StartsWith("#") || t.text.StartsWith("menu.") || t.text.StartsWith("opcoes.") || t.text.StartsWith("conquista") || t.text.StartsWith("perfis."), t.text));
             }
 
-            Mover(resposta, NavigationMoveEvent.Direction.Left);
-            Assert.AreEqual(FormaDeResposta.Texto, Opcoes.Resposta);
-            Assert.AreEqual("Texto", resposta.Valor);
+            var preparar = MenuInicial.PrepararIA;
+            var pedidos = new System.Collections.Generic.List<FormaDeResposta>();
+            MenuInicial.PrepararIA = () => pedidos.Add(Opcoes.Resposta);
+            try
+            {
+                Mover(resposta, NavigationMoveEvent.Direction.Left);
+                Assert.AreEqual(FormaDeResposta.Texto, Opcoes.Resposta);
+                Assert.AreEqual("Texto", resposta.Valor);
+                Mover(resposta, NavigationMoveEvent.Direction.Left);
+                Mover(resposta, NavigationMoveEvent.Direction.Left);
+                CollectionAssert.AreEqual(new[] { FormaDeResposta.Texto, FormaDeResposta.Voz, FormaDeResposta.Texto }, pedidos, "A IA não soube da troca.");
+            }
+            finally { MenuInicial.PrepararIA = preparar; }
 
             var palavrao = _menu.Tela.Q<Seletor>("palavrao");
             Assert.AreEqual("Bloqueado", palavrao.Valor);
