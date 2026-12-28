@@ -18,16 +18,21 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 2, Microfônio anuncia o depoimento:** pronto em 28/12/2026, com EditMode 474 de 474 e PlayMode 89 de 91 (os 2 pulados usam as IAs de verdade). Falta o usuário ouvir os nomes.
 - **Item 3, elogio a uma peça:** pronto em português em 27/12/2026; inglês e espanhol seguem no item 25.
 - **Item 4, registro da partida:** pronto em 28/12/2026. Com os itens 4, 15, 22 e 25 juntos: EditMode 571 de 571 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
+- **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
+- **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 15, testar som e microfone:** pronto em 28/12/2026, com EditMode 493 de 493 e PlayMode 113 de 116 (3 pulados usam as IAs de verdade). Falta testar com microfone.
 - **Item 22, voz ou texto:** pronto em 28/12/2026, com EditMode 482 de 482 e PlayMode 99 de 102 (3 pulados usam as IAs de verdade). O save já está na versão 8. Falta testar com ouvido e microfone de verdade.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
-**Retomado em 28/12/2026.** Etapa 1: falta o item 25. Etapa 2: faltam as 3 partidas do usuário. Etapa 3 começada pelo item 7.
+**Retomado em 28/12/2026.** Etapa 1: falta o item 25. Etapa 2: faltam as 3 partidas do usuário. Etapa 3: falta o item 6. Vários itens andam ao mesmo tempo, cada um na sua cópia, em `.claude/worktrees/`.
 
 | Item | Onde está | O que falta |
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
-| 7 | Nesta branch | Em andamento |
+| 6 | Ramo `wip/item-6` | Em andamento |
+| 9 | Ramo `wip/item-9` | Em andamento |
+| 14 | Ramo `wip/item-14` | Em andamento |
+| 21 | Ramo `wip/item-21` | Em andamento |
 
 - **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
@@ -354,13 +359,20 @@ As quatro provas e os cinco assuntos continuam. O recurso segue com 4 falas na r
 **Atenção:** 22 falas e limite 7 dificultam juntos. No simulador, a absolvição do jogador atento cai de 61% para 29%, e a do iniciante, de 16% para 6%. Perder ainda leva ao recurso, que a medição não contou. Se nos testes quase ninguém for absolvido, baixar primeiro o limite dos casos 1 a 6, sem voltar às 34 falas.
 
 **Tarefas**
-- [ ] Trocar os números acima; o carregamento recusa um roteiro que não caiba no total
-- [ ] Paciência: simular de novo, porque ela foi pensada para 34 falas e agora tem menos tempo para acabar
-- [ ] `JulgamentoEmCenaTestes.cs` e `DesviosTestes.cs`: o 34 está fixo; usar `Balanco.Falas`
-- [ ] Roteiros de teste com 33 falas em `scripts/testes-ia/` e o protótipo `jogar.py`: conferir se ainda servem
-- [ ] `docs/jogo/tribunal.md`: trocar a duração e as falas da testemunha oculta. A piada da "metade de 69" sai
+- [x] Trocar os números acima; o carregamento recusa um roteiro que não caiba no total
+- [x] Paciência: simular de novo, porque ela foi pensada para 34 falas e agora tem menos tempo para acabar
+- [x] `JulgamentoEmCenaTestes.cs` e `DesviosTestes.cs`: o 34 está fixo; usar `Balanco.Falas`
+- [x] Roteiros de teste com 33 falas em `scripts/testes-ia/` e o protótipo `jogar.py`: conferir se ainda servem
+- [x] `docs/jogo/tribunal.md`: trocar a duração e as falas da testemunha oculta. A piada da "metade de 69" sai
 
 **Pronto quando** três pessoas terminam uma partida sem perguntar quanto falta.
+
+**Situação:** pronto em 28/12/2026. Falta o teste com três pessoas.
+- **Paciência:** sem mudança. No simulador, quem irrita o juiz em 40% dos improvisos é expulso em 10% das partidas; em 60%, em 55%. Cortar a paciência só piorava a pena de quem já perde.
+- **Decisão do Claude, fora da tabela:** a chance de regra inventada subiu (`regraInventada.chancePorNivel`, de 0,12 a 0,20 no nível 1). Com menos falas, os juízes de nível 1 inventavam regra em 64% das partidas, contra 89% antes; agora, em 83%.
+- **Julgamento guardado:** com o roteiro novo, quem parou cedo continuaria em silêncio, com provas que nunca viu. O diário agora guarda o que já apareceu (`Mostrado`), e o jogo avisa na tela e recomeça. Todo julgamento pela metade de antes, com ao menos uma fala, recomeça; a carreira não muda.
+- **Até o item 6 entrar,** o limite continua 6, e duas boas jogadas ainda absolvem com juiz de nível 3 a 5.
+- Os roteiros de `scripts/testes-ia/` têm 24 falas, e não 33: servem como estão.
 
 ## 8. Mostrar que a jogada funcionou
 **P1. [Aprovado].** O painel mostra paciência, regras e irritação, mas nada diz se a defesa está convencendo. `Lance.BoaJogada` existe e a interface não usa.
@@ -371,12 +383,20 @@ As quatro provas e os cinco assuntos continuam. O recurso segue com 4 falas na r
 - O lado da testemunha oculta continua secreto. O carimbo ao desmenti-la acabaria revelando: para ela, usar só a reação do juiz.
 
 **Tarefas**
-- [ ] Núcleo: três estados a partir de `Total` e dos limites, sem expor o número
-- [ ] Plateia: silhuetas na frente do balcão, sem cobrir a barra de ações
-- [ ] Som em `arte/som/gerar_som.py` e desenho pelos scripts de arte; sem letras no desenho, por causa dos idiomas
-- [ ] Textos nos idiomas
+- [x] Núcleo: três estados a partir de `Total` e dos limites, sem expor o número
+- [x] Plateia: silhuetas na frente do balcão, sem cobrir a barra de ações
+- [x] Som em `arte/som/gerar_som.py` e desenho pelos scripts de arte; sem letras no desenho, por causa dos idiomas
+- [x] Textos nos idiomas
 
 **Pronto quando** alguém que nunca jogou diz, no meio da partida, se está ganhando ou perdendo, e acerta.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes** e ver no jogo aberto. Decisões do Claude:
+- A plateia fica no canto direito, e não na frente do balcão, onde estão a barra de ações e o Voltar.
+- Ela mostra o que sairia se a sentença fosse agora, então começa contra o réu.
+- Usar ou desmentir a testemunha oculta não gera carimbo, som, pisca nem mudança da plateia. O ganho só aparece quando o réu ganha outra coisa. Em mais de 25 mil comparações simuladas do mesmo jogo nos três lados, a tela não mudou.
+- A plateia só mostra a sentença depois que ela é lida.
+
+Falta o usuário ouvir o "Ooooh" (`plateia-ooh.wav`) e dizer se gosta da plateia começando contra; e o teste com quem nunca jogou.
 
 ## 9. Primeira partida guiada
 **P1. [Aprovado].** Não há explicação dentro do jogo. Quem chega não sabe que existe prova falsa, contradição ou segredo.

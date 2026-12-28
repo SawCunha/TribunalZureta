@@ -34,7 +34,7 @@ Arte e som do menu são gerados por script; edite o script, não o arquivo expor
 - `arte/abertura/`: `gerar_svg.py` (logo e cenário) e depois `animar_abertura.py` (vídeo, pelo AniCraft)
 - `arte/acoes/gerar_acoes.py`: símbolos e teclas da barra de ações rápidas, copiados para `Resources/Acoes/` e `Jogo/Acoes/Arte/`
 - `arte/conquistas/gerar_conquistas.py`: um símbolo por conquista, com o id dela, copiado para `Resources/Conquistas/`
-- `arte/casos/gerar_casos.py`: mural de seleção e tribunal de cada caso (`previa` como argumento monta as telas em `<id>/previa.png`, com o Chrome). Cada caso tem `<id>/desenho.py` (testemunha, objeto, cenário, pecinha, cores, movimentos e câmera das aberturas), `<id>/desfecho.py` (as cenas de vitória e derrota; `desfechos NN` como argumento monta as prévias) e `<id>/svg/`; em `comum/` ficam os móveis e o mural (`moveis.py`), o livro do regulamento (`livro.py`) e o que mais de um caso usa (`pecas.py`). Também gera os `Posicoes.uss` das duas cenas e `Resources/Dados/cenas.json`. Copia para `Resources/Casos/<id>/` e as pastas `Arte/` de `Jogo/Tribunal/`, `Jogo/Selecao/` e `Jogo/Regulamento/`. Sem letras de texto nos desenhos, por causa dos idiomas
+- `arte/casos/gerar_casos.py`: mural de seleção e tribunal de cada caso (`previa` como argumento monta as telas em `<id>/previa.png`, com o Chrome). Cada caso tem `<id>/desenho.py` (testemunha, objeto, cenário, pecinha, cores, movimentos e câmera das aberturas), `<id>/desfecho.py` (as cenas de vitória e derrota; `desfechos NN` como argumento monta as prévias) e `<id>/svg/`; em `comum/` ficam os móveis e o mural (`moveis.py`), o livro do regulamento (`livro.py`), a plateia (`plateia.py`) e o que mais de um caso usa (`pecas.py`). Também gera os `Posicoes.uss` das duas cenas e `Resources/Dados/cenas.json`. Copia para `Resources/Casos/<id>/` e as pastas `Arte/` de `Jogo/Tribunal/`, `Jogo/Selecao/` e `Jogo/Regulamento/`. Sem letras de texto nos desenhos, por causa dos idiomas
 - `arte/personagens/gerar_personagens.py --unity`: Narrador e juízes, copiados para `Resources/Personagens/<id>/` como `<expressao>.svg` (boca fechada) e `<expressao>-fala.svg` (boca aberta). Cada um tem `<id>/desenho.py` e `<id>/svg/`; as peças de todos ficam em `comum/`
 - `arte/menu/gerar_menu.py`: atalhos do menu (livro dos juízes e status) e símbolos dos vereditos, copiados para `Jogo/Menu/Arte/`
 - `arte/historia/gerar_historia.py`: retrato e folha da história do juiz, copiados para `Jogo/Historia/Arte/`
@@ -98,3 +98,10 @@ O ponto em que o trabalho parou, as pendências e as etapas estão em `docs/plan
 As skills de gamedev ficam em `.agents/skills/`; `.claude/skills/` contém apenas links simbólicos para lá. Quase todas vêm de `gamedev-skills/awesome-gamedev-agent-skills`; `create-ui`, `sprite-editor`, `optimize-audio`, `project-auditor-fixes`, `analyze-profiler-captures` e `unity-pipeline` vêm de `Unity-Technologies/skills`. Todas têm commit e hash fixados em `skills-lock.json`, então edições locais divergem do lockfile.
 
 O conjunto cobre várias engines (Godot, Unity, Unreal, Phaser, Roblox etc.). Este projeto usa só Unity: prefira as `unity-*`, as oficiais acima e as neutras de engine.
+
+<!-- skills-jogo:inicio -->
+## Skills de jogo
+Para qualquer tarefa deste jogo, siga a skill `jogo-maestro`. O estado do projeto está em `docs/`.
+As skills de outros autores ficam em `.skills-jogo/biblioteca/`. Ache a certa com
+`uv run .claude/skills/jogo-maestro/scripts/rota.py buscar "assunto" --engine unity`, sem abrir uma por uma.
+<!-- skills-jogo:fim -->

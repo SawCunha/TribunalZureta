@@ -36,7 +36,7 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 - O que ele aceitar vale até o fim da partida, e ele pode cobrar depois.
 - O improviso ajuda ou atrapalha um pouco. A sentença e a pena continuam com o jogo.
 
-**Duração:** 34 falas no interrogatório; a defesa final é a "meia" (metade de 69, pedido do usuário).
+**Duração:** 22 falas no interrogatório, decidido pelo usuário em 27/12/2026 (eram 34); depois, a defesa final. O depoimento sai na fala 7. A paciência dos juízes não mudou: no simulador, ela continua punindo quem insiste em irritar.
 
 **Fases:** acusação, interrogatório, defesa final e sentença, mas um juiz pouco correto pode pular ou inverter alguma. Ver "Desvios do juiz", abaixo.
 
@@ -56,7 +56,7 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 Pedida pelo usuário em 27/12/2026. Já funciona no protótipo, sem voz e só no caso do pombo, que é o único caso do protótipo. Os 20 casos já têm os textos.
 
 - **Partida sempre diferente (pedido do usuário):** 9 depoimentos por caso, de 3 testemunhas nos 3 lados. O jogo sorteia um que o jogador ainda não viu, e também a ordem das provas e dos assuntos.
-- Aparece no meio do interrogatório (entre as falas 14 e 20), atrás de um biombo, **com a voz disfarçada** para não ser identificada. O texto pode dar pistas engraçadas de quem ela é.
+- Aparece no meio do interrogatório (entre as falas 9 e 12), atrás de um biombo, **com a voz disfarçada** para não ser identificada. O texto pode dar pistas engraçadas de quem ela é.
 - O jogo sorteia o lado dela perante o jogador: **contra, a favor ou neutra**. Ninguém avisa qual foi; o jogador descobre pelo que ela diz.
 - Pontos (aprovados): contra, desmenti-la vale 3; a favor, usar o que ela disse vale 3, e atacá-la não vale nada e cansa o juiz; neutra, aproveitar a dúvida vale 1.
 - Textos por lado em `docs/casos/`, seção "Testemunha oculta". Sorteio e voz disfarçada já existem no código da Unity (ver "Lado da testemunha", acima).
@@ -106,6 +106,10 @@ Antes de começar, `Perfil.SortearDepoimento` escolhe a testemunha oculta entre 
 Na cena, `TribunalEmCena.Acoes.Ligar(AcaoRapida.X, metodo)` acende um botão da barra; sem dono, ele fica apagado. `Acoes.Suspender` e `Retomar` param os botões rápidos. Abrir o livro na partida (`ConsultouOsArtigos`) já é punido pelo artigo 55, quando ele fecha.
 
 **Na tela:** `Jogo/Tribunal/JulgamentoEmCena.cs` conduz a partida do começo ao resultado e `QuadroDoJulgamento.cs` mostra legenda, painel do juiz, papéis e perguntas. O tribunal só julga se `Partida.Depoimento` vier preenchido pela seleção. Voz de cada um, expressão e o que agrada ou irrita ficam em `Resources/Dados/atores.json`; as vozes de lá são provisórias. A IA julga no idioma do jogo; um julgamento guardado continua no idioma em que começou, e a tela avisa. Nos testes, `JulgamentoEmCena.CriarMotor` troca a IA por uma de mentira.
+
+**Plateia e carimbo:** a plateia, à direita, mostra o que sairia se a sentença fosse agora: a favor (absolvição), dividida (pena mínima) ou contra. A conta é de `Plateia.Opiniao`, refeita pelo diário, e no recurso só vale o que se ganhou nele. O ganho com a testemunha oculta fica guardado até o réu ganhar outra coisa, e as jogadas com ela nunca geram carimbo, som nem pisca: senão a tela contaria de que lado ela está. A boa jogada bate um carimbo (`Carimbos.De` e `TribunalEmCena.Festejar`); a falta faz piscar o medidor que piorou. Efeito novo deve consultar `MenosMovimento.Ligado`.
+
+**Julgamento guardado e atualização:** `Julgamento.Abrir` refaz a partida pelo diário e recusa a que não termina no mesmo ponto ou não mostrou as mesmas provas e testemunhas (`DiarioDoJulgamento.Mostrado`). Aí a tela avisa ("O julgamento guardado prescreveu") e o caso começa de novo; a carreira não muda. `scripts/equilibrio/candidatas/34-falas.json` guarda as regras antigas, para comparar.
 
 **Registro da partida:** com "Guardar registro das partidas" ligada (aba Jogo das Opções; desligada por padrão), cada partida gera um arquivo em `<pasta de dados>/registros/`, que explica a sentença fala a fala e mostra o lado da testemunha oculta. Nenhuma tela do jogo mostra isso, nada sai do PC, e só ficam os 20 últimos. O conteúdo é montado em `Nucleo/Registro/`, refazendo a partida pelo diário (`Julgamento.Rever`); `GravadorDoRegistro` grava em segundo plano, e uma falha não interrompe a partida. Depois de `=== DADOS PARA SCRIPTS ===` vem um JSON por linha, que `RegistroDaPartida.Ler` lê.
 

@@ -98,19 +98,19 @@ internal sealed class Relatorios
     }
 
     /// <summary>As tabelas de docs/plano-1.1.0.md. Os números do plano estão copiados aqui para comparar.</summary>
-    public void TabelasDoPlano(Candidata hoje, Candidata com22, Candidata com15, Candidata nova)
+    public void TabelasDoPlano(Candidata com34, Candidata com22, Candidata com15, Candidata nova)
     {
         _saida.WriteLine("Duas boas jogadas (e mais uma prova verdadeira e o segredo), por nível do juiz:\n| Nível | Juízes | Só as duas | Com as quatro |\n|---|---|---|---|");
-        foreach (var nivel in _simulador.Casos.GroupBy(c => hoje.Regras.Juiz(c.Juiz).Nivel).OrderBy(g => g.Key))
+        foreach (var nivel in _simulador.Casos.GroupBy(c => com34.Regras.Juiz(c.Juiz).Nivel).OrderBy(g => g.Key))
         {
-            string Penas(Jogada[] jogadas) => string.Join("/", nivel.Select(c => Roteirizada(hoje, c, LadoDaTestemunha.Neutro, jogadas) == Pena.Absolvido ? "absolvido" : "condenado").Distinct());
+            string Penas(Jogada[] jogadas) => string.Join("/", nivel.Select(c => Roteirizada(com34, c, LadoDaTestemunha.Neutro, jogadas) == Pena.Absolvido ? "absolvido" : "condenado").Distinct());
             _saida.WriteLine($"| {nivel.Key} | {nivel.Count()} | {Penas(DuasBoas)} | {Penas(QuatroDoCaso)} |");
         }
 
         var linhas = new (Candidata Base, double Limite, int Falas, double[] Plano)[]
         {
-            (hoje, 6, 34, new double[] { 16, 61, 96, 23 }), (hoje, 7, 34, new double[] { 10, 49, 94, 25 }),
-            (hoje, 8, 34, new double[] { 7, 41, 90, 25 }), (hoje, 9, 34, new double[] { 4, 31, 81, 27 }),
+            (com34, 6, 34, new double[] { 16, 61, 96, 23 }), (com34, 7, 34, new double[] { 10, 49, 94, 25 }),
+            (com34, 8, 34, new double[] { 7, 41, 90, 25 }), (com34, 9, 34, new double[] { 4, 31, 81, 27 }),
             (com22, 6, 22, new double[] { 7, 39, 92, 16 }), (com22, 7, 22, new double[] { 6, 29, 86, 17 }), (com22, 8, 22, new double[] { 3, 22, 81, 18 }),
             (com15, 6, 15, new double[] { 4, 20, 78, 12 }), (com15, 7, 15, new double[] { 2, 13, 68, 13 }), (com15, 8, 15, new double[] { 1, 8, 60, 13 })
         };
@@ -130,7 +130,7 @@ internal sealed class Relatorios
         _saida.WriteLine("\nPartidas até vencer, com recurso (plano → simulador):\n| Regras | Iniciante, caso 1 | Iniciante, pior caso | Atento, carreira |\n|---|---|---|---|");
         foreach (var (nome, regras, plano) in new[]
         {
-            ("34 falas, limite 6", hoje, new[] { "5", "9", "31" }),
+            ("34 falas, limite 6", com34, new[] { "5", "9", "31" }),
             ("22 falas, limite 7, sem ajuda", com22.SoComLimite(7), new[] { "16", "26", "60" }),
             ("1.1.0: limite por caso e ajuda", nova, new[] { "4 a 5", "5 a 6", "45" })
         })

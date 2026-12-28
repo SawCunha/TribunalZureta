@@ -16,6 +16,7 @@ from pecas import Tons, fundo
 from moveis import TRIBUNAL, SELECAO, capa, cortina
 from livro import LIVRO
 from suprema import suprema
+from plateia import ESTADOS, plateia, seta
 import traco
 
 AQUI = Path(__file__).parent.resolve()
@@ -46,7 +47,7 @@ ESPACO = uuid.UUID("5f0c2b1e-7f0a-4b52-9f5e-3d1a5a8c2e77")  # guid sempre igual 
 POS_TRIBUNAL = {"cenario": (960, 540, 1920, 1080, 0), "vida": (960, 380, 1920, 760, 0), "tapete": (960, 915, 1200, 330, 0), "cadeira": (960, 344, 396, 486, 0), "juiz": (960, 325, 400, 440, 0), "bancada": (960, 672, 900, 440, 0), "martelo": (1255, 452, 134, 179, 96),
                 "testemunha": (410, 500, 380, 380, 0), "palanque": (410, 806, 440, 320, 0), "mesa-provas": (1510, 824, 460, 290, 0), "objeto": (1510, 549, 340, 340, 0),
                 "cortina-esq": (5, 540, 350, 1080, 0), "cortina-dir": (1915, 540, 350, 1080, 0), "bambolina": (960, 65, 1920, 130, 0),
-                "narrador": (118, 744, 420, 462, 0), "balcao": (960, 1000, 1920, 170, 0)}
+                "narrador": (118, 744, 420, 462, 0), "plateia": (1805, 765, 230, 420, 0), "balcao": (960, 1000, 1920, 170, 0)}
 GIROS = (-3, 2, -2, 4, -4, 3, -1, 2, -3, 1)
 
 
@@ -101,7 +102,7 @@ def piscando(desenho, palpebra):
     return olhos_fechados if olhos_fechados != aberto else None
 
 # Peças que giram ou esticam a partir de um ponto que não é o centro: x e y, em partes do tamanho.
-EIXOS = {"martelo": (.5, .955), "juiz": (.5, 1), "testemunha": (.5, 1), "narrador": (.5, 1), "cortina-esq": (0, .5), "cortina-dir": (1, .5)}
+EIXOS = {"martelo": (.5, .955), "juiz": (.5, 1), "testemunha": (.5, 1), "narrador": (.5, 1), "plateia": (.5, 1), "cortina-esq": (0, .5), "cortina-dir": (1, .5)}
 
 def regra(nome, p, imagem=None):
     x, y, w, h, g = p
@@ -165,6 +166,9 @@ def gerar():
         for nome, w, h, corpo in (("cenario", 1920, 1080, caso.cenario(tons)), ("testemunha", 400, 400, caso.testemunha()), ("objeto", 400, 400, objeto), ("capa", 360, 280, capa(objeto, tons))):
             svg(f"{id_}/{nome}.svg", w, h, corpo, JOGO / "Resources/Casos" / id_ / f"{nome}.svg")
     for nome, (w, h, desenho) in LIVRO.items(): svg(f"livro/{nome}.svg", w, h, desenho(), JOGO / (f"Resources/Regulamento/{nome}.svg" if w == h and nome != "lacre" else f"Jogo/Regulamento/Arte/{nome}.svg"))
+    for estado, humores in ESTADOS.items():
+        for sufixo, espanto in (("", False), ("-ooh", True)): svg(f"plateia/{estado}{sufixo}.svg", 230, 420, plateia(humores, espanto), JOGO / f"Resources/Comum/Plateia/{estado}{sufixo}.svg")
+    svg("tribunal/seta-queda.svg", 48, 48, seta(), JOGO / "Jogo/Tribunal/Arte/seta-queda.svg")
     svg("cortina.svg", 980, 1080, cortina(), JOGO / "Resources/Comum/cortina.svg")
     gravar(JOGO / "Resources/Dados/cenas.json", json.dumps({id_: cena(id_, caso) for id_, caso in CASOS.items()}, indent=1) + "\n")
     gravar(JOGO / "Resources/Dados/pena-suprema.json", json.dumps(camadas(suprema(), "desfecho/suprema", JOGO / "Resources/Comum/Desfecho"), indent=1) + "\n")
@@ -179,12 +183,13 @@ def peca(arquivo, p):
     corpo = re.sub(r"^<svg[^>]*>|</svg>\s*$", "", texto)
     return f'<g transform="translate({x} {y}) rotate({g})"><svg x="{-lw / 2}" y="{-lh / 2}" width="{lw}" height="{lh}" viewBox="0 0 {w:g} {h:g}" preserveAspectRatio="none">{corpo}</svg></g>'
 
-def tela_tribunal(id_, narrador="calmo"):
+def tela_tribunal(id_, narrador="calmo", plateia_="dividida"):
     s = ""
     for nome, p in POS_TRIBUNAL.items():
         if nome in ("juiz", "vida"): continue
         if nome in ("cortina-esq", "cortina-dir", "balcao", "martelo"): arq = MENU / f"{'martelo-zureta' if nome == 'martelo' else nome}.svg"
         elif nome == "narrador": arq = AQUI.parent / "personagens/narrador/svg" / f"{narrador}.svg"
+        elif nome == "plateia": arq = origem(f"plateia/{plateia_}.svg")
         else: arq = origem(f"{id_ if nome in ('cenario', 'testemunha', 'objeto', *proprias(CASOS[id_])) else 'tribunal'}/{nome}.svg")
         if nome == "testemunha" and hasattr(CASOS[id_], "carta"): arq = origem(f"{id_}/carta.svg")
         s += peca(arq, p)

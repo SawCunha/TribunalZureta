@@ -251,3 +251,61 @@
     padding: 0 26px;
     font-size: 36px;
 }
+
+/* O medidor piorou. A seta fica por cima da ponta dele. */
+.medidor-seta {
+    position: absolute;
+    right: -10px;
+    top: -4px;
+    width: 40px;
+    height: 40px;
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Tribunal/Arte/seta-queda.svg");
+}
+
+.medidor-seta--sobe {
+    rotate: 180deg;
+}
+
+/* Presa no balcão, na frente do corpo da plateia: não encosta em Pular nem em Voltar. */
+.plateia-plaqueta {
+    position: absolute;
+    left: 1694px;
+    top: 847px;
+    width: 220px;
+    height: 64px;
+    margin: 0;
+    padding: 0 4px;
+    border-width: 5px;
+    border-radius: 14px;
+    border-color: var(--tinta);
+    background-color: var(--creme);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-center;
+    font-size: 21px;
+    white-space: normal;
+}
+
+/* Entre o juiz e a legenda. */
+.carimbo-lugar {
+    position: absolute;
+    left: 360px;
+    top: 540px;
+    width: 1200px;
+    height: 120px;
+    align-items: center;
+    justify-content: center;
+}
+
+.carimbo {
+    margin: 0;
+    padding: 14px 44px;
+    border-width: 8px;
+    border-radius: 20px;
+    border-color: var(--tinta);
+    background-color: var(--menta);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 58px;
+}

@@ -82,7 +82,7 @@ internal static class Program
                 case "criterios": ok = relatorios.Criterios(candidata); break;
                 case "tabelas":
                     if (regras != null) throw new ArgumentException("\"tabelas\" usa as candidatas do plano, sem --regras.");
-                    relatorios.TabelasDoPlano(candidata, Ler(Pasta + "candidatas/22-falas.json"), Ler(Pasta + "candidatas/15-falas.json"), Ler(Pasta + "candidatas/1.1.0.json"));
+                    relatorios.TabelasDoPlano(Ler(Pasta + "candidatas/34-falas.json"), Ler(Pasta + "candidatas/22-falas.json"), Ler(Pasta + "candidatas/15-falas.json"), Ler(Pasta + "candidatas/1.1.0.json"));
                     break;
                 default: throw new ArgumentException($"Não entendi '{comando}'.");
             }
