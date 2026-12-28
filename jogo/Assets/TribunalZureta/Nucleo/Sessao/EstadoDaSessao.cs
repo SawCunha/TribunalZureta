@@ -11,5 +11,8 @@ namespace TribunalZureta
         public string Recurso { get; set; }
         public bool DepoimentoLido { get; set; }
         public int SemPalavras { get; set; }
+
+        /// <summary>O que o juiz respondeu a cada fala do réu, também antes do recurso. Vazio nos julgamentos guardados antes da ata.</summary>
+        public List<RespostaDoJuiz> Respostas { get; set; } = new List<RespostaDoJuiz>();
     }
 }

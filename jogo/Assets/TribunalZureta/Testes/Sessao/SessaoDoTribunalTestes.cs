@@ -357,6 +357,8 @@ namespace TribunalZureta.Testes
             Assert.AreEqual(Fase.Sentenca, j.Fase);
 
             var primeiro = s.Juiz.Nome;
+            var respostas = s.Respostas.Count;
+            Assert.Greater(respostas, 0);
             var resumo = s.RecorrerAsync(Recurso.Reducao, CancellationToken.None).GetAwaiter().GetResult();
             StringAssert.Contains(primeiro, resumo);
             Assert.AreNotEqual(primeiro, s.Juiz.Nome);
@@ -364,6 +366,14 @@ namespace TribunalZureta.Testes
             StringAssert.Contains(primeiro, llm.Ultimo);
             StringAssert.Contains(resumo, llm.Instrucoes.Last());
             StringAssert.Contains(s.Juiz.Nome, llm.Instrucoes.Last());
+
+            // A melhor fala pode ser de antes do recurso.
+            llm.Escolhas.Enqueue("J");
+            llm.Escolhas.Enqueue("C");
+            Falar(s, "Volto a dizer que sou inocente.");
+            var falas = FalasMarcantes.Listar(Regras(), j.Diario(), s.Respostas);
+            Assert.AreEqual((respostas + 1, llm.Fala), (s.Respostas.Count, falas.Last().Resposta));
+            Assert.AreNotEqual(falas[0].JuizId, falas.Last().JuizId);
         }
 
         [Test]
@@ -390,6 +400,12 @@ namespace TribunalZureta.Testes
             Falar(outra, "Continuo inocente.");
             Assert.AreEqual(4, outra.Guardar().Conversa.Count);
             Assert.AreEqual(2, guardada.Conversa.Count, "O que foi para o save mudou junto com a partida.");
+            Assert.AreEqual(1, guardada.Respostas.Count, "O que foi para o save mudou junto com a partida.");
+            CollectionAssert.AreEqual(new[] { ("Eu sou inocente.", "O pombo já me contou tudo."), ("Continuo inocente.", "O pombo já me contou tudo.") },
+                FalasMarcantes.Listar(Regras(), outra.Julgamento.Diario(), outra.Respostas).Select(f => (f.Texto, f.Resposta)));
+
+            guardada.Respostas = null; // julgamento guardado antes da ata
+            Assert.IsEmpty(Abrir(s.Julgamento.Diario(), guardada).Respostas);
 
             guardada.Recurso = "O colega condenou o réu.";
             Abrir(s.Julgamento.Diario(), guardada).AbrirAsync(null, CancellationToken.None).GetAwaiter().GetResult();

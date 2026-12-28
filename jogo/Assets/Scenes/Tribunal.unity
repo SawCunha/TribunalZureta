@@ -158,6 +158,7 @@ MonoBehaviour:
   somDeDerrota: {fileID: 8300000, guid: d4fa92697efe4b4693419ddfc6def7b3, type: 3}
   somDaMedalha: {fileID: 8300000, guid: 409460935703411aadb8a5b4d9f90dc5, type: 3}
   somDaPlateia: {fileID: 8300000, guid: 5bc17cb94c7055469471aa9c0d3e10c1, type: 3}
+  folhaDaAta: {fileID: 9197481963319205126, guid: cb31dfe7cf28515fb2599f831782e4de, type: 3}
 --- !u!1931382934 &646582857
 PanelRenderer:
   m_ObjectHideFlags: 0

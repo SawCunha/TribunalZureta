@@ -457,10 +457,13 @@ namespace TribunalZureta
             return RespostaADesculpa.Aceita;
         }
 
+        /// <summary>Quanto menor, melhor a jogada conta a história.</summary>
+        internal static int InteresseDe(Jogada jogada) => Array.IndexOf(Interesse, jogada);
+
         /// <summary>As falas que melhor contam o julgamento, na ordem em que aconteceram, para o narrador resumir ao novo juiz.</summary>
         public IReadOnlyList<Lance> FatosParaResumo() =>
             _lances.Select((lance, ordem) => (lance, ordem))
-                .OrderBy(f => Array.IndexOf(Interesse, f.lance.Jogada.Value)).ThenByDescending(f => f.lance.Fala.Length)
+                .OrderBy(f => InteresseDe(f.lance.Jogada.Value)).ThenByDescending(f => f.lance.Fala.Length)
                 .Take(FatosDoResumo).OrderBy(f => f.ordem).Select(f => f.lance).ToList();
 
         /// <summary>Para <see cref="Perfil.RegistrarJulgamento"/>. Só existe quando o julgamento termina.</summary>

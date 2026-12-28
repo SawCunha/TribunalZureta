@@ -1,0 +1,54 @@
+.ata-fundo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(31, 10, 28, 0.95);
+}
+
+/* A mesma imagem que vai para o arquivo, menor. */
+.ata-previa {
+    width: 1280px;
+    height: 960px;
+    border-width: 8px;
+    border-radius: 14px;
+    border-color: var(--tinta);
+    background-color: var(--creme-escuro);
+    background-size: 100% 100%;
+}
+
+.ata-lado {
+    width: 480px;
+    margin-left: 40px;
+}
+
+.ata-titulo {
+    margin: 0 0 18px 0;
+    padding: 0;
+    color: var(--ouro);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 52px;
+    white-space: normal;
+}
+
+/* Altura fixa: os botões não andam quando o recado muda. */
+.ata-recado {
+    height: 330px;
+    margin: 0 0 20px 0;
+    padding: 0;
+    color: var(--creme);
+    -unity-font-definition: var(--fonte-texto);
+    font-size: 31px;
+    white-space: normal;
+}
+
+.ata-botao {
+    width: 480px;
+    margin: 0 0 18px 0;
+    font-size: 38px;
+}

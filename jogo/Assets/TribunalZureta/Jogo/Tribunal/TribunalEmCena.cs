@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -21,6 +22,7 @@ namespace TribunalZureta
         private const int ArtigoDaConsulta = 55; // proíbe ler o regulamento durante o julgamento
 
         [SerializeField] private AudioClip somDaAbertura, somDeVitoria, somDeDerrota, somDaPlateia, somDaMedalha;
+        [SerializeField] private VisualTreeAsset folhaDaAta;
 
         private VisualElement _sala, _lugarDaTestemunha, _lugarDoObjeto, _lugarDoJuiz, _lugarDoNarrador, _martelo, _cortinaEsq, _cortinaDir;
         private Boneco _testemunha, _objeto, _juiz, _narrador;
@@ -260,6 +262,10 @@ namespace TribunalZureta
         internal void MudarMusica(float parte) => AbaixarMusica(parte);
         /// <summary>Faz as medalhas caírem na placa que vai abrir. Uma lista vazia as tira de lá.</summary>
         internal void MostrarMedalhas(IEnumerable<Conquista> conquistas) => _medalhas.Mostrar(conquistas, Relogio);
+
+        /// <summary>A ata como imagem, desenhada fora da tela.</summary>
+        internal Task<(Texture2D Imagem, byte[] Pontos)> DesenharAtaAsync(ConteudoDaAta conteudo, CancellationToken sinal) =>
+            FolhaDaAta.DesenharAsync(GetComponent<PanelRenderer>().panelSettings, folhaDaAta, conteudo, sinal);
 
         internal void SairParaSelecao() => IrPara(Partida.CenaSelecao);
 

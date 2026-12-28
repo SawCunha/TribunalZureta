@@ -30,6 +30,7 @@ namespace TribunalZureta
         private readonly bool _palavraoLivre;
         private readonly Reconhecedor _reconhecedor;
         private readonly PalavrasGastas _gastas;
+        private readonly List<RespostaDoJuiz> _respostas = new List<RespostaDoJuiz>();
 
         private Interprete _interprete;
         private Conversa _conversa;
@@ -55,16 +56,20 @@ namespace TribunalZureta
             _reconhecedor = new Reconhecedor(llm, causa);
             _gastas = new PalavrasGastas(causa.Assunto);
             if (continuar != null) (_recurso, _depoimentoLido, _semPalavras) = (continuar.Recurso, continuar.DepoimentoLido, continuar.SemPalavras);
+            if (continuar?.Respostas != null) _respostas.AddRange(continuar.Respostas);
             Sentar();
             if (continuar != null) _conversa.Lembrar(continuar.Conversa);
         }
 
         /// <summary>Cópia para o save, junto com <see cref="Julgamento.Diario"/>. Não chame enquanto o juiz responde.</summary>
         public EstadoDaSessao Guardar() =>
-            new EstadoDaSessao { Conversa = _conversa.Historico.ToList(), Recurso = _recurso, DepoimentoLido = _depoimentoLido, SemPalavras = _semPalavras };
+            new EstadoDaSessao { Conversa = _conversa.Historico.ToList(), Recurso = _recurso, DepoimentoLido = _depoimentoLido, SemPalavras = _semPalavras, Respostas = _respostas.ToList() };
 
         /// <summary>A última fala do juiz, ou null se ele ainda não falou.</summary>
         public string UltimaFala => _conversa.Historico.LastOrDefault(m => m.Autor == Autor.Ia)?.Texto;
+
+        /// <summary>O que o juiz respondeu a cada fala, para <see cref="FalasMarcantes.Listar"/>.</summary>
+        public IReadOnlyList<RespostaDoJuiz> Respostas => _respostas;
 
         public Julgamento Julgamento { get; }
         public FichaDoJuiz Juiz { get; private set; }
@@ -114,6 +119,7 @@ namespace TribunalZureta
 
             var pedeResposta = perguntas > 1 && await _reconhecedor.PedeRespostaAsync(fala, cancelar);
 
+            var acao = Julgamento.Acoes;
             var lance = Julgamento.Jogar(fala, jogada, citacao, quebrada);
             var reacao = ReacaoDoJuiz.Indiferente;
             if (lance.PedeReacao)
@@ -123,7 +129,8 @@ namespace TribunalZureta
                 finally { Julgamento.Reagir(reacao); }
             }
             aoJulgar?.Invoke(lance);
-            await DizerAsync(fala, Direcao(lance, reacao, naSegunda, perguntas, quais, pedeResposta), aoFalar, cancelar, maxFrases: perguntas > 1 ? FrasesPara(perguntas) : (int?)null);
+            var resposta = await DizerAsync(fala, Direcao(lance, reacao, naSegunda, perguntas, quais, pedeResposta), aoFalar, cancelar, maxFrases: perguntas > 1 ? FrasesPara(perguntas) : (int?)null);
+            _respostas.Add(new RespostaDoJuiz { Acao = acao, Texto = resposta.Texto });
             return lance;
         }
 
