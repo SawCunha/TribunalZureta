@@ -465,19 +465,20 @@ namespace TribunalZureta.Testes
         }
 
         [UnityTest]
-        public IEnumerator Opcoes_AbasTrocamSemMouse_EAVaziaNaoAparece()
+        public IEnumerator Opcoes_AbasTrocamSemMouse()
         {
             _menu.TerminarAbertura();
             yield return new WaitForSecondsRealtime(0.5f);
             yield return Apertar("opcoes");
             Assert.IsTrue(Visivel("painel-som"));
             Assert.IsFalse(Visivel("painel-jogo"));
-            Assert.AreEqual(0, _menu.Tela.Q("painel-tela").childCount, "A aba Tela ganhou opções: teste também a passagem por ela.");
-            Assert.IsFalse(Visivel("aba-tela"), "Uma aba sem opções apareceu.");
+            Assert.IsFalse(Visivel("painel-tela"));
 
             foreach (var (direcao, foco, painel) in new[]
             {
                 (NavigationMoveEvent.Direction.Up, "aba-som", "painel-som"), (NavigationMoveEvent.Direction.Left, "aba-som", "painel-som"),
+                (NavigationMoveEvent.Direction.Right, "aba-tela", "painel-tela"), (NavigationMoveEvent.Direction.Down, "conferir-pc", "painel-tela"),
+                (NavigationMoveEvent.Direction.Up, "aba-tela", "painel-tela"),
                 (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"), (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "resposta", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "registro", "painel-jogo"),
@@ -486,6 +487,7 @@ namespace TribunalZureta.Testes
                 (NavigationMoveEvent.Direction.Up, "abrir-registros", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "registro", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Up, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "resposta", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Up, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "aba-jogo", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Left, "aba-tela", "painel-tela"),
                 (NavigationMoveEvent.Direction.Left, "aba-som", "painel-som"), (NavigationMoveEvent.Direction.Down, "volume-musica", "painel-som")
             })
             {

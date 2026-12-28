@@ -2,9 +2,11 @@
     <ui:Style src="Posicoes.uss" />
     <ui:Style src="Menu.uss" />
     <ui:Style src="Avisos.uss" />
+    <ui:Style src="EstePc.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
     <ui:Template name="TesteDeSom" src="TesteDeSom.uxml" />
     <ui:Template name="Juizes" src="../Juizes/Juizes.uxml" />
+    <ui:Template name="EstePc" src="EstePc.uxml" />
     <ui:VisualElement name="tela" class="tela" focusable="true">
         <ui:VisualElement name="palco" class="palco">
             <ui:VisualElement name="raios" picking-mode="Ignore" />
@@ -34,6 +36,7 @@
             </ui:VisualElement>
             <ui:Label name="feito-com" text="#menu.feito-com" class="versao versao--esquerda" picking-mode="Ignore" />
             <ui:Label name="versao" class="versao" picking-mode="Ignore" />
+            <ui:Label name="recado-do-pc" class="recado-do-pc" picking-mode="Ignore" />
             <ui:VisualElement name="tela-perfis" class="aviso">
                 <ui:VisualElement class="placa placa--perfis">
                     <ui:Label text="#perfis.titulo" class="placa-titulo" />
@@ -86,8 +89,10 @@
                                 <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
                             </ui:Button>
                         </ui:VisualElement>
-                        <!-- Vazia até a resolução e o VSync chegarem; enquanto isso, a aba não aparece (Abas.cs). -->
-                        <ui:VisualElement name="painel-tela" />
+                        <!-- Linhas novas entram antes de "este-pc", que ocupa o pé da aba. Cabem mais 3. -->
+                        <ui:VisualElement name="painel-tela" class="painel-tela">
+                            <ui:Instance template="EstePc" name="este-pc" class="este-pc" />
+                        </ui:VisualElement>
                         <ui:VisualElement name="painel-jogo">
                             <TribunalZureta.Seletor name="idioma" rotulo="#opcoes.idioma" class="seletor--medio" />
                             <TribunalZureta.Seletor name="resposta" rotulo="#opcoes.resposta" />

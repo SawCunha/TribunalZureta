@@ -50,6 +50,7 @@ namespace TribunalZureta
         private TelaDeOpcoes _controlesDeOpcoes;
         private TelaDeBotoes _escolhaDeBotoes;
         private TesteDeSom _testeDeSom;
+        private EstePc _estePc;
         private IMicrofone _microfone;
         private float _parteDaMusica = 1f; // a placa de teste a abaixa
         private TelaDeConquistas _listaDeConquistas;
@@ -192,6 +193,7 @@ namespace TribunalZureta
                 AoMudar = AoMudarSom,
                 AoVoltar = FecharPlaca
             });
+            _estePc = new EstePc(Tela, () => _efeitos.PlayOneShot(somDeConfirmar));
             _listaDeConquistas = new TelaDeConquistas(_conquistas, LigarFoco);
             _carreira = new TelaDeStatus(_status, LigarFoco);
 
@@ -254,6 +256,7 @@ namespace TribunalZureta
             _juizes.Animar(segundos);
             _escolhaDeBotoes.Atualizar();
             _testeDeSom.Atualizar(segundos);
+            _estePc.Atualizar(segundos, !_carregamento.Aberta);
             _relogio += Time.unscaledDeltaTime;
             AcertarRelogio();
             AnimarFundo(_relogio);
@@ -420,6 +423,7 @@ namespace TribunalZureta
             PrepararIA();
             Traduzir();
             _controlesDeOpcoes.Traduzir();
+            _estePc.Traduzir();
             _efeitos.PlayOneShot(somDeFoco);
         }
 

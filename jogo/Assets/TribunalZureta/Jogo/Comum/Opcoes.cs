@@ -19,6 +19,7 @@ namespace TribunalZureta
         private const string ChaveResposta = "resposta";
         private const string ChavePalavrao = "palavrao-livre";
         private const string ChaveRegistro = "guardar-registro";
+        private const string ChaveConferencia = "conferencia-do-pc";
 
         public static int VolumeMusica
         {
@@ -69,6 +70,13 @@ namespace TribunalZureta
         {
             get => PlayerPrefs.GetInt(ChaveRegistro, 0) == 1;
             set => PlayerPrefs.SetInt(ChaveRegistro, value ? 1 : 0);
+        }
+
+        /// <summary>O resultado da última conferência deste PC, ou vazio. Quem lê e escreve é <see cref="PcDoJogador"/>.</summary>
+        public static string ConferenciaDoPc
+        {
+            get => PlayerPrefs.GetString(ChaveConferencia, "");
+            set => PlayerPrefs.SetString(ChaveConferencia, value);
         }
 
         /// <summary>Nome do microfone, ou vazio para o padrão do sistema. Para gravar, use <see cref="Microfones.ParaGravar"/>.</summary>
