@@ -13,6 +13,8 @@ namespace TribunalZureta
     {
         private const float LimiteParaCarregarVideo = 5f;
         private const long DuracaoDoSumico = 260; // ms; um pouco mais que a transição em Menu.uss
+        // O vídeo anda a cada 33 ms e o áudio, a cada bloco de uns 20 ms: menos que isto acertaria o som à toa, com um estalo.
+        private const float DesvioDoSom = 0.12f; // s
         private const float EsperaEntrePulos = 0.25f; // s; o mesmo toque chega como tecla e como confirmação
         private const float GiroDoMartelo = 16f;  // igual a Posicoes.uss
 
@@ -244,22 +246,22 @@ namespace TribunalZureta
         private void Update()
         {
             if (Tela == null) return;
-            _carregamento.Atualizar(Mathf.Min(Time.unscaledDeltaTime, 0.05f), !AberturaTerminou);
+            _carregamento.Atualizar(RitmoDeQuadros.Passo, !AberturaTerminou);
             if (!AberturaTerminou)
             {
                 if (!_avisos.Terminou)
                 {
-                    _avisos.Atualizar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+                    _avisos.Atualizar(RitmoDeQuadros.Passo);
                     if (_avisos.Terminou) TocarVideo();
                     return;
                 }
                 // Uma travada no carregamento conta como um quadro só: ela não pode pular a abertura.
-                if (!_video.isPrepared) _espera += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+                if (!_video.isPrepared) _espera += RitmoDeQuadros.Passo;
                 if (_espera > LimiteParaCarregarVideo) TerminarAbertura();
                 else AcertarSomDaAbertura();
                 return;
             }
-            var segundos = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            var segundos = RitmoDeQuadros.Passo;
             _cortina.Atualizar(segundos);
             _livro.Animar(segundos);
             _juizes.Animar(segundos);
@@ -341,7 +343,7 @@ namespace TribunalZureta
         {
             if (!_video.isPlaying || !_somDaAbertura.isPlaying) return;
             var hora = (float)_video.time;
-            if (Mathf.Abs(_somDaAbertura.time - hora) > 0.1f && hora < somDaAbertura.length) _somDaAbertura.time = hora;
+            if (Mathf.Abs(_somDaAbertura.time - hora) > DesvioDoSom && hora < somDaAbertura.length) _somDaAbertura.time = hora;
         }
 
         private void AoFalharVideo(VideoPlayer video, string erro)

@@ -141,11 +141,12 @@ namespace TribunalZureta
 
         private void Update()
         {
-            _historia?.Animar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
-            _jornal?.Animar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
-            _quadro?.Animar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
-            _teste?.Atualizar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
-            AnimarFalas(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+            _historia?.Animar(RitmoDeQuadros.Passo);
+            _jornal?.Animar(RitmoDeQuadros.Passo);
+            _quadro?.Animar(RitmoDeQuadros.Passo);
+            _teste?.Atualizar(RitmoDeQuadros.Passo);
+            // A voz não para numa travada, e a legenda ficaria para trás com o passo das animações. O teto é para quem volta de outra janela.
+            AnimarFalas(Mathf.Min(Time.unscaledDeltaTime, 0.5f));
             if (_cena != null) _cena.Falando = !_pausado && (_temVoz ? _motor.Nivel > NivelDaBoca : _lendo) ? _boca : Boca.Ninguem;
         }
 

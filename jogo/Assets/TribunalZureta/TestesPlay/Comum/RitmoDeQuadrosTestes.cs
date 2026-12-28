@@ -12,18 +12,18 @@ namespace TribunalZureta.Testes
         {
             Assert.AreEqual(1, QualitySettings.names.Length);
             Assert.AreEqual(0, QualitySettings.vSyncCount);
-            Assert.AreEqual(60, Application.targetFrameRate);
+            Assert.AreEqual(30, Application.targetFrameRate);
         }
 
         [UnityTest]
-        public IEnumerator JogoNaoPassaDe60Quadros()
+        public IEnumerator JogoNaoPassaDe30Quadros()
         {
-            for (var i = 0; i < 30; i++) yield return null; // deixa a abertura assentar
+            for (var i = 0; i < 15; i++) yield return null; // deixa a abertura assentar
             var inicio = Time.realtimeSinceStartupAsDouble;
-            for (var i = 0; i < 120; i++) yield return null;
-            var quadros = 120 / (Time.realtimeSinceStartupAsDouble - inicio);
+            for (var i = 0; i < 60; i++) yield return null;
+            var quadros = 60 / (Time.realtimeSinceStartupAsDouble - inicio);
             Debug.Log($"RITMO_DE_QUADROS {quadros:F1}");
-            Assert.LessOrEqual(quadros, 63);
+            Assert.LessOrEqual(quadros, 31.5);
         }
     }
 }

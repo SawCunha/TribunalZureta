@@ -18,6 +18,7 @@ namespace TribunalZureta.Testes
             Placa = "NVIDIA GeForce RTX 5060/PCIe/SSE2",
             MemoriaDeVideoMb = 8188,
             Desenho = "Direct3D12, Direct3D 12 [level 12.2]",
+            PlacasDaIA = PlacasDaIA.Ler("Available devices:\n  Vulkan0: NVIDIA GeForce RTX 5060 (8188 MiB, 7270 MiB free)\n"),
             Tela = "1920x1080",
             Idioma = "pt-BR",
             Modelo = "S5-nano-Q8_0.gguf",
@@ -40,7 +41,7 @@ namespace TribunalZureta.Testes
             var texto = TextoDoDiagnostico.Escrever(dados);
             foreach (var parte in new[]
             {
-                "a IA responde devagar", "1.1.0", "Windows 11", "AMD Ryzen 5 5500 (12 núcleos lógicos)", "15,5 GB", "RTX 5060/PCIe/SSE2", "8,0 GB", "pt-BR",
+                "a IA responde devagar", "1.1.0", "Windows 11", "AMD Ryzen 5 5500 (12 núcleos lógicos)", "15,5 GB", "RTX 5060/PCIe/SSE2", "8,0 GB", "com 7,1 GB livres antes de a IA carregar", "pt-BR",
                 "S5-nano-Q8_0.gguf", "11,2 s", "3,4 s, a 12,1 partes por segundo", "bom até 2,0 s", "há 3 min, aviso: A IA falhou"
             }) StringAssert.Contains(parte, texto);
         }
@@ -57,6 +58,19 @@ namespace TribunalZureta.Testes
             StringAssert.Contains("Resposta curta: não medida", texto);
             StringAssert.Contains("não informado", texto);
             StringAssert.Contains("Nenhum.", texto);
+        }
+
+        [Test]
+        public void SemPlacaComVulkan_FicaNoResumo_ESemRespostaNao()
+        {
+            var dados = Dados();
+            dados.PlacasDaIA = PlacasDaIA.Ler("Available devices:\n  (none)\n");
+            dados.Conferencia = new ConferenciaDoPc { Resultado = ResultadoDoPc.SemVulkan };
+            var texto = TextoDoDiagnostico.Escrever(dados);
+            StringAssert.Contains("Resumo: a IA não achou placa de vídeo com Vulkan", texto);
+            StringAssert.Contains("Placas com Vulkan: nenhuma", texto);
+            dados.PlacasDaIA = PlacasDaIA.SemResposta;
+            StringAssert.Contains("Placas com Vulkan: não informado", TextoDoDiagnostico.Escrever(dados));
         }
 
         [Test]
