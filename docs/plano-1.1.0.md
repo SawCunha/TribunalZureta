@@ -40,6 +40,8 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
 | 27 | Ramo `wip/item-27` | Em andamento; conferir com a LLM fica para depois |
 | 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
+| 16 | Ramo `wip/item-16` | Em andamento |
+| 18 | Ramo `wip/item-18` | Em andamento; medir fica para depois |
 | 14 | Ramo `wip/item-14` | Em andamento |
 
 - **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
