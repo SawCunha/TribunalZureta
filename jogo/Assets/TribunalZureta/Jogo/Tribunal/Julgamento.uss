@@ -143,6 +143,12 @@
     font-size: 34px;
 }
 
+/* Para "Saltar consejos" caber. */
+.pular-leitura--guia {
+    width: 290px;
+    font-size: 30px;
+}
+
 .escrever {
     position: absolute;
     left: 380px;

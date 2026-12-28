@@ -101,9 +101,14 @@
                             <ui:Button name="abrir-registros" text="#opcoes.registro.pasta" class="linha-abrir">
                                 <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
                             </ui:Button>
-                            <ui:Button name="botoes-da-partida" text="#opcoes.botoes" class="linha-abrir">
-                                <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
-                            </ui:Button>
+                            <ui:VisualElement class="linha linha--dupla">
+                                <ui:Button name="botoes-da-partida" text="#opcoes.botoes" class="linha-abrir linha-abrir--dividida">
+                                    <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button name="rever-guia" text="#opcoes.guia" class="linha-abrir linha-abrir--dividida linha-abrir--resto">
+                                    <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
+                                </ui:Button>
+                            </ui:VisualElement>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Button name="opcoes-voltar" text="#menu.voltar" class="botao botao--menor opcoes-voltar" />

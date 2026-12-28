@@ -14,7 +14,7 @@ using UnityEngine.UIElements;
 
 namespace TribunalZureta.Testes
 {
-    public class JulgamentoEmCenaTestes
+    public partial class JulgamentoEmCenaTestes
     {
         /// <summary>IA de mentira: responde na hora e sem voz. O ouvido, também de mentira, só existe se a partida o pedir.</summary>
         private sealed class MotorFalso : IMotorDaPartida, ILinguagem
@@ -129,7 +129,7 @@ namespace TribunalZureta.Testes
             Opcoes.Resposta = FormaDeResposta.Texto;
             _registroDoJogador = Opcoes.GuardarRegistro;
             Opcoes.GuardarRegistro = false;
-            ServicoPerfil.Abrir(1);
+            ServicoPerfil.Abrir(1).EncerrarGuia(); // os testes dele estão em GuiaNaTelaTestes.cs
             _caso = ServicoPerfil.LerCatalogo().Casos[0];
             Partida.CasoId = _caso.Id;
             Partida.OponenteId = _caso.Juiz;

@@ -301,6 +301,7 @@ namespace TribunalZureta.Testes
                 Assert.AreEqual((2, 2, 2), (p.TotalJulgamentos, p.Historico.Count, p.ArtigosDescobertos));
                 Assert.IsTrue(p.CasoVencido(Papel.Bandido, Caso));
                 Assert.IsTrue(p.Conquistou("bandido-suborno-aceito"));
+                Assert.IsTrue(GuiaDaPartida.Avisos.All(p.ViuAviso), "Quem já jogava não precisa do guia.");
 
                 var partida = p.Andamento("02-pombo-aluguel");
                 if (vez == 2)
@@ -316,6 +317,36 @@ namespace TribunalZureta.Testes
                 Assert.IsTrue(p.Salvar(out _));
             }
             StringAssert.Contains("\"versao\": 8", File.ReadAllText(_repo.Caminho(1)));
+        }
+
+        [Test]
+        public void SaveDaVersao7_SemJulgamentoTerminado_AindaTemOGuia([Values("{\"julgamentos\":0}", "{}", "null", "{\"julgamentos\":\"x\"}")] string bandido)
+        {
+            var save = Migracoes.Atualizar(JObject.Parse("{\"versao\":7,\"bandido\":" + bandido + "}"));
+            Assert.AreEqual(0, ((JArray)save["guiaVisto"]).Count);
+        }
+
+        [Test]
+        public void Guia_LembraOsAvisos_AcabaComOPrimeiroJulgamento_EPodeSerRevisto()
+        {
+            var p = Abrir();
+            Assert.IsFalse(GuiaDaPartida.Avisos.Any(p.ViuAviso));
+            p.AnotarAviso(GuiaDaPartida.Prova);
+            Assert.IsTrue(p.Salvar(out _));
+            p = Abrir();
+            CollectionAssert.AreEqual(new[] { GuiaDaPartida.Prova }, GuiaDaPartida.Avisos.Where(p.ViuAviso));
+
+            p.RegistrarJulgamento(Resultado(Veredito.Condenado));
+            p = Abrir();
+            Assert.IsTrue(GuiaDaPartida.Avisos.All(p.ViuAviso), "O guia continuou no segundo julgamento.");
+
+            p.ReverGuia();
+            Assert.IsTrue(p.Salvar(out _));
+            p = Abrir();
+            Assert.IsFalse(GuiaDaPartida.Avisos.Any(p.ViuAviso));
+            Assert.AreEqual(1, p.TotalJulgamentos, "Rever as dicas mexeu na carreira.");
+            p.EncerrarGuia();
+            Assert.IsTrue(GuiaDaPartida.Avisos.All(p.ViuAviso));
         }
 
         [Test]

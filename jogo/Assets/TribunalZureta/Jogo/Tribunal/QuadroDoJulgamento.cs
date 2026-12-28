@@ -140,6 +140,13 @@ namespace TribunalZureta
             else if (tinhaFoco) SelecionarAlgo();
         }
 
+        /// <param name="chave">O que Pular diz enquanto não é o de sempre. Null volta ao normal.</param>
+        public void RotularPular(string chave)
+        {
+            _pular.text = Textos.De(chave ?? "partida.pular");
+            _pular.EnableInClassList("pular-leitura--guia", chave != null);
+        }
+
         /// <summary>Durante uma cena, só a legenda e Pular ficam na tela, mais embaixo.</summary>
         public void PrepararCena()
         {

@@ -23,8 +23,15 @@ namespace TribunalZureta
                 [4] = save => { save["historico"] = new JArray(); return save; }, // partida por partida; as antigas não têm data
                 [5] = save => { save["andamentos"] = new JObject(); return save; }, // julgamentos pela metade
                 [6] = save => save, // trocas de fase e regras inventadas: os julgamentos guardados antes seguem sem elas
-                [7] = save => { save["guiaVisto"] = new JArray(); save["semFiltro"] = false; return save; } // e contagens das conquistas; os julgamentos guardados antes não dizem como o jogador respondia
+                [7] = save => { save["guiaVisto"] = GuiaDeQuemJaJogava(save); save["semFiltro"] = false; return save; } // e contagens das conquistas; os julgamentos guardados antes não dizem como o jogador respondia
             };
+
+        /// <summary>Quem já terminou um julgamento sabe jogar: começa com todos os avisos vistos.</summary>
+        private static JArray GuiaDeQuemJaJogava(JObject save)
+        {
+            var julgamentos = (save["bandido"] as JObject)?["julgamentos"];
+            return julgamentos?.Type == JTokenType.Integer && (long)julgamentos > 0 ? new JArray(GuiaDaPartida.Avisos) : new JArray();
+        }
 
         public static JObject Atualizar(JObject save) => Atualizar(save, DadosPerfil.VersaoAtual, Passos);
 
