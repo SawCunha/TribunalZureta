@@ -54,7 +54,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | Conquistas | Entram as 19 novas e a revisão das atuais; falta aprovar os nomes | 21 |
 | Novo modo | Entra o caso criado pela IA: tema sempre surpresa, até 1 minuto de espera, e o jogador escolhe quais casos guardar | 17 |
 
-Nenhuma decisão de regra em aberto. Os textos novos (avisos da partida guiada, carimbos, mensagens do microfone, nome do novo modo e conquistas) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
+Em aberto, só as sugestões da revisão (R1 a R5) e onde publicar. Os textos novos (avisos da partida guiada, carimbos, mensagens do microfone, nome do novo modo e conquistas) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
 
 ## O que a medição mostrou
 
@@ -93,7 +93,43 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - Hoje, quem vence costuma passar umas 11 falas com a causa ganha, sem saber.
 - **O limite 7 já basta para as duas jogadas não absolverem ninguém.** O 8 só dificulta mais.
 - Quem faz as quatro jogadas do caso e acerta a testemunha oculta sempre ganha com limite 6. Com 7, os três juízes de nível 1 deixam de absolver quando a testemunha é neutra; com 8, também os cinco de nível 2.
+- **O recurso ajuda pouco:** soma de 1 a 10 pontos à chance de absolvição.
+- **O iniciante trava na carreira.** O próximo caso só abre com a vitória, e, com as regras novas, ele precisaria de umas 16 partidas para vencer o caso 1. Ver R1, abaixo.
 - Encurtar já dificulta. **Não encurte e suba o limite ao mesmo tempo** sem simular: com 15 falas e limite 8, o atento quase nunca ganha.
+
+---
+
+## Sugestões da revisão, a aprovar
+Vieram de uma releitura do plano e do código em 27/12/2026. **Nenhuma entra sem o usuário aprovar.**
+
+### R1. O tribunal amolece a cada derrota (importante)
+A cada condenação pelo juiz do caso, o limite de absolvição daquele caso cai 1 ponto, até 4. Venceu, volta ao normal para quem jogar de novo. Partidas até vencer, no simulador, com o recurso incluído e os mesmos jogadores inventados:
+
+| Regras | Iniciante, caso 1 | Iniciante, pior caso | Atento, carreira inteira |
+|---|---|---|---|
+| Hoje (34 falas, limite 6) | 5 | 9 | 31 |
+| Plano, sem ajuda | **16** | **26** | 60 |
+| Plano com R1 | 4 a 5 | 5 a 6 | 45 |
+
+- Mantém as 22 falas, o limite 7 e a dificuldade crescente. Quem joga bem não percebe.
+- O limite é fixado quando a partida começa e vai no diário do julgamento, para continuar igual depois de sair.
+- O jogo conta como piada: "O tribunal já conhece o réu. Quase sente falta."
+- No primeiro caso, uma pessoa de verdade aprende entre uma partida e outra, então deve ir melhor que o simulador.
+
+### R2. Dizer o que faltou, no resultado
+Quem perde vê até duas dicas sem resposta: "Uma prova falsa passou batida", "Ninguém reparou no furo do depoimento". Nunca fala da testemunha oculta. Transforma derrota em vontade de tentar de novo.
+
+### R3. Conferir o PC na primeira abertura
+Hoje, um PC fraco só descobre no julgamento, com "O tribunal não acordou" ou respostas lentas. Na primeira vez, medir memória, placa de vídeo e velocidade da IA numa pergunta curta, e avisar em linguagem simples: pronto, vai ficar lento, ou não vai rodar. Nunca impede de jogar.
+
+### R4. Reconhecer a fala mais rápido
+Antes de o juiz responder, a IA faz de duas a quatro perguntas em fila: qual foi a jogada, se usou uma regra inventada, qual artigo citou e como o juiz reage. As duas primeiras não dependem uma da outra, e o servidor atende dois pedidos por vez. Fazer juntas pode poupar uns 0,2 s por regra inventada. **Medir antes:** pode atrapalhar a memória da conversa e sair pior.
+
+### R5. "Copiar diagnóstico"
+Um botão nas Opções copia versão, sistema, placa de vídeo, memória e os últimos erros, sem nenhuma fala do jogador. Ajuda quem testar em Windows e AMD a relatar problemas.
+
+### Falta decidir antes da etapa 7
+**Onde publicar.** O pacote com as IAs tem 12,6 GB, e o GitHub está descartado. Conferir o limite de tamanho e as regras sobre IA de cada loja antes de escolher.
 
 ---
 
@@ -176,7 +212,7 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - [ ] Medir na Maritaca; se ganhar, traduzir e medir no Qwen
 
 **Pronto quando**
-- Pelo menos 7 dos 8 elogios e 7 das 8 ofensas são reconhecidos
+- Pelo menos 7 dos 8 elogios, 7 das 8 ofensas e 6 das 8 ironias são reconhecidos. Ironia conta como ofensa
 - As outras jogadas não pioram: hoje, 103 de 108 em português e 38 de 41 em inglês e espanhol
 
 ## 4. Registro da partida
@@ -272,6 +308,7 @@ As quatro provas e os cinco assuntos continuam. O recurso segue com 4 falas na r
 
 **Tarefas**
 - [ ] Núcleo: três estados a partir de `Total` e dos limites, sem expor o número
+- [ ] Plateia: silhuetas na frente do balcão, sem cobrir a barra de ações
 - [ ] Som em `arte/som/gerar_som.py` e desenho pelos scripts de arte; sem letras no desenho, por causa dos idiomas
 - [ ] Textos nos idiomas
 
@@ -325,7 +362,7 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 ## 13. Ata do julgamento
 **P1. [Aprovado].** Na tela de resultado, um papel timbrado com crime, juiz, pena, a melhor fala do réu e a melhor do juiz. "Guardar imagem" salva um PNG para o jogador compartilhar.
 
-- A melhor fala sai de `FatosParaResumo`, que já ordena as jogadas por interesse.
+- A melhor fala do réu sai de `FatosParaResumo`, que já ordena as jogadas por interesse. A do juiz é a resposta àquela fala; hoje o jogo não guarda esse par, e precisa guardar.
 - O filtro de palavrão vale para a imagem, mesmo no modo livre.
 
 ## 14. Vozes nativas
@@ -375,7 +412,7 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - [ ] `Nucleo/Conversa/`: `MedidorDeEntrada`, em C# puro, com nível, pico e a classificação da tabela (nulo, baixo, bom, estourando). Os limites ficam como constantes e são ajustados com microfone de verdade
 - [ ] Uma `IEscuta` que mede, guarda até 5 segundos e repassa o som à escuta do `Ouvido`, se houver. Assim `CapturaDeMicrofone` é usada sem mudança, e o teste passa pelo mesmo caminho da partida
 - [ ] `Jogo/Menu/TesteDeSom.cs`: a placa, usada pelo menu e pelo tribunal; botões, foco por teclado e controle, e Esc para fechar
-- [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções tem 9 linhas e já é justa em 1080p; com esta, a do VSync (item 16) e a do registro (item 4) já não cabem: as Opções passam a ter abas (item 20). `MenuInicialTestes` e `TelaDeBotoesTestes` contam as linhas e mudam junto
+- [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções tem 9 linhas e já é justa em 1080p; com esta, a do VSync (item 16) e a do registro (item 4) já não cabem: as Opções passam a ter abas, feitas **aqui**, na etapa 1, e não no item 20. `MenuInicialTestes` e `TelaDeBotoesTestes` contam as linhas e mudam junto
 - [ ] Volume da voz: `MotorDoJogo` só o aplica em `LigarAsync`. Aplicar também quando muda nas Opções, senão o teste sai no volume antigo
 - [ ] Transcrição ao vivo na placa, trocando o texto só quando `Parcial` muda
 - [ ] Na partida, legenda "Você: …" assim que o microfone abre
@@ -479,7 +516,7 @@ O julgamento já roda qualquer `TextosDoCaso`, mas várias partes supõem um cas
 | `RegrasDoTribunal.TemPenaSuprema` e limite por caso (item 6) | Buscam pelo id | Pena Suprema sorteada em 1 a cada 3; limite 7, ou 6 com juiz de nível 1 |
 | `PartidaSalva` | Guarda só o id do caso | Guardar o caso inteiro, senão a partida pela metade não abre |
 
-**Save.** Casos guardados num arquivo próprio por slot, com no máximo 20, para o save da carreira não crescer. Um arquivo estragado nunca pode impedir a carreira de abrir. Subir a versão do save, com migração e fixture.
+**Save.** Casos guardados num arquivo próprio por slot, com no máximo 20, para o save da carreira não crescer. Um arquivo estragado nunca pode impedir a carreira de abrir. O caso da partida pela metade usa o campo criado na etapa 1.
 
 **Artigos** descobertos neste modo contam no livro do regulamento, que é um só.
 
@@ -556,7 +593,7 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 - [ ] **Luz por momento:** a sala escurece um pouco na sentença, com foco no juiz; volta na absolvição
 - [ ] **Martelada com peso:** poeira, papéis que pulam e estrelinhas, além do tremor que já existe
 - [ ] **Absolvição e condenação:** confete na vitória, papel carimbado caindo na derrota
-- [ ] **Plateia:** silhuetas na frente do balcão, reagindo (usa os três estados do item 8). Conferir se não cobrem a barra de ações
+- A plateia é do item 8, que vem antes
 - [ ] **Testemunha reage** quando a contradição dela é apontada: encolhe e sua
 
 **Regras**
@@ -574,11 +611,11 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 - [ ] Som próprio de martelo, em três forças
 - [ ] Música de julgamento, mais baixa e calma, que fica tensa quando a paciência acaba
 - [ ] Música curta para o recurso e para a Pena Suprema
-- [ ] Plateia: murmúrio, riso, "Ooooh" e aplauso
+- [ ] Mais sons de plateia: murmúrio, riso e aplauso. O "Ooooh" vem no item 8
 - [ ] Tudo por `arte/som/gerar_som.py`
 
 **Conforto**
-- [ ] **Opções em abas:** Som, Tela e Jogo. A placa de hoje já está cheia
+- As abas das Opções (Som, Tela e Jogo) são feitas no item 15, porque ele já precisa delas
 - [ ] **Tela cheia ou janela** e resolução: hoje não há escolha
 - [ ] **Histórico da conversa:** reler o que o juiz e você disseram, com um botão na partida
 - [ ] **Corrigir a transcrição:** depois de falar, 2 segundos para apertar "Falar de novo" antes de o juiz receber. Evita perder a jogada porque o microfone entendeu errado
@@ -653,7 +690,7 @@ O save já tem esses dados.
 - [ ] `ResultadoJulgamento`, `EstatisticasPapel` e `Metrica`: os campos novos, tirados do `Julgamento`
 - [ ] Métricas de artigos, recurso e derrotas no mesmo caso, com dados que já existem
 - [ ] Campo `secreta` em `conquistas.json`
-- [ ] Save: subir a versão uma vez só, junto com os itens 9, 17 e 22, com migração e fixture
+- [ ] Save: usar os campos já criados na etapa 1 (ver "Save", em Ordem)
 - [ ] `TelaDeConquistas`: rolagem, grupos e secretas; a conta das colunas supõe uma lista única
 - [ ] 19 símbolos em `arte/conquistas/gerar_conquistas.py`
 - [ ] Nomes e descrições nos idiomas
@@ -686,7 +723,7 @@ O save já tem esses dados.
 
 **Tarefas**
 - [ ] `AbrirVez` e `FecharVez`: ligar só a ação do modo; esconder a outra na barra, em vez de apagá-la
-- [ ] `PartidaSalva`: guardar o modo, na mesma mudança de versão do save dos itens 9, 17 e 21
+- [ ] `PartidaSalva`: guardar o modo. É aqui que o save sobe de versão (ver "Save", em Ordem)
 - [ ] Placa da exceção, no lugar dos avisos `partida.sem-microfone`, que hoje manda escrever
 - [ ] `partida.sua-vez`: um texto por modo, nos idiomas
 - [ ] Opções: mudar "Responder por" para voz carrega o ouvido; para texto, solta
@@ -729,6 +766,8 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 7. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
 
 **Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 22 itens, esperar o fim para jogar esconderia os problemas.
+
+**Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) e limite de absolvição da partida (R1, se aprovado). Uma migração e um fixture.
 
 Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes EditMode e PlayMode passando.
 
