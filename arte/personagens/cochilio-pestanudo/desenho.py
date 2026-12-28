@@ -20,7 +20,7 @@ def desenhar(exp, fala):
     c += "".join(traco(f"M{500 + l * 40} 574 Q{500 + l * 90} 602 {500 + l * 144} 566 M{500 + l * 56} 596 Q{500 + l * 92} 616 {500 + l * 130} 594", 7, esc) for l in (-1, 1))
     c += sobr(400 if not susto else 366, 88, 0, 22 if not susto else 0, 50, 24, "#8C6A54") + nariz(pele, 620, 1.05)
     c += boca(680, "susto" if susto else "onda" if dorme else "torto", fala, 52)
-    if dorme: c += bola(566, 646, 46 if fala else 34, "#BFE9FA", 8) + traco("M548 630 Q556 618 570 618", 7, BRANCO)
+    if dorme: c += bola(566, 646, pela_boca(fala, 34, 40, 46), "#BFE9FA", 8) + traco("M548 630 Q556 618 570 618", 7, BRANCO)
     # Gorro de dormir por cima da peruca.
     c += touca(200, 270, 410, cachos=0) + "".join(cacho(x, 398, 34) for x in (306, 694))
     ponta = (800, 60) if susto else (838, 420)

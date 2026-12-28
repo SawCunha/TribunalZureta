@@ -8,7 +8,7 @@ using UnityEngine.InputSystem.Controls;
 namespace TribunalZureta
 {
     /// <summary>O que o jogador faz na partida com um botão só. O nome em minúsculas dá o símbolo e o texto "acao.nome".</summary>
-    public enum AcaoRapida { Falar, Escrever, Artigos, Provas, Depoimento, Segredo }
+    public enum AcaoRapida { Falar, Escrever, Artigos, Provas, Depoimento, Segredo, Conversa }
 
     public enum Aparelho { Teclado, Controle }
 
@@ -21,8 +21,8 @@ namespace TribunalZureta
         public static readonly IReadOnlyList<AcaoRapida> Acoes = (AcaoRapida[])Enum.GetValues(typeof(AcaoRapida));
 
         // Nomes do Input System. No teclado, valem pela posição da tecla: "r" é a mesma tecla em qualquer país.
-        private static readonly string[] PadraoDoTeclado = { "v", "t", "r", "p", "c", "g" };
-        private static readonly string[] PadraoDoControle = { "rightTrigger", "buttonNorth", "leftShoulder", "rightShoulder", "buttonWest", "leftTrigger" };
+        private static readonly string[] PadraoDoTeclado = { "v", "t", "r", "p", "c", "g", "h" };
+        private static readonly string[] PadraoDoControle = { "rightTrigger", "buttonNorth", "leftShoulder", "rightShoulder", "buttonWest", "leftTrigger", "leftStickPress" };
 
         // A interface já usa estes para navegar, confirmar e voltar.
         private static readonly HashSet<string> FixosDoTeclado = new HashSet<string>
@@ -48,7 +48,20 @@ namespace TribunalZureta
         private static string Ler(AcaoRapida acao, Aparelho aparelho)
         {
             var salvo = PlayerPrefs.GetString(Chave(acao, aparelho), "");
-            return PodeUsar(salvo, aparelho) ? salvo : Padrao(aparelho)[(int)acao];
+            if (PodeUsar(salvo, aparelho)) return salvo;
+            var padrao = Padrao(aparelho)[(int)acao];
+            if (acao != AcaoRapida.Conversa) return padrao;
+            // Ela chegou depois: o botão dela pode já ter dono neste computador.
+            foreach (var botao in aparelho == Aparelho.Teclado ? new[] { padrao, "j", "k", "l", "u", "i", "o" } : BotoesDoControle)
+                if (PodeUsar(botao, aparelho) && (aparelho == Aparelho.Teclado || botao.EndsWith("StickPress", StringComparison.Ordinal)) && !TemDono(botao, aparelho)) return botao;
+            return padrao;
+        }
+
+        private static bool TemDono(string botao, Aparelho aparelho)
+        {
+            foreach (var acao in Acoes)
+                if (PlayerPrefs.GetString(Chave(acao, aparelho), "") == botao) return true;
+            return false;
         }
 
         /// <summary>Troca o botão. Se outra ação já usava este, as duas trocam entre si: nenhuma fica sem botão.</summary>

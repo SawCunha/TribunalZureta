@@ -53,6 +53,11 @@ def segredo():           # bandido de luva pedindo silêncio
             + circ(50, 60, 11, CREME, 0) + circ(94, 60, 11, CREME, 0) + circ(55, 61, 5, TINTA, 0) + circ(99, 61, 5, TINTA, 0) + linha("M54 95 H90", 7)
             + forma("M50 132 Q46 112 62 110 V86 Q62 77 72 77 Q82 77 82 86 V108 Q100 108 98 132 Z", CREME, 7) + linha("M82 110 V120", 6))
 
+def conversa():          # dois balões: um fala, o outro responde
+    baloes = (forma("M22 20 H92 Q108 20 108 36 V62 Q108 78 92 78 H56 L34 100 L36 78 H22 Q8 78 8 62 V36 Q8 20 22 20 Z", OURO, 8) + linha("M28 40 H86 M28 58 H66", 7)
+            + forma("M66 66 H122 Q136 66 136 80 V102 Q136 116 122 116 H118 L122 136 L98 116 H66 Q52 116 52 102 V80 Q52 66 66 66 Z", MENTA, 8) + olho(80, 90, 8, .3, .2) + olho(108, 90, 8, .3, .2))
+    return por(baloes, 6, 4, .92)
+
 # ---- Fundos para 9-slice: só o meio estica, e nele não há curva nem enfeite ----
 def tecla():             # 48x48
     return caixa(2.5, 2.5, 43, 43, 9, CREME_ESC, 5) + caixa(7.5, 5, 33, 30, 6, CREME, 0)
@@ -63,7 +68,7 @@ def botao_controle():    # 48x48; o lado reto de 2 px, no meio, é o que estica
 def ficha():             # 120x120, o painel do balcão
     return (caixa(4, 4, 112, 112, 18, MADEIRA_CLARA, 8) + caixa(14, 18, 92, 88, 12, MADEIRA_ESC, 0) + caixa(20, 24, 80, 76, 8, MADEIRA, 0) + linha("M22 13 H98", 4, BRILHO_MADEIRA))
 
-SIMBOLOS = (falar, escrever, artigos, provas, depoimento, segredo)
+SIMBOLOS = (falar, escrever, artigos, provas, depoimento, segredo, conversa)
 FUNDOS = {"tecla": (48, tecla), "botao-controle": (48, botao_controle), "ficha": (120, ficha)}
 
 
@@ -105,7 +110,7 @@ def previa():
         tecla_ = lambda t, w: fatia("tecla", T, w, 48, f'<span style="margin-bottom:8px;color:{TINTA}">{t}</span>')
         botao_ = lambda t, w: fatia("botao-controle", B, w, 48, f'<span style="margin-bottom:5px;color:{CREME}">{t}</span>')
         grandes = "".join(img(n, 230) for n in nomes)
-        barra = "".join(fatia("ficha", F, 200 if k else 290, 120, img(n, 72) + (tecla_("RVTPCG"[k], 48) if k % 2 else botao_("RT", 74))) for k, n in enumerate(nomes))
+        barra = "".join(fatia("ficha", F, 200 if k else 290, 120, img(n, 72) + (tecla_("RVTPCGH"[k], 48) if k % 2 else botao_("RT", 74))) for k, n in enumerate(nomes))
         return f'<div style="background:{fundo};padding:14px 20px"><div>{grandes}</div><div style="display:flex;gap:14px;align-items:center;margin-top:10px">{barra}{tecla_("Shift", 110)}{tecla_("F", 48)}{botao_("A", 48)}</div></div>'
     soltos = lambda fundo: f'<div style="background:{fundo};padding:10px 20px;display:inline-block">' + "".join(img(n, 72) for n in nomes) + "".join(img(n, 48) for n in nomes) + "</div>"
     with tempfile.TemporaryDirectory() as tmp:

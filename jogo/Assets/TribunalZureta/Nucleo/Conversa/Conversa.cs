@@ -265,16 +265,31 @@ namespace TribunalZureta
             var linhas = new List<string>();
             if (_semResposta != null) linhas.Add(_semResposta);
             // Sem colchetes, o jogador não consegue se passar pela direção.
-            if (!string.IsNullOrWhiteSpace(fala)) linhas.Add(QuemDisse() + fala.Trim().Replace('[', '(').Replace(']', ')'));
+            if (!string.IsNullOrWhiteSpace(fala)) linhas.Add(QuemDisse(_interprete.Idioma, _interprete.Papel) + fala.Trim().Replace('[', '(').Replace(']', ')'));
             if (!string.IsNullOrWhiteSpace(direcao)) linhas.Add($"[{PalavraDirecao()}: {direcao.Trim()}]");
             if (linhas.Count == 0) throw new ArgumentException("Falta a fala do jogador ou a direção.");
             return string.Join("\n", linhas);
         }
 
-        private string QuemDisse()
+        /// <summary>Só o que o jogador disse, sem a direção do jogo, que ele não pode ver. Null se ele não falou nesta mensagem.</summary>
+        internal static string FalaDoJogador(string pedido)
         {
-            var iaEhJuiz = _interprete.Papel == Papel.Juiz;
-            switch (_interprete.Idioma)
+            foreach (Idioma idioma in Enum.GetValues(typeof(Idioma)))
+                foreach (var ia in new[] { Papel.Juiz, Papel.Bandido })
+                {
+                    var disse = QuemDisse(idioma, ia);
+                    if (!pedido.StartsWith(disse, StringComparison.Ordinal)) continue;
+                    // A fala não tem colchetes: ver MontarPedido.
+                    var direcao = pedido.IndexOf("\n[", StringComparison.Ordinal);
+                    return pedido.Substring(disse.Length, (direcao < 0 ? pedido.Length : direcao) - disse.Length);
+                }
+            return null;
+        }
+
+        private static string QuemDisse(Idioma idioma, Papel ia)
+        {
+            var iaEhJuiz = ia == Papel.Juiz;
+            switch (idioma)
             {
                 case Idioma.Ingles: return iaEhJuiz ? "The defendant said: " : "The judge said: ";
                 case Idioma.Espanhol: return iaEhJuiz ? "La parte acusada dijo: " : "El juez dijo: ";

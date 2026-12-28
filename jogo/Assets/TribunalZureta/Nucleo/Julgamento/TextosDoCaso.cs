@@ -87,6 +87,9 @@ namespace TribunalZureta
 
         public VersaoDaOculta Oculta(DepoimentoOculto d) => Ocultas[d.Testemunha - 1].Versoes[d.Lado];
 
+        /// <summary>O <see cref="EventoDoRoteiro.Numero"/> da prova falsa.</summary>
+        [JsonIgnore] public int NumeroDaFalsa => Provas.FindIndex(p => p.Falsa) + 1;
+
         /// <summary>A prova ou a pergunta de um evento do interrogatório.</summary>
         public Prova ProvaDe(EventoDoRoteiro evento) =>
             evento.Tipo == TipoDeEvento.Prova ? Provas[evento.Numero - 1] : throw new ArgumentException("O evento não é uma prova.", nameof(evento));

@@ -6,6 +6,8 @@ TINTA, CREME, CREME_ESC, OURO, OURO_ESC, MENTA, MENTA_ESC = "#1F0A1C", "#FFF1D0"
 VINHO, ROXO, CARMIM, ROSA = "#5E1A45", "#8A3B78", "#8E1F3D", "#E8476A"
 MADEIRA, MADEIRA_CLARA, MADEIRA_ESC = "#A8562A", "#C97A3D", "#6E3218"
 T = 12  # contorno
+MEIA = "meia"     # valor de `fala` para a boca pela metade; True é a aberta e False, a fechada
+momento = None    # "piscando" ou "pensando" muda todos os olhos. Leia como pecas.momento: importado com *, ele não muda
 
 
 def forma(d, cor, t=T, borda=TINTA):
@@ -47,8 +49,19 @@ def brilho(x, y, r, cor=CREME):
     return forma("M" + " L".join(f"{a:.1f} {b:.1f}" for a, b in p) + " Z", cor, 8)
 
 
-def olho(x, y, rx, ry, pupila=(0, 0), pr=16, tampa=None, fecha=0.0, giro=0.0, cor=CREME, t=10, brilhos=False, baixo=0.0):
-    """tampa: cor da pálpebra; fecha: quanto ela desce (0 a 1); giro: graus; baixo: pálpebra inferior."""
+def pela_boca(fala, fechada, metade, aberta): return metade if fala == MEIA else aberta if fala else fechada
+
+
+def olho_fechado(x, y, rx, ry, pele, t=10):
+    """Do tamanho do olho aberto, para tapá-lo inteiro."""
+    return (f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{pele}" stroke="{TINTA}" stroke-width="{t}"/>'
+            + traco(f"M{x - rx * .62:.1f} {y + ry * .18:.1f} Q{x} {y + ry * .62:.1f} {x + rx * .62:.1f} {y + ry * .18:.1f}", t))
+
+
+def olho(x, y, rx, ry, pupila=(0, 0), pr=16, tampa=None, fecha=0.0, giro=0.0, cor=CREME, t=10, brilhos=False, baixo=0.0, fixo=False):
+    """tampa: cor da pálpebra; fecha: quanto ela desce (0 a 1); giro: graus; baixo: pálpebra inferior; fixo: não pisca nem pensa."""
+    if momento == "piscando" and not fixo: return olho_fechado(x, y, rx, ry, tampa, t)
+    if momento == "pensando" and not fixo: pupila, fecha, baixo, rx, ry = (round(rx * .32, 1), round(-ry * .42, 1)), 0, 0, rx + .5, ry + .5   # um fio maior, para tapar o olho de baixo
     e = f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}"'
     s = f'{e} fill="{cor}"/>' + bola(x + pupila[0], y + pupila[1], pr, TINTA, 0)
     if brilhos:

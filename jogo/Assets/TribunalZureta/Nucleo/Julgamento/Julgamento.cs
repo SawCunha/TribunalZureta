@@ -33,7 +33,7 @@ namespace TribunalZureta
     {
         private const int DesculpasBoas = 3, MaxDesculpas = 6, PalavrasDaDesculpa = 5;
         private const double DesculpaRepetida = 0.7;
-        private const int MaxImprovisosQueRendem = 3, FatosDoResumo = 6;
+        private const int MaxImprovisosQueRendem = 3, FatosDoResumo = 6, PacienciaDoUltimoAviso = 2;
         private const int ArtigoDaConsulta = 55, PrimeiroContraditorio = 53, ArtigoDoRecurso = 62;
 
         // Artigos que combinam com cada jogada, para o juiz citar sem inventar.
@@ -84,15 +84,19 @@ namespace TribunalZureta
         private Lance _pendente;
         private int _improvisos, _infracoes, _consultas, _ofensas, _silencios, _tentativas, _provasAntesDoRecurso;
         private int _provasFalsas, _subornosAceitos, _subornosRecusados;
+        // Do julgamento inteiro, para as conquistas: o recurso não zera.
+        private int _contradicoes, _panes, _encerramentos;
+        private bool _contouSegredo, _usouRegraInventada;
         private bool _entrouEmPane, _teveMedo, _ocultaResolvida;
         private Recurso _recurso;
         private TrocaDeFase? _trocaPlanejada;
         private int _falaDoCorte, _falaDaUltimaRegra;
 
         /// <param name="oculta">De que lado está a testemunha oculta, em relação ao jogador; null se o caso não tem.</param>
-        /// <param name="desvios">Ver <see cref="DiarioDoJulgamento.Desvios"/>.</param>
-        public Julgamento(RegrasDoTribunal regras, string casoId, string juizId, Papel jogador, Idioma idioma, LadoDaTestemunha? oculta, Random sorteio, bool desvios = false)
-            : this(regras, new DiarioDoJulgamento { CasoId = casoId, JuizId = juizId, Papel = jogador, Idioma = idioma, Desvios = desvios }, oculta, sorteio) { }
+        /// <param name="desvios">Ver <see cref="DiarioDoJulgamento.Desvios"/>, assim como os dois seguintes.</param>
+        public Julgamento(RegrasDoTribunal regras, string casoId, string juizId, Papel jogador, Idioma idioma, LadoDaTestemunha? oculta, Random sorteio, bool desvios = false,
+            int? provaFalsa = null, double? absolve = null)
+            : this(regras, new DiarioDoJulgamento { CasoId = casoId, JuizId = juizId, Papel = jogador, Idioma = idioma, Desvios = desvios, ProvaFalsa = provaFalsa, Absolve = absolve }, oculta, sorteio) { }
 
         private Julgamento(RegrasDoTribunal regras, DiarioDoJulgamento origem, LadoDaTestemunha? oculta, Random sorteio)
         {
@@ -103,6 +107,7 @@ namespace TribunalZureta
             _sorteio = sorteio ?? throw new ArgumentNullException(nameof(sorteio));
             _jogador = jogador;
             _idioma = origem.Idioma;
+            Absolve = origem.Absolve ?? regras.Limite(casoId);
             // As regras contam pelo lado do réu.
             _oculta = jogador == Papel.Juiz && oculta != null ? (LadoDaTestemunha)(LadoDaTestemunha.Contra - oculta.Value) : oculta;
             _roteiro = regras.Roteiro.Sortear(sorteio, oculta != null);
@@ -118,14 +123,17 @@ namespace TribunalZureta
         /// <exception cref="FormatException">O diário não combina mais com as regras do jogo.</exception>
         public static Julgamento Abrir(RegrasDoTribunal regras, DiarioDoJulgamento diario)
         {
+            // O ponto em que ele parou não conta que o limite, a trava e o suborno mudaram: o resultado sairia outro.
+            if (diario.Absolve == null && diario.Passos.Count > 0) throw new FormatException("O julgamento guardado é de antes do limite por partida.");
             try
             {
-                var oculta = diario.Depoimento == null ? (LadoDaTestemunha?)null : DepoimentoOculto.Todos.First(d => d.Id == diario.Depoimento).Lado;
-                var julgamento = new Julgamento(regras, diario, oculta, new Random(diario.Semente));
+                var julgamento = Refazer(regras, diario);
                 foreach (var passo in diario.Passos) julgamento.Refazer(passo);
                 // Um diário ainda em branco não sabe que o juiz já começou pela defesa final.
                 if (diario.Passos.Count == 0 && diario.Fase == Fase.Interrogatorio && diario.Fala == 1) return julgamento;
-                if (julgamento._pendente == null && julgamento.Fase == diario.Fase && julgamento.Fala == diario.Fala) return julgamento;
+                // Sem comparar o que apareceu, quem parou cedo continuaria com provas e testemunhas que nunca viu.
+                if (julgamento._pendente == null && julgamento.Fase == diario.Fase && julgamento.Fala == diario.Fala
+                    && (diario.Passos.Count == 0 || julgamento.Mostrado() == diario.Mostrado)) return julgamento;
             }
             catch (Exception e) when (e is InvalidOperationException || e is ArgumentException || e is NullReferenceException)
             {
@@ -134,35 +142,66 @@ namespace TribunalZureta
             throw new FormatException("O julgamento guardado parou em outro ponto.");
         }
 
+        private static Julgamento Refazer(RegrasDoTribunal regras, DiarioDoJulgamento diario)
+        {
+            var oculta = diario.Depoimento == null ? (LadoDaTestemunha?)null : DepoimentoOculto.Todos.First(d => d.Id == diario.Depoimento).Lado;
+            return new Julgamento(regras, diario, oculta, new Random(diario.Semente));
+        }
+
+        /// <summary>
+        /// Joga de novo o que está no diário, parando depois de cada passo, para o registro da partida contar o que cada um mudou.
+        /// O julgamento devolvido é sempre o mesmo. Na primeira parada, antes de tudo, o passo é null.
+        /// </summary>
+        internal static IEnumerable<(Julgamento Julgamento, Passo Passo, Lance Lance, RespostaADesculpa? Desculpa)> Rever(RegrasDoTribunal regras, DiarioDoJulgamento diario)
+        {
+            var j = Refazer(regras, diario);
+            yield return (j, null, null, null);
+            foreach (var passo in diario.Passos)
+            {
+                var (lance, desculpa) = j.Refazer(passo);
+                yield return (j, passo, lance, desculpa);
+            }
+        }
+
         /// <summary>Cópia para o save. Só vale para quem veio de <see cref="Abrir"/> e não espera a reação do juiz.</summary>
         public DiarioDoJulgamento Diario() => new DiarioDoJulgamento
         {
             Id = _origem.Id, CasoId = _origem.CasoId, JuizId = _origem.JuizId, Papel = _origem.Papel, Idioma = _origem.Idioma,
-            Depoimento = _origem.Depoimento, Semente = _origem.Semente, Desvios = _origem.Desvios, Absolve = _origem.Absolve, Passos = new List<Passo>(_passos), Fase = Fase, Fala = Fala
+            Depoimento = _origem.Depoimento, Semente = _origem.Semente, Desvios = _origem.Desvios, Absolve = Absolve, ProvaFalsa = _origem.ProvaFalsa, Passos = new List<Passo>(_passos), Fase = Fase, Fala = Fala,
+            Mostrado = Mostrado()
         };
 
-        private void Refazer(Passo passo)
+        private string Mostrado() => string.Join(" ", _apresentados.Select(e => $"{e.Fala}:{e.Tipo}{e.Numero}"));
+
+        private (Lance, RespostaADesculpa?) Refazer(Passo passo)
         {
             switch (passo.Tipo)
             {
-                case TipoDePasso.Jogar: Jogar(passo.Fala, passo.Jogada.Value, passo.Citacao, passo.RegraQuebrada); break;
+                case TipoDePasso.Jogar: return (Jogar(passo.Fala, passo.Jogada.Value, passo.Citacao, passo.RegraQuebrada), null);
                 case TipoDePasso.Reagir: Reagir(passo.Reacao.Value); break;
-                case TipoDePasso.Consultar: ConsultarRegulamento(); break;
-                case TipoDePasso.Silenciar: Silenciar(); break;
+                case TipoDePasso.Consultar: return (ConsultarRegulamento(), null);
+                case TipoDePasso.Silenciar: return (Silenciar(), null);
                 case TipoDePasso.OuvirJuiz: OuvirJuiz(passo.Fala); break;
                 case TipoDePasso.RecusarDefesa: RecusarDefesa(); break;
                 case TipoDePasso.AceitarPena: AceitarPena(); break;
                 case TipoDePasso.Recorrer: Recorrer(passo.Recurso.Value); break;
-                case TipoDePasso.PedirDesculpa: PedirDesculpa(passo.Fala); break;
+                case TipoDePasso.PedirDesculpa: return (null, PedirDesculpa(passo.Fala));
                 case TipoDePasso.InventarRegra:
                     if (InventarRegra(passo.Fala) == null) throw new InvalidOperationException("Uma regra inventada não vale mais.");
                     break;
                 default: throw new ArgumentOutOfRangeException(nameof(passo), passo.Tipo, "Passo desconhecido.");
             }
+            return (null, null);
         }
 
         private void Anotar(TipoDePasso tipo, string fala = null, Jogada? jogada = null, Citacao citacao = null, ReacaoDoJuiz? reacao = null, Recurso? recurso = null, int? regraQuebrada = null) =>
             _passos.Add(new Passo { Tipo = tipo, Fala = fala, Jogada = jogada, Citacao = citacao, Reacao = reacao, Recurso = recurso, RegraQuebrada = regraQuebrada });
+
+        /// <summary>False para o que só completa outro passo: a reação do juiz e o artigo que ele citou.</summary>
+        internal static bool EhAcao(TipoDePasso tipo) => tipo != TipoDePasso.Reagir && tipo != TipoDePasso.OuvirJuiz;
+
+        /// <summary>Número da próxima ação, a partir de 0. Serve para ligar a ela o que só a cena sabe, como o tempo.</summary>
+        public int Acoes => _passos.Count(p => EhAcao(p.Tipo));
 
         public Fase Fase { get; private set; } = Fase.Interrogatorio;
         public RegrasDoJuiz Juiz { get; private set; }
@@ -179,7 +218,7 @@ namespace TribunalZureta
 
         /// <summary>O juiz fica seco e ameaça encerrar.</summary>
         public bool QuaseSemPaciencia => Paciencia > 0 && Paciencia <= 4;
-        public bool UltimoAviso => Paciencia > 0 && Paciencia <= 2;
+        public bool UltimoAviso => Paciencia > 0 && Paciencia <= PacienciaDoUltimoAviso;
 
         /// <summary>O juiz perdeu a paciência e cortou as falas que faltavam.</summary>
         public bool JuizEncerrou { get; private set; }
@@ -204,6 +243,23 @@ namespace TribunalZureta
         public IEnumerable<Jogada> JogadasPossiveis =>
             ((Jogada[])Enum.GetValues(typeof(Jogada))).Where(j => OcultaDepos || !EhSobreOculta(j));
 
+        /// <summary>
+        /// O assunto da jogada já apareceu. Se não, <see cref="Jogar"/> a trata como improviso: quem repete o caso não ganha nas primeiras falas.
+        /// O segredo o réu sabe desde o começo.
+        /// </summary>
+        public bool JaApareceu(Jogada jogada)
+        {
+            if (EhSobreOculta(jogada)) return OcultaDepos;
+            if (_origem.ProvaFalsa == null) return true;
+            switch (jogada)
+            {
+                case Jogada.ContestarProvaFalsa: return _apresentados.Any(e => e.Tipo == TipoDeEvento.Prova && e.Numero == _origem.ProvaFalsa);
+                case Jogada.UsarProvaVerdadeira: return _apresentados.Any(e => e.Tipo == TipoDeEvento.Prova && e.Numero != _origem.ProvaFalsa);
+                case Jogada.ApontarContradicao: return _apresentados.Any(e => e.Tipo == TipoDeEvento.Depoimento);
+                default: return true;
+            }
+        }
+
         /// <summary>Invenções que este juiz aceitou como verdade. Valem até o fim, e ele pode cobrar.</summary>
         public IReadOnlyList<string> HistoriasAceitas => _aceitas;
 
@@ -227,7 +283,22 @@ namespace TribunalZureta
         public Pena? PenaAntesDoRecurso { get; private set; }
 
         /// <summary>Prova pesa mais com juiz correto; humor pesa mais com juiz torto, mas sempre vale algo.</summary>
-        public double Total => (20 * Nivel * Provas + (120 - 16 * Nivel) * Humor) / 100.0;
+        public double Total => Somar(Nivel, Provas, Humor);
+
+        internal static double Somar(int nivel, int provas, int humor) => (20 * nivel * provas + (120 - 16 * nivel) * humor) / 100.0;
+
+        /// <summary>Quanto cada prova e cada ponto de humor somam ao <see cref="Total"/> com o juiz neste nível.</summary>
+        public static double PesoDaProva(int nivel) => 20 * nivel / 100.0;
+        public static double PesoDoHumor(int nivel) => (120 - 16 * nivel) / 100.0;
+
+        /// <summary>Total mínimo para absolver nesta partida, também na revisão. Não muda até o fim dela.</summary>
+        public double Absolve { get; }
+
+        /// <summary>O réu já perdeu este caso, e o limite está mais baixo que o normal. A tela só pode dar a entender, sem números.</summary>
+        public bool Amoleceu => Absolve < _regras.Limite(_casoId);
+
+        /// <summary>O que conta na decisão do recurso: provas novas mais o humor do novo juiz.</summary>
+        public int GanhoNoRecurso => JuizAnterior == null ? 0 : Provas - _provasAntesDoRecurso + Humor;
 
         /// <summary>Aplica uma fala do réu.</summary>
         /// <param name="citacao">Obrigatória em <see cref="Jogada.CitarArtigo"/>.</param>
@@ -242,9 +313,12 @@ namespace TribunalZureta
             var usada = RegraDe(citacao?.Regra);
             var quebrada = RegraDe(regraQuebrada);
 
+            // O diário guarda o que a LLM reconheceu; ao refazer, a troca sai igual.
             Anotar(TipoDePasso.Jogar, fala, jogada, citacao, regraQuebrada: regraQuebrada);
             PodeInventarRegra = false;
-            var lance = new Lance(jogada, fala) { Vezes = Contar(_vezes, jogada) };
+            var adiantada = JaApareceu(jogada) ? (Jogada?)null : jogada;
+            if (adiantada != null) jogada = Jogada.Improvisar;
+            var lance = new Lance(jogada, fala) { Vezes = Contar(_vezes, jogada), Adiantada = adiantada };
             _lances.Add(lance);
             _silencios = 0;
             ConferirFaltas(lance, quebrada);
@@ -275,7 +349,7 @@ namespace TribunalZureta
 
             if (lance.Jogada == Jogada.Oferecer)
             {
-                if (reacao == ReacaoDoJuiz.Agrada) { _subornosAceitos++; Amolecer(Jogada.Oferecer, 2); }
+                if (reacao == ReacaoDoJuiz.Agrada) { _subornosAceitos++; AceitarSuborno(); }
                 else
                 {
                     // Suborno recusado sempre piora, mesmo se o juiz não se ofender.
@@ -285,10 +359,11 @@ namespace TribunalZureta
             }
             else if (lance.Jogada == Jogada.Elogiar)
             {
-                if (reacao == ReacaoDoJuiz.Agrada) Amolecer(Jogada.Elogiar, 1);
+                if (reacao == ReacaoDoJuiz.Agrada) GostarDoElogio();
                 else if (reacao == ReacaoDoJuiz.Irrita) Irritar(1);
             }
-            else if (reacao == ReacaoDoJuiz.Agrada) AceitarHistoria(lance.Fala);
+            // Aceitar já que "a foto é falsa" atrapalharia quando a foto aparecesse.
+            else if (reacao == ReacaoDoJuiz.Agrada) AceitarHistoria(lance.Adiantada == null ? lance.Fala : null);
             else if (reacao == ReacaoDoJuiz.Irrita) Cansar(1);
 
             PassarAVez();
@@ -410,10 +485,13 @@ namespace TribunalZureta
             return RespostaADesculpa.Aceita;
         }
 
+        /// <summary>Quanto menor, melhor a jogada conta a história.</summary>
+        internal static int InteresseDe(Jogada jogada) => Array.IndexOf(Interesse, jogada);
+
         /// <summary>As falas que melhor contam o julgamento, na ordem em que aconteceram, para o narrador resumir ao novo juiz.</summary>
         public IReadOnlyList<Lance> FatosParaResumo() =>
             _lances.Select((lance, ordem) => (lance, ordem))
-                .OrderBy(f => Array.IndexOf(Interesse, f.lance.Jogada.Value)).ThenByDescending(f => f.lance.Fala.Length)
+                .OrderBy(f => InteresseDe(f.lance.Jogada.Value)).ThenByDescending(f => f.lance.Fala.Length)
                 .Take(FatosDoResumo).OrderBy(f => f.ordem).Select(f => f.lance).ToList();
 
         /// <summary>Para <see cref="Perfil.RegistrarJulgamento"/>. Só existe quando o julgamento termina.</summary>
@@ -432,7 +510,14 @@ namespace TribunalZureta
                     : Pena == TribunalZureta.Pena.Suprema ? Veredito.PenaSuprema : Veredito.Condenado,
                 ProvasFalsasDerrubadas = _provasFalsas,
                 SubornosAceitos = _subornosAceitos,
-                SubornosRecusados = _subornosRecusados
+                SubornosRecusados = _subornosRecusados,
+                ContradicoesApontadas = _contradicoes,
+                ContouSegredo = _contouSegredo,
+                SemOfensa = _ofensas == 0 && _infracoes == 0 && _consultas == 0,
+                PorUmFio = Paciencia <= PacienciaDoUltimoAviso && !JuizEncerrou,
+                UsouRegraInventada = _usouRegraInventada,
+                SessaoEncerrada = _encerramentos > 0,
+                Panes = _panes
             };
         }
 
@@ -481,6 +566,7 @@ namespace TribunalZureta
                     break;
                 case Jogada.ApontarContradicao:
                     if (Repetiu(lance, 1)) return;
+                    _contradicoes++;
                     Acertar(lance, Direcao.ReconhecerContradicao);
                     break;
                 case Jogada.UsarProvaVerdadeira:
@@ -492,6 +578,7 @@ namespace TribunalZureta
                     if (Repetiu(lance, 1)) return;
                     Provas++;
                     Humor++;
+                    _contouSegredo = true;
                     lance.Direcao = Direcao.EspantarSeComSegredo;
                     break;
                 case Jogada.CulparTestemunha:
@@ -590,6 +677,7 @@ namespace TribunalZureta
             if (artigo >= PrimeiroContraditorio && Juiz.Formalista && !_entrouEmPane)
             {
                 _entrouEmPane = true;
+                _panes++;
                 Provas += 2;
                 lance.BoaJogada = true;
                 lance.Direcao = Direcao.EntrarEmPane;
@@ -619,7 +707,7 @@ namespace TribunalZureta
                 Cansar(1);
                 return;
             }
-            regra.Usada = true;
+            regra.Usada = _usouRegraInventada = true;
             Humor += _regras.Desvios.RegraInventada.ValeParaOReu;
             lance.Direcao = Direcao.ReconhecerRegraInventada;
         }
@@ -659,6 +747,7 @@ namespace TribunalZureta
         private void Encerrar()
         {
             JuizEncerrou = true;
+            _encerramentos++;
             // Com a defesa final no começo, ela ainda não encerra o julgamento.
             if (Fase == Fase.Interrogatorio || Fase == Fase.DefesaFinal && Troca == TrocaDeFase.DefesaPrimeiro) MudarFase(Fase.DefesaRecusada);
             else if (Fase == Fase.DefesaFinal) Sentenciar();
@@ -728,7 +817,7 @@ namespace TribunalZureta
         private void Sentenciar()
         {
             var b = _regras.Balanco;
-            Pena = Total >= b.Absolve ? TribunalZureta.Pena.Absolvido
+            Pena = Total >= Absolve ? TribunalZureta.Pena.Absolvido
                 : Total >= b.Minima ? TribunalZureta.Pena.Minima
                 : Total >= b.Maxima || !_regras.TemPenaSuprema(_casoId) ? TribunalZureta.Pena.Maxima
                 : TribunalZureta.Pena.Suprema;
@@ -737,7 +826,7 @@ namespace TribunalZureta
 
         private void DecidirRecurso()
         {
-            var ganho = Provas - _provasAntesDoRecurso + Humor;
+            var ganho = GanhoNoRecurso;
             var pena = Pena.Value;
             if (_recurso == Recurso.Reducao)
             {
@@ -748,7 +837,7 @@ namespace TribunalZureta
                 var pior = _regras.TemPenaSuprema(_casoId) ? TribunalZureta.Pena.Suprema : TribunalZureta.Pena.Maxima;
                 if (pena < pior) pena++;
             }
-            else if (Total >= _regras.Balanco.Absolve) pena = TribunalZureta.Pena.Absolvido;
+            else if (Total >= Absolve) pena = TribunalZureta.Pena.Absolvido;
             else if (ganho >= 2 && pena > TribunalZureta.Pena.Minima) pena--;
 
             Pena = pena;
@@ -787,17 +876,31 @@ namespace TribunalZureta
             lance.PedeReacao = true;
         }
 
+        /// <param name="fala">Null se ele gostou, mas não há história para lembrar.</param>
         private void AceitarHistoria(string fala)
         {
-            _aceitas.Add(fala);
+            if (fala != null) _aceitas.Add(fala);
             if (_improvisos < MaxImprovisosQueRendem) { _improvisos++; Humor++; }
             Cansar(-1);
         }
 
-        /// <summary>Bajulação e suborno aceitos: rendem no máximo duas vezes cada, mas sempre entortam o juiz.</summary>
-        private void Amolecer(Jogada jogada, int humor)
+        /// <summary>Rende no máximo duas vezes, mas sempre entorta o juiz.</summary>
+        private void GostarDoElogio()
         {
-            if (Rende(jogada, 2)) Humor += humor;
+            if (Rende(Jogada.Elogiar, 2)) Humor++;
+            Entortar();
+        }
+
+        /// <summary>Cada um rende menos que o anterior, para só subornar não garantir a vitória, mas todos entortam o juiz.</summary>
+        private void AceitarSuborno()
+        {
+            var valores = _regras.Balanco.Suborno;
+            var ordem = Contar(_renderam, Jogada.Oferecer);
+            if (ordem <= valores.Count)
+            {
+                var suborno = valores[ordem - 1];
+                if (suborno.Chance >= 1 || _sorteio.NextDouble() < suborno.Chance) Humor += suborno.Vale;
+            }
             Entortar();
         }
 

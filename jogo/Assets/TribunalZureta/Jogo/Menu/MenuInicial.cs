@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -12,6 +13,8 @@ namespace TribunalZureta
     {
         private const float LimiteParaCarregarVideo = 5f;
         private const long DuracaoDoSumico = 260; // ms; um pouco mais que a transição em Menu.uss
+        // O vídeo anda a cada 33 ms e o áudio, a cada bloco de uns 20 ms: menos que isto acertaria o som à toa, com um estalo.
+        private const float DesvioDoSom = 0.12f; // s
         private const float EsperaEntrePulos = 0.25f; // s; o mesmo toque chega como tecla e como confirmação
         private const float GiroDoMartelo = 16f;  // igual a Posicoes.uss
 
@@ -47,11 +50,16 @@ namespace TribunalZureta
         private Cortina _cortina;
         private bool _saindo;
         private TelaDeOpcoes _controlesDeOpcoes;
+        private LinhasDeConforto _conforto;
+        private LinhaSemFiltro _semFiltro;
         private TelaDeBotoes _escolhaDeBotoes;
         private TesteDeSom _testeDeSom;
+        private EstePc _estePc;
+        private OpcoesDeTela _opcoesDeTela;
         private IMicrofone _microfone;
         private float _parteDaMusica = 1f; // a placa de teste a abaixa
         private TelaDeConquistas _listaDeConquistas;
+        private System.Action _aoFecharAviso;
 
         /// <summary>De onde vem o andamento da IA. Os testes trocam, para não carregar os modelos.</summary>
         public static System.Func<CargaDaIA> LerCarga { get; set; } = () => MotorDoJogo.Carga;
@@ -174,6 +182,9 @@ namespace TribunalZureta
             _escolhaDeBotoes = new TelaDeBotoes(_botoesDaPartida, () => _efeitos.PlayOneShot(somDeFoco));
             Traduzir();
             _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma, () => PrepararIA());
+            _conforto = new LinhasDeConforto(_opcoes, AoMudarSom);
+            LinhaDoGuia.Ligar(_opcoes, () => PerfilEmUso, AvisarNasOpcoes);
+            _semFiltro = new LinhaSemFiltro(_opcoes, () => PerfilEmUso, AoMudarSom, AvisarNasOpcoes);
             _testeDeSom?.Dispose(); // a tela foi recriada
             _testeDeSom = new TesteDeSom(_teste, new TesteDeSom.Lugar
             {
@@ -190,6 +201,8 @@ namespace TribunalZureta
                 AoMudar = AoMudarSom,
                 AoVoltar = FecharPlaca
             });
+            _estePc = new EstePc(Tela, () => _efeitos.PlayOneShot(somDeConfirmar));
+            _opcoesDeTela = new OpcoesDeTela(Tela, () => _efeitos.PlayOneShot(somDeFoco), AbrirPlaca, FecharPlaca);
             _listaDeConquistas = new TelaDeConquistas(_conquistas, LigarFoco);
             _carreira = new TelaDeStatus(_status, LigarFoco);
 
@@ -231,30 +244,32 @@ namespace TribunalZureta
         private void Update()
         {
             if (Tela == null) return;
-            _carregamento.Atualizar(Mathf.Min(Time.unscaledDeltaTime, 0.05f), !AberturaTerminou);
+            _carregamento.Atualizar(RitmoDeQuadros.Passo, !AberturaTerminou);
             if (!AberturaTerminou)
             {
                 if (!_avisos.Terminou)
                 {
-                    _avisos.Atualizar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+                    _avisos.Atualizar(RitmoDeQuadros.Passo);
                     if (_avisos.Terminou) TocarVideo();
                     return;
                 }
                 // Uma travada no carregamento conta como um quadro só: ela não pode pular a abertura.
-                if (!_video.isPrepared) _espera += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+                if (!_video.isPrepared) _espera += RitmoDeQuadros.Passo;
                 if (_espera > LimiteParaCarregarVideo) TerminarAbertura();
                 else AcertarSomDaAbertura();
                 return;
             }
-            var segundos = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            var segundos = RitmoDeQuadros.Passo;
             _cortina.Atualizar(segundos);
             _livro.Animar(segundos);
             _juizes.Animar(segundos);
             _escolhaDeBotoes.Atualizar();
             _testeDeSom.Atualizar(segundos);
+            _estePc.Atualizar(segundos, !_carregamento.Aberta);
+            _opcoesDeTela.Atualizar();
             _relogio += Time.unscaledDeltaTime;
             AcertarRelogio();
-            AnimarFundo(_relogio);
+            AnimarFundo(MenosMovimento.Ligado ? 0f : _relogio);
         }
 
         // A posição do áudio só anda a cada bloco mixado: o relógio segue os quadros e corrige só o desvio.
@@ -326,7 +341,7 @@ namespace TribunalZureta
         {
             if (!_video.isPlaying || !_somDaAbertura.isPlaying) return;
             var hora = (float)_video.time;
-            if (Mathf.Abs(_somDaAbertura.time - hora) > 0.1f && hora < somDaAbertura.length) _somDaAbertura.time = hora;
+            if (Mathf.Abs(_somDaAbertura.time - hora) > DesvioDoSom && hora < somDaAbertura.length) _somDaAbertura.time = hora;
         }
 
         private void AoFalharVideo(VideoPlayer video, string erro)
@@ -418,6 +433,10 @@ namespace TribunalZureta
             PrepararIA();
             Traduzir();
             _controlesDeOpcoes.Traduzir();
+            _conforto.Traduzir();
+            _semFiltro.Mostrar();
+            _estePc.Traduzir();
+            _opcoesDeTela.Mostrar();
             _efeitos.PlayOneShot(somDeFoco);
         }
 
@@ -460,10 +479,18 @@ namespace TribunalZureta
         {
             Tela.Q<Label>("aviso-titulo").text = titulo;
             Tela.Q<Label>("aviso-texto").text = texto;
+            Tela.Q<Button>("voltar").text = Textos.De("menu.voltar");
+            _aoFecharAviso = null;
             AbrirPlaca(_aviso, origem, Tela.Q<Button>("voltar"));
         }
 
         private void AbrirPerfis() => AbrirPlaca(_perfis, Tela.Q<Button>("jogar"), _listaDePerfis.Mostrar());
+
+        private void AvisarNasOpcoes(string titulo, string texto, Focusable origem)
+        {
+            _aviso.PlaceInFront(_opcoes);
+            AbrirAviso(titulo, texto, origem);
+        }
 
         private void AbrirPerfil(int slot)
         {
@@ -481,6 +508,33 @@ namespace TribunalZureta
                 AbrirAviso(string.Format(Textos.De("perfis.nome"), slot), Textos.De("perfis.erro-gravar"), botao);
                 return;
             }
+            var novas = ServicoPerfil.Atual.TirarNovas();
+            var semFiltro = ServicoPerfil.Atual.TirarAvisoSemFiltro();
+            if (semFiltro) ServicoPerfil.Atual.Salvar(out _); // se falhar, o aviso só se repete na próxima vez
+            if (novas.Count > 0 || semFiltro) AvisarNovidades(novas, semFiltro, botao);
+            else IrParaOsCasos();
+        }
+
+        // Uma atualização do jogo pode premiar o que já foi feito, com conquistas ou com o modo sem filtro: um aviso só, antes dos casos.
+        private void AvisarNovidades(IReadOnlyList<Conquista> novas, bool semFiltro, Button origem)
+        {
+            var partes = new List<string>();
+            if (novas.Count > 0) partes.Add(TextoDasConquistas(novas));
+            if (semFiltro) partes.Add(string.Format(Textos.De("semfiltro.liberado"), ServicoPerfil.Atual.ModoSemFiltro.Total));
+            AbrirAviso(Textos.De(novas.Count > 0 ? "conquistas.novas" : "opcoes.semfiltro"), string.Join("\n\n", partes), origem);
+            Tela.Q<Button>("voltar").text = Textos.De("perfis.continuar");
+            _aoFecharAviso = IrParaOsCasos;
+        }
+
+        private static string TextoDasConquistas(IReadOnlyList<Conquista> novas)
+        {
+            var nomes = string.Join(", ", novas.Select(TelaDeConquistas.Nome));
+            var texto = novas.Count == 1 ? string.Format(Textos.De("conquistas.novas.uma"), nomes) : string.Format(Textos.De("conquistas.novas.varias"), novas.Count, nomes);
+            return texto + "\n\n" + Textos.De("conquistas.novas.onde");
+        }
+
+        private void IrParaOsCasos()
+        {
             _saindo = true;
             _efeitos.PlayOneShot(somDeConfirmar);
             Partida.CasoId = null; // cada save começa a olhar o mural do seu ponto
@@ -504,7 +558,12 @@ namespace TribunalZureta
             else AbrirAviso(string.Format(Textos.De("perfis.nome"), _slotParaApagar), Textos.De("perfis.erro-apagar"), _listaDePerfis.BotaoApagar(_slotParaApagar));
         }
 
-        private void AbrirOpcoes() => AbrirPlaca(_opcoes, Tela.Q<Button>("opcoes"), _controlesDeOpcoes.Mostrar());
+        private void AbrirOpcoes()
+        {
+            _opcoesDeTela.Mostrar();
+            _semFiltro.Mostrar();
+            AbrirPlaca(_opcoes, Tela.Q<Button>("opcoes"), _controlesDeOpcoes.Mostrar());
+        }
 
         private void AbrirTeste() => AbrirPlaca(_teste, Tela.Q<Button>("testar-som"), _testeDeSom.Abrir(gravar: false));
 
@@ -569,6 +628,7 @@ namespace TribunalZureta
             if (_placas.Count == 0) return;
             var (placa, origem) = _placas.Pop();
             if (placa == _opcoes || placa == _botoesDaPartida) Opcoes.Salvar();
+            if (placa == _opcoesDeTela.Placa) _opcoesDeTela.AoFechar();
             if (placa == _teste)
             {
                 _testeDeSom.Fechar();
@@ -578,6 +638,10 @@ namespace TribunalZureta
             placa.RemoveFromClassList("aviso--aberto");
             Topo.SetEnabled(true);
             FocarSemSom(origem);
+            if (placa != _aviso) return;
+            var seguir = _aoFecharAviso;
+            _aoFecharAviso = null;
+            seguir?.Invoke();
         }
 
         private VisualElement Topo => _placas.Count > 0 ? _placas.Peek().placa : _botoes;

@@ -96,13 +96,13 @@ namespace TribunalZureta
         public void Animar(float relogio, float segundos)
         {
             _relogio = relogio;
-            _lugar = Mathf.Lerp(_lugar, Alvo, 1f - Mathf.Exp(-Rapidez * segundos));
+            _lugar = MenosMovimento.Ligado ? Alvo : Mathf.Lerp(_lugar, Alvo, 1f - Mathf.Exp(-Rapidez * segundos));
             _fila.Mover(_lugar, 0f);
             if (!_aberto) return;
             for (var i = 0; i < _aqui.Count; i++)
             {
                 var falando = i == _escolhido && relogio - _trocou < 1.1f;
-                _aqui[i].Rosto.Trocar(falando && Mathf.Repeat(relogio, 0.24f) < 0.13f);
+                _aqui[i].Rosto.Abrir(falando ? AberturaDaBoca.NoTempo(relogio) : TamanhoDaBoca.Fechada);
                 if (i == _escolhido) _aqui[i].Rosto.Mexer(relogio);
             }
         }

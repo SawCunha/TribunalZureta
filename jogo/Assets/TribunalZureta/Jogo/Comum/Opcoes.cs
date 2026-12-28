@@ -3,6 +3,11 @@ using UnityEngine;
 
 namespace TribunalZureta
 {
+    public enum TamanhoDaLegenda { Normal, Grande, Enorme }
+
+    /// <summary>Quanto a legenda espera quem joga sem voz.</summary>
+    public enum RitmoDaLegenda { Lento, Normal, Rapido }
+
     /// <summary>Opções deste computador. Ficam fora do save: valem para todos os perfis.</summary>
     public static class Opcoes
     {
@@ -18,6 +23,13 @@ namespace TribunalZureta
         private const string ChavePerfil = "ultimo-perfil";
         private const string ChaveResposta = "resposta";
         private const string ChavePalavrao = "palavrao-livre";
+        private const string ChaveRegistro = "guardar-registro";
+        private const string ChaveLegenda = "legenda";
+        private const string ChaveRitmo = "legenda.ritmo";
+        private const string ChaveMovimento = "menos-movimento";
+        private const string ChaveConferencia = "conferencia-do-pc";
+        private const string ChaveTela = "tela";
+        private const string ChaveVSync = "vsync";
 
         public static int VolumeMusica
         {
@@ -61,6 +73,61 @@ namespace TribunalZureta
         {
             get => PlayerPrefs.GetInt(ChavePalavrao, 0) == 1;
             set => PlayerPrefs.SetInt(ChavePalavrao, value ? 1 : 0);
+        }
+
+        /// <summary>Guarda um arquivo por partida, só neste computador; ver <see cref="RegistrosDaPartida"/>. Vale para o próximo julgamento que abrir.</summary>
+        public static bool GuardarRegistro
+        {
+            get => PlayerPrefs.GetInt(ChaveRegistro, 0) == 1;
+            set => PlayerPrefs.SetInt(ChaveRegistro, value ? 1 : 0);
+        }
+
+        public static TamanhoDaLegenda Legenda
+        {
+            get => (TamanhoDaLegenda)Mathf.Clamp(PlayerPrefs.GetInt(ChaveLegenda, 0), 0, 2);
+            set => PlayerPrefs.SetInt(ChaveLegenda, (int)value);
+        }
+
+        public static RitmoDaLegenda RitmoDaLegenda
+        {
+            get => (RitmoDaLegenda)Mathf.Clamp(PlayerPrefs.GetInt(ChaveRitmo, (int)TribunalZureta.RitmoDaLegenda.Normal), 0, 2);
+            set => PlayerPrefs.SetInt(ChaveRitmo, (int)value);
+        }
+
+        /// <summary>Quem anima consulta <see cref="TribunalZureta.MenosMovimento.Ligado"/>, que segue esta opção.</summary>
+        public static bool MenosMovimento
+        {
+            get => PlayerPrefs.GetInt(ChaveMovimento, 0) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(ChaveMovimento, value ? 1 : 0);
+                TribunalZureta.MenosMovimento.Ligado = value;
+            }
+        }
+
+        /// <summary>O resultado da última conferência deste PC, ou vazio. Quem lê e escreve é <see cref="PcDoJogador"/>.</summary>
+        public static string ConferenciaDoPc
+        {
+            get => PlayerPrefs.GetString(ChaveConferencia, "");
+            set => PlayerPrefs.SetString(ChaveConferencia, value);
+        }
+
+        /// <summary>O modo de tela e as resoluções, ou vazio para o padrão. Quem lê e escreve é <see cref="TelaDoJogo"/>.</summary>
+        public static string Tela
+        {
+            get => PlayerPrefs.GetString(ChaveTela, "");
+            set => PlayerPrefs.SetString(ChaveTela, value);
+        }
+
+        /// <summary>Mostra os quadros junto com o monitor, para a imagem não sair cortada. Muda na hora; ver <see cref="RitmoDeQuadros"/>.</summary>
+        public static bool VSync
+        {
+            get => PlayerPrefs.GetInt(ChaveVSync, 1) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(ChaveVSync, value ? 1 : 0);
+                RitmoDeQuadros.Recalcular();
+            }
         }
 
         /// <summary>Nome do microfone, ou vazio para o padrão do sistema. Para gravar, use <see cref="Microfones.ParaGravar"/>.</summary>

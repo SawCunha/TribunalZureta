@@ -46,7 +46,7 @@ namespace TribunalZureta
                 Entrar(_entrada * DuracaoDaEntrada);
             }
             _virada = Mathf.Min(1f, _virada + segundos / DuracaoDaFolha);
-            var virada = Animacao.Suave(_virada);
+            var virada = Animacao.Suave(Animacao.Salto(_virada));
             _folha.Escalar(Mathf.Cos(Mathf.PI * (_paraFrente ? virada : 1f - virada)), 1f);
             _folha.style.visibility = _virada < 1f ? Visibility.Visible : Visibility.Hidden;
         }
@@ -54,8 +54,8 @@ namespace TribunalZureta
         // O livro cai fechado no meio da tela; a capa gira na lombada e vira o lado esquerdo.
         private void Entrar(float t)
         {
-            var queda = Animacao.Mola(Animacao.Parte(t, 0f, 0.35f));
-            var abertura = Animacao.Suave(Animacao.Parte(t, 0.4f, 0.5f));
+            var queda = MenosMovimento.Ligado ? 1f : Animacao.Mola(Animacao.Parte(t, 0f, 0.35f));
+            var abertura = Animacao.Suave(MenosMovimento.Ligado ? 1f : Animacao.Parte(t, 0.4f, 0.5f));
             _fundo.style.opacity = Animacao.Parte(t, 0f, 0.15f);
             _livro.Mover(-370f * (1f - abertura), -900f * (1f - queda));
             _livro.Girar(-9f * (1f - queda));

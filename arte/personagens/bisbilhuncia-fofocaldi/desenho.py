@@ -1,5 +1,6 @@
 """Bisbilhúncia Fofocaldi. A ficha está em docs/personagens/bisbilhuncia-fofocaldi/ficha.md."""
 import math
+import pecas
 from pecas_de_juiz import *
 
 EXPRESSOES = ("calmo", "curiosa", "ofendida", "sentenca")   # a primeira é a de repouso
@@ -20,6 +21,8 @@ def desenhar(exp, fala):
         c += por(forma(lente, BRANCO, 26), x, 440, 0, .95, l < 0)
     if ofe or sentenca:
         c += olhos(438, 78, 42, 34, "bravo" if ofe else "fecha", pele, 15)
+    elif pecas.momento == "piscando": c += "".join(por(mancha(lente, pele), 500 + l * 82, 440, 0, .95, l < 0) + traco(f"M{500 + l * 82 - 34} 440 Q{500 + l * 82} 462 {500 + l * 82 + 34} 440", 10) for l in (-1, 1))
+    elif pecas.momento == "pensando": c += "".join(bola(500 + l * 80 + 20, 428, 26 if cur else 17, TINTA, 0) for l in (-1, 1))
     else: c += "".join(bola(500 + l * 80 + (22 if not cur else 8), 442, 26 if cur else 17, TINTA, 0) + (bola(500 + l * 80 + 1, 432, 8, BRANCO, 0) if cur else "") for l in (-1, 1))
     for l in (-1, 1): c += por(traco(lente + "", 24) + traco(lente, 10, ROSA), 500 + l * 82, 440, 0, .95, l < 0)
     c += traco("M436 424 Q500 402 564 424", 22) + traco("M436 424 Q500 402 564 424", 9, ROSA)

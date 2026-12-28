@@ -16,7 +16,9 @@ using TribunalZureta;
 ///   dotnet run --project scripts/motor -- falar lista.json pasta   grava uma lista de falas, sem LLM; ver scripts/testes-ia/testar-vozes-juizes.py
 ///   dotnet run --project scripts/motor -- julgar IDIOMA partes   os juízes, sem voz; ver Juizes.cs
 ///   dotnet run --project scripts/motor -- reacoes|partida ...      mede os juízes; ver Medicao.cs
+///   dotnet run --project scripts/motor -- sem-filtro IDIOMA saida.md   os 20 juízes no modo sem filtro e com o palavrão livre; ver SemFiltro.cs
 ///   dotnet run --project scripts/motor -- jornal IDIOMA [NN ...]   as manchetes da tela de carregamento; ver Jornal.cs
+///   dotnet run --project scripts/motor -- pedidos roteiro.txt      um pedido depois do outro ou dois juntos; ver Pedidos.cs
 /// Opções: --idioma pt|en|es; --jogo pasta usa as IAs de um pacote do jogo, em pasta/ia
 /// </summary>
 internal static class Program
@@ -42,10 +44,25 @@ internal static class Program
             await Falar(arquivos, idioma, args[f + 1], args[f + 2]);
             return 0;
         }
+        var p = Array.IndexOf(args, "pedidos");
+        if (p >= 0)
+        {
+            if (args.Length < p + 2) { Console.Error.WriteLine("Uso: pedidos roteiro.txt [--falas N] [--rodadas N]"); return 2; }
+            int Numero(string nome, int padrao) { var n = Array.IndexOf(args, nome); return n >= 0 && n + 1 < args.Length ? int.Parse(args[n + 1]) : padrao; }
+            await Pedidos.Comparar(arquivos, idioma, Controle, args[p + 1], Numero("--falas", 8), Numero("--rodadas", 2));
+            return 0;
+        }
         var m = Array.IndexOf(args, "jornal");
         if (m >= 0)
         {
             await Jornal.Escrever(arquivos, Directory.GetCurrentDirectory(), args.ElementAtOrDefault(m + 1) ?? "pt-BR", args.Skip(m + 2).ToArray(), Path.Combine(Controle, "jornal"));
+            return 0;
+        }
+        var sf = Array.IndexOf(args, "sem-filtro");
+        if (sf >= 0)
+        {
+            if (args.Length < sf + 3) { Console.Error.WriteLine("Uso: sem-filtro IDIOMA saida.md [--juiz id]"); return 2; }
+            await SemFiltro.Comparar(arquivos, args[sf + 1], args[sf + 2], args.SkipWhile(a => a != "--juiz").Skip(1).FirstOrDefault(), Path.Combine(Controle, "sem-filtro-" + Environment.ProcessId));
             return 0;
         }
         var k = Array.IndexOf(args, "julgar");
@@ -100,9 +117,12 @@ internal static class Program
         /// <summary>Ver Voz.AlturaFixa. Zero só mede a altura natural de cada frase, sem gravar.</summary>
         public float? AlturaFixa { get; set; }
         public bool AoVivo { get; set; }
+        /// <summary>Sem ele, vale o de --idioma.</summary>
+        [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        public Idioma? Idioma { get; set; }
     }
 
-    /// <summary>Grava cada fala como o jogo falaria, com o que o ouvido entendeu em um .json ao lado; vazio se não saiu som.</summary>
+    /// <summary>Grava cada fala como o jogo falaria, com o que o ouvido entendeu, a altura e o volume em um .json ao lado; vazio se não saiu som.</summary>
     private static async Task Falar(ArquivosDeIA arquivos, Idioma idioma, string lista, string pasta)
     {
         var falas = JsonConvert.DeserializeObject<List<Fala>>(File.ReadAllText(lista));
@@ -116,7 +136,8 @@ internal static class Program
             var locutor = new Locutor(voz, saida);
             foreach (var fala in falas)
             {
-                var timbre = new Voz(arquivos.VozDeTeste(fala.Timbre), idioma, fala.Tom, fala.Semente, fala.Disfarcada, fala.AlturaFixa, fala.AoVivo);
+                var doTexto = fala.Idioma ?? idioma;
+                var timbre = new Voz(arquivos.VozDeTeste(fala.Timbre), doTexto, fala.Tom, fala.Semente, fala.Disfarcada, fala.AlturaFixa, fala.AoVivo);
                 if (fala.AlturaFixa == 0f)
                 {
                     var alturas = new List<float>();
@@ -141,12 +162,12 @@ internal static class Program
                 var entendido = "";
                 saida.Salvar(Path.Combine(pasta, fala.Arquivo + ".wav"));
                 if (erro == "")
-                    using (var escuta = ouvido.Escutar(idioma))
+                    using (var escuta = ouvido.Escutar(doTexto))
                     {
                         escuta.Receber(saida.Em16k().Concat(new float[16000]).ToArray());
                         entendido = await escuta.TerminarAsync(CancellationToken.None);
                     }
-                File.WriteAllText(Path.Combine(pasta, fala.Arquivo + ".json"), JsonConvert.SerializeObject(new { pedido = fala, entendido }));
+                File.WriteAllText(Path.Combine(pasta, fala.Arquivo + ".json"), JsonConvert.SerializeObject(new { pedido = fala, entendido, altura = saida.Altura, volume = saida.Volume, segundos = saida.Segundos }));
                 Console.WriteLine($"{fala.Arquivo} ({saida.Segundos:0.0} s, começou em {(saida.PrimeiroSom - inicio).TotalSeconds:0.00} s): {(erro == "" ? entendido : "ERRO: " + erro)}");
             }
         }
@@ -289,6 +310,8 @@ internal static class Program
 
         public TimeSpan PrimeiroSom { get; private set; }
         public double Segundos => _som.Count / (double)Taxa;
+        public float Altura => MedidorDeVoz.Altura(_som.ToArray(), _som.Count, Taxa);
+        public float Volume => MedidorDeVoz.Volume(_som.ToArray(), _som.Count);
 
         public void Zerar() { _som.Clear(); PrimeiroSom = default; }
 

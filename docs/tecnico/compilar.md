@@ -58,6 +58,8 @@ Feito com o NSIS (`scripts/instalador.nsi` e `scripts/instalador-windows.py`), e
 - Sem assinatura digital, o Windows avisa que não conhece o programa.
 - `ia` sai como hardlinks dos modelos instalados: não ocupa espaço, mas não altere os arquivos de lá.
 
+**API de desenho:** no Linux, Vulkan primeiro e OpenGL de reserva; no Windows, DirectX. Para medir quadros, placa e LLM no pacote, com o PC livre: `python3 scripts/medir-desenho.py PASTA_DO_PACOTE`.
+
 ## No GitHub
 
 `.github/workflows/compilar.yml` usa a [GameCI](https://game.ci) e só roda pelo botão *Run workflow*, na aba Actions: testes EditMode, depois Linux e Windows, sem as IAs.

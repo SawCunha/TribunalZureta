@@ -66,7 +66,10 @@ def desenhar(exp, fala):
                 f += traco(f"M{cx - 8} 690 Q{cx + lado * 6} 770 {cx + lado * 36} 850", 8, "#FFFFFF")
         if not choro: f += gota(684, 688, .9, lagrima)
     f += mancha("M478 660 Q500 640 522 660 Q500 682 478 660 Z", esc)
-    if fala:
+    if fala == MEIA:
+        f += (forma("M440 762 Q450 726 500 730 Q550 726 560 762 Q558 796 500 798 Q442 796 440 762 Z", TINTA, 9) + mancha("M462 782 Q500 756 538 782 Q522 793 500 793 Q478 793 462 782 Z", ROSA if not ferve else "#FF9DB0")) if choro or ferve else \
+             (forma("M456 758 Q500 728 544 758 Q532 784 500 784 Q468 784 456 758 Z", TINTA, 9) + mancha("M478 777 Q500 762 522 777 Q500 784 478 777 Z", ROSA))
+    elif fala:
         f += (forma("M430 760 Q440 706 500 712 Q560 706 570 760 Q572 818 500 822 Q428 818 430 760 Z", TINTA, 9) + mancha("M452 794 Q500 756 548 794 Q530 814 500 814 Q470 814 452 794 Z", ROSA if not ferve else "#FF9DB0")) if choro or ferve else \
              (forma("M446 752 Q500 706 554 752 Q540 800 500 800 Q460 800 446 752 Z", TINTA, 9) + mancha("M470 786 Q500 762 530 786 Q500 798 470 786 Z", ROSA))
     else:

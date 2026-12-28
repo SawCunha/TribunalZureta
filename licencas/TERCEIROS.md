@@ -11,7 +11,7 @@ A licença MIT do projeto vale para o que os autores criaram. Os itens abaixo es
 | Amostras do FluidR3 GM | `arte/som/amostras/` | MIT, texto na mesma pasta |
 | Skills de `gamedev-skills/awesome-gamedev-agent-skills` | `.agents/skills/` | [Apache-2.0](Apache-2.0.txt) |
 | Skills de `Unity-Technologies/skills` | `.agents/skills/`: `create-ui`, `sprite-editor`, `optimize-audio`, `project-auditor-fixes`, `analyze-profiler-captures` e `unity-pipeline` | [Unity Companion License](https://unity3d.com/legal/licenses/unity_companion_license) |
-| Arquivos do modelo de projeto da Unity | `jogo/Assets/TutorialInfo/`, `jogo/Assets/Settings/` e `jogo/Assets/Readme.asset` | Termos da Unity |
+| Arquivos do modelo de projeto da Unity | `jogo/Assets/Settings/` | Termos da Unity |
 
 A Unity não está no repositório e segue os termos dela.
 
@@ -24,7 +24,7 @@ Não estão no repositório: os scripts de instalação as baixam das fontes ori
 | Maritaca S5-nano, Q8 | `modelos/` | [Apache-2.0](Apache-2.0.txt) | [maritaca-ai/S5-nano-GGUF](https://huggingface.co/maritaca-ai/S5-nano-GGUF). O arquivo LICENSE dela traz "Copyright 2026 Alibaba Cloud" |
 | Qwen3.5-9B, Q4_K_M | `modelos/` | [Apache-2.0](Apache-2.0.txt) | Copyright 2026 Alibaba Cloud. [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B), convertido por [unsloth](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF) |
 | ZONOS3-Mini: modelo e controles de tom | `voz/zonos3/` | [Apache-2.0](Apache-2.0.txt) | Zyphra. [Zyphra/ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini) |
-| Vozes Leonor, Thiago, Savannah e Ximena | `voz/zonos3/vozes-teste/` | [Apache-2.0](Apache-2.0.txt), a declarada para o repositório do modelo | Vêm com o ZONOS3-Mini. A Zyphra não diz quem as gravou nem se são de pessoas reais |
+| Vozes Leonor, Thiago, Savannah, Ximena, Wyatt e Rodrigo | `voz/zonos3/vozes-teste/` | [Apache-2.0](Apache-2.0.txt), a declarada para o repositório do modelo | Vêm com o ZONOS3-Mini. A Zyphra não diz quem as gravou nem se são de pessoas reais |
 | Servidor do ZONOS3-Mini | `voz/servidor/` | MIT, com partes sob outras licenças: [textos](zonos3-mini.txt) | Copyright 2026 Zyphra, Inc. Inclui normalização de texto portada do NVIDIA NeMo (Apache-2.0) |
 | Nemotron 3.5 ASR Streaming 0.6B, int8 | `voz/nemotron/` | [OpenMDW-1.1](OpenMDW-1.1.txt) | NVIDIA. [nvidia/nemotron-3.5-asr-streaming-0.6b](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), convertido pelo projeto [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) |
 | Silero VAD | `voz/silero_vad.onnx` | [MIT](silero-vad-MIT.txt) | [snakers4/silero-vad](https://github.com/snakers4/silero-vad) |

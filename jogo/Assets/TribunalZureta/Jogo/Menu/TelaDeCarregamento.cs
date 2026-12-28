@@ -48,7 +48,7 @@ namespace TribunalZureta
             if (!Aberta) return;
 
             _relogio += segundos;
-            _raios.Girar(_relogio * 4f);
+            _raios.Girar(MenosMovimento.Ligado ? 0f : _relogio * 4f);
             _boneco.Mexer(_relogio);
             var ida = 0.5f - 0.5f * Mathf.Cos(_relogio / Volta * 2f * Mathf.PI);
             _barra.style.translate = new Translate(Length.Percent(ida * 200f), 0); // a barra tem um terço do trilho

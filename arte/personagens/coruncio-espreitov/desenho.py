@@ -1,5 +1,6 @@
 """Corúncio Espreitov. A ficha está em docs/personagens/coruncio-espreitov/ficha.md."""
 import math
+import pecas
 from pecas import *
 
 EXPRESSOES = ("calmo", "desconfiado", "gelado", "sentenca")   # a primeira é a de repouso
@@ -26,16 +27,19 @@ def desenhar(exp, fala):
     # Olhos: amêndoas acesas no escuro.
     for lado in (-1, 1):
         x, y = 500 + lado * 78, 372
-        if desc:
+        acesa = "#FFF1B9" if pecas.momento == "pensando" else "#FFF1B8"   # um tom quase igual, para a camada trazer a brasa inteira
+        if pecas.momento == "piscando":   # a brasa se apaga, e sobra a fresta
+            c += forma(f"M{x - 62} {y - (46 if gelo else 30)} H{x + 64} V{y + 34} Q{x} {y + 54} {x - 62} {y + 34} Z", sombra, 6, sombra) + traco(f"M{x - 46} {y + 10} Q{x} {y + 26} {x + 46} {y + 10}", 9, "#F2FCFF" if gelo else "#FFF1B8")
+        elif desc:
             d = f"M{x - 60} {y + 8} Q{x} {y - 26 - (6 if lado > 0 else 0)} {x + 60} {y + 4} Q{x} {y + 30} {x - 60} {y + 8} Z"
-            c += mancha(d, "#FFF1B8") + bola(x + 34, y + 3, 11, TINTA, 0)
+            c += mancha(d, acesa) + (bola(x + 20, y - 6, 11, TINTA, 0) if pecas.momento == "pensando" else bola(x + 34, y + 3, 11, TINTA, 0))
         elif gelo:
-            c += f'<ellipse cx="{x}" cy="{y}" rx="46" ry="42" fill="#F2FCFF"/>' + bola(x, y, 7, TINTA, 0)
+            c += f'<ellipse cx="{x}" cy="{y}" rx="46" ry="42" fill="{"#F2FCFE" if pecas.momento == "pensando" else "#F2FCFF"}"/>' + (bola(x + 16, y - 10, 7, TINTA, 0) if pecas.momento == "pensando" else bola(x, y, 7, TINTA, 0))
             c += mancha(f"M{x - 52} {y - 46} H{x + 52} V{y - 20} H{x - 52} Z", sombra)
         else:
             i, o = (x - lado * 56, y + 26), (x + lado * 64, y - 26)
-            c += mancha(f"M{i[0]} {i[1]} Q{x - lado * 14} {y - 22} {o[0]} {o[1]} Q{x + lado * 44} {y + 40} {i[0]} {i[1]} Z", "#FFF1B8")
-            c += f'<ellipse cx="{x + lado * 12}" cy="{y + 5}" rx="8" ry="19" fill="{TINTA}"/>'
+            c += mancha(f"M{i[0]} {i[1]} Q{x - lado * 14} {y - 22} {o[0]} {o[1]} Q{x + lado * 44} {y + 40} {i[0]} {i[1]} Z", acesa)
+            c += f'<ellipse cx="{x + 26}" cy="{y - 6}" rx="8" ry="15" fill="{TINTA}"/>' if pecas.momento == "pensando" else f'<ellipse cx="{x + lado * 12}" cy="{y + 5}" rx="8" ry="19" fill="{TINTA}"/>'
         if desc: c += traco(f"M{x - 52} {y - (42 if lado < 0 else 74)} Q{x} {y - (56 if lado < 0 else 100)} {x + 52} {y - (40 if lado < 0 else 72)}", 10, halo)
         elif gelo: c += traco(f"M{x - 46} {y - 50} H{x + 46}", 10, halo)
         else: c += traco(f"M{x - lado * 44} {y - 28} Q{x + lado * 10} {y - 64} {x + lado * 70} {y - 62}", 10, halo)
@@ -44,16 +48,17 @@ def desenhar(exp, fala):
         g = forma(d, luva, 6, TINTA) + traco(" ".join(f"M{x} {y0(x):.0f} L{x} {y1(x):.0f}" for x in xs), 5)
         return g + (mancha(ouro, OURO) if ouro else "")
     if gelo:
-        c += dentes("M420 540 H580 Q584 574 560 578 H440 Q416 574 420 540 Z", range(445, 580, 27), lambda x: 542, lambda x: 576, None) if fala else traco("M418 556 H582", 12, luva)
+        c += dentes("M426 547 H574 Q577 566 556 568 H444 Q423 566 426 547 Z", range(450, 575, 25), lambda x: 549, lambda x: 566, None) if fala == MEIA else dentes("M420 540 H580 Q584 574 560 578 H440 Q416 574 420 540 Z", range(445, 580, 27), lambda x: 542, lambda x: 576, None) if fala else traco("M418 556 H582", 12, luva)
     elif desc:
-        c += forma("M452 556 Q500 528 556 548 Q552 592 504 594 Q458 592 452 556 Z", luva, 6) + mancha("M468 562 Q504 546 542 558 Q536 580 504 582 Q474 580 468 562 Z", TINTA) if fala else traco("M446 566 Q476 546 502 562 Q528 578 560 554", 12, luva)
+        c += forma("M450 562 Q500 540 556 554 Q550 580 504 581 Q460 580 450 562 Z", luva, 6) + mancha("M470 566 Q504 554 540 562 Q534 572 504 573 Q478 572 470 566 Z", TINTA) if fala == MEIA else forma("M452 556 Q500 528 556 548 Q552 592 504 594 Q458 592 452 556 Z", luva, 6) + mancha("M468 562 Q504 546 542 558 Q536 580 504 582 Q474 580 468 562 Z", TINTA) if fala else traco("M446 566 Q476 546 502 562 Q528 578 560 554", 12, luva)
     else:
-        a = 46 if fala else 0
+        a = pela_boca(fala, 0, 22, 46)
         sup = lambda x: 500 + 66 * (1 - ((x - 500) / 122) ** 2)
         inf = lambda x: 488 + (128 if not fala else 128 + a) * (1 - ((x - 500) / 122) ** 2) + 12
         d = f"M378 490 Q500 {642} 622 490 Q{606} {718 + a * 1.5:.0f} 500 {664 + a * .5:.0f} Q{394} {718 + a * 1.5:.0f} 378 490 Z"
         c += dentes(f"M378 490 Q500 640 622 490 Q600 {646 + a} 500 {646 + a} Q400 {646 + a} 378 490 Z", (), sup, inf, None)
-        if fala: c += mancha("M412 548 Q500 632 588 548 Q560 662 500 664 Q440 662 412 548 Z", TINTA) + mancha("M456 640 Q500 612 544 640 Q500 662 456 640 Z", ROSA)
+        if fala == MEIA: c += mancha("M418 556 Q500 632 582 556 Q556 642 500 644 Q444 642 418 556 Z", TINTA) + mancha("M462 630 Q500 608 538 630 Q500 644 462 630 Z", ROSA)
+        elif fala: c += mancha("M412 548 Q500 632 588 548 Q560 662 500 664 Q440 662 412 548 Z", TINTA) + mancha("M456 640 Q500 612 544 640 Q500 662 456 640 Z", ROSA)
         xs = (420, 446, 473, 500, 527, 554, 580)
         fundo = lambda x: (sup(x) + 26) if fala else 646 - 8 - ((x - 500) / 100) ** 2 * 62
         if not fala:

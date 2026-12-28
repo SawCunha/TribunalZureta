@@ -345,6 +345,31 @@ namespace TribunalZureta.Testes
             StringAssert.DoesNotContain(Complemento("outroPonto"), llm.Ultimo);
         }
 
+        [Test]
+        public void ProvaQueNinguemMostrou_OJuizEstranha_SemConfirmar()
+        {
+            var llm = new LlmFalsa();
+            var causa = Causa(Pombo, Contra1);
+            var j = new Julgamento(Regras(), Pombo, Dramelio, Papel.Bandido, Idioma.Portugues, Contra1.Lado, new Random(3), provaFalsa: causa.Caso.NumeroDaFalsa);
+            var s = new SessaoDoTribunal(j, llm, causa, Ficha, i => new Conversa(llm, i), Idioma.Portugues, false);
+            llm.Escolhas.Enqueue("A");
+            llm.Escolhas.Enqueue("C"); // a reação, como a de um improviso
+            Assert.AreEqual(Jogada.ContestarProvaFalsa, Falar(s, "A foto é uma sacola.").Adiantada);
+            Assert.AreEqual(0, j.Provas);
+            StringAssert.Contains(Complemento("adiantou"), llm.Ultimo);
+            StringAssert.DoesNotContain(BrechaDaFalsa(), llm.Ultimo);
+
+            while (!j.JaApareceu(Jogada.ContestarProvaFalsa))
+            {
+                j.Jogar("Nada a declarar", Jogada.Improvisar);
+                j.Reagir(ReacaoDoJuiz.Indiferente);
+            }
+            llm.Escolhas.Enqueue("A");
+            Assert.IsTrue(Falar(s, "A foto é uma sacola.").BoaJogada);
+            StringAssert.DoesNotContain(Complemento("adiantou"), llm.Ultimo);
+            StringAssert.Contains(BrechaDaFalsa(), llm.Ultimo);
+        }
+
         private static string BrechaDaFalsa() => Causa(Pombo, null).Caso.Provas.Single(p => p.Falsa).Brecha;
 
         [TestCase("A", 2, "aceita")]
@@ -452,6 +477,8 @@ namespace TribunalZureta.Testes
             Assert.AreEqual(Fase.Sentenca, j.Fase);
 
             var primeiro = s.Juiz.Nome;
+            var respostas = s.Respostas.Count;
+            Assert.Greater(respostas, 0);
             var resumo = s.RecorrerAsync(Recurso.Reducao, CancellationToken.None).GetAwaiter().GetResult();
             StringAssert.Contains(primeiro, resumo);
             Assert.AreNotEqual(primeiro, s.Juiz.Nome);
@@ -459,6 +486,14 @@ namespace TribunalZureta.Testes
             StringAssert.Contains(primeiro, llm.Ultimo);
             StringAssert.Contains(resumo, llm.Instrucoes.Last());
             StringAssert.Contains(s.Juiz.Nome, llm.Instrucoes.Last());
+
+            // A melhor fala pode ser de antes do recurso.
+            llm.Escolhas.Enqueue("J");
+            llm.Escolhas.Enqueue("C");
+            Falar(s, "Volto a dizer que sou inocente.");
+            var falas = FalasMarcantes.Listar(Regras(), j.Diario(), s.Respostas);
+            Assert.AreEqual((respostas + 1, llm.Fala), (s.Respostas.Count, falas.Last().Resposta));
+            Assert.AreNotEqual(falas[0].JuizId, falas.Last().JuizId);
         }
 
         [Test]
@@ -485,6 +520,12 @@ namespace TribunalZureta.Testes
             Falar(outra, "Continuo inocente.");
             Assert.AreEqual(4, outra.Guardar().Conversa.Count);
             Assert.AreEqual(2, guardada.Conversa.Count, "O que foi para o save mudou junto com a partida.");
+            Assert.AreEqual(1, guardada.Respostas.Count, "O que foi para o save mudou junto com a partida.");
+            CollectionAssert.AreEqual(new[] { ("Eu sou inocente.", "O pombo já me contou tudo."), ("Continuo inocente.", "O pombo já me contou tudo.") },
+                FalasMarcantes.Listar(Regras(), outra.Julgamento.Diario(), outra.Respostas).Select(f => (f.Texto, f.Resposta)));
+
+            guardada.Respostas = null; // julgamento guardado antes da ata
+            Assert.IsEmpty(Abrir(s.Julgamento.Diario(), guardada).Respostas);
 
             guardada.Recurso = "O colega condenou o réu.";
             Abrir(s.Julgamento.Diario(), guardada).AbrirAsync(null, CancellationToken.None).GetAwaiter().GetResult();

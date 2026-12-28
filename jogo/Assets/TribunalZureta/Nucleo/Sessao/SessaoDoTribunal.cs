@@ -27,9 +27,10 @@ namespace TribunalZureta
         private readonly Func<Interprete, Conversa> _novaConversa;
         private readonly Func<string, Voz> _vozDe;
         private readonly Idioma _idioma;
-        private readonly bool _palavraoLivre;
+        private readonly bool _palavraoLivre, _semFiltro;
         private readonly Reconhecedor _reconhecedor;
         private readonly PalavrasGastas _gastas;
+        private readonly List<RespostaDoJuiz> _respostas = new List<RespostaDoJuiz>();
 
         private Interprete _interprete;
         private Conversa _conversa;
@@ -40,9 +41,10 @@ namespace TribunalZureta
         /// <param name="fichaDe">Ficha pelo id do juiz: no recurso, entra outro.</param>
         /// <param name="novaConversa">Cria a conversa com ou sem voz; ver MotorDoJogo.NovaConversa.</param>
         /// <param name="vozDe">Voz pelo id do juiz, ou null para jogar só com texto.</param>
+        /// <param name="semFiltro">Modo sem filtro: o juiz solta a língua, e o palavrão fica livre seja qual for a opção. Só a fala muda.</param>
         /// <param name="continuar">O que <see cref="Guardar"/> devolveu, ou null para começar.</param>
         public SessaoDoTribunal(Julgamento julgamento, ILinguagem llm, Causa causa, Func<string, FichaDoJuiz> fichaDe,
-            Func<Interprete, Conversa> novaConversa, Idioma idioma, bool palavraoLivre, Func<string, Voz> vozDe = null, EstadoDaSessao continuar = null)
+            Func<Interprete, Conversa> novaConversa, Idioma idioma, bool palavraoLivre, Func<string, Voz> vozDe = null, EstadoDaSessao continuar = null, bool semFiltro = false)
         {
             Julgamento = julgamento ?? throw new ArgumentNullException(nameof(julgamento));
             _llm = llm ?? throw new ArgumentNullException(nameof(llm));
@@ -51,20 +53,25 @@ namespace TribunalZureta
             _novaConversa = novaConversa ?? throw new ArgumentNullException(nameof(novaConversa));
             _vozDe = vozDe;
             _idioma = idioma;
-            _palavraoLivre = palavraoLivre;
+            _semFiltro = semFiltro;
+            _palavraoLivre = palavraoLivre || semFiltro;
             _reconhecedor = new Reconhecedor(llm, causa);
             _gastas = new PalavrasGastas(causa.Assunto);
             if (continuar != null) (_recurso, _depoimentoLido, _semPalavras) = (continuar.Recurso, continuar.DepoimentoLido, continuar.SemPalavras);
+            if (continuar?.Respostas != null) _respostas.AddRange(continuar.Respostas);
             Sentar();
             if (continuar != null) _conversa.Lembrar(continuar.Conversa);
         }
 
         /// <summary>Cópia para o save, junto com <see cref="Julgamento.Diario"/>. Não chame enquanto o juiz responde.</summary>
         public EstadoDaSessao Guardar() =>
-            new EstadoDaSessao { Conversa = _conversa.Historico.ToList(), Recurso = _recurso, DepoimentoLido = _depoimentoLido, SemPalavras = _semPalavras };
+            new EstadoDaSessao { Conversa = _conversa.Historico.ToList(), Recurso = _recurso, DepoimentoLido = _depoimentoLido, SemPalavras = _semPalavras, Respostas = _respostas.ToList() };
 
         /// <summary>A última fala do juiz, ou null se ele ainda não falou.</summary>
         public string UltimaFala => _conversa.Historico.LastOrDefault(m => m.Autor == Autor.Ia)?.Texto;
+
+        /// <summary>O que o juiz respondeu a cada fala, para <see cref="FalasMarcantes.Listar"/>.</summary>
+        public IReadOnlyList<RespostaDoJuiz> Respostas => _respostas;
 
         public Julgamento Julgamento { get; }
         public FichaDoJuiz Juiz { get; private set; }
@@ -111,9 +118,10 @@ namespace TribunalZureta
             var (usada, quebrada) = await ConferirRegrasAsync(fala, cancelar);
             // A regra do juiz só toma o lugar de uma fala sem efeito fixo: a boa jogada sempre vale.
             Citacao citacao = null;
-            if (usada != null && !soPesca && (jogada == Jogada.CitarArtigo || jogada == Jogada.Improvisar)) (jogada, citacao) = (Jogada.CitarArtigo, new Citacao(null, null, true, usada));
+            if (usada != null && !soPesca && (jogada == Jogada.CitarArtigo || jogada == Jogada.Improvisar || !Julgamento.JaApareceu(jogada))) (jogada, citacao) = (Jogada.CitarArtigo, new Citacao(null, null, true, usada));
             else if (jogada == Jogada.CitarArtigo) citacao = await _reconhecedor.CitacaoAsync(fala, cancelar);
 
+            var acao = Julgamento.Acoes;
             var lance = Julgamento.Jogar(fala, jogada, citacao, quebrada);
             var reacao = ReacaoDoJuiz.Indiferente;
             if (lance.PedeReacao && soPesca) Julgamento.Reagir(reacao);
@@ -125,8 +133,9 @@ namespace TribunalZureta
             }
             aoJulgar?.Invoke(lance);
             var recusas = leitura.Pescas.Select(Recusar).ToList();
-            if (soPesca) await RecusarAsync(lance, recusas, aoFalar, cancelar);
-            else await DizerAsync(leitura.Resto, Direcao(lance, reacao, naSegunda, leitura.Resto, perguntas, quais, recusas.Count > 0), aoFalar, cancelar, maxFrases: perguntas > 1 ? FrasesPara(perguntas) : (int?)null, prontas: recusas);
+            var resposta = soPesca ? await RecusarAsync(lance, recusas, aoFalar, cancelar)
+                : await DizerAsync(leitura.Resto, Direcao(lance, reacao, naSegunda, leitura.Resto, perguntas, quais, recusas.Count > 0), aoFalar, cancelar, maxFrases: perguntas > 1 ? FrasesPara(perguntas) : (int?)null, prontas: recusas);
+            _respostas.Add(new RespostaDoJuiz { Acao = acao, Texto = resposta.Texto });
             return lance;
         }
 
@@ -232,7 +241,7 @@ namespace TribunalZureta
         }
 
         private void AtualizarInstrucoes() =>
-            _interprete.Instrucoes = _causa.Instrucoes(Juiz, Julgamento.Juiz.Id, _palavraoLivre, _depoimentoLido || _recurso != null, Julgamento.OcultaDepos, _recurso, Julgamento.RegrasInventadas);
+            _interprete.Instrucoes = _causa.Instrucoes(Juiz, Julgamento.Juiz.Id, _palavraoLivre, _depoimentoLido || _recurso != null, Julgamento.OcultaDepos, _recurso, Julgamento.RegrasInventadas, _semFiltro);
 
         private Task<Resposta> MomentoAsync(Momento momento, Action<string> aoFalar, CancellationToken cancelar, params (string, string)[] extras) =>
             DizerAsync(null, _causa.Preencher(_causa.Textos.Momentos[momento.ToString()], extras), aoFalar, cancelar);
@@ -320,6 +329,7 @@ namespace TribunalZureta
             var antigas = Julgamento.HistoriasAceitas.Where(h => h != lance.Fala).Reverse().Take(HistoriasCitadas).Reverse().Select(Conversa.Encurtar).ToList();
             if (antigas.Count > 0) direcao += _causa.Preencher(extras["aceitas"], ("historias", string.Join(" / ", antigas).Replace('[', '(').Replace(']', ')')));
             if (Julgamento.QuaseSemPaciencia) direcao += extras["seco"];
+            if (lance.Adiantada != null) direcao += extras["adiantou"];
             // Só a melhor jogada vale. A outra, se houver, o juiz comenta sem confirmar, e o réu ainda pode usar depois.
             if (lance.BoaJogada && SeparadorDeFrases.Dividir(fala).Count > 1) direcao += extras["outroPonto"];
             // Sem este lembrete, a pergunta que sobrou ficava sem resposta.

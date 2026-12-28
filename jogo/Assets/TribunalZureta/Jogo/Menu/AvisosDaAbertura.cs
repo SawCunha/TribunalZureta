@@ -47,7 +47,7 @@ namespace TribunalZureta
             if (Terminou) return;
             if (_atual < 0) Mostrar(0);
             _giro += segundos * 4f;
-            _raios.Girar(_giro);
+            _raios.Girar(MenosMovimento.Ligado ? 0f : _giro);
 
             var quadro = _quadros[_atual];
             _relogio += segundos;
@@ -97,7 +97,7 @@ namespace TribunalZureta
 
         private void Animar(Quadro quadro)
         {
-            var some = Animacao.Suave(Animacao.Parte(_saida, 0f, Saida));
+            var some = Animacao.Suave(Animacao.Salto(Animacao.Parte(_saida, 0f, Saida)));
             var figura = Animacao.Mola(Animacao.Parte(_relogio, 0f, Entrada));
             var placa = Animacao.Mola(Animacao.Parte(_relogio, 0.12f, Entrada)) * (1f - some);
             // A folga de 40 px em Avisos.uss esconde o corte do desenho quando a mola passa do ponto.
@@ -105,7 +105,7 @@ namespace TribunalZureta
             quadro.Placa.Escalar(placa, placa);
             quadro.Placa.Girar(-8f * (1f - placa));
             quadro.Boneco.Mexer(_relogio);
-            quadro.Boneco.Trocar(_relogio < TempoFalando && Mathf.Repeat(_relogio, 0.26f) < 0.13f);
+            quadro.Boneco.Abrir(_relogio < TempoFalando ? AberturaDaBoca.NoTempo(_relogio) : TamanhoDaBoca.Fechada);
         }
     }
 }

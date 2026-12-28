@@ -57,7 +57,9 @@ namespace TribunalZureta.Testes
                 Assert.IsTrue(tabela.Tem($"conquista.{conquista.Id}.nome", "pt-BR"), conquista.Id);
                 Assert.IsTrue(tabela.Tem($"conquista.{conquista.Id}.descricao", "pt-BR"), conquista.Id);
                 Assert.IsNotNull(Resources.Load<UnityEngine.UIElements.VectorImage>("Conquistas/" + conquista.Id), conquista.Id);
+                Assert.IsTrue(tabela.Tem("conquistas.grupo." + conquista.Grupo, "pt-BR"), conquista.Id);
             }
+            Assert.IsNotNull(Resources.Load<UnityEngine.UIElements.VectorImage>("Conquistas/secreta"));
         }
 
         [Test]

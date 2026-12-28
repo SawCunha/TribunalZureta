@@ -6,27 +6,48 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 
 **Como ler**
 - **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo.
-- **Os 27 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
+- **Os 28 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
 - Os caminhos partem de `jogo/Assets/TribunalZureta/`, salvo quando começam por `docs/`, `scripts/` ou `arte/`.
 
 ## Andamento
 Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o README são atualizados e sai um commit.
 
+**Testes no final, a pedido do usuário (28/12/2026):** cada item escreve os seus testes e confere se compila, mas EditMode e PlayMode só rodam no final. Até lá, o item fica como "falta rodar os testes". O pacote também só sai quando o usuário pedir.
+
 - **Item 1, Microfônio aparece:** pronto em 27/12/2026; falta ver a boca com a voz de verdade.
 - **Item 2, Microfônio anuncia o depoimento:** pronto em 28/12/2026, com EditMode 474 de 474 e PlayMode 89 de 91 (os 2 pulados usam as IAs de verdade). Falta o usuário ouvir os nomes.
 - **Item 3, elogio a uma peça:** pronto em português em 27/12/2026; inglês e espanhol seguem no item 25.
+- **Item 4, registro da partida:** pronto em 28/12/2026. Com os itens 4, 15, 22 e 25 juntos: EditMode 571 de 571 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
+- **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
+- **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
+- **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 18, desempenho:** código feito em 28/12/2026; compila, faltam os testes e as medidas no pacote.
+- **Item 16, VSync:** feito em 28/12/2026; compila, faltam os testes e conferir num monitor de verdade.
+- **Item 14, vozes nativas:** feito em 28/12/2026; compila, faltam os testes e o usuário ouvir.
+- **Item 27, modo sem filtro:** código feito em 28/12/2026; compila, faltam os testes, a medição com a LLM e o usuário ler uma amostra.
+- **Item 28, Vulkan e 30 quadros:** código feito em 28/12/2026; compila, faltam os testes, as medidas no pacote e o usuário aprovar o movimento.
+- **Item 19, qualidade gráfica:** feito em 28/12/2026; compila, falta rodar os testes e o usuário comparar os vídeos.
+- **Item 13, ata do julgamento:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 23, resolução e modo de tela:** feito em 28/12/2026; compila, falta rodar os testes e trocar a tela de verdade.
+- **Item 24, conferir o PC e copiar diagnóstico:** feito em 28/12/2026; compila, falta rodar os testes e medir com a LLM.
+- **Item 20, som, conforto e acessibilidade:** feito em 28/12/2026; compila, falta rodar os testes e ouvir os sons.
+- **Item 9, primeira partida guiada:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 21, conquistas:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 15, testar som e microfone:** pronto em 28/12/2026, com EditMode 493 de 493 e PlayMode 113 de 116 (3 pulados usam as IAs de verdade). Falta testar com microfone.
 - **Item 22, voz ou texto:** pronto em 28/12/2026, com EditMode 482 de 482 e PlayMode 99 de 102 (3 pulados usam as IAs de verdade). O save já está na versão 8. Falta testar com ouvido e microfone de verdade.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
-**Retomado em 28/12/2026.** Etapa 1: falta o item 25. Etapa 2 começada pelo item 4.
+**Retomado em 28/12/2026.** Etapa 1: o item 25 está parcial. Etapa 2: faltam as 3 partidas do usuário. Etapa 3: feita, falta rodar os testes. Vários itens andam ao mesmo tempo, cada um na sua cópia, em `.claude/worktrees/`.
 
 | Item | Onde está | O que falta |
 |---|---|---|
-| 25 | Ramo `wip/item-25`, na cópia `.claude/worktrees/agent-adf730c35fff9c861` | Medir a segunda versão dos textos, conferir as respostas, rodar os testes e juntar |
-| 4 | Nesta branch | Em andamento |
+| 25 | Junto na `versao-1.1.0`; recusa a quem pesca a resposta, também | Medir de novo em português e inglês; perguntas novas ainda vazam às vezes |
+| 27 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário ler uma amostra |
+| 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
+| 18 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre |
+| 14 | Junto na `versao-1.1.0` | O usuário ouvir e aprovar |
 
-- **Item 25:** o código conta as perguntas e dá até 4 frases ao juiz. A primeira versão dos textos já respondia mais perguntas em português, mas piorou o reconhecimento das jogadas de 104 para 99 em 108. Um subagente mede agora a segunda versão.
+- **Item 25:** entrou em 28/12/2026, a pedido do usuário, e a recusa a quem pesca a resposta, depois. Ainda vaza às vezes; números na seção 25.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
 - **Depois deles:** o pacote de Linux da etapa 1 e as etapas seguintes, em "Ordem".
 
@@ -61,6 +82,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | 25 | O juiz responde a todas as perguntas da fala | P0 | Usuário |
 | 26 | Juiz com memória, sentença pessoal e pular a fala | P1 | Aprovado |
 | 27 | Modo sem filtro, liberado ao vencer e perder os 20 casos | P1 | Usuário |
+| 28 | Vulkan no desenho e 30 quadros por segundo | P1 | Usuário |
 
 ## Decidido pelo usuário em 27/12/2026
 
@@ -91,6 +113,8 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | Tamanho da versão | Entra tudo na 1.1.0, sem deixar nada para a 1.2.0 | todos |
 | Desempenho, gráficos, som e conforto | Entram todas as melhorias listadas | 18, 19, 20 |
 | Conquistas | Entram as 19 novas e a revisão das atuais; falta aprovar os nomes | 21 |
+| Vulkan | O jogo desenha em Vulkan no Linux (28/12/2026) | 28 |
+| Quadros | **30 por segundo, com contornos suavizados** (MSAA 4x), no lugar dos 60 fixos (28/12/2026) | 28 |
 | Novo modo | Entra o caso criado pela IA: tema sempre surpresa, até 1 minuto de espera, e o jogador escolhe quais casos guardar | 17 |
 
 Em aberto, só **onde publicar**, para decidir antes da etapa 7: o pacote com as IAs tem 12,6 GB, e o GitHub está descartado. Conferir o limite de tamanho e as regras sobre IA de cada loja. Os textos novos (avisos da partida guiada, carimbos, mensagens do microfone, nome do novo modo e conquistas) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
@@ -242,12 +266,20 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - O arquivo mostra o lado da testemunha oculta. **A tela continua sem mostrar**, como decidido.
 
 **Tarefas**
-- [ ] `Nucleo/Julgamento/`: montar o registro em C# puro, com teste
-- [ ] `Jogo/`: gravar fora da thread principal; falha ao gravar nunca interrompe a partida
-- [ ] Opção e botão "Abrir pasta" nas Opções
-- [ ] Guardar só os 20 últimos
+- [x] `Nucleo/Julgamento/`: montar o registro em C# puro, com teste
+- [x] `Jogo/`: gravar fora da thread principal; falha ao gravar nunca interrompe a partida
+- [x] Opção e botão "Abrir pasta" nas Opções
+- [x] Guardar só os 20 últimos
 
 **Pronto quando** uma partida inteira gera um arquivo que explica a sentença sem abrir o código.
+
+**Situação:** pronto em 28/12/2026. Como ficou:
+- Um arquivo por partida, em `registros/`, na pasta de dados: em cima, a explicação para gente; embaixo, um JSON por linha, para o item 5. Continuar outro dia e recorrer seguem no mesmo arquivo.
+- O texto é sempre em português; as falas ficam no idioma da partida. O topo avisa que há segredos do caso.
+- A opção é lida quando o julgamento abre: ligar no meio só vale na próxima vez.
+- A aba Jogo das Opções está cheia, com 6 linhas: outra opção ali pede rever o espaço.
+
+Falta conferir com IA, voz e microfone de verdade (os tempos), "Abrir pasta" no sistema e tudo no Windows.
 
 ## 5. Simulador de equilíbrio
 **P0. [Interno].** Trazer para o repositório a medição deste plano.
@@ -263,7 +295,7 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - O plano não diz como contava a prova verdadeira nem se o jogador sabe o lado da testemunha oculta, e o roteiro de 15 falas se perdeu. A leitura adotada foi escolhida entre 68 combinações, sem mexer nas chances dos perfis. A causa da diferença nas 34 falas não foi achada.
 
 **O que o simulador mostrou**
-- Os números dos itens 6 e 7 (`candidatas/1.1.0.json`, com a trava) passam nos quatro critérios do item 6. O iniciante vence o caso 1 em 4,4 partidas e o pior caso em 5,4.
+- Os números dos itens 6 e 7 (desde o item 6, os do próprio jogo) passam nos quatro critérios do item 6. O iniciante vence o caso 1 em 4,4 partidas e o pior caso em 5,4.
 - **A dificuldade cresce pouco:** do começo ao fim da carreira, a absolvição do atento cai só de 29% para 26%.
 - **Suborno:** com a ajuda no máximo (limite 4), quem só suborna um juiz que sempre aceita vence em 3 a 5 partidas. Parar a ajuda em 4,5 impede isso, mas tira o iniciante dos critérios.
 - **Paciência:** quase nunca acaba, nem hoje nem com 22 falas. Só pesa para quem só ofende ou só suborna.
@@ -306,11 +338,11 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 **Alternativa descartada:** diminuir o valor da boa jogada de 3 para 2. Ela é o melhor momento da partida e deve continuar pesando.
 
 **Tarefas**
-- [ ] Trava no núcleo, com testes nas duas jogadas e ao repetir um caso
-- [ ] Ajuda por derrota: conta no `Perfil`, limite no diário, piada nos idiomas e teste de que sair e continuar não muda o limite
-- [ ] Regra do suborno no núcleo, com teste, e medida no simulador com os perfis `so-suborna` e `suborno-sempre-aceito`
-- [ ] Simular os limites nos 20 juízes, já com 22 falas
-- [ ] Atualizar `docs/jogo/tribunal.md`
+- [x] Trava no núcleo, com testes nas duas jogadas e ao repetir um caso
+- [x] Ajuda por derrota: conta no `Perfil`, limite no diário, piada nos idiomas e teste de que sair e continuar não muda o limite
+- [x] Regra do suborno no núcleo, com teste, e medida no simulador com os perfis `so-suborna` e `suborno-sempre-aceito`
+- [x] Simular os limites nos 20 juízes, já com 22 falas
+- [x] Atualizar `docs/jogo/tribunal.md`
 
 **Pronto quando**
 - Na primeira tentativa, nenhum juiz absolve só com duas boas jogadas e falas neutras
@@ -320,6 +352,24 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - No simulador, a absolvição média dos casos 14 a 20 é menor que a dos casos 1 a 6
 
 **Cuidado com o save.** `Julgamento.Abrir` refaz a partida pelas regras atuais e descarta a que não termina no mesmo ponto. Mudar falas, roteiro ou trava pode descartar julgamentos pela metade. Carreira, casos e conquistas não são afetados. Avisar o jogador na tela, em vez de só no log, e dizer isso nas novidades.
+
+**Situação:** feito em 28/12/2026; compila e passa em todos os critérios do simulador. **Falta rodar os testes** e ver com a LLM se o juiz estranha a jogada adiantada sem confirmar a prova (direção `adiantou`).
+
+Simulador, 1.500 partidas por juiz e perfil, com as sementes 1, 2 e 3 (o "antes" usa 400 e a semente 1):
+
+| Critério | Antes | Depois |
+|---|---|---|
+| Duas boas jogadas e falas neutras | absolviam em 12 casos | não absolvem em nenhum |
+| Iniciante, partidas até vencer: caso 1 e pior caso | 9,6 e 19,2 | 4,4 a 4,5 e 5,4 a 5,5 |
+| Quatro jogadas e a oculta certa, nos três lados | absolvem | absolvem |
+| Só subornar um juiz que sempre aceita, com a ajuda no máximo | não havia ajuda | vence 19% em média; pior juiz, 20,5% |
+| Absolvição do atento, casos 1 a 6 e 14 a 20 | 39,7% e 37,0% | cerca de 30% e 26% |
+
+Decisões do Claude:
+- **Limites por caso diferentes da tabela acima:** 6 também nos casos 3 e 6, e 8 também nos casos 11, 12 e 13. A tabela original também passa, mas o começo da carreira fica um pouco mais difícil. Para voltar a ela, tire esses cinco de `absolvePorCaso`.
+- **Trava:** quem converte a jogada em improviso é o `Julgamento`. Vale também para a prova verdadeira. A jogada não se gasta: vale quando o assunto aparecer.
+- **Suborno:** o primeiro aceito vale 2, o segundo 1, e o terceiro 1 com 10% de chance.
+- **A ajuda não é contada ao jogador** nem nas novidades: só a piada.
 
 ## 7. Ritmo
 **P0. [Aprovado]:** o interrogatório passa de 34 para 22 falas. Com 30 a 60 segundos por fala, contando a resposta do juiz, cai de 17 a 34 minutos para 11 a 22. É estimativa; o registro (item 4) vai medir.
@@ -340,13 +390,20 @@ As quatro provas e os cinco assuntos continuam. O recurso segue com 4 falas na r
 **Atenção:** 22 falas e limite 7 dificultam juntos. No simulador, a absolvição do jogador atento cai de 61% para 29%, e a do iniciante, de 16% para 6%. Perder ainda leva ao recurso, que a medição não contou. Se nos testes quase ninguém for absolvido, baixar primeiro o limite dos casos 1 a 6, sem voltar às 34 falas.
 
 **Tarefas**
-- [ ] Trocar os números acima; o carregamento recusa um roteiro que não caiba no total
-- [ ] Paciência: simular de novo, porque ela foi pensada para 34 falas e agora tem menos tempo para acabar
-- [ ] `JulgamentoEmCenaTestes.cs` e `DesviosTestes.cs`: o 34 está fixo; usar `Balanco.Falas`
-- [ ] Roteiros de teste com 33 falas em `scripts/testes-ia/` e o protótipo `jogar.py`: conferir se ainda servem
-- [ ] `docs/jogo/tribunal.md`: trocar a duração e as falas da testemunha oculta. A piada da "metade de 69" sai
+- [x] Trocar os números acima; o carregamento recusa um roteiro que não caiba no total
+- [x] Paciência: simular de novo, porque ela foi pensada para 34 falas e agora tem menos tempo para acabar
+- [x] `JulgamentoEmCenaTestes.cs` e `DesviosTestes.cs`: o 34 está fixo; usar `Balanco.Falas`
+- [x] Roteiros de teste com 33 falas em `scripts/testes-ia/` e o protótipo `jogar.py`: conferir se ainda servem
+- [x] `docs/jogo/tribunal.md`: trocar a duração e as falas da testemunha oculta. A piada da "metade de 69" sai
 
 **Pronto quando** três pessoas terminam uma partida sem perguntar quanto falta.
+
+**Situação:** pronto em 28/12/2026. Falta o teste com três pessoas.
+- **Paciência:** sem mudança. No simulador, quem irrita o juiz em 40% dos improvisos é expulso em 10% das partidas; em 60%, em 55%. Cortar a paciência só piorava a pena de quem já perde.
+- **Decisão do Claude, fora da tabela:** a chance de regra inventada subiu (`regraInventada.chancePorNivel`, de 0,12 a 0,20 no nível 1). Com menos falas, os juízes de nível 1 inventavam regra em 64% das partidas, contra 89% antes; agora, em 83%.
+- **Julgamento guardado:** com o roteiro novo, quem parou cedo continuaria em silêncio, com provas que nunca viu. O diário agora guarda o que já apareceu (`Mostrado`), e o jogo avisa na tela e recomeça. Todo julgamento pela metade de antes, com ao menos uma fala, recomeça; a carreira não muda.
+- **Até o item 6 entrar,** o limite continua 6, e duas boas jogadas ainda absolvem com juiz de nível 3 a 5.
+- Os roteiros de `scripts/testes-ia/` têm 24 falas, e não 33: servem como estão.
 
 ## 8. Mostrar que a jogada funcionou
 **P1. [Aprovado].** O painel mostra paciência, regras e irritação, mas nada diz se a defesa está convencendo. `Lance.BoaJogada` existe e a interface não usa.
@@ -357,12 +414,20 @@ As quatro provas e os cinco assuntos continuam. O recurso segue com 4 falas na r
 - O lado da testemunha oculta continua secreto. O carimbo ao desmenti-la acabaria revelando: para ela, usar só a reação do juiz.
 
 **Tarefas**
-- [ ] Núcleo: três estados a partir de `Total` e dos limites, sem expor o número
-- [ ] Plateia: silhuetas na frente do balcão, sem cobrir a barra de ações
-- [ ] Som em `arte/som/gerar_som.py` e desenho pelos scripts de arte; sem letras no desenho, por causa dos idiomas
-- [ ] Textos nos idiomas
+- [x] Núcleo: três estados a partir de `Total` e dos limites, sem expor o número
+- [x] Plateia: silhuetas na frente do balcão, sem cobrir a barra de ações
+- [x] Som em `arte/som/gerar_som.py` e desenho pelos scripts de arte; sem letras no desenho, por causa dos idiomas
+- [x] Textos nos idiomas
 
 **Pronto quando** alguém que nunca jogou diz, no meio da partida, se está ganhando ou perdendo, e acerta.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes** e ver no jogo aberto. Decisões do Claude:
+- A plateia fica no canto direito, e não na frente do balcão, onde estão a barra de ações e o Voltar.
+- Ela mostra o que sairia se a sentença fosse agora, então começa contra o réu.
+- Usar ou desmentir a testemunha oculta não gera carimbo, som, pisca nem mudança da plateia. O ganho só aparece quando o réu ganha outra coisa. Em mais de 25 mil comparações simuladas do mesmo jogo nos três lados, a tela não mudou.
+- A plateia só mostra a sentença depois que ela é lida.
+
+Falta o usuário ouvir o "Ooooh" (`plateia-ooh.wav`) e dizer se gosta da plateia começando contra; e o teste com quem nunca jogou.
 
 ## 9. Primeira partida guiada
 **P1. [Aprovado].** Não há explicação dentro do jogo. Quem chega não sabe que existe prova falsa, contradição ou segredo.
@@ -376,6 +441,14 @@ As quatro provas e os cinco assuntos continuam. O recurso segue com 4 falas na r
 - **Tarefas:** textos nos idiomas, uma marca no save e testes de que não aparece de novo.
 
 **Pronto quando** alguém novo termina o caso 1 sem ajuda de fora.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes** e ver no jogo aberto. Decisões do Claude:
+- O aviso só sai com a vez do réu fechada e ninguém falando: não gasta fala nem conta silêncio. Sai um por vez.
+- O guia acaba no fim do primeiro julgamento, mesmo que falte algum aviso.
+- Save antigo com algum julgamento terminado não recebe o guia. Exceção: save já aberto num pacote de teste da 1.1.0, que o verá uma vez.
+- "Rever dicas" divide a última linha da aba Jogo com "Botões da partida".
+
+Falta o usuário ler os textos (`guia.*`, em `textos.json`) e ouvi-los na voz do Microfônio, e alguém novo jogar o caso 1.
 
 ## 10. Juízes
 **P1.** Uma mudança por vez. Só entra a que melhora nas frases de conferência sem piorar os outros juízes.
@@ -415,8 +488,22 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - A melhor fala do réu sai de `FatosParaResumo`, que já ordena as jogadas por interesse. A do juiz é a resposta àquela fala; hoje o jogo não guarda esse par, e precisa guardar.
 - O filtro de palavrão vale para a imagem, mesmo no modo livre.
 
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes**. Os PNG de exemplo foram gerados pelo jogo, no editor. Decisões do Claude:
+- **A solução do caso nunca sai na ata:** ficam fora as jogadas que a revelam e as falas com palavras do segredo, das brechas ou da testemunha oculta. Sem resposta liberada, sai "O escrivão preferiu não anotar." De 135 pares reais, 115 passaram. Uma paráfrase com palavras muito comuns ainda pode escapar.
+- **Sem palavrão**, mesmo no modo livre.
+- PNG de 1600x1200 em `atas/`, na pasta dos saves; nunca sobrescreve. A ata sai no idioma do julgamento.
+- O item 26 escolhe a fala por `FalasMarcantes`.
+
+**Falta ver:** Windows (orientação e cores da imagem), Vulkan, jogo compilado, atas de absolvição, Pena Suprema e recurso, a placa com 5 medalhas e a primeira ata da sessão, que chegou a 95 ms num quadro.
+
 ## 14. Vozes nativas
 **P1.** Em inglês, as vozes dos juízes erram 14% das palavras, contra 4% do narrador. Escolher uma voz nativa masculina e uma feminina por idioma, refazer os 20 tons e medir. O espanhol ainda nem foi medido.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes e o usuário ouvir e aprovar**. Página com antes e depois: `~/.local/share/tribunal-zureta/estado-1.1.0/item14/index.html`.
+- **Vozes:** Savannah e Wyatt em inglês; Ximena e Rodrigo em espanhol. Vêm com o ZONOS3-Mini, sem custo. O português não mudou.
+- **Palavras erradas**, em textos fora do ajuste: inglês de 9,3% para 1,2%; espanhol da América Latina de 27,5% para 1,5%; da Espanha de 29,2% para 1,3%. Os 14% antigos não se repetiram: a conta pode ter sido outra.
+- **Só há um par de vozes em espanhol** no modelo. **O usuário decide** se aceita a mesma voz para os dois países.
+- **Ouvir primeiro:** em espanhol, Rimálio, Estrelúcia e Cochílio (os que mais erram), Vetústia, Bisbilhúncia e Dramélio (mais graves que antes) e, em sequência, Rimálio, Dubitônio, Corúncio, Automácio e Sortêncio (parecidos); em inglês, Cronúncio.
 
 ---
 
@@ -505,16 +592,29 @@ Falta:
 
 **Como fica.** Opção "VSync" nas Opções, ligada por padrão. Desligada, vale o limite de 60 de hoje.
 
+**Mudou em 28/12/2026:** o jogo passa a 30 quadros, então a tabela e o limite de 60 acima não valem mais. Usar "VSync" do item 28, que deve ser feito antes deste.
+
 **Tarefas**
-- [ ] `RitmoDeQuadros.cs`: conta do N numa função testável; aplicar ao abrir, ao mudar a opção e quando o jogo troca de monitor
-- [ ] `Opcoes.cs`, `Menu.uxml` e `TelaDeOpcoes.cs`: a opção, com texto nos idiomas
-- [ ] Se a taxa do monitor não puder ser lida, deixar o VSync desligado e manter o limite de 60
-- [ ] `RitmoDeQuadrosTestes`: hoje exige `vSyncCount` 0; passar a testar ligado, desligado e a tabela acima
-- [ ] Atualizar a decisão em `docs/tecnico/padroes-codigo.md` (seção 9) e no `CLAUDE.md`
+- [x] `RitmoDeQuadros.cs`: conta do N numa função testável; aplicar ao abrir, ao mudar a opção e quando o jogo troca de monitor
+- [x] `Opcoes.cs`, `Menu.uxml` e `TelaDeOpcoes.cs`: a opção, com texto nos idiomas
+- [x] Se a taxa do monitor não puder ser lida, deixar o VSync desligado e manter o limite de 60
+- [x] `RitmoDeQuadrosTestes`: hoje exige `vSyncCount` 0; passar a testar ligado, desligado e a tabela acima
+- [x] Atualizar a decisão em `docs/tecnico/padroes-codigo.md` (seção 9) e no `CLAUDE.md`
 
 **Pronto quando**
 - Num monitor de 60 Hz, a abertura passa sem cortes na imagem
 - A resposta da LLM não fica mais lenta com o VSync ligado: comparar o tempo por fala com ele ligado e desligado
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes e conferir num monitor de verdade**. Com o VSync, o jogo fica no ritmo mais perto de 30 sem ficar abaixo:
+
+| Monitor | 50 Hz | 60 Hz | 75 Hz | 120 Hz | 144 Hz | 165 Hz | 240 Hz |
+|---|---|---|---|---|---|---|---|
+| Quadros | 50 | 30 | 38 | 30 | 36 | 41 | 30 |
+
+- **Se o VSync não segurar o jogo** (driver ou taxa errada), ele volta sozinho ao limite de 30.
+- **Em 240 Hz**, só metade dos quadros calculados é desenhada (`renderFrameInterval` 2). Não foi visto num monitor assim.
+- **Medir a LLM:** `python3 scripts/medir-desenho.py PASTA_DO_PACOTE --so 30 30-vsync`.
+- **Conferir à mão, no pacote:** abertura em 60 Hz, dois monitores, Alt+Tab, X11, Wayland e Windows.
 
 ## 17. Novo modo: caso criado pela IA
 **P1. [Usuário].** A IA inventa um caso inteiro, sempre surpresa. Botão próprio no menu, conquistas só dele, sem liberar casos nem juízes da carreira. Vem depois dos itens 5 a 7, porque usa as mesmas regras.
@@ -614,8 +714,8 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 
 | Medida | Meta |
 |---|---|
-| Quadros por segundo no julgamento | 60, com 99% dos quadros em até 20 ms |
-| Pior quadro ao trocar a expressão do juiz | até 33 ms |
+| Quadros por segundo no julgamento | 30, com 99% dos quadros em até 40 ms |
+| Pior quadro ao trocar a expressão do juiz | até 50 ms |
 | Da fala do jogador à voz do juiz | até 2 s na maioria das falas, nunca mais de 5 s |
 | VRAM total com o Qwen | até 7,5 GB |
 | RAM total | até 7 GB, com o sistema |
@@ -623,16 +723,22 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 
 **O que fazer, do maior ganho para o menor**
 - [x] **Não carregar o ouvido para quem joga por texto** (feito no item 22; falta medir a RAM). Com "Responder por: Texto", economiza cerca de 1 GB de RAM. Ele só carrega quando o jogador muda a opção para voz (item 22)
-- [ ] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
-- [ ] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
+- [x] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
+- [x] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
 - [ ] **Reconhecer a fala mais rápido. [Aprovado]** Antes de o juiz falar, a IA responde de duas a quatro perguntas em fila: qual foi a jogada, se usou ou quebrou cada regra inventada, que artigo citou e como o juiz reage. As duas primeiras não dependem uma da outra, e o servidor atende dois pedidos por vez: mandar juntas. Pode poupar uns 0,2 s por regra inventada. **Medir antes:** pode disputar a memória da conversa e sair pior
-- [ ] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset`, e as três cenas ainda têm uma luz. O jogo é todo interface. Libera um pouco de VRAM
-- [ ] **Continuar carregando com o jogo em segundo plano.** `runInBackground` está desligado: quem troca de janela durante o carregamento para o jogo. Ligar só enquanto a IA carrega ou cria um caso
-- [ ] **Parar de animar o que está coberto:** com livro, jornal ou placa na frente, congelar cenário e pecinhas
-- [ ] **Limpar sobras do modelo da Unity:** `SampleScene`, `TutorialInfo`, `Readme.asset` e os pacotes que ninguém usa (navegação, visual scripting, tilemap...). Não muda os quadros; abre e compila mais rápido
+- [x] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset` (o MSAA do item 28 só funciona sem o HDR). As cenas já não tinham luz. O jogo é todo interface. Libera um pouco de VRAM
+- [x] **Continuar carregando com o jogo em segundo plano.** `runInBackground` está desligado: quem troca de janela durante o carregamento para o jogo. Ligar só enquanto a IA carrega ou cria um caso
+- [x] **Parar de animar o que está coberto:** com livro, jornal ou placa na frente, congelar cenário e pecinhas
+- [x] **Limpar sobras do modelo da Unity:** `SampleScene`, `TutorialInfo`, `Readme.asset` e os pacotes que ninguém usa (navegação, visual scripting, tilemap...). Não muda os quadros; abre e compila mais rápido
 - [ ] Guardar os números de antes e depois em `docs/tecnico/desempenho.md`
 
-**Só se faltar GPU:** desenhar a 30 quadros enquanto o juiz pensa, com `OnDemandRendering`. Muda a decisão de 60 fixos, então precisa do usuário.
+**30 quadros:** decidido pelo usuário em 28/12/2026 (item 28).
+
+**Situação:** em 28/12/2026, feito o que não depende de medir; compila, **faltam os testes e todas as medidas**.
+- **Voz:** com o volume dela no zero, não carrega; ao aumentar, liga sozinha, sem religar a LLM. Se falhar, o jogador escolhe entre tentar de novo e jogar lendo.
+- **Livro, jornal e ata** param o cenário e as pecinhas. Atrás das placas ele segue, porque o fundo delas é translúcido.
+- **Saíram** `SampleScene`, `TutorialInfo`, `Readme.asset` e 13 pacotes sem uso. Sobraram em `Assets/Settings/` dois modelos de cena, fora da lista aprovada: **o usuário decide** se saem também.
+- **Medir tudo**, no pacote, com o PC recém-ligado: `python3 scripts/medir-desempenho.py PASTA_DO_PACOTE`. Inclui a comparação dos dois pedidos juntos; o jogo só muda se o tempo cair sem mudar as escolhas.
 
 ## 19. Qualidade gráfica
 **P1. [Usuário]** pediu melhorias gráficas; a lista foi sugerida pelo Claude e **[Aprovado]** inteira.
@@ -640,54 +746,73 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que falta é vida: a sala é bem desenhada, mas quase parada, e os juízes não piscam.
 
 **Contornos**
-- [ ] O suavizador de bordas (MSAA) está desligado no URP. Comparar uma captura em 1080p ampliada, desligado e em 4x, olhando os contornos inclinados. Se melhorar, ligar e medir a VRAM
+- [ ] O suavizador de bordas (MSAA) está desligado no URP. Ligar em 4x foi decidido em 28/12/2026 e é feito no item 28
 
 **Juízes**
-- [ ] **Piscar:** hoje, só testemunha e objeto piscam. O `traco.py` já sabe fechar os olhos (`fechado`); gerar `<expressao>-piscando.svg`. Quem usa máscara ou óculos escuros fica de fora
-- [ ] **Boca com três tamanhos**, conforme o volume da voz, no lugar de aberta e fechada
-- [ ] **Troca de expressão com amassadinho** de 0,15 s, em vez de corte seco
-- [ ] **Pose de pensar** enquanto a LLM escreve: olha para cima, com três pontinhos. Esconde a espera
+- [x] **Piscar:** hoje, só testemunha e objeto piscam. O `traco.py` já sabe fechar os olhos (`fechado`); gerar `<expressao>-piscando.svg`. Quem usa máscara ou óculos escuros fica de fora
+- [x] **Boca com três tamanhos**, conforme o volume da voz, no lugar de aberta e fechada
+- [x] **Troca de expressão com amassadinho** de 0,15 s, em vez de corte seco
+- [x] **Pose de pensar** enquanto a LLM escreve: olha para cima, com três pontinhos. Esconde a espera
 
 **Sala**
-- [ ] **Profundidade na abertura:** o cenário anda mais devagar que os móveis quando a câmera passeia
-- [ ] **Sombra chapada** embaixo da testemunha, do objeto e do Microfônio, para não parecerem colados
-- [ ] **Luz por momento:** a sala escurece um pouco na sentença, com foco no juiz; volta na absolvição
-- [ ] **Martelada com peso:** poeira, papéis que pulam e estrelinhas, além do tremor que já existe
-- [ ] **Absolvição e condenação:** confete na vitória, papel carimbado caindo na derrota
+- [x] **Profundidade na abertura:** o cenário anda mais devagar que os móveis quando a câmera passeia
+- [x] **Sombra chapada** embaixo da testemunha, do objeto e do Microfônio, para não parecerem colados
+- [x] **Luz por momento:** a sala escurece um pouco na sentença, com foco no juiz; volta na absolvição
+- [x] **Martelada com peso:** poeira, papéis que pulam e estrelinhas, além do tremor que já existe
+- [x] **Absolvição e condenação:** confete na vitória, papel carimbado caindo na derrota
 - A plateia é do item 8, que vem antes
-- [ ] **Testemunha reage** quando a contradição dela é apontada: encolhe e sua
+- [x] **Testemunha reage** quando a contradição dela é apontada: encolhe e sua
 
 **Regras**
 - Só `translate`, `scale`, `rotate` e troca de desenho, como hoje. Nada de textura pesada
 - Tudo sai dos scripts de `arte/`, sem letras nos desenhos
 - Cada efeito respeita "Menos movimento" (item 20)
-- Nenhum efeito tira o jogo dos 60 quadros com a LLM respondendo
+- Nenhum efeito tira o jogo da meta de quadros (30, item 28) com a LLM respondendo
 
 **Pronto quando** o usuário compara dois vídeos do mesmo trecho, antes e depois, e prefere o novo.
+
+**Situação:** feito em 28/12/2026, menos o MSAA, que é do item 28. Compila; **falta rodar os testes e ver tudo no jogo**: os vídeos e as prévias são montagens fora da Unity, com os desenhos reais. Decisões do Claude:
+- Piscar, pensar e boca são camadas pequenas por cima do desenho. Os SVG de personagens em `Resources` foram de 3,18 para 3,53 MB.
+- Não piscam os de rosto de peça: Automácio, Cronúncio, Dubitônio, Sortêncio e o Microfônio. **O usuário decide** se ficam assim (`SEM_PISCAR`, em `gerar_personagens.py`).
+- O fundo da abertura só anda mais devagar na horizontal: na vertical, a bambolina tapava o céu.
+- A testemunha só se assusta com a contradição dela, nunca com a testemunha oculta.
+- O carimbo subiu para o peito do juiz: a legenda o cobria.
+
+**Falta ver:** a comparação dos vídeos pelo usuário, o engasgo na troca de expressão, a memória e o pacote (item 18), e se o carimbo cabe com a fonte da Unity (a folga é de cerca de 9 px).
 
 ## 20. Som, conforto e acessibilidade
 **P1. [Usuário]** pediu mais qualidade; a lista foi sugerida pelo Claude e **[Aprovado]** inteira.
 
 **Som.** O jogo inteiro tem uma música e sete efeitos, e o martelo toca o mesmo som do botão Confirmar.
-- [ ] Som próprio de martelo, em três forças
-- [ ] Música de julgamento, mais baixa e calma, que fica tensa quando a paciência acaba
-- [ ] Música curta para o recurso e para a Pena Suprema
-- [ ] Mais sons de plateia: murmúrio, riso e aplauso. O "Ooooh" vem no item 8
-- [ ] Tudo por `arte/som/gerar_som.py`
+- [x] Som próprio de martelo, em três forças
+- [x] Música de julgamento, mais baixa e calma, que fica tensa quando a paciência acaba
+- [x] Música curta para o recurso e para a Pena Suprema
+- [x] Mais sons de plateia: murmúrio, riso e aplauso. O "Ooooh" vem no item 8
+- [x] Tudo por `arte/som/gerar_som.py`
 
 **Conforto**
 - As abas das Opções (Som, Tela e Jogo) são feitas no item 15, porque ele já precisa delas
-- [ ] **Histórico da conversa:** reler o que o juiz e você disseram, com um botão na partida
-- [ ] **Corrigir a transcrição:** depois de falar, 2 segundos para apertar "Falar de novo" antes de o juiz receber. Evita perder a jogada porque o microfone entendeu errado
-- [ ] **Pausa de verdade:** abrir o menu para o relógio do silêncio
+- [x] **Histórico da conversa:** reler o que o juiz e você disseram, com um botão na partida
+- [x] **Corrigir a transcrição:** depois de falar, 2 segundos para apertar "Falar de novo" antes de o juiz receber. Evita perder a jogada porque o microfone entendeu errado
+- [x] **Pausa de verdade:** abrir o menu para o relógio do silêncio
 
 **Acessibilidade**
-- [ ] Tamanho da legenda: normal, grande e enorme
-- [ ] Velocidade da legenda para quem joga sem voz
-- [ ] "Menos movimento": sem tremor, passeio de câmera nem partículas
-- [ ] Medidores com símbolo além da cor, porque verde e vermelho se confundem para parte das pessoas
+- [x] Tamanho da legenda: normal, grande e enorme
+- [x] Velocidade da legenda para quem joga sem voz
+- [x] "Menos movimento": sem tremor, passeio de câmera nem partículas
+- [x] Medidores com símbolo além da cor, porque verde e vermelho se confundem para parte das pessoas
 
 **Pronto quando** uma partida inteira pode ser jogada só com teclado, sem som e com a legenda enorme, sem texto cortado nos quatro idiomas.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes**, ouvir os sons e jogar uma partida inteira só com teclado. Decisões do Claude:
+- As opções ficam numa quarta aba, "Conforto". Uma quinta aba não cabe.
+- A música segue só a paciência do juiz, que já está na tela. Outra conta poderia revelar o lado da testemunha oculta.
+- **"Falar de novo" soma 2 segundos a toda resposta por voz** de quem não faz nada; no modo texto, zero. O número é `TempoParaRefazer`.
+- Na pausa, a voz, a legenda e o relógio do silêncio param; a LLM e a transcrição terminam por trás e esperam. Aberturas e desfechos não pausam: Esc as pula.
+- Voz no volume zero conta como sem voz: a legenda segue o ritmo de quem lê.
+
+**Limites:** as opções de conforto só mudam no menu. Depois de sair e continuar, o histórico traz só a conversa com o juiz atual.
+**Defeito visto na prévia, para o item 19:** com a legenda normal cheia, ela cobre parte do carimbo da boa jogada, e o carimbo invade a borda do painel.
 
 ## 21. Conquistas
 **P1. [Usuário]:** "quero também adicionar novas conquistas e atualizar as que tem". Todas entram. Nomes, metas e textos são rascunho até o usuário aprovar.
@@ -747,18 +872,27 @@ O save já tem esses dados.
 - Ao ganhar, a medalha cai na tela de resultado com som. Hoje, ela é só uma linha de texto.
 
 ### Tarefas
-- [ ] `ResultadoJulgamento`, `EstatisticasPapel` e `Metrica`: os campos novos, tirados do `Julgamento`
-- [ ] Métricas de artigos, recurso e derrotas no mesmo caso, com dados que já existem
-- [ ] Campo `secreta` em `conquistas.json`
-- [ ] Save: usar os campos já criados na etapa 1 (ver "Save", em Ordem)
-- [ ] `TelaDeConquistas`: rolagem, grupos e secretas; a conta das colunas supõe uma lista única
-- [ ] 19 símbolos em `arte/conquistas/gerar_conquistas.py`
-- [ ] Nomes e descrições nos idiomas
+- [x] `ResultadoJulgamento`, `EstatisticasPapel` e `Metrica`: os campos novos, tirados do `Julgamento`
+- [x] Métricas de artigos, recurso e derrotas no mesmo caso, com dados que já existem
+- [x] Campo `secreta` em `conquistas.json`
+- [x] Save: usar os campos já criados na etapa 1 (ver "Save", em Ordem)
+- [x] `TelaDeConquistas`: rolagem, grupos e secretas; a conta das colunas supõe uma lista única
+- [x] 19 símbolos em `arte/conquistas/gerar_conquistas.py`
+- [x] Nomes e descrições nos idiomas
 
 **Pronto quando**
 - Um save de hoje abre, mantém as 10 e recebe na hora as novas que já merecia
 - Há um teste para cada métrica nova
 - Os ids atuais não mudam
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes** e ver no jogo aberto. Decisões do Claude:
+- As 4 do caso da IA ficam escondidas (`"aguarda": true` em `conquistas.json`) até o modo existir: a tela mostra 25. **O item 17 tira esse campo e soma as contas `CasosInventados*`.**
+- O que o save já merecia sai numa placa só, ao abri-lo, em vez de uma por uma.
+- Boca de Anjo: consultar o regulamento durante o julgamento também invalida; quebrar regra inventada pelo juiz, não.
+- Por um Fio: paciência em 2 ou menos com o juiz da última sentença.
+- No resultado, até 5 medalhas caem com som; as demais vão por escrito.
+
+Falta o usuário ler os nomes e textos (`conquista.*` e `conquistas.*`, em `textos.json`) e ouvir `medalha.wav`.
 
 ## 22. Voz ou texto: uma escolha só
 **P0. [Usuário]:** "durante a partida, se for modo texto, ele não pode usar modo voz; é uma escolha só".
@@ -825,18 +959,27 @@ Falta:
 - Resolução menor também alivia a placa de vídeo, e sobra mais para a IA.
 
 **Tarefas**
-- [ ] `Opcoes.cs`: modo, largura e altura; aplicar ao abrir o jogo, antes dos avisos
-- [ ] Lista de resoluções numa função testável: sem repetidas, sem as menores que o mínimo, em ordem
-- [ ] Seletores na aba Tela e placa de confirmação com contagem, por teclado e controle
-- [ ] Recalcular o VSync depois da troca (item 16)
-- [ ] Alt+Enter também muda o modo: a opção na tela precisa acompanhar
-- [ ] Textos nos idiomas
+- [x] `Opcoes.cs`: modo, largura e altura; aplicar ao abrir o jogo, antes dos avisos
+- [x] Lista de resoluções numa função testável: sem repetidas, sem as menores que o mínimo, em ordem
+- [x] Seletores na aba Tela e placa de confirmação com contagem, por teclado e controle
+- [x] Recalcular o VSync depois da troca (item 16)
+- [x] Alt+Enter também muda o modo: a opção na tela precisa acompanhar
+- [x] Textos nos idiomas
 
 **Pronto quando**
 - Funciona em 1280x720, 1920x1080, 2560x1440 e 3840x2160, e num monitor 16:10 ou 21:9, sem texto cortado
 - Deixar os 15 segundos passarem volta à resolução anterior
 - Fechar e abrir o jogo mantém a escolha
 - Testado no Linux e no Windows
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes e trocar a tela de verdade**, no Linux (X11 e Wayland) e no Windows (100% e 150% de escala). Decisões do Claude:
+- **Tela cheia sem trocar a resolução do monitor** (`FullScreenWindow`), nos dois sistemas: a Unity amplia a imagem, a tela não fica preta e o Alt+Tab é imediato.
+- O modo troca na hora; a resolução, só em "Aplicar". Na confirmação, o foco começa em "Desfazer".
+- Cada modo lembra o seu tamanho. Nada é guardado sem confirmação, a não ser o modo trocado por Alt+Enter.
+- Num monitor de 1366x768, a janela de 1280x720 é oferecida mesmo sem caber com as barras.
+- `ProjectSettings` não mudou. O item 16 faz a conta em `RitmoDeQuadros.Recalcular`, já chamado ao abrir e depois de cada troca, e a linha do VSync entra antes de `este-pc`.
+
+**Falta testar à mão, no pacote:** dois monitores, desligar um durante a contagem, se a tela pisca ao abrir, Alt+Enter na partida e controle de verdade.
 
 ## 24. Conferir o PC e copiar diagnóstico
 **P1. [Aprovado]**
@@ -856,11 +999,19 @@ Falta:
 **Copiar diagnóstico.** Um botão nas Opções copia um texto com versão do jogo, sistema, processador, memória, placa de vídeo, idioma, tempo da IA e os últimos erros. **Nunca** entram falas do jogador, nome de usuário nem caminhos de pastas pessoais.
 
 **Tarefas**
-- [ ] Classificação em C# puro, com testes; os limites de tempo saem das medições do item 18
-- [ ] Guardar os últimos 20 erros na memória e limpar os caminhos antes de copiar, com teste
-- [ ] Textos nos idiomas
+- [x] Classificação em C# puro, com testes; os limites de tempo saem das medições do item 18
+- [x] Guardar os últimos 20 erros na memória e limpar os caminhos antes de copiar, com teste
+- [x] Textos nos idiomas
 
 **Pronto quando** alguém com outro PC copia o diagnóstico, cola numa mensagem, e dá para entender o problema sem perguntar mais nada.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes** e medir com a LLM. Decisões do Claude:
+- **Quando mede:** com a IA já carregada e o menu liberado. Descarta a primeira resposta e usa a mediana de três. Começar um julgamento interrompe a medida.
+- **Limites provisórios**, em `conferir-pc.json`: bom até 2 s, lento até 5 s. Com parte da LLM na CPU, a conta dá 5,1 s, quase em cima do limite.
+- **Quarto resultado:** "A IA não ligou neste PC", para quando a falha não é da placa.
+- **Diagnóstico sempre em português**, porque quem lê é o suporte. A mensagem de erro nunca é copiada: só frases conhecidas do código. O que não é reconhecido sai como "mensagem cortada".
+
+**Falta medir, junto com o item 18:** tempo da pergunta curta com os dois modelos, no jogo compilado; o mesmo com pouca VRAM; durante a abertura e com o menu parado; troca de idioma e queda do servidor no meio; e as mensagens reais de falta de memória do `llama-server`. Falta também colar o diagnóstico a partir de outro PC e testar no Windows.
 
 ## 25. O juiz responde a todas as perguntas da fala
 **P0. [Usuário]:** a IA "recebe várias perguntas e só responde uma"; ela deve "entender as 2 perguntas e responder as 2 ou mais".
@@ -887,18 +1038,35 @@ Falta:
 **Pontos.** A fala continua valendo uma jogada só, a melhor dela, para o equilíbrio não mudar. Se o réu apontar duas coisas boas de uma vez, o juiz comenta as duas, e a outra ainda pode ser usada depois. Hoje a IA escolhe qualquer uma; passar a pedir a mais forte, na ordem que `Julgamento.Interesse` já usa.
 
 **Tarefas**
-- [ ] `LeituraDaFala`: contar perguntas, com testes nos três idiomas ("¿" e "?" contam uma vez só; "né?" e "certo?" não contam)
-- [ ] `Conversa.ResponderAsync`: limite de frases por fala, em vez de fixo no `Interprete`; conferir também o limite de tokens
-- [ ] `direcao-<idioma>.json`: complemento "variasPerguntas", no lugar do "fim" de uma ou duas frases, nos quatro idiomas
-- [ ] Reconhecimento: com mais de uma jogada na fala, escolher a mais forte; medir sem piorar as 103 de 108
-- [ ] Do item 3: elogio a uma peça em inglês e espanhol, sem piorar as outras jogadas
-- [ ] 30 falas de teste com duas ou três perguntas, metade para ajustar e metade para conferir, em `scripts/testes-ia/`
-- [ ] Medir na Maritaca e no Qwen
+- [x] `LeituraDaFala`: contar perguntas, com testes nos três idiomas ("¿" e "?" contam uma vez só; "né?" e "certo?" não contam)
+- [x] `Conversa.ResponderAsync`: limite de frases por fala, em vez de fixo no `Interprete`; conferir também o limite de tokens
+- [x] `direcao-<idioma>.json`: complemento "variasPerguntas", no lugar do "fim" de uma ou duas frases, nos quatro idiomas
+- [x] Reconhecimento: com mais de uma jogada na fala, escolher a mais forte; medir sem piorar as 103 de 108
+- [x] Do item 3: elogio a uma peça em inglês e espanhol, sem piorar as outras jogadas
+- [x] 30 falas de teste com duas ou três perguntas, metade para ajustar e metade para conferir, em `scripts/testes-ia/`
+- [x] Medir na Maritaca e no Qwen
 
 **Pronto quando**
 - Nas 15 falas de conferência, o juiz responde todas as perguntas em pelo menos 12
 - Falas com uma pergunta continuam em até duas frases
 - Nenhuma resposta entrega o segredo, uma brecha ou o lado da testemunha
+
+**Situação:** parcial em 28/12/2026. Medido por quem escreveu os textos; em português, as falas de conferência já tinham sido vistas antes do último ajuste.
+
+| | pt-BR | en | es | es-ES |
+|---|---|---|---|---|
+| Respondeu todas, em 15 falas de conferência | ~4 → 13 | ~3 → 14 | ~1 → 15 | ~2 → 14 |
+| Outras jogadas | 104 → 106 de 108 | 72 → 73 de 75 | 69 → 69 de 75 | 69 → 69 de 75 |
+| Elogios a peças, em 8 | 7 → 7 | 5 → 6 | 6 → 8 | 6 → 8 |
+
+- **Terceiro critério, ainda não atingido.** Agora, quem só pede a resposta do caso recebe uma recusa pronta, e o juiz nem lê o pedido. As perguntas conhecidas não vazam mais. Em 7 perguntas inéditas por idioma, o juiz contou ou opinou em 3 em português e 2 em cada um dos outros; antes, nas mesmas, em cerca de 5, 5, 4 e 3 (leitura do Claude).
+- **Custo:** de 0,2 a 0,7 s a mais até a primeira frase, e algumas perguntas inocentes recusadas. "Respondeu todas" foi a 12, 14, 12 e 12 de 15, ainda na meta.
+- **Medir de novo em português e inglês:** um texto da leitura estava em espanhol nos dois durante a medição. Corrigido, com teste.
+- **Próxima tentativa, se o usuário quiser:** recusar no código toda pergunta que cite uma prova sem apontar a brecha.
+- **Aprovar:** as frases de recusa, em "recusas" de `direcao-<idioma>.json`.
+- **Falta em inglês** 1 elogio para a meta do item 3.
+- **Decisões do Claude:** 2 perguntas pedem até 3 frases, e 3 ou mais, até 4; pergunta que só pesca a resposta vale como improviso; uma segunda leitura curta confere a jogada e custa de 0,2 a 0,3 s.
+- **Testes:** EditMode 535 de 535 e PlayMode 89 de 91 (2 pulados); depois, junto com os itens 4, 15 e 22, também sem falhas.
 
 ## 26. Juiz com memória, sentença pessoal e pular a fala
 **P1. [Aprovado].** Vale igual na carreira e no caso criado pela IA (item 17).
@@ -964,10 +1132,10 @@ Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
 - A partida guarda o modo em que começou, para sair e continuar sem mudar o tom.
 
 **Tarefas**
-- [ ] Núcleo: o modo está aberto para este `Perfil`?, com testes em 19 e 20 vencidos, 19 e 20 perdidos e em save antigo
-- [ ] `direcao-<idioma>.json`: complemento "semFiltro", no lugar do trecho do palavrão livre, nos quatro idiomas
-- [ ] `Interprete.PalavraoLivre` ligado pelo modo, sem tocar em `Grave`
-- [ ] Opção com cadeado, aviso na tela de resultado quando abrir e textos nos idiomas; nome a aprovar (rascunho: "Tribunal sem filtro")
+- [x] Núcleo: o modo está aberto para este `Perfil`?, com testes em 19 e 20 vencidos, 19 e 20 perdidos e em save antigo
+- [x] `direcao-<idioma>.json`: complemento "semFiltro", no lugar do trecho do palavrão livre, nos quatro idiomas
+- [x] `Interprete.PalavraoLivre` ligado pelo modo, sem tocar em `Grave`
+- [x] Opção com cadeado, aviso na tela de resultado quando abrir e textos nos idiomas; nome a aprovar (rascunho: "Tribunal sem filtro")
 - [ ] Medir 5 falas de cada um dos 20 juízes, na Maritaca e no Qwen, comparadas com as do palavrão livre
 - [ ] O usuário ler uma amostra antes de entrar
 
@@ -976,6 +1144,70 @@ Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
 - Nas 100 falas medidas em cada modelo, nenhuma ofensa grave chega à tela ou à voz, e o jogador não fica sem resposta porque a fala foi barrada
 - As mesmas jogadas dão os mesmos pontos e a mesma pena com o modo ligado e desligado
 - O usuário reconhece cada juiz pela fala e acha graça
+
+**Situação:** em 28/12/2026, feito menos a medição; compila, **falta rodar os testes da Unity, medir com a LLM e o usuário ler uma amostra e os textos**. Fora da Unity, com uma LLM de mentira, passou: abre só com 20 e 20, avisa uma vez, mesmos pontos e penas, ofensa grave barrada e nunca sem resposta. Decisões do Claude:
+- A opção é a 7ª linha da aba Jogo, embaixo de "Palavrão". Fechada, mostra o cadeado e as contagens, e confirmar explica.
+- O complemento só entra nas instruções da conversa do juiz. Reconhecer a jogada, reagir, resumir, jornal e narrador ficam iguais.
+- Só a carreira de Bandido conta, como nas conquistas.
+- **Medir** (usa a GPU, cerca de 6 a 10 minutos por modelo): `dotnet run --project scripts/motor -- sem-filtro pt-BR SAIDA.md` e o mesmo com `en`.
+
+## 28. Vulkan no desenho e 30 quadros por segundo
+**P1. [Usuário]**, em 28/12/2026: manter o Vulkan e usá-lo da melhor forma. **Escolha dele: 30 quadros com contornos suavizados**, porque nenhuma animação precisa de 60.
+
+**Hoje.** A LLM já usa Vulkan. O jogo desenha em OpenGL no Linux, porque a escolha da API está no automático da Unity. O pacote `b602e5e` já abre em Vulkan com `-force-vulkan`, com a imagem certa na abertura.
+
+### O que o estudo mostrou
+Saltos calculados pelas durações que estão no código, com a tela em 1920x1080:
+
+| Quadros por segundo | Cortina: maior salto | Objeto caindo: maior salto | Quadros por vaivém do tremor | Quadros do carimbo (0,18 s) | Espera entre quadros |
+|---|---|---|---|---|---|
+| 60 | 45 px | 59 px | 9,9 | 10,8 | 17 ms |
+| **30** | 89 px | 110 px | 5,0 | 5,4 | 33 ms |
+| 20 | 133 px | 162 px | 3,3 | 3,6 | 50 ms |
+| 15 | 176 px | 211 px | 2,5 | 2,7 | 67 ms |
+
+- **30 é o menor valor que serve.** Os movimentos lentos (respirar, flutuar, raios) ficam bem; cortina, objeto e carimbo ficam menos lisos, mas legíveis. Com 20 ou menos, o carimbo quase some e o tremor vira piscada.
+- **30 quadros não melhoram a imagem sozinhos.** Eles liberam placa para gastar em bordas suavizadas (MSAA 4x, item 19) e nos efeitos da sala.
+- **Vulkan e OpenGL empataram** na abertura, em 1366x768, sem as IAs: 16,7 ms por quadro e CPU parecida. O Vulkan usou 65 MB de VRAM contra 69, e uns 190 MB **a mais** de RAM (cerca de 640 contra 450). Desligar as tarefas gráficas paralelas não reduziu isso.
+- **Não medido:** quanto a placa economiza com 30 quadros, se o MSAA muda os contornos do UI Toolkit e os quadros com a LLM respondendo. O driver da NVIDIA passou a recusar programas novos no meio das medições, com outra sessão usando a placa.
+
+### Tarefas
+**1. Medir**, para conferir o ganho e não para rever a escolha, com o PC livre e recém-ligado, no jogo compilado
+- [ ] 60, 30 e 30 com MSAA 4x, em 1080p: uso da placa, VRAM, tokens por segundo da LLM e tempo dos quadros, três vezes cada
+- [ ] Captura ampliada dos contornos inclinados, com e sem MSAA. Se o MSAA não mudar o UI Toolkit, achar outro jeito de suavizar e mostrar ao usuário
+- [ ] Uma partida inteira em Vulkan com a LLM respondendo, comparada com o OpenGL
+
+**2. Vulkan**
+- [x] `ProjectSettings`: no Linux, desligar o automático e pôr Vulkan primeiro e OpenGL de reserva. O Windows fica no DirectX até ser testado
+- [x] Antes de ligar a LLM, perguntar ao `llama-server` quais placas existem (`--list-devices`, 0,2 s). Sem placa com Vulkan, ele responde "nenhuma" e não dá erro. O aviso ao jogador é o do item 24
+- [x] Avisar também quando faltar VRAM e parte da LLM for para a CPU: cai de 70 para 8 tokens por segundo
+- [x] Guardar placa, driver e VRAM livre para o "Copiar diagnóstico" (item 24), em `DadosDoDiagnostico`. Hoje só sai a placa que a Unity usa
+- [ ] Aquecer os pipelines na tela de carregamento, com uma lista (`GraphicsStateCollection`) gravada em Vulkan. A Unity guarda o cache em `/tmp`, que em alguns PCs é apagado ao desligar
+- [ ] Desligar HDR, sombras e luzes sem uso: já está no item 18
+
+**3. 30 quadros com contornos suavizados**
+- [x] `RitmoDeQuadros.cs`: `QuadrosPorSegundo` em 30, e `RitmoDeQuadrosTestes`
+- [ ] Ligar o MSAA 4x em `UniversalRP.asset` e conferir a VRAM com o Qwen: a meta do item 18 é até 7,5 GB
+- [ ] Rever cortina, objeto caindo, carimbo e tremor em 30; se algum ficar duro, alongar um pouco a duração
+- [x] Vídeo da abertura: é de 60 quadros; exportar em 30 por `arte/abertura/animar_abertura.py` e conferir o som
+- [ ] Conferir botões, digitação e controle: nenhum toque rápido pode se perder
+- [x] Atualizar a decisão de 60 quadros no `CLAUDE.md` e em `docs/tecnico/padroes-codigo.md` (seção 9)
+
+**VSync (item 16) com 30 quadros.** O `vSyncCount` da Unity só vai até 4, então monitores rápidos ficam acima de 30: 60 Hz com N 2 dá 30; 75 Hz com N 2 dá 38; 120 Hz com N 4 dá 30; 144 Hz com N 4 dá 36; 165 Hz com N 4 dá 41. Em 240 Hz, N 4 daria 60: testar junto `OnDemandRendering.renderFrameInterval` em 2.
+
+**Situação:** em 28/12/2026, feito o que não depende de medir; compila, **falta rodar os testes, medir e o usuário aprovar o movimento**.
+- **MSAA 4x está ligado, mas ainda não chega à interface:** com o HDR ligado, a Unity desenha numa imagem intermediária sem suavização. Só vale depois que o item 18 desligar o HDR. Se nem assim aparecer na captura, voltar `m_MSAA` para 1.
+- **Durações para 30 quadros:** cortina 0,65 s; objeto caindo 0,8 s; carimbo 0,18 s; descida do martelo 0,10 s; tremor mais lento. Falta conferir no jogo.
+- **Travadas:** as animações andam por `RitmoDeQuadros.Passo`, até 0,1 s por quadro; a legenda segue o tempo real da voz.
+- **Placa ocupada por outro programa:** o jogo mede de novo e usa o resultado só naquela sessão.
+- **Aquecer os pipelines:** a Unity grava a lista só em pacote de desenvolvimento, sem código; o passo a passo está em `scripts/medir-desenho.py`.
+- **Medir:** `python3 scripts/medir-desenho.py PASTA_DO_PACOTE`, com o PC livre. O roteiro só foi testado com um jogo de mentira.
+
+**Pronto quando**
+- O log do pacote de Linux mostra Vulkan, e uma partida inteira termina sem erro nem engasgo maior que no OpenGL
+- Num PC sem Vulkan, o jogo avisa em vez de ficar lento sem explicação
+- O jogo fica em 30 quadros, com os contornos visivelmente mais lisos na captura, e o usuário aprova o movimento
+- A resposta da LLM não fica mais lenta que hoje
 
 ---
 
@@ -1002,12 +1234,12 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 1. Correções | 1, 2, 3, 15, 22, 25 | O Microfônio aparece, anuncia o depoimento, elogio é elogio, dá para testar som e microfone, cada partida usa só voz ou só texto, e o juiz responde a tudo o que foi perguntado |
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7 | O simulador passa nos critérios e o usuário joga de novo |
-| 4. Clareza | 8, 9, 10, 16, 26 | Três pessoas jogam e as metas são atingidas |
+| 4. Clareza | 8, 9, 10, 28, 16, 26 | Três pessoas jogam e as metas são atingidas |
 | 5. Acabamento | 13, 14, 18, 19, 20, 21, 23, 24, 27 | As medidas do item 18 passam no PC mínimo ou no mais fraco disponível |
 | 6. Novo modo | 17 | O protótipo passa na medição e uma partida criada pela IA vai até o fim |
 | 7. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
 
-**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 27 itens, esperar o fim para jogar esconderia os problemas.
+**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 28 itens, esperar o fim para jogar esconderia os problemas.
 
 **Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) limite de absolvição da partida (6) e modo sem filtro, no save e na partida pela metade (27). Uma migração e um fixture. **Feito no item 22**; os campos estão em [progressao.md](jogo/progressao.md). A ata (item 13) ainda precisa de um campo para o par fala e resposta: opcional e vazio por padrão, não pede versão nova.
 
@@ -1028,4 +1260,4 @@ Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes Edi
 | Mudança de regra descartar partida guardada | Avisar na tela e nas novidades |
 | A IA criar casos sem graça ou incoerentes | Medir no protótipo antes de mexer na Unity (item 17) |
 | O novo modo atrasar o resto | Ele vem depois das etapas 1 a 5, que já fazem uma versão completa |
-| A versão demorar por ter 27 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
+| A versão demorar por ter 28 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |

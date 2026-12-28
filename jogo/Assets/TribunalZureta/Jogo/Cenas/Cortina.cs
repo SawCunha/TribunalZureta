@@ -7,7 +7,7 @@ namespace TribunalZureta
     /// <summary>Pano que fecha antes de trocar de cena e abre na seguinte.</summary>
     internal sealed class Cortina
     {
-        private const float Duracao = 0.55f, Largura = 980f; // a largura do desenho, um pouco mais que meia tela
+        private const float Duracao = 0.65f, Largura = 980f; // a largura do desenho, um pouco mais que meia tela
 
         private readonly VisualElement _raiz, _esquerda, _direita;
         private float _aberta, _alvo; // 0 é fechada
@@ -46,7 +46,7 @@ namespace TribunalZureta
 
         private void Aplicar()
         {
-            var fora = Largura * Animacao.Suave(_aberta);
+            var fora = Largura * Animacao.Suave(Animacao.Salto(_aberta));
             _esquerda.Mover(-fora, 0f);
             _direita.Mover(fora, 0f);
             _raiz.style.display = _aberta >= 1f ? DisplayStyle.None : DisplayStyle.Flex;

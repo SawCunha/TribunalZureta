@@ -37,8 +37,8 @@ def olhos(y, dx, rx, ry, est, pele, pr=17, olhar=(0, 0), cx=500, cor=BRANCO):
         x = cx + l * dx
         if est == "feliz": s += traco(f"M{x - rx * .8:.0f} {y + 12} Q{x} {y - ry:.0f} {x + rx * .8:.0f} {y + 12}", 14)
         elif est == "fecha": s += traco(f"M{x - rx * .85:.0f} {y} Q{x} {y + ry * .75:.0f} {x + rx * .85:.0f} {y}", 13) + traco(f"M{x - rx * .5:.0f} {y + ry * .3:.0f} L{x - rx * .7:.0f} {y + ry * .62:.0f} M{x + rx * .5:.0f} {y + ry * .3:.0f} L{x + rx * .7:.0f} {y + ry * .62:.0f}", 8)
-        elif est == "susto": s += olho(x, y, rx, ry, olhar, pr * .55, cor=cor)
-        elif est == "brilho": s += olho(x, y, rx, ry, olhar, min(rx, ry) * .68, cor=cor, brilhos=True)
+        elif est == "susto": s += olho(x, y, rx, ry, olhar, pr * .55, pele, cor=cor)
+        elif est == "brilho": s += olho(x, y, rx, ry, olhar, min(rx, ry) * .68, pele, cor=cor, brilhos=True)
         elif est == "bravo": s += olho(x, y, rx, ry, (-l * 7, 8), pr * .75, pele, .4, l * 17, cor)
         elif est == "triste": s += olho(x, y, rx, ry, (olhar[0], olhar[1] + 8), pr * 1.4, pele, .3, -l * 15, cor, brilhos=True)
         elif est == "sono": s += olho(x, y, rx, ry, (olhar[0], ry * .45), pr, pele, .66, 0, cor, baixo=.12)
@@ -51,6 +51,11 @@ def sobr(y, dx, dentro, fora, meia=50, t=20, cor=TINTA, cx=500):
 
 
 def boca(y, est, fala, l=60, cx=500, labio=None):
+    if fala == MEIA:
+        l = round(l * .8)
+        d = f"M{cx - l} {y + 6} Q{cx} {y - 12} {cx + l} {y + 6} Q{cx + l * .9:.0f} {y + 36} {cx} {y + 36} Q{cx - l * .9:.0f} {y + 36} {cx - l} {y + 6} Z"
+        s = (forma(d, labio, 26, TINTA) + traco(d, 12, labio) if labio else "") + forma(d, TINTA, 9)
+        return s + mancha(f"M{cx - l * .5:.0f} {y + 30} Q{cx} {y + 14} {cx + l * .5:.0f} {y + 30} Q{cx} {y + 37} {cx - l * .5:.0f} {y + 30} Z", ROSA)
     if fala:
         a, h = (34, 86) if est in ("dentes", "susto") else (14, 58)
         d = f"M{cx - l} {y} Q{cx} {y - a} {cx + l} {y} Q{cx + l * .95:.0f} {y + h} {cx} {y + h} Q{cx - l * .95:.0f} {y + h} {cx - l} {y} Z"

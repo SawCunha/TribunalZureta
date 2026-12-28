@@ -1,6 +1,6 @@
 # Save, progressão e conquistas
 
-Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 conquistas e a ordem dos casos foram decididas com o usuário.
+Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 primeiras conquistas e a ordem dos casos foram decididas com o usuário; as 19 da 1.1.0 esperam a aprovação dos nomes.
 
 ## Como funciona
 1. O jogo abre um slot com `ServicoPerfil.Abrir(slot)`.
@@ -21,13 +21,14 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 conquistas e a
 |---|---|---|
 | `andamentos.<caso>.resposta` | 22 | `Voz`, `Texto` ou null (guardado antes da versão 8: vale a opção atual) |
 | `andamentos.<caso>.diario.absolve` | 6 | Limite de absolvição da partida; null usa o normal. As regras ainda não o leem |
+| `andamentos.<caso>.diario.mostrado` | 7 | Provas, assuntos e testemunhas que já apareceram; null nos antigos, que recomeçam com aviso |
 | `andamentos.<caso>.caso` | 17 | `CasoInventado`: o caso inteiro criado pela IA, ou null |
 | `andamentos.<caso>.semFiltro` e `semFiltro` | 27 | O modo em que a partida começou e a escolha do jogador |
-| `guiaVisto` | 9 | Ids dos avisos já vistos ou pulados |
+| `guiaVisto` | 9 | Ids dos avisos já vistos ou pulados: `resposta`, `prova`, `depoimento` e `paciencia`. Terminar um julgamento como Bandido marca todos; "Rever dicas", nas Opções, esvazia. Na migração, quem já tinha terminado algum começa com todos |
 | Contagens em `EstatisticasPapel` | 21 | Contradições, segredo, ofensas, último aviso, regras inventadas, sessões encerradas, panes e casos da IA |
 
 - **Voz ou texto:** "Responder por", nas Opções, vale para a partida inteira, inclusive o recurso e a Pena Suprema. Na barra, só aparece a ação do modo. Quem sai e continua segue no mesmo modo. Se a voz não funciona (sem microfone, ouvido da IA com falha ou duas tentativas mudas), uma placa oferece "Tentar de novo" ou "Continuar por texto", só até o fim daquele julgamento. "Testar microfone", na mesma placa, abre o teste das Opções.
-- **Opções:** divididas nas abas Som (volumes, aparelhos e "Testar som e microfone") e Jogo (idioma, resposta, palavrão e botões). A aba Tela só aparece quando tiver opções.
+- **Opções:** divididas nas abas Som (volumes, aparelhos e "Testar som e microfone") e Jogo (idioma, resposta, palavrão e botões). Na aba Tela ficam o modo de tela, a resolução e o VSync, e "Este PC" mostra se a IA roda bem e copia o diagnóstico. A aba Conforto tem tamanho e ritmo da legenda e "Menos movimento".
 - Mudou o formato? Suba `DadosPerfil.VersaoAtual`, crie a migração em `Migracoes` e guarde um save da versão antiga em `Testes/Fixtures/`.
 - Trocar `companyName` ou `productName` na Unity muda a pasta e "some" com os saves. Decidir antes de lançar.
 
@@ -44,6 +45,12 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 conquistas e a
 - **Artigos descobertos:** `Perfil.Descobrir(numero)` anota e diz se era novo; chame `Salvar` depois. Entraram na versão 2 do save.
 
 ## Conquistas
+**Desde a 1.1.0 são 29:** 25 da carreira e 4 do caso criado pela IA. A lista, com as metas e como ganhar cada uma, está no item 21 de [plano-1.1.0.md](../plano-1.1.0.md).
+- Campos de `conquistas.json`: `secreta` aparece como "???" até ser ganha; `grupo` separa Carreira e Caso da IA; `aguarda` esconde a que ainda não pode ser ganha, e ela não entra no total. Hoje, só as 4 do caso da IA aguardam.
+- As contas novas saem do `Julgamento` para `ResultadoJulgamento`, e `Perfil.SomarFeitos` as soma. O recurso não zera nenhuma, e o mesmo julgamento nunca conta duas vezes.
+- `Perfil.TirarNovas` entrega, uma vez só, as ganhas fora de um resultado: ao abrir o save, numa placa única, ou ao descobrir um artigo, no resultado seguinte.
+- Unanimidade Suspeita agora pede 5 juízes; quem já tinha não perde.
+
 Ficam em `Resources/Dados/conquistas.json`; nomes e descrições, em `textos.json` (`conquista.<id>.nome` e `.descricao`). Os nomes em inglês e espanhol são propostas, ainda sem aprovação. São retroativas: uma conquista nova premia o que já foi feito.
 
 | Nome | Como ganhar |
@@ -51,7 +58,7 @@ Ficam em `Resources/Dados/conquistas.json`; nomes e descrições, em `textos.jso
 | Réu Primário | Terminar o primeiro julgamento |
 | Cliente da Casa | Terminar 10 julgamentos |
 | Inocente, Dizem | Ser absolvido |
-| Unanimidade Suspeita | Ser absolvido por 3 juízes diferentes |
+| Unanimidade Suspeita | Ser absolvido por 5 juízes diferentes (3 até a 1.0.0) |
 | Perito de Araque | Derrubar uma prova falsa |
 | Contribuição Espontânea | Ter um suborno aceito |
 | Era Só um Presente | Ter um suborno recusado |
@@ -59,7 +66,13 @@ Ficam em `Resources/Dados/conquistas.json`; nomes e descrições, em `textos.jso
 | Ficha Limpa (**rara**) | Vencer os 20 casos |
 | Ficha Completa (**rara**) | Ser condenado em todos os 20 crimes |
 
-Nomes aprovados pelo usuário em 27/12/2026. Nas raras, vale ter o resultado ao menos uma vez em cada crime, em partidas diferentes, e a Pena Suprema conta como condenação. Os 20 casos já estão em `conteudo.json`.
+Estas são as 10 primeiras, com nomes aprovados pelo usuário em 27/12/2026. Nas raras, vale ter o resultado ao menos uma vez em cada crime, em partidas diferentes, e a Pena Suprema conta como condenação. Os 20 casos já estão em `conteudo.json`.
+
+## Modo sem filtro
+Abre quando o save venceu e também perdeu cada um dos 20 casos, pelas mesmas contas de Ficha Limpa e Ficha Completa. `semFiltro` guarda se o jogador o ligou e `semFiltroAvisado`, se ele já soube: o aviso sai uma vez, no resultado ou ao abrir o save. São campos opcionais, sem versão nova do save.
+
+## Atas
+O julgamento guardado leva `respostas`, o que o juiz disse a cada fala: campo opcional, sem versão nova do save. As imagens ficam em `atas/`, na pasta dos saves, e o jogo nunca apaga nem troca uma.
 
 ## Tela de saves
 - Jogar abre os 3 saves: novo jogo, continuar ou apagar. Apagar pede confirmação, com a seleção em "Manter".

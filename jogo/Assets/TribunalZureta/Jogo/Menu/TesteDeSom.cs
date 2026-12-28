@@ -16,7 +16,6 @@ namespace TribunalZureta
         private const float SegundosDeMusica = 5f;
         private const float SumicoDaMusica = 0.3f; // s
         private const float QuedaDaBarra = 2.5f; // por segundo: sobe na hora e desce devagar, para dar tempo de ver
-        private const float NivelDaBoca = 0.015f;
         private const string Narrador = "partida.narrador", Voce = "partida.voce";
 
         /// <summary>O que muda entre o menu e o tribunal.</summary>
@@ -47,6 +46,7 @@ namespace TribunalZureta
         private readonly Button _musica, _gravar;
         private readonly AparelhosDeSom _aparelhos;
         private readonly Boneco _boneco;
+        private readonly AberturaDaBoca _boca = new AberturaDaBoca();
         private readonly AudioSource _som;
         private readonly float[] _tocando = new float[256];
 
@@ -149,7 +149,7 @@ namespace TribunalZureta
             AcertarMusica(segundos);
             if (!Aberto) return;
             _boneco.Mexer(_relogio * 0.8f);
-            _boneco.Trocar(_voz != null && _som.clip == _voz && NivelDoSom() > NivelDaBoca && Mathf.Repeat(_relogio, 0.24f) < 0.13f);
+            _boneco.Abrir(_voz != null && _som.clip == _voz && _som.isPlaying ? _boca.Ouvir(NivelDoSom(), segundos) : _boca.Calar());
             MostrarEstado();
             if (_passo == Passo.Gravando) Acompanhar(segundos);
             var nivel = _passo == Passo.Gravando ? _escuta.Medidor.Barra : 0f;

@@ -49,6 +49,10 @@ namespace TribunalZureta.Testes
         [TestCaseSource(nameof(Traducoes))]
         public void Direcao_TemOsMesmosTextosELacunasDoPortugues(string idioma) => CollectionAssert.AreEquivalent(Lacunas("pt-BR"), Lacunas(idioma));
 
+        [TestCase("pt-BR")]
+        [TestCase("en")]
+        public void Direcao_NaoTemTextoEmEspanhol(string idioma) => StringAssert.DoesNotContain("¿", Texto(TextosDaIA.Caminho(idioma)));
+
         [TestCaseSource(nameof(Todos))]
         public void TodoJuiz_TemFicha_ERecebeInstrucoesCompletasEmTodoCaso(string idioma)
         {

@@ -18,7 +18,6 @@ namespace TribunalZureta
     public sealed partial class JulgamentoEmCena : MonoBehaviour
     {
         private const float SegurarParaFalar = 0.35f; // menos que isso é um toque: a gravação para sozinha no silêncio
-        private const float NivelDaBoca = 0.015f;
         private const int TentativasSemOuvir = 2;
         private const string SemMicrofone = "partida.sem-microfone", SemOuvido = "partida.sem-ouvido";
 
@@ -35,6 +34,7 @@ namespace TribunalZureta
         private TribunalEmCena _cena;
         private QuadroDoJulgamento _quadro;
         private QuadroDaHistoria _historia;
+        private QuadroDaAta _ata;
         private IMotorDaPartida _motor;
         private IMicrofone _microfone;
         private TesteDeSom _teste;
@@ -53,21 +53,28 @@ namespace TribunalZureta
         private bool _temVoz, _naCena;
         private bool _continuando; // a cena ainda não chegou ao ponto em que o julgamento guardado parou
         private bool _guardado;
+        private bool _penaLida; // antes disso, a plateia não pode adiantar a sentença
         private FormaDeResposta _resposta; // uma só até o fim, inclusive no recurso
+        private bool _semFiltro; // idem: desligar o modo nas Opções não muda um julgamento já começado
+        private GravadorDoRegistro _registro; // null se o jogador não o ligou
 
         private readonly StringBuilder _dizendo = new StringBuilder();
         private readonly List<string> _provas = new List<string>();
         private string _depoimentos;
         private string _quemFala;
         private Boca _boca;
-        private bool _lendo;
+        private bool _lendo, _pensando;
         private float _comecouAFalar;
 
         private bool _minhaVez, _consultou, _apertouFalar;
         private string _dita;
         private int _semOuvir; // tentativas seguidas
+        private float _abriuAVez, _tempoDaVez; // o juiz pode interromper a vez para cobrar, e ela continua depois
 
         private Julgamento J => _sessao.Julgamento;
+        /// <summary>Uma folha opaca tapa a sala: o jornal ou a ata.</summary>
+        internal bool TapaASala => (_jornal?.Aberto ?? false) || (_ata?.Aberto ?? false);
+
         private CancellationToken Sinal { get; set; }
         /// <summary>A cena fechou, e o que estava esperando pode acordar com a tela já desmontada.</summary>
         private bool Saiu => Sinal.IsCancellationRequested;
@@ -82,8 +89,10 @@ namespace TribunalZureta
             _catalogo = ServicoPerfil.LerCatalogo();
             _regras = RegrasDoTribunal.Ler(ServicoPerfil.LerTexto("Dados/regras-do-tribunal"));
             _atores = Ator.LerTodos(ServicoPerfil.LerTexto("Dados/atores"));
+            _cena.PrepararRostos(Partida.OponenteId, _atores[Partida.OponenteId]);
             _quadro = new QuadroDoJulgamento(cena, ligarFoco, _regras.Limites.Letras);
             _historia = new QuadroDaHistoria(cena.Tela.Q("historia"), ligarFoco, _cena.SairParaSelecao);
+            _ata = new QuadroDaAta(cena.Tela.Q("ata"), ligarFoco, cena.Confirmou, c => cena.DesenharAtaAsync(c, Sinal), Sinal);
             _microfone = CriarMicrofone != null ? CriarMicrofone(gameObject) : gameObject.AddComponent<CapturaDeMicrofone>();
             ResponderPor(Opcoes.Resposta);
 
@@ -121,6 +130,7 @@ namespace TribunalZureta
         internal bool Cancelar()
         {
             if (_historia.Aberto) _historia.Fechar();
+            else if (_ata.Aberto) _ata.Fechar();
             else if (_teste.Aberto) FecharTeste();
             else if (_naCena && !_quadro.TemPlaca) _quadro.Pular(); // numa cena, Esc só adianta
             else if (_quadro.TemPlaca) { if (!_quadro.CancelarPlaca()) PerguntarSeSai(); }
@@ -129,22 +139,37 @@ namespace TribunalZureta
             return true;
         }
 
-        private void PerguntarSeSai() => _quadro.Mostrar(Textos.De("partida.sair"), Textos.De(_guardado ? "partida.sair.guardado" : "partida.sair.texto"),
-            new[] { Textos.De("partida.ficar"), Textos.De("menu.sair") }, i => { if (i == 1) _cena.SairParaSelecao(); }, () => { });
+        private void PerguntarSeSai()
+        {
+            if (_sessao != null) Pausar();
+            else _quadro.Mostrar(Textos.De("partida.sair"), Textos.De("partida.sair.texto"),
+                new[] { Textos.De("partida.ficar"), Textos.De("menu.sair") }, i => { if (i == 1) _cena.SairParaSelecao(); }, () => { });
+        }
 
         private void Update()
         {
-            _historia?.Animar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
-            _jornal?.Animar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
-            _teste?.Atualizar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
-            if (_cena != null) _cena.Falando = (_temVoz ? _motor.Nivel > NivelDaBoca : _lendo) ? _boca : Boca.Ninguem;
+            _historia?.Animar(RitmoDeQuadros.Passo);
+            _jornal?.Animar(RitmoDeQuadros.Passo);
+            _quadro?.Animar(RitmoDeQuadros.Passo);
+            _teste?.Atualizar(RitmoDeQuadros.Passo);
+            // A voz não para numa travada, e a legenda ficaria para trás com o passo das animações. O teto é para quem volta de outra janela.
+            AnimarFalas(Mathf.Min(Time.unscaledDeltaTime, 0.5f));
+            SeguirVolume();
+            if (_cena == null) return;
+            _cena.Falando = !_pausado && (_temVoz ? _motor.Nivel > AberturaDaBoca.Silencio : _lendo) ? _boca : Boca.Ninguem;
+            _cena.NivelDaVoz = _temVoz ? _motor.Nivel : (float?)null;
+            _cena.Pensando = _pensando;
+            _cena.Pausada = _pausado;
         }
 
         private void OnDestroy()
         {
+            MedicaoDoDesenho.Marcar(MedicaoDoDesenho.FimDaSessao);
             _parar.Cancel();
             _motor?.Calar();
+            _motor?.Pausar(false); // ele atravessa as cenas
             _teste?.Dispose();
+            _ata?.Dispose();
             if (_cena != null) _cena.ConsultouOsArtigos -= AoConsultar;
         }
 
@@ -161,6 +186,7 @@ namespace TribunalZureta
                     await LerJornalAsync();
                     _cena.Entrar();
                 }
+                MedicaoDoDesenho.Marcar(MedicaoDoDesenho.Sessao);
                 if (guardada != null) Continuar();
                 else await AbrirSessaoAsync(null);
                 await JulgarAsync();
@@ -190,6 +216,7 @@ namespace TribunalZureta
             {
                 // As regras mudaram com uma atualização do jogo: não dá para refazer.
                 Debug.LogWarning("O julgamento guardado foi descartado: " + e.Message);
+                await EscolherAsync("partida.prescreveu", Textos.De("partida.prescreveu.texto"), "partida.recomecar");
                 _perfil.EsquecerAndamento(Partida.CasoId);
                 Salvar();
                 return null;
@@ -202,6 +229,7 @@ namespace TribunalZureta
             // O julgamento guardado segue no idioma em que começou, mesmo que o jogador tenha trocado o do jogo.
             _idioma = guardada?.Idioma ?? Opcoes.Idioma;
             ResponderPor(guardada?.Resposta ?? Opcoes.Resposta);
+            _semFiltro = guardada?.SemFiltro ?? _perfil.SemFiltro;
             var idioma = Idiomas.DoCodigo(_idioma);
             _caso = TextosDoCaso.Ler(ServicoPerfil.LerTexto(TextosDoCaso.Caminho(Partida.CasoId, _idioma)), _regras);
 
@@ -224,20 +252,38 @@ namespace TribunalZureta
                 }
             }
 
-            _temVoz = _motor.Locutor != null;
+            await ConferirVozAsync(); // no mudo, a legenda segue quem lê
             if (guardada != null) _depoimento = DepoimentoOculto.Todos.First(d => d.Id == guardada.Diario.Depoimento);
             var causa = new Causa(TextosDaIA.Ler(ServicoPerfil.LerTexto(TextosDaIA.Caminho(_idioma))), _caso, n => Textos.De("artigo." + n, _idioma), _depoimento);
-            var julgamento = Julgamento.Abrir(_regras, guardada?.Diario ?? new DiarioDoJulgamento
+            var diario = guardada?.Diario ?? new DiarioDoJulgamento
             {
                 CasoId = Partida.CasoId, JuizId = Partida.OponenteId, Papel = Partida.Papel, Idioma = idioma,
                 Depoimento = _depoimento.Id, Semente = new System.Random().Next(), Desvios = true
-            });
+            };
+            // Quem continua já traz os dois, a não ser que ainda não tenha dito nada num jogo mais antigo.
+            diario.ProvaFalsa ??= _caso.NumeroDaFalsa;
+            diario.Absolve ??= _regras.Limite(diario.CasoId, _perfil.DerrotasQueAmolecem(diario.Papel, diario.CasoId, diario.JuizId));
+            var julgamento = Julgamento.Abrir(_regras, diario);
             _sessao = new SessaoDoTribunal(julgamento, _motor.Llm, causa,
                 id => FichaDoJuiz.Ler(ServicoPerfil.LerTexto(FichaDoJuiz.Caminho(id, _idioma))),
-                interprete => new Conversa(_motor.Llm, interprete, _temVoz ? _motor.Locutor : null),
-                idioma, Opcoes.PalavraoLivre, id => VozDe(id, aoVivo: true), guardada?.Sessao);
+                NovaConversa,
+                idioma, Opcoes.PalavraoLivre, id => VozDe(id, aoVivo: true), guardada?.Sessao, _semFiltro);
+            if (Opcoes.GuardarRegistro) AbrirRegistro(guardada == null ? null : diario.Id);
             _quadro.Avisar(null);
             return true;
+        }
+
+        /// <param name="continuando">Id do julgamento guardado, ou null se este começa agora.</param>
+        private void AbrirRegistro(string continuando)
+        {
+            _perfil.Estatisticas(Partida.Papel).Casos.TryGetValue(Partida.CasoId, out var antes);
+            _registro = new GravadorDoRegistro(_regras, _caso, new Anotacoes
+            {
+                VersaoDoJogo = Application.version, Idioma = _idioma, NomeDoCaso = Textos.De($"caso.{Partida.CasoId}.nome", "pt-BR"),
+                Nomes = _catalogo.Personagens.ToDictionary(p => p.Id, p => p.Nome),
+                PartidasAntes = antes?.Julgamentos ?? 0, JaVencido = _perfil.CasoVencido(Partida.Papel, Partida.CasoId)
+            });
+            if (continuando != null) _registro.Continuar(J, continuando);
         }
 
         // ---- Jornal do carregamento ----
@@ -289,7 +335,10 @@ namespace TribunalZureta
         private void Continuar()
         {
             _continuando = _guardado = true;
+            _penaLida = J.Fase == Fase.Sentenca || J.Fase == Fase.PenaSuprema || J.Fase == Fase.Encerrado;
             foreach (var evento in J.EventosAteAqui) Arquivar(evento);
+            LembrarConversa();
+            _cena.PrepararRostos(J.Juiz.Id, _atores[J.Juiz.Id]);
             _cena.Sentar(J.Juiz.Id);
             if (_sessao.UltimaFala != null) _quadro.Legendar(_sessao.Juiz.Nome, _sessao.UltimaFala);
         }
@@ -308,7 +357,9 @@ namespace TribunalZureta
             _cena.Acoes.Ligar(AcaoRapida.Segredo, () => MostrarPapel("partida.segredo", _caso.Segredo));
             if (!_continuando)
             {
-                await LerAsync("partida.narrador", _caso.Narracao, VozDe("narrador"), _perfil.Jogado(Partida.CasoId), "calmo");
+                // Quem já perdeu este caso ouve uma piada, e só: o jogo não conta que o limite baixou.
+                var narracao = J.Amoleceu ? _caso.Narracao.Prepend(Textos.De("partida.conhecido", _idioma)) : _caso.Narracao;
+                await LerAsync("partida.narrador", narracao, VozDe("narrador"), _perfil.Jogado(Partida.CasoId), "calmo");
                 if (J.Troca != null) await ContarTrocaAsync();
                 await DizerBordaoAsync(_sessao.Juiz.Abertura);
                 await JuizAsync(_sessao.AbrirAsync);
@@ -353,6 +404,7 @@ namespace TribunalZureta
                 if (escolha == 0) J.AceitarPena();
                 else await RecorrerAsync(escolha == 1 ? Recurso.Revisao : Recurso.Reducao);
             }
+            if (J.Fase == Fase.PenaSuprema) _cena.TocarPenaSuprema();
             while (J.Fase == Fase.PenaSuprema)
             {
                 var fala = await EsperarFalaAsync(false);
@@ -363,6 +415,8 @@ namespace TribunalZureta
 
         private async Task RodadaAsync()
         {
+            await AvisarSemVozAsync();
+            await GuiarAsync();
             var fala = await EsperarFalaAsync(true);
             if (fala == null) return; // a paciência acabou enquanto o réu não respondia
             await JuizAsync((dizer, sinal) =>
@@ -374,12 +428,17 @@ namespace TribunalZureta
                     var irritou = J.Paciencia < paciencia || J.Humor < humor;
                     _sessao.Tom = irritou ? VozDe(J.Juiz.Id, aoVivo: true, sobPressao: true) : null;
                     _cena.Expressar(irritou ? ator.Irrita : J.Provas > provas || J.Humor > humor ? ator.Agrada : "calmo");
-                    AtualizarPainel();
+                    AtualizarPainel(!Plateia.EhDaOculta(lance.Jogada));
+                    var carimbo = Carimbos.De(lance);
+                    if (carimbo == Carimbo.ContradicaoExposta) _cena.AssustarTestemunha();
+                    if (carimbo != null) _cena.Festejar(Textos.De("partida.carimbo." + carimbo));
+                    else if (lance.PedeReacao && J.Humor > humor) _cena.Rir(); // a cara do juiz já mostra que ele gostou
                     GuardarArtigos();
                 }, dizer, sinal);
             });
             _sessao.Tom = null;
             if (J.PodeInventarRegra) await JuizAsync(_sessao.InventarRegraAsync);
+            await GuiarAsync(); // a paciência pode ter caído agora
         }
 
         /// <summary>O narrador avisa que a ordem mudou de propósito, antes de o juiz dar o motivo dele.</summary>
@@ -415,6 +474,7 @@ namespace TribunalZureta
         /// <summary>Deixa a prova ou o depoimento à mão do jogador, na barra de ações.</summary>
         private void Arquivar(EventoDoRoteiro evento)
         {
+            _guia.Mostrou(evento.Tipo);
             if (evento.Tipo == TipoDeEvento.Prova)
             {
                 var prova = _caso.ProvaDe(evento);
@@ -435,16 +495,28 @@ namespace TribunalZureta
                 await JuizAsync(_sessao.DispensarDefesaAsync);
             }
             _cena.Expressar("sentenca");
-            _cena.BaterMartelo();
+            _cena.BaterMartelo(2, ForcaDoMartelo.Forte);
+            _cena.LuzNoJuiz = true;
             await LerAsync("partida.narrador", new[] { TextoDaPena() }, VozDe("narrador"), false, "lendo");
+            _penaLida = true;
+            if (J.Pena == Pena.Absolvido)
+            {
+                _cena.LuzNoJuiz = false;
+                _cena.Aplaudir();
+            }
+            AtualizarPlateia();
             await JuizAsync(_sessao.ComentarSentencaAsync);
             await DizerBordaoAsync(_sessao.Juiz.Sentenca);
+            _registro?.Gravar(J.Diario());
         }
 
         private async Task RecorrerAsync(Recurso recurso)
         {
             _quadro.Avisar("partida.pensando");
             var resumo = await _sessao.RecorrerAsync(recurso, Sinal);
+            await EsperarPausaAsync(Sinal);
+            _penaLida = false;
+            _cena.PrepararRostos(J.Juiz.Id, _atores[J.Juiz.Id]);
             _quadro.Avisar(null);
             GuardarArtigos();
             await AbrirSessaoAsync(J.Juiz.Id);
@@ -465,6 +537,7 @@ namespace TribunalZureta
         private async Task EncerrarAsync()
         {
             GuardarArtigos();
+            _registro?.Gravar(J.Diario());
             var r = J.Resultado();
             var resumo = _perfil.RegistrarJulgamento(r);
             var absolvido = r.Veredito == Veredito.Absolvido;
@@ -474,16 +547,19 @@ namespace TribunalZureta
             if (absolvido) linhas.Add(r.OponenteId == responsavel ? Textos.De("resultado.vencido") : string.Format(Textos.De("resultado.nao-vence"), NomeDe(responsavel)));
             if (resumo.HistoriaLiberada != null) linhas.Add(string.Format(Textos.De("resultado.novo-juiz"), NomeDe(resumo.HistoriaLiberada)));
             if (resumo.CasoLiberado != null) linhas.Add(string.Format(Textos.De("resultado.novo-caso"), Textos.De($"caso.{resumo.CasoLiberado.Id}.nome")));
-            foreach (var conquista in resumo.NovasConquistas) linhas.Add(string.Format(Textos.De("resultado.conquista"), Textos.De($"conquista.{conquista.Id}.nome")));
+            if (resumo.AbriuSemFiltro) linhas.Add(string.Format(Textos.De("semfiltro.liberado"), _perfil.ModoSemFiltro.Total));
+            // As primeiras caem na placa; as que não cabem vão por escrito.
+            foreach (var conquista in resumo.NovasConquistas.Skip(MedalhasGanhas.Maximo)) linhas.Add(string.Format(Textos.De("resultado.conquista"), Textos.De($"conquista.{conquista.Id}.nome")));
             if (!resumo.Salvo)
             {
                 Debug.LogWarning("O resultado não foi salvo: " + resumo.ErroAoSalvar);
                 linhas.Add(Textos.De("resultado.nao-salvou"));
             }
 
+            var ata = EscolherAtaAsync();
             await MostrarDesfechoAsync();
-            await EscolherAsync(absolvido ? "resultado.absolvido" : r.Veredito == Veredito.PenaSuprema ? "resultado.suprema" : "resultado.condenado",
-                string.Join("\n\n", linhas), "resultado.continuar");
+            await MostrarResultadoAsync(absolvido ? "resultado.absolvido" : r.Veredito == Veredito.PenaSuprema ? "resultado.suprema" : "resultado.condenado",
+                string.Join("\n\n", linhas), resumo.NovasConquistas, ata);
             if (resumo.HistoriaLiberada == null)
             {
                 _cena.SairParaSelecao();
@@ -504,6 +580,7 @@ namespace TribunalZureta
             var numero = NumeroDoCaso;
             _naCena = true;
             _quadro.PrepararCena();
+            _cena.MostrarPlateia(null);
             var acabou = _cena.AbrirSessaoAsync(juizDoRecurso, string.Format(Textos.De(recurso ? "abertura.recurso" : "abertura.caso"), numero, recurso ? NomeDe(juizDoRecurso) : null),
                 Textos.De($"caso.{Partida.CasoId}.nome"), recurso ? textos.AberturaDoRecurso : string.Format(Textos.De("abertura.acusacao"), textos.Crime), Leitura);
             _quadro.PermitirPular(_cena.PularAbertura);
@@ -540,6 +617,7 @@ namespace TribunalZureta
         {
             var fase = J.Fase;
             var calado = 0f;
+            _tempoDaVez = 0f;
             _dita = null;
             AbrirVez();
             try
@@ -549,7 +627,11 @@ namespace TribunalZureta
                     await Awaitable.NextFrameAsync(Sinal);
                     if (_dita != null)
                     {
+                        MedicaoDoDesenho.Marcar(MedicaoDoDesenho.ReuRespondeu);
                         _quadro.Legendar(Textos.De("partida.voce"), _dita);
+                        Anotar(Textos.De("partida.voce"), _dita, false);
+                        FecharVez();
+                        _registro?.ReuRespondeu(J.Acoes, _tempoDaVez, _resposta, _dita);
                         return _dita;
                     }
                     if (_apertouFalar)
@@ -571,11 +653,13 @@ namespace TribunalZureta
                     var cobrar = calado >= _regras.Limites.SegundosDeSilencio;
                     if (!valendo || !cobrar && !_consultou) continue;
                     FecharVez();
+                    _cena.BaterMartelo(1, ForcaDoMartelo.Fraco);
                     if (_consultou) await JuizAsync(_sessao.ConsultarAsync);
                     else await JuizAsync(_sessao.CobrarAsync);
                     _consultou = false;
                     calado = 0f;
                     if (J.Fase != fase) return null;
+                    await GuiarAsync();
                     AbrirVez();
                 }
             }
@@ -589,6 +673,7 @@ namespace TribunalZureta
         {
             GuardarPartida();
             _minhaVez = true;
+            _abriuAVez = Agora;
             _apertouFalar = false;
             var porVoz = _resposta == FormaDeResposta.Voz;
             _quadro.Avisar(porVoz ? "partida.sua-vez.voz" : "partida.sua-vez.texto");
@@ -602,6 +687,7 @@ namespace TribunalZureta
         {
             if (!_minhaVez || Saiu) return;
             _minhaVez = false;
+            _tempoDaVez += Agora - _abriuAVez;
             _quadro.Avisar(null);
             _cena.Acoes.Ligar(AcaoRapida.Falar, null);
             _cena.Acoes.Ligar(AcaoRapida.Escrever, null);
@@ -678,6 +764,7 @@ namespace TribunalZureta
             try
             {
                 var falha = await GravarAsync();
+                if (_dita != null && await QuerRefazerAsync()) _dita = null;
                 if (_dita == null) _quadro.Legendar(antes.Quem, antes.Texto); // a pergunta do juiz volta para a tela
                 return falha;
             }
@@ -700,6 +787,7 @@ namespace TribunalZureta
                 var parcial = escuta.Parcial;
                 _quadro.Legendar(Textos.De("partida.voce"), parcial.Length > 0 ? parcial : "…");
                 bool segurou = false, interrompeu = false;
+                _gravando = true;
                 try
                 {
                     for (var tempo = 0f; tempo < _regras.Limites.SegundosDeVoz; tempo += Time.unscaledDeltaTime)
@@ -717,11 +805,13 @@ namespace TribunalZureta
                 }
                 finally
                 {
-                    _apertouFalar = false;
+                    _apertouFalar = _gravando = false;
                     _microfone.Parar();
                 }
                 _quadro.Avisar("partida.transcrevendo");
+                MedicaoDoDesenho.Marcar(MedicaoDoDesenho.SoltouOMicrofone);
                 var texto = (await escuta.TerminarAsync(Sinal)).Trim();
+                MedicaoDoDesenho.Marcar(MedicaoDoDesenho.Transcreveu);
                 if (texto.Length > 0)
                 {
                     _dita = texto;
@@ -760,6 +850,7 @@ namespace TribunalZureta
         /// <returns>False se o jogador pulou.</returns>
         private async Task<bool> LerAsync(string quem, IEnumerable<string> paragrafos, Voz voz, bool podePular, string narrador = null, string legenda = null)
         {
+            ComecarFala();
             _quemFala = legenda ?? (quem == null ? _sessao.Juiz.Nome : Textos.De(quem));
             _boca = quem == null ? Boca.Juiz : narrador != null ? Boca.Narrador : Boca.Ninguem;
             _cena.MostrarNarrador(narrador);
@@ -771,7 +862,7 @@ namespace TribunalZureta
                     foreach (var paragrafo in paragrafos)
                     {
                         _dizendo.Clear();
-                        if (_temVoz) await _motor.Locutor.NarrarAsync(paragrafo, voz, AoFalar(false), pular.Token);
+                        if (_temVoz && voz != null) await _motor.Locutor.NarrarAsync(paragrafo, voz, AoFalar(false), pular.Token);
                         else Dizer(paragrafo, false);
                         await EsperarLeituraAsync(pular.Token);
                     }
@@ -788,6 +879,7 @@ namespace TribunalZureta
                     _boca = Boca.Ninguem;
                     if (!Saiu) _cena.MostrarNarrador(null);
                     if (podePular && !Saiu) _quadro.PermitirPular(null);
+                    TerminarFala();
                 }
             }
         }
@@ -795,11 +887,14 @@ namespace TribunalZureta
         /// <summary>Uma fala do juiz feita pela IA. Se ela falhar, o julgamento segue de onde está.</summary>
         private async Task JuizAsync(Func<Action<string>, CancellationToken, Task> falar)
         {
+            ComecarFala();
             _quemFala = _sessao.Juiz.Nome;
             _dizendo.Clear();
             _comecouAFalar = 0f;
             _quadro.Avisar("partida.pensando");
             _boca = Boca.Juiz;
+            _pensando = true;
+            var (acao, pediu, falhou) = (J.Acoes, Agora, false);
             try
             {
                 await falar(AoFalar(true), Sinal);
@@ -810,12 +905,18 @@ namespace TribunalZureta
             {
                 Debug.LogWarning("A IA falhou: " + e.Message);
                 _quadro.Avisar("partida.engasgou");
+                _pensando = false;
+                falhou = true;
                 await Task.Delay(Milissegundos(2f), Sinal);
             }
             finally
             {
                 _boca = Boca.Ninguem;
+                _pensando = false;
+                TerminarFala();
             }
+            _registro?.JuizFalou(acao, J.Acoes > acao, _dizendo.ToString(), _dizendo.Length == 0 ? (double?)null : _comecouAFalar - pediu,
+                Agora - pediu, falhou);
             AtualizarPainel();
             GuardarArtigos();
         }
@@ -827,22 +928,37 @@ namespace TribunalZureta
         {
             if (!juntar) _dizendo.Clear();
             else if (_dizendo.Length > 0) _dizendo.Append(' ');
+            var novo = _dizendo.Length;
             _dizendo.Append(frase);
-            if (_dizendo.Length == frase.Length) _comecouAFalar = Time.realtimeSinceStartup;
+            if (novo == 0) _comecouAFalar = Agora;
+            _pensando = false;
             _quadro.Avisar(null);
-            _quadro.Legendar(_quemFala, _dizendo.ToString());
+            _quadro.LegendarFala(_quemFala, _dizendo.ToString(), novo, _temVoz, (_temVoz ? PorLetraFalada : PorLetra) * Ritmo);
+            if (_boca != Boca.Juiz) return;
+            if (novo == 0) MedicaoDoDesenho.Marcar(_temVoz ? MedicaoDoDesenho.JuizFalou : MedicaoDoDesenho.JuizNaLegenda);
+            Anotar(_quemFala, frase, novo > 0);
         }
 
         // Com voz, a fala já dura mais que isso: só espera quem lê.
         private async Task EsperarLeituraAsync(CancellationToken sinal)
         {
             await Task.Yield(); // as últimas frases ainda podem estar na fila da thread principal
-            var falta = (1.4f + 0.05f * _dizendo.Length) * Leitura - (Time.realtimeSinceStartup - _comecouAFalar);
-            if (falta <= 0f) return;
-            _lendo = true;
-            try { await Task.Delay(Milissegundos(falta), sinal); }
+            var duracao = (1.4f + PorLetra * _dizendo.Length) * Ritmo;
+            try
+            {
+                while (_pausado || Agora - _comecouAFalar < duracao)
+                {
+                    _lendo = true;
+                    await Awaitable.NextFrameAsync(sinal);
+                }
+            }
             finally { _lendo = false; }
         }
+
+        private const float PorLetra = 0.05f, PorLetraFalada = 0.065f; // s
+
+        // A escolha do jogador é para quem lê: com voz, quem manda é ela.
+        private float Ritmo => Leitura * (_temVoz ? 1f : Opcoes.RitmoDaLegenda == RitmoDaLegenda.Lento ? 1.7f : Opcoes.RitmoDaLegenda == RitmoDaLegenda.Rapido ? 0.6f : 1f);
 
         private static int Milissegundos(float segundos) => (int)(segundos * 1000f);
 
@@ -850,11 +966,24 @@ namespace TribunalZureta
         {
             Debug.LogWarning("A voz da IA parou: " + e.Message);
             _temVoz = false;
+            _vozParou = true;
         }
 
         // ---- Tela e save ----
 
-        private void AtualizarPainel() => _quadro.Atualizar(J, _sessao.Juiz.Nome);
+        /// <param name="avisar">False: o medidor que piorou não pisca.</param>
+        private void AtualizarPainel(bool avisar = true)
+        {
+            _quadro.Atualizar(J, _sessao.Juiz.Nome, avisar);
+            _cena.Trilha.Tensao = TensaoDoJulgamento.De(J.Paciencia, J.Juiz.Paciencia);
+            AtualizarPlateia();
+        }
+
+        private void AtualizarPlateia()
+        {
+            var opiniao = _penaLida ? Plateia.DaPena(J.Pena.Value) : Plateia.Opiniao(_regras, J.Diario());
+            if (opiniao != null) _cena.MostrarPlateia(opiniao);
+        }
 
         private string TextoDaPena() => J.Pena.Value switch
         {
@@ -874,12 +1003,62 @@ namespace TribunalZureta
             _cena.Acoes.Ligar(AcaoRapida.Depoimento, () => MostrarPapel("partida.depoimento", _depoimentos));
         }
 
-        private Task<int> EscolherAsync(string titulo, string texto, params string[] escolhas)
+        private async Task<int> EscolherAsync(string titulo, string texto, params string[] escolhas)
         {
+            await EsperarPausaAsync(Sinal);
             var escolha = new TaskCompletionSource<int>();
             Sinal.Register(() => escolha.TrySetCanceled());
             _quadro.Mostrar(Textos.De(titulo), texto, escolhas.Select(Textos.De).ToArray(), i => escolha.TrySetResult(i), null);
-            return escolha.Task;
+            return await escolha.Task;
+        }
+
+        private async Task MostrarResultadoAsync(string titulo, string texto, IReadOnlyList<Conquista> conquistas, Task<Ata> ata)
+        {
+            await EsperarPausaAsync(Sinal);
+            _cena.MostrarMedalhas(conquistas);
+            ConteudoDaAta conteudo = null;
+            while (true)
+            {
+                var escolha = new TaskCompletionSource<int>();
+                using (Sinal.Register(() => escolha.TrySetCanceled()))
+                {
+                    _quadro.Mostrar(Textos.De(titulo), texto, new[] { Textos.De("resultado.continuar"), Textos.De("resultado.ata") }, i => escolha.TrySetResult(i), null, conquistas.Count > 0);
+                    if (conteudo != null) _cena.Selecionar(_cena.Tela.Q("escolha-1"));
+                    if (await escolha.Task == 0) break;
+                }
+                _cena.Bloquear(true);
+                var fechou = _ata.AbrirAsync(conteudo ??= MontarAta(await ata));
+                _cena.Selecionar(_ata.Primeiro);
+                await fechou;
+                _cena.Voltou();
+            }
+            _cena.MostrarMedalhas(Array.Empty<Conquista>()); // as que ainda cairiam não tocam mais
+        }
+
+        /// <summary>Compara cada fala com os segredos do caso. Fica pronta enquanto o desfecho passa, sem perder quadros.</summary>
+        private async Task<Ata> EscolherAtaAsync()
+        {
+            var (diario, respostas, textos, casos) = (J.Diario(), _sessao.Respostas, Textos.Todos(_idioma), new List<string>());
+            foreach (var caso in _catalogo.Casos)
+            {
+                casos.Add(ServicoPerfil.LerTexto(TextosDoCaso.Caminho(caso.Id, _idioma)));
+                await Awaitable.NextFrameAsync(Sinal);
+            }
+            return await Task.Run(() => Ata.Escolher(FalasMarcantes.Listar(_regras, diario, respostas), new SigiloDoCaso(_caso, textos, casos)));
+        }
+
+        /// <summary>Só o que quem não jogou pode ver, no idioma do julgamento.</summary>
+        private ConteudoDaAta MontarAta(Ata ata)
+        {
+            var juiz = NomeDe(J.Juiz.Id);
+            return new ConteudoDaAta
+            {
+                Idioma = _idioma, CasoId = Partida.CasoId, JuizId = J.Juiz.Id, Sentenca = J.Pena.Value,
+                Numero = string.Format(Textos.De("abertura.caso", _idioma), NumeroDoCaso), Data = Textos.Data(DateTime.UtcNow, _idioma),
+                Caso = Textos.De($"caso.{Partida.CasoId}.nome", _idioma), Crime = _caso.Crime, Pena = TextoDaPena(),
+                Juiz = J.JuizAnterior == null ? juiz : string.Format(Textos.De("ata.no-recurso", _idioma), juiz, NomeDe(J.JuizAnterior.Id)),
+                FalaDoReu = ata.FalaDoReu, QuemRespondeu = ata.JuizId == null ? null : NomeDe(ata.JuizId), Resposta = ata.RespostaDoJuiz
+            };
         }
 
         private void GuardarArtigos()
@@ -892,8 +1071,9 @@ namespace TribunalZureta
         /// <summary>Só na vez do jogador ou com a pena decidida: no meio de uma resposta, o julgamento e a conversa não combinam.</summary>
         private void GuardarPartida()
         {
-            _perfil.GuardarAndamento(new PartidaSalva { Diario = J.Diario(), Sessao = _sessao.Guardar(), Idioma = _idioma, Resposta = _resposta });
+            _perfil.GuardarAndamento(new PartidaSalva { Diario = J.Diario(), Sessao = _sessao.Guardar(), Idioma = _idioma, Resposta = _resposta, SemFiltro = _semFiltro });
             _guardado = Salvar();
+            _registro?.Gravar(J.Diario());
         }
 
         private bool Salvar()

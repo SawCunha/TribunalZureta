@@ -7,13 +7,13 @@ using UnityEngine.UIElements;
 
 namespace TribunalZureta.Testes
 {
-    public class MenuInicialTestes
+    public partial class MenuInicialTestes
     {
         private MenuInicial _menu;
 
         private int _musicaDoJogador, _efeitosDoJogador, _perfilDoJogador;
         private string _idiomaDoJogador, _pasta;
-        private bool _palavraoDoJogador;
+        private bool _palavraoDoJogador, _registroDoJogador;
         private FormaDeResposta _respostaDoJogador;
 
         [TearDown]
@@ -26,6 +26,7 @@ namespace TribunalZureta.Testes
             else Opcoes.Idioma = _idiomaDoJogador;
             Opcoes.Resposta = _respostaDoJogador;
             Opcoes.PalavraoLivre = _palavraoDoJogador;
+            Opcoes.GuardarRegistro = _registroDoJogador;
             Opcoes.Salvar();
             if (_perfilDoJogador == 0) PlayerPrefs.DeleteKey("ultimo-perfil");
             else Opcoes.UltimoPerfil = _perfilDoJogador;
@@ -48,6 +49,8 @@ namespace TribunalZureta.Testes
             _idiomaDoJogador = PlayerPrefs.HasKey("idioma") ? Opcoes.Idioma : null;
             _respostaDoJogador = Opcoes.Resposta;
             _palavraoDoJogador = Opcoes.PalavraoLivre;
+            _registroDoJogador = Opcoes.GuardarRegistro;
+            PlayerPrefs.DeleteKey("guardar-registro");
             Opcoes.Idioma = "pt-BR";
             Opcoes.Resposta = FormaDeResposta.Voz;
             Opcoes.PalavraoLivre = false;
@@ -462,25 +465,39 @@ namespace TribunalZureta.Testes
         }
 
         [UnityTest]
-        public IEnumerator Opcoes_AbasTrocamSemMouse_EAVaziaNaoAparece()
+        public IEnumerator Opcoes_AbasTrocamSemMouse()
         {
             _menu.TerminarAbertura();
             yield return new WaitForSecondsRealtime(0.5f);
             yield return Apertar("opcoes");
             Assert.IsTrue(Visivel("painel-som"));
             Assert.IsFalse(Visivel("painel-jogo"));
-            Assert.AreEqual(0, _menu.Tela.Q("painel-tela").childCount, "A aba Tela ganhou opções: teste também a passagem por ela.");
-            Assert.IsFalse(Visivel("aba-tela"), "Uma aba sem opções apareceu.");
+            Assert.IsFalse(Visivel("painel-tela"));
 
             foreach (var (direcao, foco, painel) in new[]
             {
                 (NavigationMoveEvent.Direction.Up, "aba-som", "painel-som"), (NavigationMoveEvent.Direction.Left, "aba-som", "painel-som"),
-                (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"), (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Right, "aba-tela", "painel-tela"), (NavigationMoveEvent.Direction.Down, "modo-de-tela", "painel-tela"),
+                (NavigationMoveEvent.Direction.Up, "aba-tela", "painel-tela"),
+                (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"), (NavigationMoveEvent.Direction.Right, "aba-conforto", "painel-conforto"),
+                (NavigationMoveEvent.Direction.Right, "aba-conforto", "painel-conforto"), (NavigationMoveEvent.Direction.Down, "legenda-tamanho", "painel-conforto"),
+                (NavigationMoveEvent.Direction.Down, "legenda-ritmo", "painel-conforto"), (NavigationMoveEvent.Direction.Down, "menos-movimento", "painel-conforto"),
+                (NavigationMoveEvent.Direction.Down, "opcoes-voltar", "painel-conforto"), (NavigationMoveEvent.Direction.Up, "menos-movimento", "painel-conforto"),
+                (NavigationMoveEvent.Direction.Up, "legenda-ritmo", "painel-conforto"), (NavigationMoveEvent.Direction.Up, "legenda-tamanho", "painel-conforto"),
+                (NavigationMoveEvent.Direction.Up, "aba-conforto", "painel-conforto"), (NavigationMoveEvent.Direction.Left, "aba-jogo", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "resposta", "painel-jogo"),
-                (NavigationMoveEvent.Direction.Down, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "botoes-da-partida", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "sem-filtro", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "registro", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "abrir-registros", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "botoes-da-partida", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Right, "rever-guia", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "abrir-registros", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "botoes-da-partida", "painel-jogo"), (NavigationMoveEvent.Direction.Right, "rever-guia", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Right, "rever-guia", "painel-jogo"), (NavigationMoveEvent.Direction.Left, "botoes-da-partida", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Right, "rever-guia", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "opcoes-voltar", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "botoes-da-partida", "painel-jogo"),
-                (NavigationMoveEvent.Direction.Up, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "resposta", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Up, "abrir-registros", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "registro", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Up, "sem-filtro", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "resposta", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Up, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "aba-jogo", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Left, "aba-tela", "painel-tela"),
                 (NavigationMoveEvent.Direction.Left, "aba-som", "painel-som"), (NavigationMoveEvent.Direction.Down, "volume-musica", "painel-som")
             })
             {
@@ -502,7 +519,7 @@ namespace TribunalZureta.Testes
             {
                 Opcoes.Idioma = idioma;
                 _menu.SendMessage("Traduzir");
-                foreach (var aba in new[] { "aba-som", "aba-jogo" })
+                foreach (var aba in new[] { "aba-som", "aba-jogo", "aba-conforto" })
                 {
                     yield return Apertar(aba);
                     var paineis = _menu.Tela.Q("opcoes-paineis").worldBound;
@@ -516,6 +533,81 @@ namespace TribunalZureta.Testes
                         Assert.LessOrEqual(largura, t.contentRect.width + 1f, $"{idioma}: \"{t.text}\" não cabe.");
                     });
                 }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ReverDicas_EsvaziaOGuiaDoSave_EAvisaPorCimaDasOpcoes([Values] bool comSave)
+        {
+            if (comSave)
+            {
+                ServicoPerfil.Abrir(1).EncerrarGuia();
+                Assert.IsTrue(ServicoPerfil.Atual.Salvar(out var erro), erro);
+            }
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Apertar("opcoes");
+            yield return Apertar("aba-jogo");
+            Botao("rever-guia").Focus();
+            foreach (var idioma in Textos.Idiomas)
+            {
+                Opcoes.Idioma = idioma;
+                _menu.SendMessage("Traduzir");
+                yield return Apertar("rever-guia");
+                Assert.IsTrue(AvisoAberto);
+                Assert.AreSame(Botao("voltar"), Foco);
+                var palco = _menu.Tela.Q("palco");
+                Assert.Greater(palco.IndexOf(_menu.Tela.Q("aviso")), palco.IndexOf(_menu.Tela.Q("tela-opcoes")), "O aviso ficou atrás das opções.");
+                var texto = _menu.Tela.Q<Label>("aviso-texto");
+                Assert.AreEqual(Textos.De("opcoes.guia.pronto", idioma), texto.text);
+                Assert.LessOrEqual(texto.MeasureTextSize(texto.text, texto.contentRect.width, VisualElement.MeasureMode.Exactly, 0f, VisualElement.MeasureMode.Undefined).y, texto.contentRect.height + 1f, idioma);
+                yield return Apertar("voltar");
+                Assert.IsFalse(AvisoAberto);
+                Assert.AreSame(Botao("rever-guia"), Foco);
+            }
+            Assert.AreEqual(comSave ? EstadoCarga.Carregado : EstadoCarga.Novo, ServicoPerfil.Resumir(1).Estado, "Rever as dicas não pode criar um save.");
+            foreach (var aviso in GuiaDaPartida.Avisos) Assert.IsFalse(ServicoPerfil.Abrir(1).ViuAviso(aviso), aviso);
+        }
+
+        [UnityTest]
+        public IEnumerator Registro_ComecaDesligado_EOBotaoAbreAPasta()
+        {
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Apertar("opcoes");
+            yield return Apertar("aba-jogo");
+            var registro = _menu.Tela.Q<Seletor>("registro");
+            Assert.IsFalse(Opcoes.GuardarRegistro);
+            Assert.AreEqual("Desligado", registro.Valor);
+            Mover(registro, NavigationMoveEvent.Direction.Right);
+            Assert.IsTrue(Opcoes.GuardarRegistro);
+            Assert.AreEqual("Ligado", registro.Valor);
+
+            var mostrar = RegistrosDaPartida.Mostrar;
+            string aberta = null;
+            RegistrosDaPartida.Mostrar = pasta => aberta = pasta;
+            try { yield return Apertar("abrir-registros"); }
+            finally { RegistrosDaPartida.Mostrar = mostrar; }
+            Assert.AreEqual(System.IO.Path.Combine(_pasta, "registros"), aberta);
+            Assert.IsTrue(System.IO.Directory.Exists(aberta), "Antes da primeira partida, a pasta não existiria.");
+        }
+
+        [UnityTest]
+        public IEnumerator Registro_ValorCabeEntreAsSetas_NosQuatroIdiomas()
+        {
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Apertar("opcoes");
+            yield return Apertar("aba-jogo");
+            var registro = _menu.Tela.Q<Seletor>("registro");
+            float Direita(string linha) => _menu.Tela.Q(linha).Query(className: "seletor-seta").Last().worldBound.xMax;
+            for (var i = 0; i < 8; i++)
+            {
+                yield return null;
+                yield return null;
+                Assert.AreEqual(Direita("palavrao"), Direita("registro"), 1f, $"{Opcoes.Idioma}: \"{registro.Valor}\" empurra a seta.");
+                Mover(registro, NavigationMoveEvent.Direction.Right);
+                if (i % 2 == 1) Mover(_menu.Tela.Q<Seletor>("idioma"), NavigationMoveEvent.Direction.Right);
             }
         }
 
@@ -590,7 +682,7 @@ namespace TribunalZureta.Testes
         {
             var perfil = ServicoPerfil.Abrir(1);
             var catalogo = ServicoPerfil.LerCatalogo();
-            foreach (var (id, veredito) in new[] { ("a", Veredito.Absolvido), ("b", Veredito.Condenado), ("c", Veredito.Condenado) })
+            foreach (var (id, veredito) in new[] { ("a", Veredito.Absolvido), ("b", Veredito.Condenado), ("c", Veredito.Condenado), ("d", Veredito.Condenado) })
                 perfil.RegistrarJulgamento(new ResultadoJulgamento
                 {
                     Id = id, Papel = Papel.Bandido, Veredito = veredito, CasoId = catalogo.Casos[0].Id,
@@ -603,10 +695,12 @@ namespace TribunalZureta.Testes
             Confirmar(Botao("conquistas"));
             yield return null;
             yield return null;
-            var medalhas = _menu.Tela.Q("medalhas");
+            var medalhas = _menu.Tela.Q("medalhas-Carreira");
+            var rolo = _menu.Tela.Q<ScrollView>("medalhas-rolo");
             var situacao = _menu.Tela.Q<Label>("detalhe-situacao");
-            Assert.AreEqual(10, medalhas.childCount);
-            Assert.AreEqual("2 de 10", _menu.Tela.Q<Label>("conquistas-total").text);
+            Assert.AreEqual(25, medalhas.childCount);
+            Assert.IsNull(_menu.Tela.Q("medalhas-CasoDaIA"), "O modo ainda não existe: nada dele aparece.");
+            Assert.AreEqual("3 de 25", _menu.Tela.Q<Label>("conquistas-total").text);
             Assert.AreSame(medalhas[0], Foco);
             StringAssert.StartsWith("Ganha em ", situacao.text);
             Assert.IsFalse(medalhas[0].ClassListContains("medalha--falta"));
@@ -615,26 +709,106 @@ namespace TribunalZureta.Testes
             yield return null;
             Assert.AreSame(medalhas[1], Foco, "Direita não foi para a medalha ao lado.");
             Assert.AreEqual("Cliente da Casa", _menu.Tela.Q<Label>("detalhe-nome").text);
-            Assert.AreEqual("3 de 10", situacao.text);
+            Assert.AreEqual("4 de 10", situacao.text);
             Assert.IsTrue(medalhas[1].ClassListContains("medalha--falta"));
 
-            Mover(FocoAtual, NavigationMoveEvent.Direction.Down);
-            yield return null;
-            Assert.AreSame(medalhas[6], Foco, "Baixo não foi para a medalha de baixo.");
+            // Só com as setas dá para ver a lista inteira.
+            for (var fileira = 1; fileira < 5; fileira++)
+            {
+                Mover(FocoAtual, NavigationMoveEvent.Direction.Down);
+                yield return null;
+                yield return null;
+                Assert.AreSame(medalhas[fileira * 5 + 1], Foco, "Baixo não foi para a medalha de baixo.");
+                var janela = rolo.contentViewport.worldBound;
+                Assert.IsTrue(FocoAtual.worldBound.yMin >= janela.yMin - 1f && FocoAtual.worldBound.yMax <= janela.yMax + 1f, "A selecionada ficou fora da lista: " + FocoAtual.name);
+                Assert.LessOrEqual(FocoAtual.worldBound.xMax, janela.xMax + 1f, FocoAtual.name);
+            }
             Mover(FocoAtual, NavigationMoveEvent.Direction.Down);
             yield return null;
             Assert.AreSame(Botao("conquistas-voltar"), Foco);
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Up);
+            yield return null;
+            Assert.AreSame(medalhas[21], Foco, "De Voltar, cima devolve à última medalha.");
 
+            foreach (var medalha in medalhas.Children()) Assert.IsNotNull(medalha[0].resolvedStyle.backgroundImage.vectorImage, medalha.name);
             var tela = _menu.Tela.Q("palco").worldBound;
-            foreach (var medalha in medalhas.Children())
-            {
-                Assert.IsNotNull(medalha[0].resolvedStyle.backgroundImage.vectorImage, medalha.name);
-                Assert.IsTrue(tela.Overlaps(medalha.worldBound) && medalha.worldBound.yMax < Botao("conquistas-voltar").worldBound.yMin, medalha.name);
-            }
+            Assert.LessOrEqual(rolo.worldBound.yMax, Botao("conquistas-voltar").worldBound.yMin);
+            Assert.LessOrEqual(Botao("conquistas-voltar").worldBound.yMax, tela.yMax, "A placa passou da tela.");
+
+            // Secreta: nem nome, nem quanto falta.
+            medalhas.Q("bandido-pane").Focus();
+            yield return null;
+            Assert.AreEqual("???", _menu.Tela.Q<Label>("detalhe-nome").text);
+            Assert.AreEqual("???", medalhas.Q("bandido-pane").Q<Label>(className: "medalha-nome").text);
+            Assert.AreEqual("Você vai saber quando acontecer.", _menu.Tela.Q<Label>("detalhe-descricao").text);
+            Assert.AreEqual("Reincidente", medalhas.Q("bandido-condenado-tres-vezes").Q<Label>(className: "medalha-nome").text, "Depois de ganha, ela se mostra.");
             Cancelar(FocoAtual);
             yield return null;
             yield return null;
             Assert.AreSame(Botao("conquistas"), Foco);
+        }
+
+        /// <summary>Um save que, com a lista de hoje, já merece quatro conquistas.</summary>
+        private void GuardarSaveAntigo() => Assert.IsTrue(new RepositorioPerfil(_pasta).Salvar(1, new DadosPerfil { Bandido = { SubornosAceitos = 10, ProvasFalsasDerrubadas = 10 } }, out _));
+
+        [UnityTest]
+        public IEnumerator ConquistasJaMerecidas_SaemNumAvisoSo_EOJogoSegue()
+        {
+            GuardarSaveAntigo();
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Apertar("jogar");
+            yield return Apertar("perfil-1");
+            Assert.IsTrue(AvisoAberto);
+            Assert.AreEqual("Conquistas novas", _menu.Tela.Q<Label>("aviso-titulo").text);
+            StringAssert.StartsWith("O que você já fez valeu 4 conquistas: ", _menu.Tela.Q<Label>("aviso-texto").text);
+            Assert.AreSame(Botao("voltar"), Foco);
+            Assert.AreEqual("Continuar", Botao("voltar").text);
+            yield return Apertar("voltar");
+            yield return IrAoMuralEVoltar();
+            yield return Apertar("perfil-1");
+            Assert.IsFalse(AvisoAberto, "O aviso saiu de novo.");
+            yield return IrAoMuralEVoltar();
+        }
+
+        [UnityTest]
+        public IEnumerator ConquistasJaMerecidas_VistasNaLista_LevamAMarcaDeNova()
+        {
+            GuardarSaveAntigo();
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Apertar("conquistas");
+            Assert.AreEqual(4, _menu.Tela.Q("medalhas").Query(className: "medalha-nova").ToList().Count);
+            Cancelar(FocoAtual);
+            yield return null;
+            yield return null;
+            yield return Apertar("conquistas");
+            Assert.AreEqual(0, _menu.Tela.Q("medalhas").Query(className: "medalha-nova").ToList().Count);
+        }
+
+        [UnityTest]
+        public IEnumerator Conquistas_ComOModoDaIA_FicamEmDoisGrupos()
+        {
+            string Texto(string nome) => Resources.Load<TextAsset>("Dados/" + nome).text;
+            var catalogo = Catalogo.Ler(Texto("conteudo"), Texto("conquistas").Replace(", \"aguarda\": true", ""));
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Apertar("conquistas");
+            var lista = new TelaDeConquistas(_menu.Tela.Q("tela-conquistas"), _ => { });
+            lista.Mostrar(Perfil.Abrir(new RepositorioPerfil(_pasta), catalogo, 1));
+            yield return null;
+            yield return null;
+            var (carreira, ia) = (_menu.Tela.Q("medalhas-Carreira"), _menu.Tela.Q("medalhas-CasoDaIA"));
+            Assert.AreEqual((25, 4), (carreira.childCount, ia.childCount));
+            CollectionAssert.AreEqual(new[] { "Carreira", "Caso da IA" }, _menu.Tela.Query<Label>(className: "medalhas-titulo").ToList().ConvertAll(t => t.text));
+
+            carreira[24].Focus();
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Down);
+            yield return null;
+            Assert.AreSame(ia[3], Foco, "A fileira de baixo é mais curta.");
+            Mover(FocoAtual, NavigationMoveEvent.Direction.Up);
+            yield return null;
+            Assert.AreSame(carreira[23], Foco);
         }
 
         [UnityTest]

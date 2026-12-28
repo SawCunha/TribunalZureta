@@ -1,0 +1,33 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="../Menu/Menu.uss" />
+    <ui:Style src="Folha.uss" />
+    <ui:VisualElement name="folha" class="folha" picking-mode="Ignore">
+        <ui:Label name="folha-jogo" class="folha-jogo" picking-mode="Ignore" />
+        <ui:Label name="folha-titulo" class="folha-titulo" picking-mode="Ignore" />
+        <ui:VisualElement class="folha-canto" picking-mode="Ignore">
+            <ui:Label name="folha-numero" class="folha-numero" picking-mode="Ignore" />
+            <ui:Label name="folha-data" class="folha-data" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="folha-dados" class="folha-dados" picking-mode="Ignore">
+            <ui:Label name="folha-caso" class="folha-caso" picking-mode="Ignore" />
+            <ui:Label name="folha-crime" class="folha-dado" picking-mode="Ignore" />
+            <ui:Label name="folha-juiz" class="folha-dado" picking-mode="Ignore" />
+            <ui:Label name="folha-pena" class="folha-dado" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="folha-moldura" picking-mode="Ignore">
+            <ui:VisualElement name="folha-retrato" class="folha-retrato" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="folha-veredito" class="folha-veredito" picking-mode="Ignore" />
+        <ui:VisualElement name="folha-falas" class="folha-falas" picking-mode="Ignore">
+            <ui:VisualElement class="folha-balao folha-balao--reu" picking-mode="Ignore">
+                <ui:Label name="folha-quem-reu" class="folha-quem" picking-mode="Ignore" />
+                <ui:Label name="folha-reu" class="folha-fala" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="folha-resposta" class="folha-balao folha-balao--juiz" picking-mode="Ignore">
+                <ui:Label name="folha-quem-juiz" class="folha-quem" picking-mode="Ignore" />
+                <ui:Label name="folha-fala-juiz" class="folha-fala" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="folha-rodape" class="folha-rodape" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

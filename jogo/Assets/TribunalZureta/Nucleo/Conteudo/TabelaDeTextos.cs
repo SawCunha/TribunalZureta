@@ -19,6 +19,13 @@ namespace TribunalZureta
         /// <summary>Sem tradução, devolve a própria chave: a falha aparece na tela em vez de travar o jogo.</summary>
         public string De(string chave, string idioma) => Achar(chave, idioma) ?? chave;
 
+        /// <summary>Todos os textos de um idioma.</summary>
+        public IEnumerable<string> Todos(string idioma)
+        {
+            foreach (var chave in _textos.Keys)
+                if (Achar(chave, idioma) is string texto) yield return texto;
+        }
+
         // Sem o texto da região, vale o da língua: "es-ES" lê "es".
         private string Achar(string chave, string idioma)
         {

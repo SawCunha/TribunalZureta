@@ -14,4 +14,10 @@
 #cortina-dir { position: absolute; left: 1740.0px; top: 0.0px; width: 350px; height: 1080px; transform-origin: 100% 50%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/cortina-dir.svg"); }
 #bambolina { position: absolute; left: 0.0px; top: 0.0px; width: 1920px; height: 130px; transform-origin: 50% 50%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Jogo/Tribunal/Arte/bambolina.svg"); }
 #narrador { position: absolute; left: -92.0px; top: 513.0px; width: 420px; height: 462px; transform-origin: 50% 100%; rotate: 0deg; }
+#plateia { position: absolute; left: 1690.0px; top: 555.0px; width: 230px; height: 420px; transform-origin: 50% 100%; rotate: 0deg; }
 #balcao { position: absolute; left: 0.0px; top: 915.0px; width: 1920px; height: 170px; transform-origin: 50% 50%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Jogo/Menu/Arte/balcao.svg"); }
+#sombra-testemunha { position: absolute; left: 245.0px; top: 674.0px; width: 330px; height: 40px; transform-origin: 50% 50%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Resources/Comum/Efeitos/sombra.svg"); }
+#sombra-objeto { position: absolute; left: 1365.0px; top: 706.0px; width: 290px; height: 28px; transform-origin: 50% 50%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Resources/Comum/Efeitos/sombra.svg"); }
+#sombra-narrador { position: absolute; left: -15.0px; top: 930.0px; width: 330px; height: 26px; transform-origin: 50% 50%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Resources/Comum/Efeitos/sombra.svg"); }
+#luz { position: absolute; left: 0.0px; top: 0.0px; width: 1920px; height: 1080px; transform-origin: 50% 50%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Resources/Comum/Efeitos/luz.svg"); }
+#balao { position: absolute; left: 1128.0px; top: 116.0px; width: 152px; height: 112px; transform-origin: 10% 90%; rotate: 0deg; background-image: url("project://database/Assets/TribunalZureta/Resources/Comum/Efeitos/balao.svg"); }

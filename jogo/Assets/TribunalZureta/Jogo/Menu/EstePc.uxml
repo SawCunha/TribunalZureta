@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Label name="pc-resultado" class="pc-resultado" picking-mode="Ignore" />
+    <ui:Label name="pc-detalhe" class="pc-detalhe" picking-mode="Ignore" />
+    <ui:VisualElement class="pc-botoes">
+        <ui:Button name="conferir-pc" text="#pc.conferir" class="pc-botao" />
+        <ui:Button name="copiar-diagnostico" text="#pc.copiar" class="pc-botao" />
+    </ui:VisualElement>
+</ui:UXML>
