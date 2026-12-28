@@ -110,6 +110,7 @@ namespace TribunalZureta.Testes
 
         private string _pasta, _idiomaDoJogador;
         private FormaDeResposta _respostaDoJogador;
+        private bool _registroDoJogador;
         private BotoesFalsos _botoes;
         private MotorFalso _motor;
         private MicrofoneFalso _microfone;
@@ -126,6 +127,8 @@ namespace TribunalZureta.Testes
             Opcoes.Idioma = "pt-BR";
             _respostaDoJogador = Opcoes.Resposta;
             Opcoes.Resposta = FormaDeResposta.Texto;
+            _registroDoJogador = Opcoes.GuardarRegistro;
+            Opcoes.GuardarRegistro = false;
             ServicoPerfil.Abrir(1);
             _caso = ServicoPerfil.LerCatalogo().Casos[0];
             Partida.CasoId = _caso.Id;
@@ -145,6 +148,8 @@ namespace TribunalZureta.Testes
             JulgamentoEmCena.CriarMotor = null;
             JulgamentoEmCena.CriarMicrofone = null;
             Opcoes.Resposta = _respostaDoJogador;
+            Opcoes.GuardarRegistro = _registroDoJogador;
+            Assert.IsTrue(GravadorDoRegistro.Fila.Wait(5000), "O registro não acabou de gravar.");
             JulgamentoEmCena.Leitura = 1f;
             _botoes.Dispose();
             if (_idiomaDoJogador == null) PlayerPrefs.DeleteKey("idioma");
@@ -1193,6 +1198,96 @@ namespace TribunalZureta.Testes
                 Assert.Less(Peca("painel").worldBound.yMax, Peca("acoes").worldBound.yMin, idioma);
                 Assert.IsFalse(Peca("painel").worldBound.Overlaps(Peca("legenda").worldBound), idioma);
             }
+        }
+
+        // ---- Registro da partida ----
+
+        private RegistroDaPartida Registro(out string texto)
+        {
+            Assert.IsTrue(GravadorDoRegistro.Fila.Wait(5000), "O registro não acabou de gravar.");
+            var arquivo = System.IO.Directory.GetFiles(RegistrosDaPartida.Pasta).Single();
+            return RegistroDaPartida.Ler(texto = System.IO.File.ReadAllText(arquivo));
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator Registro_ContaAPartidaInteira_ESegueNoOutroDia()
+        {
+            Opcoes.GuardarRegistro = true;
+            _motor.Jogada = "A";
+            yield return Abrir();
+            yield return Falar("Essa prova é falsa.");
+            yield return Ate(() => MinhaVez, "o juiz responder");
+            var parou = Registro(out _);
+            Assert.IsFalse(parou.Terminada);
+            Assert.AreEqual((Fase.Interrogatorio, 2, 1), (parou.Fase, parou.NaFase, parou.Falas));
+
+            yield return SairEVoltar();
+            yield return Confirmar(Peca("escolha-0"));
+            _motor.Jogada = "G";
+            yield return FalarAteAPlaca(n => "Que tribunal bagunçado, número " + n);
+            Assert.AreEqual("Aceitar ou recorrer?", Texto("papel-titulo"));
+            Assert.AreEqual(Fase.Sentenca, Registro(out _).Fase);
+            yield return Confirmar(Peca("escolha-2"));
+            yield return Ate(() => MinhaVez, "o novo juiz assumir");
+            _motor.Jogada = "J";
+            yield return FalarAteAPlaca(n => $"Eu estava com a minha avó número {n} o tempo todo, de verdade mesmo.");
+
+            var r = Registro(out var texto);
+            Assert.IsTrue(r.Terminada && r.EncerrouPorPaciencia);
+            Assert.AreEqual(2, r.Sessoes.Count);
+            Assert.AreEqual(LadoDaTestemunha.Favor, r.LadoDaOculta);
+            var falas = r.Linhas.Where(l => l.Tipo == TipoDeLinha.Fala).ToList();
+            Assert.AreEqual("Essa prova é falsa.", falas[0].Texto);
+            Assert.AreEqual(FormaDeResposta.Texto, falas[0].Por, "O que veio de antes de sair se perdeu.");
+            foreach (var fala in falas)
+            {
+                Assert.IsNotNull(fala.Segundos);
+                Assert.AreEqual("Prossiga, réu.", fala.Juiz?.Texto, "Fala " + fala.Fala);
+            }
+            Assert.AreEqual(3, r.FalasNoRecurso);
+            Assert.IsNotNull(r.Linhas.Single(l => l.Tipo == TipoDeLinha.DefesaRecusada).Texto);
+            Assert.IsTrue(r.Linhas.Any(l => l.Tipo == TipoDeLinha.Juiz && l.Juiz.Texto == "Prossiga, réu."));
+            StringAssert.DoesNotContain(_pasta, texto);
+            StringAssert.DoesNotContain(Environment.UserName, texto);
+        }
+
+        [UnityTest]
+        public IEnumerator Registro_Desligado_NaoCriaNada()
+        {
+            yield return Abrir();
+            yield return Falar("Sou inocente.");
+            yield return Ate(() => MinhaVez, "o juiz responder");
+            Assert.IsFalse(System.IO.Directory.Exists(RegistrosDaPartida.Pasta));
+        }
+
+        [UnityTest]
+        public IEnumerator Registro_QueNaoGrava_NaoParaAPartida()
+        {
+            Opcoes.GuardarRegistro = true;
+            System.IO.File.WriteAllText(RegistrosDaPartida.Pasta, "no lugar da pasta há um arquivo");
+            for (var n = 0; n < 2; n++) LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("registro da partida não foi gravado"));
+            yield return Abrir();
+            yield return Falar("Sou inocente.");
+            yield return Ate(() => MinhaVez, "o juiz responder");
+            Assert.IsTrue(GravadorDoRegistro.Fila.Wait(5000));
+            Assert.IsNotNull(ServicoPerfil.Abrir(1).Andamento(_caso.Id), "O save também deixou de ser gravado.");
+        }
+
+        [UnityTest]
+        public IEnumerator Registro_ContaAIaQueFalhou_ENaoAFalaQueNaoValeu()
+        {
+            Opcoes.GuardarRegistro = true;
+            yield return Abrir();
+            _motor.FalhaAoReconhecer = true;
+            yield return Falar("Sou inocente.");
+            yield return Ate(() => MinhaVez, "a vez voltar");
+            _motor.FalhaAoReconhecer = false;
+            yield return Falar("Repito: sou inocente.");
+            yield return Ate(() => MinhaVez, "o juiz responder");
+            var r = Registro(out var texto);
+            Assert.AreEqual("Repito: sou inocente.", r.Linhas.Single(l => l.Tipo == TipoDeLinha.Fala).Texto);
+            Assert.AreEqual(1, r.Linhas.Count(l => l.Juiz?.Falhou == true));
+            StringAssert.Contains("A IA falhou", texto);
         }
     }
 }

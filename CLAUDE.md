@@ -50,6 +50,8 @@ Os textos dos casos vêm de `docs/casos/<id>/pt-BR.md`: e das traduções ao lad
 
 O que o jogo pede à LLM fica em `Resources/Dados/direcao-<idioma>.json`: chave nova entra nos quatro. As fichas que ela lê saem de `scripts/gerar-juizes.py`.
 
+O registro opcional de cada partida é montado em `Nucleo/Registro/`; ver "No código" de `docs/jogo/tribunal.md`.
+
 As regras do julgamento ficam em `Nucleo/Julgamento/` e os números de equilíbrio, em `Resources/Dados/regras-do-tribunal.json`; como usar, em "No código" de `docs/jogo/tribunal.md`. Antes de mudar um número, simule: `dotnet run --project scripts/equilibrio`.
 
 O motor de IA (LLM, voz e ouvido) está pronto e testado no Linux; leia `docs/tecnico/motor.md` antes de usá-lo ou mudá-lo. `Motor/` também é C# puro: abre os servidores locais e o sherpa-onnx de `Plugins/`; a conversa fica em `Nucleo/Conversa/` e a ligação com a cena, em `Jogo/Voz/`. `dotnet run --project scripts/motor` testa tudo com os modelos de verdade, mesmo com o editor aberto.

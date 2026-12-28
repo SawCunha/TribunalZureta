@@ -13,7 +13,7 @@ namespace TribunalZureta.Testes
 
         private int _musicaDoJogador, _efeitosDoJogador, _perfilDoJogador;
         private string _idiomaDoJogador, _pasta;
-        private bool _palavraoDoJogador;
+        private bool _palavraoDoJogador, _registroDoJogador;
         private FormaDeResposta _respostaDoJogador;
 
         [TearDown]
@@ -26,6 +26,7 @@ namespace TribunalZureta.Testes
             else Opcoes.Idioma = _idiomaDoJogador;
             Opcoes.Resposta = _respostaDoJogador;
             Opcoes.PalavraoLivre = _palavraoDoJogador;
+            Opcoes.GuardarRegistro = _registroDoJogador;
             Opcoes.Salvar();
             if (_perfilDoJogador == 0) PlayerPrefs.DeleteKey("ultimo-perfil");
             else Opcoes.UltimoPerfil = _perfilDoJogador;
@@ -48,6 +49,8 @@ namespace TribunalZureta.Testes
             _idiomaDoJogador = PlayerPrefs.HasKey("idioma") ? Opcoes.Idioma : null;
             _respostaDoJogador = Opcoes.Resposta;
             _palavraoDoJogador = Opcoes.PalavraoLivre;
+            _registroDoJogador = Opcoes.GuardarRegistro;
+            PlayerPrefs.DeleteKey("guardar-registro");
             Opcoes.Idioma = "pt-BR";
             Opcoes.Resposta = FormaDeResposta.Voz;
             Opcoes.PalavraoLivre = false;
@@ -477,8 +480,10 @@ namespace TribunalZureta.Testes
                 (NavigationMoveEvent.Direction.Up, "aba-som", "painel-som"), (NavigationMoveEvent.Direction.Left, "aba-som", "painel-som"),
                 (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"), (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "resposta", "painel-jogo"),
-                (NavigationMoveEvent.Direction.Down, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "botoes-da-partida", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "registro", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "abrir-registros", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "botoes-da-partida", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "opcoes-voltar", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "botoes-da-partida", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Up, "abrir-registros", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "registro", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Up, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "resposta", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Up, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "aba-jogo", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Left, "aba-som", "painel-som"), (NavigationMoveEvent.Direction.Down, "volume-musica", "painel-som")
@@ -516,6 +521,48 @@ namespace TribunalZureta.Testes
                         Assert.LessOrEqual(largura, t.contentRect.width + 1f, $"{idioma}: \"{t.text}\" não cabe.");
                     });
                 }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator Registro_ComecaDesligado_EOBotaoAbreAPasta()
+        {
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Apertar("opcoes");
+            yield return Apertar("aba-jogo");
+            var registro = _menu.Tela.Q<Seletor>("registro");
+            Assert.IsFalse(Opcoes.GuardarRegistro);
+            Assert.AreEqual("Desligado", registro.Valor);
+            Mover(registro, NavigationMoveEvent.Direction.Right);
+            Assert.IsTrue(Opcoes.GuardarRegistro);
+            Assert.AreEqual("Ligado", registro.Valor);
+
+            var mostrar = RegistrosDaPartida.Mostrar;
+            string aberta = null;
+            RegistrosDaPartida.Mostrar = pasta => aberta = pasta;
+            try { yield return Apertar("abrir-registros"); }
+            finally { RegistrosDaPartida.Mostrar = mostrar; }
+            Assert.AreEqual(System.IO.Path.Combine(_pasta, "registros"), aberta);
+            Assert.IsTrue(System.IO.Directory.Exists(aberta), "Antes da primeira partida, a pasta não existiria.");
+        }
+
+        [UnityTest]
+        public IEnumerator Registro_ValorCabeEntreAsSetas_NosQuatroIdiomas()
+        {
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Apertar("opcoes");
+            yield return Apertar("aba-jogo");
+            var registro = _menu.Tela.Q<Seletor>("registro");
+            float Direita(string linha) => _menu.Tela.Q(linha).Query(className: "seletor-seta").Last().worldBound.xMax;
+            for (var i = 0; i < 8; i++)
+            {
+                yield return null;
+                yield return null;
+                Assert.AreEqual(Direita("palavrao"), Direita("registro"), 1f, $"{Opcoes.Idioma}: \"{registro.Valor}\" empurra a seta.");
+                Mover(registro, NavigationMoveEvent.Direction.Right);
+                if (i % 2 == 1) Mover(_menu.Tela.Q<Seletor>("idioma"), NavigationMoveEvent.Direction.Right);
             }
         }
 

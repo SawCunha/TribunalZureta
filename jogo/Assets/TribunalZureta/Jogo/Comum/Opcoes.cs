@@ -18,6 +18,7 @@ namespace TribunalZureta
         private const string ChavePerfil = "ultimo-perfil";
         private const string ChaveResposta = "resposta";
         private const string ChavePalavrao = "palavrao-livre";
+        private const string ChaveRegistro = "guardar-registro";
 
         public static int VolumeMusica
         {
@@ -61,6 +62,13 @@ namespace TribunalZureta
         {
             get => PlayerPrefs.GetInt(ChavePalavrao, 0) == 1;
             set => PlayerPrefs.SetInt(ChavePalavrao, value ? 1 : 0);
+        }
+
+        /// <summary>Guarda um arquivo por partida, só neste computador; ver <see cref="RegistrosDaPartida"/>. Vale para o próximo julgamento que abrir.</summary>
+        public static bool GuardarRegistro
+        {
+            get => PlayerPrefs.GetInt(ChaveRegistro, 0) == 1;
+            set => PlayerPrefs.SetInt(ChaveRegistro, value ? 1 : 0);
         }
 
         /// <summary>Nome do microfone, ou vazio para o padrão do sistema. Para gravar, use <see cref="Microfones.ParaGravar"/>.</summary>

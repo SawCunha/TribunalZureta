@@ -378,6 +378,17 @@
     overflow: hidden;
 }
 
+/* Para "Guardar registro das partidas" caber: o valor dele é curto. */
+.seletor--rotulo-longo .seletor-rotulo {
+    width: 540px;
+    min-width: 540px;
+    font-size: 32px;
+}
+
+.seletor--rotulo-longo .seletor-valor {
+    font-size: 32px;
+}
+
 .seletor--acao .seletor-seta {
     display: none;
 }

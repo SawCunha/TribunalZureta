@@ -9,7 +9,7 @@ namespace TribunalZureta
         private readonly VisualElement _raiz;
         private readonly Action _aoMudarVolume;
         private readonly Action _aoMudarIdioma, _aoMudarResposta;
-        private readonly Seletor _resposta, _palavrao;
+        private readonly Seletor _resposta, _palavrao, _registro;
         private readonly AparelhosDeSom _aparelhos;
         private readonly Abas _abas;
 
@@ -46,6 +46,13 @@ namespace TribunalZureta
                 Opcoes.PalavraoLivre = i == 1;
                 _aoMudarVolume();
             };
+            _registro = raiz.Q<Seletor>("registro");
+            _registro.Mudou += i =>
+            {
+                Opcoes.GuardarRegistro = i == 1;
+                _aoMudarVolume();
+            };
+            raiz.Q<Button>("abrir-registros").clicked += RegistrosDaPartida.AbrirPasta;
             _aparelhos = new AparelhosDeSom(raiz.Q<Seletor>("saida"), raiz.Q<Seletor>("microfone"), aoMudarVolume, aoMudarVolume);
             _abas = new Abas(raiz.Q("opcoes-abas"), raiz.Q("opcoes-paineis"));
             Traduzir();
@@ -67,6 +74,7 @@ namespace TribunalZureta
         {
             _resposta.Definir(new[] { Textos.De("opcoes.resposta.voz"), Textos.De("opcoes.resposta.texto") }, (int)Opcoes.Resposta);
             _palavrao.Definir(new[] { Textos.De("opcoes.palavrao.bloqueado"), Textos.De("opcoes.palavrao.livre") }, Opcoes.PalavraoLivre ? 1 : 0);
+            _registro.Definir(new[] { Textos.De("opcoes.registro.desligado"), Textos.De("opcoes.registro.ligado") }, Opcoes.GuardarRegistro ? 1 : 0);
             foreach (var nome in new[] { "volume-musica", "volume-efeitos", "volume-voz" }) MostrarVolume(nome);
             _aparelhos.Mostrar();
         }

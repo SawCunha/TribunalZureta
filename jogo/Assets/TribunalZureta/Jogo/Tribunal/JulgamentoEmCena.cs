@@ -54,6 +54,7 @@ namespace TribunalZureta
         private bool _continuando; // a cena ainda não chegou ao ponto em que o julgamento guardado parou
         private bool _guardado;
         private FormaDeResposta _resposta; // uma só até o fim, inclusive no recurso
+        private GravadorDoRegistro _registro; // null se o jogador não o ligou
 
         private readonly StringBuilder _dizendo = new StringBuilder();
         private readonly List<string> _provas = new List<string>();
@@ -66,6 +67,7 @@ namespace TribunalZureta
         private bool _minhaVez, _consultou, _apertouFalar;
         private string _dita;
         private int _semOuvir; // tentativas seguidas
+        private float _abriuAVez, _tempoDaVez; // o juiz pode interromper a vez para cobrar, e ela continua depois
 
         private Julgamento J => _sessao.Julgamento;
         private CancellationToken Sinal { get; set; }
@@ -227,17 +229,32 @@ namespace TribunalZureta
             _temVoz = _motor.Locutor != null;
             if (guardada != null) _depoimento = DepoimentoOculto.Todos.First(d => d.Id == guardada.Diario.Depoimento);
             var causa = new Causa(TextosDaIA.Ler(ServicoPerfil.LerTexto(TextosDaIA.Caminho(_idioma))), _caso, n => Textos.De("artigo." + n, _idioma), _depoimento);
-            var julgamento = Julgamento.Abrir(_regras, guardada?.Diario ?? new DiarioDoJulgamento
+            var diario = guardada?.Diario ?? new DiarioDoJulgamento
             {
                 CasoId = Partida.CasoId, JuizId = Partida.OponenteId, Papel = Partida.Papel, Idioma = idioma,
                 Depoimento = _depoimento.Id, Semente = new System.Random().Next(), Desvios = true
-            });
+            };
+            var julgamento = Julgamento.Abrir(_regras, diario);
             _sessao = new SessaoDoTribunal(julgamento, _motor.Llm, causa,
                 id => FichaDoJuiz.Ler(ServicoPerfil.LerTexto(FichaDoJuiz.Caminho(id, _idioma))),
                 interprete => new Conversa(_motor.Llm, interprete, _temVoz ? _motor.Locutor : null),
                 idioma, Opcoes.PalavraoLivre, id => VozDe(id, aoVivo: true), guardada?.Sessao);
+            if (Opcoes.GuardarRegistro) AbrirRegistro(guardada == null ? null : diario.Id);
             _quadro.Avisar(null);
             return true;
+        }
+
+        /// <param name="continuando">Id do julgamento guardado, ou null se este começa agora.</param>
+        private void AbrirRegistro(string continuando)
+        {
+            _perfil.Estatisticas(Partida.Papel).Casos.TryGetValue(Partida.CasoId, out var antes);
+            _registro = new GravadorDoRegistro(_regras, _caso, new Anotacoes
+            {
+                VersaoDoJogo = Application.version, Idioma = _idioma, NomeDoCaso = Textos.De($"caso.{Partida.CasoId}.nome", "pt-BR"),
+                Nomes = _catalogo.Personagens.ToDictionary(p => p.Id, p => p.Nome),
+                PartidasAntes = antes?.Julgamentos ?? 0, JaVencido = _perfil.CasoVencido(Partida.Papel, Partida.CasoId)
+            });
+            if (continuando != null) _registro.Continuar(J, continuando);
         }
 
         // ---- Jornal do carregamento ----
@@ -439,6 +456,7 @@ namespace TribunalZureta
             await LerAsync("partida.narrador", new[] { TextoDaPena() }, VozDe("narrador"), false, "lendo");
             await JuizAsync(_sessao.ComentarSentencaAsync);
             await DizerBordaoAsync(_sessao.Juiz.Sentenca);
+            _registro?.Gravar(J.Diario());
         }
 
         private async Task RecorrerAsync(Recurso recurso)
@@ -465,6 +483,7 @@ namespace TribunalZureta
         private async Task EncerrarAsync()
         {
             GuardarArtigos();
+            _registro?.Gravar(J.Diario());
             var r = J.Resultado();
             var resumo = _perfil.RegistrarJulgamento(r);
             var absolvido = r.Veredito == Veredito.Absolvido;
@@ -540,6 +559,7 @@ namespace TribunalZureta
         {
             var fase = J.Fase;
             var calado = 0f;
+            _tempoDaVez = 0f;
             _dita = null;
             AbrirVez();
             try
@@ -550,6 +570,8 @@ namespace TribunalZureta
                     if (_dita != null)
                     {
                         _quadro.Legendar(Textos.De("partida.voce"), _dita);
+                        FecharVez();
+                        _registro?.ReuRespondeu(J.Acoes, _tempoDaVez, _resposta, _dita);
                         return _dita;
                     }
                     if (_apertouFalar)
@@ -589,6 +611,7 @@ namespace TribunalZureta
         {
             GuardarPartida();
             _minhaVez = true;
+            _abriuAVez = Time.realtimeSinceStartup;
             _apertouFalar = false;
             var porVoz = _resposta == FormaDeResposta.Voz;
             _quadro.Avisar(porVoz ? "partida.sua-vez.voz" : "partida.sua-vez.texto");
@@ -602,6 +625,7 @@ namespace TribunalZureta
         {
             if (!_minhaVez || Saiu) return;
             _minhaVez = false;
+            _tempoDaVez += Time.realtimeSinceStartup - _abriuAVez;
             _quadro.Avisar(null);
             _cena.Acoes.Ligar(AcaoRapida.Falar, null);
             _cena.Acoes.Ligar(AcaoRapida.Escrever, null);
@@ -800,6 +824,7 @@ namespace TribunalZureta
             _comecouAFalar = 0f;
             _quadro.Avisar("partida.pensando");
             _boca = Boca.Juiz;
+            var (acao, pediu, falhou) = (J.Acoes, Time.realtimeSinceStartup, false);
             try
             {
                 await falar(AoFalar(true), Sinal);
@@ -810,12 +835,15 @@ namespace TribunalZureta
             {
                 Debug.LogWarning("A IA falhou: " + e.Message);
                 _quadro.Avisar("partida.engasgou");
+                falhou = true;
                 await Task.Delay(Milissegundos(2f), Sinal);
             }
             finally
             {
                 _boca = Boca.Ninguem;
             }
+            _registro?.JuizFalou(acao, J.Acoes > acao, _dizendo.ToString(), _dizendo.Length == 0 ? (double?)null : _comecouAFalar - pediu,
+                Time.realtimeSinceStartup - pediu, falhou);
             AtualizarPainel();
             GuardarArtigos();
         }
@@ -894,6 +922,7 @@ namespace TribunalZureta
         {
             _perfil.GuardarAndamento(new PartidaSalva { Diario = J.Diario(), Sessao = _sessao.Guardar(), Idioma = _idioma, Resposta = _resposta });
             _guardado = Salvar();
+            _registro?.Gravar(J.Diario());
         }
 
         private bool Salvar()

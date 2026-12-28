@@ -26,6 +26,15 @@ namespace TribunalZureta
 
         public static string Escrever(object valor) => JsonConvert.SerializeObject(valor, Opcoes());
 
+        /// <summary>Numa linha só e sem os campos vazios, para arquivos com um objeto por linha.</summary>
+        public static string EscreverLinha(object valor)
+        {
+            var opcoes = Opcoes();
+            opcoes.Formatting = Formatting.None;
+            opcoes.NullValueHandling = NullValueHandling.Ignore;
+            return JsonConvert.SerializeObject(valor, opcoes);
+        }
+
         public static T Ler<T>(string texto) => JsonConvert.DeserializeObject<T>(texto, Opcoes());
 
         public static JObject LerArvore(string texto) => JsonConvert.DeserializeObject<JObject>(texto, Opcoes());

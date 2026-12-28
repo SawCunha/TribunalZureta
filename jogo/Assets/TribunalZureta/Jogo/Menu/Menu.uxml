@@ -92,6 +92,10 @@
                             <TribunalZureta.Seletor name="idioma" rotulo="#opcoes.idioma" class="seletor--medio" />
                             <TribunalZureta.Seletor name="resposta" rotulo="#opcoes.resposta" />
                             <TribunalZureta.Seletor name="palavrao" rotulo="#opcoes.palavrao" />
+                            <TribunalZureta.Seletor name="registro" rotulo="#opcoes.registro" class="seletor--rotulo-longo" />
+                            <ui:Button name="abrir-registros" text="#opcoes.registro.pasta" class="linha-abrir">
+                                <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
+                            </ui:Button>
                             <ui:Button name="botoes-da-partida" text="#opcoes.botoes" class="linha-abrir">
                                 <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
                             </ui:Button>

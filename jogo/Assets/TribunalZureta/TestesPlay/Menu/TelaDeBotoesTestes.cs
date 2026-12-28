@@ -55,7 +55,7 @@ namespace TribunalZureta.Testes
             yield return Teclar(Key.UpArrow);
             yield return Teclar(Key.RightArrow);
             Assert.AreEqual("aba-jogo", Foco);
-            for (var i = 0; i < 4; i++) yield return Teclar(Key.DownArrow);
+            for (var i = 0; i < 6; i++) yield return Teclar(Key.DownArrow);
             Assert.AreEqual("botoes-da-partida", Foco);
             yield return Teclar(Key.Enter);
             Assert.IsTrue(Aberta("tela-botoes"));

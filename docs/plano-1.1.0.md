@@ -15,16 +15,17 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 1, Microfônio aparece:** pronto em 27/12/2026; falta ver a boca com a voz de verdade.
 - **Item 2, Microfônio anuncia o depoimento:** pronto em 28/12/2026, com EditMode 474 de 474 e PlayMode 89 de 91 (os 2 pulados usam as IAs de verdade). Falta o usuário ouvir os nomes.
 - **Item 3, elogio a uma peça:** pronto em português em 27/12/2026; inglês e espanhol seguem no item 25.
+- **Item 4, registro da partida:** pronto em 28/12/2026. Com os itens 4, 15, 22 e 25 juntos: EditMode 571 de 571 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 15, testar som e microfone:** pronto em 28/12/2026, com EditMode 493 de 493 e PlayMode 113 de 116 (3 pulados usam as IAs de verdade). Falta testar com microfone.
 - **Item 22, voz ou texto:** pronto em 28/12/2026, com EditMode 482 de 482 e PlayMode 99 de 102 (3 pulados usam as IAs de verdade). O save já está na versão 8. Falta testar com ouvido e microfone de verdade.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
-**Retomado em 28/12/2026.** Etapa 1: falta o item 25. Etapa 2 começada pelo item 4.
+**Retomado em 28/12/2026.** Etapa 1: falta o item 25. Etapa 2: faltam as 3 partidas do usuário. Etapa 3 começada pelo item 7.
 
 | Item | Onde está | O que falta |
 |---|---|---|
-| 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos e rodar os testes com os itens 4, 15 e 22 juntos |
-| 4 | Nesta branch | Em andamento |
+| 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
+| 7 | Nesta branch | Em andamento |
 
 - **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
@@ -242,12 +243,20 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - O arquivo mostra o lado da testemunha oculta. **A tela continua sem mostrar**, como decidido.
 
 **Tarefas**
-- [ ] `Nucleo/Julgamento/`: montar o registro em C# puro, com teste
-- [ ] `Jogo/`: gravar fora da thread principal; falha ao gravar nunca interrompe a partida
-- [ ] Opção e botão "Abrir pasta" nas Opções
-- [ ] Guardar só os 20 últimos
+- [x] `Nucleo/Julgamento/`: montar o registro em C# puro, com teste
+- [x] `Jogo/`: gravar fora da thread principal; falha ao gravar nunca interrompe a partida
+- [x] Opção e botão "Abrir pasta" nas Opções
+- [x] Guardar só os 20 últimos
 
 **Pronto quando** uma partida inteira gera um arquivo que explica a sentença sem abrir o código.
+
+**Situação:** pronto em 28/12/2026. Como ficou:
+- Um arquivo por partida, em `registros/`, na pasta de dados: em cima, a explicação para gente; embaixo, um JSON por linha, para o item 5. Continuar outro dia e recorrer seguem no mesmo arquivo.
+- O texto é sempre em português; as falas ficam no idioma da partida. O topo avisa que há segredos do caso.
+- A opção é lida quando o julgamento abre: ligar no meio só vale na próxima vez.
+- A aba Jogo das Opções está cheia, com 6 linhas: outra opção ali pede rever o espaço.
+
+Falta conferir com IA, voz e microfone de verdade (os tempos), "Abrir pasta" no sistema e tudo no Windows.
 
 ## 5. Simulador de equilíbrio
 **P0. [Interno].** Trazer para o repositório a medição deste plano.
@@ -911,7 +920,7 @@ Falta:
 - **Falta o terceiro critério:** o juiz ainda entrega, às vezes, a prova falsa, a brecha ou o lado da testemunha, quando o réu pergunta direto. Em correção, no código.
 - **Falta em inglês** 1 elogio para a meta do item 3.
 - **Decisões do Claude:** 2 perguntas pedem até 3 frases, e 3 ou mais, até 4; pergunta que só pesca a resposta vale como improviso; uma segunda leitura curta confere a jogada e custa de 0,2 a 0,3 s.
-- **Testes:** EditMode 535 de 535 e PlayMode 89 de 91 (2 pulados), mas antes de juntar os itens 15 e 22.
+- **Testes:** EditMode 535 de 535 e PlayMode 89 de 91 (2 pulados); depois, junto com os itens 4, 15 e 22, também sem falhas.
 
 ## 26. Juiz com memória, sentença pessoal e pular a fala
 **P1. [Aprovado].** Vale igual na carreira e no caso criado pela IA (item 17).
