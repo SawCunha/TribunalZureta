@@ -51,6 +51,9 @@ Os juízes prontos ficam em `docs/personagens/indice.md` e servem de exemplo. As
 
 As falas de exemplo servem para a IA imitar o jeito de falar.
 
+## Desenho
+Boca ou olho próprios, fora das peças de `arte/personagens/comum/`, precisam das três bocas (`fala` igual a `False`, `MEIA` ou `True`) e dos olhos de `pecas.momento` (piscando e pensando). Rosto de peça, que não deve piscar, entra em `SEM_PISCAR`, em `gerar_personagens.py`.
+
 ## Conferir antes de aprovar
 - [ ] Dá para saber quem é sem ver o nome, só pela fala
 - [ ] Nome, voz e ponto fraco diferentes dos outros juízes
