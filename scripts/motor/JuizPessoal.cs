@@ -130,7 +130,7 @@ internal static class JuizPessoal
             var gramatica = opcoes.Gramatica;
             if (gramatica == null) return _llm.GerarAsync(mensagens, opcoes, aoReceber, cancelar);
             // "[1-" são as segundas leituras: a última opção deixa valer a primeira.
-            aoReceber(gramatica.StartsWith("root ::= [1-", StringComparison.Ordinal) ? (gramatica.Contains("3") ? "3" : "2") : gramatica == "root ::= [A-C]" ? Reacao : Jogada);
+            aoReceber(gramatica.StartsWith("root ::= [1-", StringComparison.Ordinal) ? (gramatica.Contains("6") ? "6" : gramatica.Contains("3") ? "3" : "2") : gramatica == "root ::= [A-C]" ? Reacao : Jogada);
             return Task.CompletedTask;
         }
     }

@@ -22,6 +22,10 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 
 **Pular a narração:** na primeira vez que o jogador joga cada caso, não pode pular. Ao repetir o mesmo caso, pode. O jogo precisa salvar quais casos já foram jogados. A duração atual (cerca de 76 s) fica.
 
+**Pular a fala do juiz:** pode sempre. O primeiro toque cala a voz e mostra o texto inteiro; o segundo passa. A IA termina de escrever, e nada muda nos pontos nem no que o juiz lembra.
+
+**O juiz lembra do réu:** ao abrir o julgamento ou assumir o recurso, ele brinca com quantas vezes já julgou o réu, o último caso e como terminou. Se o narrador já fez a piada de quem perdeu este caso, ele não faz a dele. Na sentença, cita a fala que mais ajudou o réu, ou a que mais pesou contra ele. Palavrão e ofensa grave nunca são repetidos.
+
 **Depoimento:** alguns casos têm uma testemunha absurda. Se ela não fala, o narrador lê o depoimento no interrogatório. Antes, ele anuncia de quem é; durante a leitura, a legenda vira "Depoimento: o pombo"; no fim, avisa que voltou a ser ele. O anúncio sempre sai, e quem pula o depoimento não ouve o fecho.
 
 **Lado da testemunha (decidido pelo usuário em 27/12/2026):** a cada julgamento, o jogo sorteia se a testemunha está a favor, neutra ou contra **o jogador** (`Testemunha.Sortear`, mesma chance para os três; fica em `Partida.Testemunha`).
@@ -114,7 +118,9 @@ Na cena, `TribunalEmCena.Acoes.Ligar(AcaoRapida.X, metodo)` acende um botão da 
 
 **Pausa:** Esc ou voltar abre "Julgamento em pausa" (`JulgamentoEmPausa.cs`). Param a voz, a legenda e o relógio do silêncio; a LLM e a transcrição terminam por trás, e o que trouxerem espera. Tempo de partida se mede com `Agora`, nunca com `Time.realtimeSinceStartup`, e quem abre placa ou começa fala nova chama `EsperarPausaAsync` antes.
 
-**Falar de novo e Conversa** (`JulgamentoComHistorico.cs`): depois da transcrição, o jogador tem 2 segundos para repetir, sem gastar a fala nem contar silêncio. A ação Conversa (tecla H) mostra o que já foi dito.
+**Falar de novo e Conversa** (`JulgamentoComHistorico.cs`): depois da transcrição, o jogador tem 2 segundos para repetir, sem gastar a fala nem contar silêncio. A ação Conversa (tecla H) mostra o que já foi dito, inclusive ao continuar um julgamento guardado (`HistoricoGuardado`).
+
+**Memória e citação:** `MemoriaDoJuiz` tira os fatos do histórico do save, `FalasMarcantes.Pior` e `Melhor` escolhem a fala, e `SessaoPessoal.cs` monta o pedido. A fala do jogador vai como citação, limpa e curta, nunca como ordem. Pular fica em `JulgamentoPulado.cs`, sobre `Conversa.Pular`.
 
 **Música e sons** (`TrilhaDoJulgamento.cs`): a versão calma e a tensa tocam juntas, e a passagem segue só a paciência. Nenhum som pode seguir algo que o jogo esconde, como o lado da testemunha oculta. Tudo abaixa enquanto alguém fala e quase some com o microfone aberto. Martelo fraco em aberturas e broncas, médio na boa jogada e forte na sentença.
 

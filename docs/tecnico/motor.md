@@ -46,6 +46,7 @@ No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O 
 
 ## Pausa e volume zero
 - `IMotorDaPartida.Pausar` cala a voz onde ela está e depois segue dali. A síntese continua até encher a fila.
+- `Conversa.Pular` cala só a voz: o texto pronto aparece, a LLM segue até o fim, e o histórico guarda tudo.
 - No volume zero, a voz sai da memória: no menu, 1,5 s depois; na partida, só entre duas falas (`Jogo/Tribunal/JulgamentoComVoz.cs`). Ao aumentar o volume, ela carrega, e até lá o jogo segue pela legenda.
 
 ## Conferir o PC e diagnóstico

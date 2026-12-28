@@ -25,6 +25,7 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 - **25 conquistas**, três delas secretas, com medalhas que caem na tela.
 - **Voz ou texto:** escolha nas Opções como você responde, falando ou escrevendo; vale para o julgamento inteiro. O juiz sempre responde falando. Nas Opções, dá para testar o som e o microfone antes de jogar. Cada um dos 20 tem a sua voz, e grita ou sussurra quando perde a paciência, com sotaque nativo em inglês e espanhol.
 - **Pode perguntar à vontade:** se a sua fala tem duas ou três perguntas, o juiz responde a todas, do jeito dele.
+- **Juiz com memória:** se ele já julgou você, vai lembrar. E a sentença cita algo que você disse. Se ele falar demais, dá para pular.
 - **Testemunha oculta:** depõe atrás de um biombo, com a voz disfarçada, e ninguém avisa de que lado ela está.
 - **Plateia palpiteira:** ela torce contra, se divide ou fica do seu lado, e assim você sabe como vai a defesa.
 - **Vitória merecida:** decorar o caso não basta, porque só vale falar do que o tribunal já mostrou. E suborno rende cada vez menos.
@@ -32,7 +33,7 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 - **Entenda a sentença:** se quiser, o jogo guarda um registro de cada partida, que mostra o que pesou em cada fala. Vem desligado, e nada sai do seu computador.
 - **Seu PC aguenta?** O jogo mede a IA e avisa. Se algo der errado, "Copiar diagnóstico" prepara um texto para pedir ajuda, sem suas falas, seu nome nem suas pastas.
 - **IA no seu computador:** sem conta, sem API e sem custo por uso. Ela carrega ao abrir o jogo e troca junto com o idioma.
-- **Idiomas:** português do Brasil, inglês e espanhol (América Latina e Espanha). Os juízes já julgam em todos, mas em inglês e espanhol ainda falam com sotaque.
+- **Idiomas:** português do Brasil, inglês e espanhol (América Latina e Espanha). Os juízes julgam em todos.
 
 Na primeira versão, a IA faz só os juízes. Nos planos:
 - ser o Juiz e julgar um Bandido feito pela IA;

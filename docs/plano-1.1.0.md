@@ -21,6 +21,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 26, juiz com memória:** código feito em 28/12/2026; compila, faltam os testes da Unity e a medição com a LLM.
 - **Item 18, desempenho:** código feito em 28/12/2026; compila, faltam os testes e as medidas no pacote.
 - **Item 16, VSync:** feito em 28/12/2026; compila, faltam os testes e conferir num monitor de verdade.
 - **Item 14, vozes nativas:** feito em 28/12/2026; compila, faltam os testes e o usuário ouvir.
@@ -43,8 +44,8 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; recusa a quem pesca a resposta, também | Medir de novo em português e inglês; perguntas novas ainda vazam às vezes |
 | 27 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário ler uma amostra |
-| 26 | Ramo `wip/item-26` | Em andamento; medir com a LLM fica para depois |
-| 17 | Ramo `wip/item-17` | Protótipo sendo escrito; criar os casos espera a placa livre |
+| 26 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário aprovar os textos |
+| 17 | Ramo `wip/item-17` | Protótipo pronto; criando os casos para o usuário ler |
 | 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
 | 18 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre |
 | 14 | Junto na `versao-1.1.0` | O usuário ouvir e aprovar |
@@ -1096,17 +1097,23 @@ Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
 - Continua valendo a regra de não pular a narração e o depoimento na primeira vez de cada caso.
 
 ### Tarefas
-- [ ] Núcleo: resumo do histórico por juiz, com teste para save sem histórico
-- [ ] Núcleo: escolha da pior fala, com testes
-- [ ] `direcao-<idioma>.json`: complementos "jaSeConhecem" e "falaMarcante", nos quatro idiomas
-- [ ] `Conversa` e `Locutor`: calar sem cancelar, com teste de que o histórico guarda o texto inteiro
-- [ ] `JulgamentoEmCena`: botão Pular nas falas do juiz, por teclado e controle, sem tirar o foco da ação do jogador na vez dele
+- [x] Núcleo: resumo do histórico por juiz, com teste para save sem histórico
+- [x] Núcleo: escolha da pior fala, com testes
+- [x] `direcao-<idioma>.json`: complementos "jaSeConhecem" e "falaMarcante", nos quatro idiomas
+- [x] `Conversa` e `Locutor`: calar sem cancelar, com teste de que o histórico guarda o texto inteiro
+- [x] `JulgamentoEmCena`: botão Pular nas falas do juiz, por teclado e controle, sem tirar o foco da ação do jogador na vez dele
 - [ ] Medir 20 aberturas e 20 sentenças: a IA não pode inventar um caso ou resultado que não aconteceu
 
 **Pronto quando**
 - Na segunda partida com o mesmo juiz, ele cita o caso e o resultado certos em pelo menos 18 de 20
 - Pular todas as falas não muda pontos, pena nem o que o juiz lembra
 - Um texto pulado aparece inteiro na legenda
+
+**Situação:** código feito em 28/12/2026; compila, e os testes do núcleo passam fora da Unity. **Faltam** EditMode e PlayMode, medir com a LLM e o usuário aprovar os textos ("lembranca", "falaQueAjudou", "falaQuePesou" e vizinhos, em `direcao-<idioma>.json`).
+- **Medir**, um idioma por vez: `dotnet run --project scripts/motor -- memoria pt-BR SAIDA.md`. É preciso ler o arquivo: o comando só acusa o que é fácil de ver.
+- **Quem o juiz lembra:** conta toda sentença que ele deu, também a condenação de que o réu recorreu.
+- **Diferente do plano:** na condenação, o juiz cita a pior fala, e a ata continua com a melhor. **O usuário decide** se prefere a mesma nas duas.
+- **Pular:** com voz, um toque cala e mostra o texto, e outro passa. Lendo, basta um. Por 0,45 s, um toque a mais não aciona nenhuma ação do réu.
 
 ## 27. Modo sem filtro
 **P1. [Usuário]:** "quero um modo que além de desabilitar o palavrão reduz os filtros de todos os juízes. E esse modo só é liberado ao fazer os 20 casos principais". Depois, completou: "os 20 casos e perde em todos".

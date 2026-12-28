@@ -3,6 +3,7 @@
 ## Próxima versão
 - O interrogatório ficou mais curto: 22 falas, em vez de 34.
 - O juiz responde a todas as perguntas da fala, mas não entrega mais a solução com tanta facilidade.
+- O juiz lembra das suas partidas, cita na sentença algo que você disse, e as falas dele podem ser puladas.
 - Na primeira partida, o Microfônio dá dicas. Dá para pular e rever nas Opções.
 - O jogo confere se o PC roda bem a IA, e as Opções têm "Copiar diagnóstico" para pedir ajuda.
 - Música no julgamento, que fica tensa quando a paciência acaba, e mais sons de martelo e plateia.
