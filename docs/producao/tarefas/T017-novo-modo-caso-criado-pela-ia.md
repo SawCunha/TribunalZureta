@@ -1,6 +1,6 @@
 ---
 id: T017
-estado: fila
+estado: fazendo
 entrega: E06
 skills: a escolher
 ---
