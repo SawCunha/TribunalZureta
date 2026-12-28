@@ -18,6 +18,8 @@ namespace TribunalZureta
         private const double RegraRepetida = 0.6;
         // Todas as histórias aceitas, repetidas em cada resposta, acabariam não cabendo na memória da LLM.
         private const int HistoriasCitadas = 6;
+        // Com mais perguntas do que isto, o juiz responde só estas e reclama do interrogatório.
+        private const int PerguntasRespondidas = 3;
 
         private readonly ILinguagem _llm;
         private readonly Causa _causa;
@@ -103,11 +105,14 @@ namespace TribunalZureta
             var naSegunda = Julgamento.Fase == Fase.SegundaInstancia;
             // Tudo o que pode falhar vem antes de mexer no julgamento. A reação depende do lance; se ela falhar, o juiz fica indiferente.
             var jogada = await _reconhecedor.JogadaAsync(fala, Julgamento.OcultaDepos, cancelar);
+            var (perguntas, quais) = await AcharPerguntasAsync(fala, cancelar);
             var (usada, quebrada) = await ConferirRegrasAsync(fala, cancelar);
             // A regra do juiz só toma o lugar de uma fala sem efeito fixo: a boa jogada sempre vale.
             Citacao citacao = null;
             if (usada != null && (jogada == Jogada.CitarArtigo || jogada == Jogada.Improvisar)) (jogada, citacao) = (Jogada.CitarArtigo, new Citacao(null, null, true, usada));
             else if (jogada == Jogada.CitarArtigo) citacao = await _reconhecedor.CitacaoAsync(fala, cancelar);
+
+            var pedeResposta = perguntas > 1 && await _reconhecedor.PedeRespostaAsync(fala, cancelar);
 
             var lance = Julgamento.Jogar(fala, jogada, citacao, quebrada);
             var reacao = ReacaoDoJuiz.Indiferente;
@@ -118,7 +123,7 @@ namespace TribunalZureta
                 finally { Julgamento.Reagir(reacao); }
             }
             aoJulgar?.Invoke(lance);
-            await DizerAsync(fala, Direcao(lance, reacao, naSegunda), aoFalar, cancelar);
+            await DizerAsync(fala, Direcao(lance, reacao, naSegunda, perguntas, quais, pedeResposta), aoFalar, cancelar, maxFrases: perguntas > 1 ? FrasesPara(perguntas) : (int?)null);
             return lance;
         }
 
@@ -205,6 +210,13 @@ namespace TribunalZureta
         private Task<Resposta> RepreenderAsync(Lance lance, Action<string> aoFalar, CancellationToken cancelar) =>
             DizerAsync(null, Direcao(lance, ReacaoDoJuiz.Indiferente, false), aoFalar, cancelar);
 
+        // Se a contagem falhar, o juiz responde como a uma fala comum.
+        private async Task<(int, IReadOnlyList<string>)> AcharPerguntasAsync(string fala, CancellationToken cancelar)
+        {
+            try { return await _reconhecedor.PerguntasAsync(fala, cancelar); }
+            catch (FalhaDeMotorException) { return (0, Array.Empty<string>()); }
+        }
+
         // Se a pergunta falhar, o juiz deixa passar: a partida não para por causa de uma regra dele.
         private async Task<(int? usada, int? quebrada)> ConferirRegrasAsync(string fala, CancellationToken cancelar)
         {
@@ -241,13 +253,13 @@ namespace TribunalZureta
             return null;
         }
 
-        private async Task<Resposta> DizerAsync(string fala, string direcao, Action<string> aoFalar, CancellationToken cancelar, bool citaArtigos = true)
+        private async Task<Resposta> DizerAsync(string fala, string direcao, Action<string> aoFalar, CancellationToken cancelar, bool citaArtigos = true, int? maxFrases = null)
         {
             AtualizarInstrucoes();
             var gastas = _gastas.Achar(_conversa.Historico.Where(m => m.Autor == Autor.Ia).Select(m => m.Texto).ToList(), fala);
             if (gastas.Count > 0 && _causa.Textos.Complementos.TryGetValue("gastas", out var modelo))
                 direcao += _causa.Preencher(modelo, ("palavras", string.Join(", ", gastas)));
-            var resposta = await _conversa.ResponderAsync(fala, direcao, Tom, aoFalar, cancelar);
+            var resposta = await _conversa.ResponderAsync(fala, direcao, Tom, aoFalar, cancelar, maxFrases);
             if (resposta.Texto.Length == 0)
             {
                 // Nada passou no filtro: o juiz diz algo pronto, para a partida não parar.
@@ -259,7 +271,7 @@ namespace TribunalZureta
             return resposta;
         }
 
-        private string Direcao(Lance lance, ReacaoDoJuiz reacao, bool naSegunda)
+        private string Direcao(Lance lance, ReacaoDoJuiz reacao, bool naSegunda, int perguntas = 0, IReadOnlyList<string> quais = null, bool pedeResposta = false)
         {
             var textos = _causa.Textos;
             var extras = textos.Complementos;
@@ -267,12 +279,14 @@ namespace TribunalZureta
                 : new[] { ("artigo", artigo.Value.ToString()), ("textoDoArtigo", Regulamento.Existe(artigo.Value) ? _causa.Artigo(artigo.Value) : "") };
 
             var chave = lance.PedeReacao ? $"{lance.Direcao}.{reacao}" : lance.Direcao.ToString();
-            var modelo = naSegunda && extras.TryGetValue("SegundaInstancia." + chave, out var outro) ? outro : textos.Direcoes[chave];
+            var modelo = naSegunda && extras.TryGetValue("SegundaInstancia." + chave, out var outro) ? outro
+                : perguntas > 1 && extras.TryGetValue("VariasPerguntas." + chave, out var semPergunta) ? semPergunta : textos.Direcoes[chave];
             (string, string)[] DaRegra(RegraInventada regra) => new[] { ("regra", regra.Texto) };
             var direcao = _causa.Preencher(modelo, lance.RegraUsada != null ? DaRegra(lance.RegraUsada) : Do(lance.Artigo));
 
             if (lance.ErrouONumero) direcao += _causa.Preencher(extras["errouONumero"], Do(lance.Artigo));
-            if (lance.ArtigoSugerido != null) direcao += _causa.Preencher(extras["citar"], Do(lance.ArtigoSugerido));
+            // O artigo que ele citaria por conta própria tomaria o lugar de uma resposta.
+            if (lance.ArtigoSugerido != null && perguntas < 2) direcao += _causa.Preencher(extras["citar"], Do(lance.ArtigoSugerido));
             if (lance.Infracao != null) direcao += _causa.Preencher(extras["infracao"], Do(lance.Infracao));
             if (lance.RegraQuebrada != null) direcao += _causa.Preencher(extras[lance.RegraQuebrada.Cobrancas > 1 ? "quebrouRegra" : "quebrouRegraAviso"], DaRegra(lance.RegraQuebrada));
             if (lance.Palavrao) direcao += extras[_palavraoLivre ? "palavraoLivre" : "palavrao"];
@@ -280,8 +294,21 @@ namespace TribunalZureta
             var antigas = Julgamento.HistoriasAceitas.Where(h => h != lance.Fala).Reverse().Take(HistoriasCitadas).Reverse().Select(Conversa.Encurtar).ToList();
             if (antigas.Count > 0) direcao += _causa.Preencher(extras["aceitas"], ("historias", string.Join(" / ", antigas).Replace('[', '(').Replace(']', ')')));
             if (Julgamento.QuaseSemPaciencia) direcao += extras["seco"];
-            return direcao + extras["fim"];
+            // Só a melhor jogada vale. A outra, se houver, o juiz comenta sem confirmar, e o réu ainda pode usar depois.
+            if (lance.BoaJogada && SeparadorDeFrases.Dividir(lance.Fala).Count > 1) direcao += extras["outroPonto"];
+            if (perguntas < 2) return direcao + extras["fim"];
+            // Ele não sabe, mas arriscaria um palpite, e o palpite pode ser a resposta certa. Numa boa jogada, quem contou foi o jogo.
+            pedeResposta &= !lance.BoaJogada;
+            direcao += _causa.Preencher(extras[perguntas > PerguntasRespondidas ? "muitasPerguntas" : pedeResposta ? "perguntasDoCaso" : "variasPerguntas"], ("quantas", perguntas.ToString()), ("frases", FrasesPara(perguntas).ToString()), ("quais", Listar(quais)));
+            return pedeResposta ? direcao + extras["semPalpite"] : direcao;
         }
+
+        // Uma para cada resposta e mais uma, para a pergunta ou a reclamação dele. Com sobra, a LLM repetia as respostas.
+        private static int FrasesPara(int perguntas) => Math.Min(perguntas, PerguntasRespondidas) + 1;
+
+        /// <summary>As perguntas que o juiz deve responder. Sem números: ele os repetia na resposta. Vazio se só se sabe quantas são.</summary>
+        private static string Listar(IReadOnlyList<string> perguntas) => perguntas.Count == 0 ? ""
+            : " " + string.Join(" / ", perguntas.Take(PerguntasRespondidas).Select(p => Conversa.Encurtar(p).Replace('[', '(').Replace(']', ')')));
 
         /// <summary>A LLM só costura fatos que o jogo registrou; juiz e pena entram prontos no fim.</summary>
         private async Task<string> ResumirAsync(string anterior, Pena pena, CancellationToken cancelar)

@@ -38,6 +38,22 @@ namespace TribunalZureta
         private static readonly Regex Artigo = new Regex(
             @"\b(?:(?<pt>artigos?)|(?<es>articulos?|regla|norma)|(?<en>articles?|rule)|art\b\.?)\s+(?:(?:numero|number|n[.oº°]*)\s+)?(?:(?<algarismo>\d+)|(?=(?<extenso>[a-z]+(?:[\s-]+[a-z]+){0,2})))", Opcoes);
 
+        // Menos palavras do que isto não dão duas perguntas.
+        private const int PalavrasDeDuasPerguntas = 6;
+
+        // Comparadas sem acento, nos três idiomas. "Que" fica de fora no meio da frase: quase nunca pergunta.
+        private const string Interrogativas = @"(?:quem|por ?que|quando|onde|como|qual|quais|quant[oa]s?|cade|quien(?:es)?|cuando|donde|cual(?:es)?|cuant[oa]s?|who|whose|why|when|where|how|which|what)\b";
+        private static readonly Regex Interrogativa = new Regex(@"\b" + Interrogativas, Opcoes);
+        private static readonly Regex OutraPergunta = new Regex(@"(?<=\w\W+)\b(?:e|y|and)\s+¿?" + Interrogativas + @"(?=\W+\w)", Opcoes);
+        private static readonly Regex ComecaPerguntando = new Regex(@"^\W*(?:(?:e|y|and|mas|pero|but)\s+)?(?:(?:o |a |de |em |com |para |con |en |to |for )?" + Interrogativas + @"|(?:o )?que\b)", Opcoes);
+        private static readonly Regex FraseInterrogativa = new Regex(InicioDeFrase + "(?:(?:e|y|and) )?" + Interrogativas, Opcoes);
+
+        // O que se diz no fim da frase só para pedir confirmação. "Né" e "hein" dispensam a vírgula.
+        private static readonly Regex Muleta = new Regex(
+            @"(?:(?:^|\s)(?:ne|hein|hem)|(?:^|[,;:–—-])\s*¿?(?:nao(?: e| foi)?(?: mesmo| verdade)?|certo|correto|ok|okay|ta(?: bom| certo)?|entende(?:u)?|sabe|viu|verdade|beleza"
+            + @"|no|si|a que si|(?:no es )?(?:verdad|cierto)|vale|eh|(?:me )?entiende|no cree"
+            + @"|right|yeah|huh|you know|you see|see|correct|(?:is|are|was|were|do|does|did|have|has|had|could|would|should|ca|wo|ai)(?:n't)? (?:i|you|he|she|it|we|they)))\W*$", Opcoes);
+
         private static readonly Dictionary<string, int> EmPortugues = Numerar(
             (1, "zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove"),
             (1, "- uma - - - - - - - - - - - - catorze"),
@@ -59,6 +75,43 @@ namespace TribunalZureta
         // "Art." não diz o idioma. Em português primeiro, como sempre foi.
         private static readonly Dictionary<string, int> EmQualquerUm = EmPortugues.Concat(EmEspanhol).Concat(EmIngles)
             .GroupBy(p => p.Key).ToDictionary(g => g.Key, g => g.First().Value, StringComparer.Ordinal);
+
+        /// <summary>
+        /// As perguntas que a fala faz, pelos pontos de interrogação. "Né?" e "certo?" no fim não contam,
+        /// e "quem assinou e por que ele não veio?" são duas.
+        /// </summary>
+        /// <returns>Null se faltam os pontos e só a LLM pode contar: fala digitada ou transcrita sem pontuação.</returns>
+        public static IReadOnlyList<string> Perguntas(string fala)
+        {
+            var texto = SemAcento(fala).Replace('’', '\'');
+            if (texto.IndexOf('?') < 0)
+            {
+                var pontuada = texto.IndexOfAny(new[] { '.', '!', '…' }) >= 0;
+                return (pontuada || Palavras(texto).Length < PalavrasDeDuasPerguntas) && !FraseInterrogativa.IsMatch(texto) ? Array.Empty<string>() : null;
+            }
+
+            // Sem acento, as letras costumam ficar no mesmo lugar: a pergunta sai como foi dita.
+            var original = texto.Length == fala.Length ? fala : texto;
+            var perguntas = new List<string>();
+            foreach (Match m in Regex.Matches(texto, @"([^.!?…]+)[!…]*\?"))
+            {
+                var inicio = m.Groups[1].Index;
+                while (inicio < m.Groups[1].Index + m.Groups[1].Length && " ¿¡,\n\r\t".IndexOf(texto[inicio]) >= 0) inicio++;
+                var frase = texto.Substring(inicio, m.Groups[1].Index + m.Groups[1].Length - inicio).TrimEnd();
+                var semMuleta = Muleta.Replace(frase, "").TrimEnd(' ', ',');
+                // "Quem assinou, hein?" pergunta; "foi o pombo, né?" só pede confirmação.
+                if (semMuleta.Length == 0 || semMuleta.Length < frase.Length && !ComecaPerguntando.IsMatch(semMuleta)) continue;
+                var comeco = 0;
+                if (Interrogativa.IsMatch(semMuleta))
+                    foreach (Match outra in OutraPergunta.Matches(semMuleta))
+                    {
+                        perguntas.Add(original.Substring(inicio + comeco, outra.Index - comeco).Trim() + "?");
+                        comeco = outra.Index;
+                    }
+                perguntas.Add(original.Substring(inicio + comeco, semMuleta.Length - comeco).Trim() + "?");
+            }
+            return perguntas;
+        }
 
         /// <summary>Artigo de linguagem que a fala quebra, ou null. No máximo um por fala.</summary>
         public static int? Infracao(string fala, Idioma idioma)

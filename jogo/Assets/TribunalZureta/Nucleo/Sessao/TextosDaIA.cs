@@ -40,6 +40,10 @@ namespace TribunalZureta
         public sealed class DasJogadas
         {
             public string Instrucoes { get; set; }
+            /// <summary>Segunda leitura de uma boa jogada em forma de pergunta: o réu aponta algo ou só pede a resposta?</summary>
+            public string SoPergunta { get; set; }
+            /// <summary>Segunda leitura de um elogio, de uma ofensa ou de "qualquer outra coisa".</summary>
+            public string ElogioOuOfensa { get; set; }
             public string HaOculta { get; set; }
             public string RegraDaOculta { get; set; }
             public string ProvaComBrecha { get; set; }
@@ -79,6 +83,14 @@ namespace TribunalZureta
             public string Fala { get; set; }
         }
 
+        /// <summary>Contar as perguntas de uma fala sem pontuação.</summary>
+        public sealed class DasPerguntas
+        {
+            public string Contar { get; set; }
+            /// <summary>Alguma delas pede o que o jogador tem de descobrir sozinho?</summary>
+            public string PedeResposta { get; set; }
+        }
+
         /// <summary>As manchetes da tela de carregamento.</summary>
         public sealed class DoJornal
         {
@@ -111,6 +123,7 @@ namespace TribunalZureta
         public Dictionary<Recurso, string> Recursos { get; set; }
         public string Prova { get; set; }
         public DasJogadas Jogadas { get; set; }
+        public DasPerguntas Perguntas { get; set; }
         public DoArtigo Artigo { get; set; }
         public DaReacao Reacao { get; set; }
         public DaRegra Regra { get; set; }
@@ -141,6 +154,10 @@ namespace TribunalZureta
             var r = t.Regra;
             if (r == null || new[] { r.Inventar, r.JaInventadas, r.Pedido, r.AindaNaoFalou, r.Proibido, r.Lembrar, r.Conferir, r.Fala }.Any(string.IsNullOrWhiteSpace))
                 throw new FormatException("Faltam textos das regras inventadas.");
+            if (string.IsNullOrWhiteSpace(t.Jogadas?.SoPergunta) || string.IsNullOrWhiteSpace(t.Jogadas.ElogioOuOfensa)) throw new FormatException("Falta a segunda leitura das jogadas.");
+            if (string.IsNullOrWhiteSpace(t.Perguntas?.Contar) || string.IsNullOrWhiteSpace(t.Perguntas.PedeResposta)) throw new FormatException("Faltam os textos que leem as perguntas.");
+            foreach (var chave in new[] { "fim", "variasPerguntas", "muitasPerguntas", "perguntasDoCaso", "semPalpite", "outroPonto" })
+                if (!t.Complementos.TryGetValue(chave, out var texto) || string.IsNullOrWhiteSpace(texto)) throw new FormatException($"Falta o complemento '{chave}'.");
             if (string.IsNullOrWhiteSpace(t.Jornal?.Instrucoes) || string.IsNullOrWhiteSpace(t.Jornal.Pedido)) throw new FormatException("Faltam os textos do jornal.");
             if (t.SemPalavras == null || t.SemPalavras.Count == 0) throw new FormatException("Faltam as falas de reserva.");
             return t;

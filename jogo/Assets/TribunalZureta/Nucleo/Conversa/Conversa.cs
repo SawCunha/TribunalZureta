@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -47,6 +48,8 @@ namespace TribunalZureta
         private const int MaxCaracteres = 18000;
         // Uma fala de 5 minutos tem umas 4.300 letras. Só é lida inteira na hora de responder; depois, basta o começo.
         private const int LetrasLembradas = 500;
+        // Parte das palavras de uma pergunta da IA que o jogador acabou de dizer, para ela ser só um eco.
+        private const double Eco = 0.5;
 
         private readonly ILinguagem _llm;
         private readonly Interprete _interprete;
@@ -73,12 +76,13 @@ namespace TribunalZureta
         /// <param name="tom">Voz desta fala; null usa a do intérprete.</param>
         /// <param name="aoFalar">Recebe cada frase quando ela começa a ser ouvida, ou quando fica pronta se não houver voz. Chamado na thread principal.</param>
         /// <param name="cancelar">Interrompe LLM, voz e áudio juntos. O histórico guarda só o que chegou a ser dito.</param>
-        public async Task<Resposta> ResponderAsync(string fala, string direcao, Voz tom, Action<string> aoFalar, CancellationToken cancelar)
+        /// <param name="maxFrases">Limite só desta resposta; null usa o do intérprete. O espaço em tokens cresce junto.</param>
+        public async Task<Resposta> ResponderAsync(string fala, string direcao, Voz tom, Action<string> aoFalar, CancellationToken cancelar, int? maxFrases = null)
         {
             if (Interlocked.Exchange(ref _ocupada, 1) == 1) throw new InvalidOperationException("A IA ainda está respondendo.");
             try
             {
-                return await ResponderUmaVezAsync(fala, direcao, tom ?? _interprete.Voz, aoFalar, cancelar).ConfigureAwait(false);
+                return await ResponderUmaVezAsync(fala, direcao, tom ?? _interprete.Voz, aoFalar, maxFrases ?? _interprete.MaxFrases, cancelar).ConfigureAwait(false);
             }
             finally
             {
@@ -86,13 +90,17 @@ namespace TribunalZureta
             }
         }
 
-        private async Task<Resposta> ResponderUmaVezAsync(string fala, string direcao, Voz voz, Action<string> aoFalar, CancellationToken cancelar)
+        private async Task<Resposta> ResponderUmaVezAsync(string fala, string direcao, Voz voz, Action<string> aoFalar, int maxFrases, CancellationToken cancelar)
         {
             var pedido = MontarPedido(fala, direcao);
             var lembrado = MontarPedido(Encurtar(fala), direcao);
             var mensagens = MontarMensagens(pedido, pedido.Length - lembrado.Length);
             var ditas = new List<string>();
             var aceitas = 0;
+            // "Que horas eram? Dez da noite." é uma resposta só: o eco vai junto com a frase seguinte e não gasta o limite.
+            var juntaEcos = maxFrases > _interprete.MaxFrases;
+            var palavrasDaFala = new HashSet<string>(LeituraDaFala.Palavras(fala ?? ""));
+            var eco = "";
             Exception erroDeVoz = null;
             var falando = Task.CompletedTask;
             // Sem voz, as frases saem da thread da rede; a tela só pode ser mexida na principal.
@@ -135,7 +143,14 @@ namespace TribunalZureta
                 void Aceitar(string frase)
                 {
                     if (aceitas == 0) frase = SemNomeNaFrente(frase);
-                    if (frase.Length == 0 || aceitas >= _interprete.MaxFrases || !PodeSerDita(frase)) return;
+                    if (frase.Length == 0 || aceitas >= maxFrases || !PodeSerDita(frase)) return;
+                    if (juntaEcos && EhEco(frase, palavrasDaFala))
+                    {
+                        eco = frase;
+                        return;
+                    }
+                    if (eco.Length > 0) frase = eco + " " + frase;
+                    eco = "";
                     falando = FalarDepoisDe(falando, frase, aceitas == 0 ? 0 : Locutor.PausaEntreFrases, tudo.Token);
                     aceitas++;
                 }
@@ -145,15 +160,16 @@ namespace TribunalZureta
                     for (var tentativa = 0; tentativa < Tentativas && aceitas == 0; tentativa++)
                     {
                         var separador = new SeparadorDeFrases();
-                        await _llm.GerarAsync(mensagens, OpcoesDaTentativa(tentativa), pedaco =>
+                        await _llm.GerarAsync(mensagens, OpcoesDaTentativa(tentativa, maxFrases), pedaco =>
                         {
                             foreach (var frase in separador.Juntar(pedaco)) Aceitar(frase);
-                            return aceitas < _interprete.MaxFrases;
+                            return aceitas < maxFrases;
                         }, tudo.Token).ConfigureAwait(false);
 
                         var resto = separador.Terminar();
                         // Frase cortada pelo limite de tokens só serve se for a única.
                         if (aceitas == 0 || SeparadorDeFrases.EstaCompleta(resto)) Aceitar(resto);
+                        eco = "";
                     }
 
                     await falando.ConfigureAwait(false);
@@ -190,14 +206,22 @@ namespace TribunalZureta
             else if (foiInterrompida) _semResposta = pedido;
         }
 
-        private OpcoesDeGeracao OpcoesDaTentativa(int tentativa)
+        private OpcoesDeGeracao OpcoesDaTentativa(int tentativa, int maxFrases)
         {
             var g = _interprete.Geracao;
             return new OpcoesDeGeracao
             {
-                Temperatura = g.Temperatura, TopP = g.TopP, MaxTokens = g.MaxTokens, Gramatica = g.Gramatica,
+                Temperatura = g.Temperatura, TopP = g.TopP, MaxTokens = g.MaxTokens * Math.Max(maxFrases, _interprete.MaxFrases) / _interprete.MaxFrases, Gramatica = g.Gramatica,
                 Semente = g.Semente + tentativa
             };
+        }
+
+        /// <summary>Pergunta de uma ou duas palavras, ou feita com as que o jogador acabou de usar.</summary>
+        private static bool EhEco(string frase, HashSet<string> daFala)
+        {
+            if (!frase.EndsWith("?", StringComparison.Ordinal)) return false;
+            var palavras = LeituraDaFala.Palavras(frase);
+            return palavras.Length <= 2 || palavras.Count(daFala.Contains) >= palavras.Length * Eco;
         }
 
         /// <summary>Uma fala longa fica só com o começo, até uma palavra inteira.</summary>
