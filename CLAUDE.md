@@ -56,6 +56,8 @@ As regras do julgamento ficam em `Nucleo/Julgamento/` e os números de equilíbr
 
 `Nucleo/Diagnostico/` e `Jogo/Diagnostico/` conferem o PC e copiam o diagnóstico, que nunca leva falas, nomes nem pastas; aviso novo no log entra em `ErroSemConversa.Avisos`.
 
+`Nucleo/Tela/` decide a resolução e o modo de tela, e `Jogo/Tela/` os aplica; no editor e em batch, a tela é simulada. O que depende do monitor é refeito em `RitmoDeQuadros.Recalcular`.
+
 O motor de IA (LLM, voz e ouvido) está pronto e testado no Linux; leia `docs/tecnico/motor.md` antes de usá-lo ou mudá-lo. `Motor/` também é C# puro: abre os servidores locais e o sherpa-onnx de `Plugins/`; a conversa fica em `Nucleo/Conversa/` e a ligação com a cena, em `Jogo/Voz/`. `dotnet run --project scripts/motor` testa tudo com os modelos de verdade, mesmo com o editor aberto.
 
 Build de Linux e Windows: `python3 scripts/build.py`, em `dist/`, mesmo com o editor aberto; faz tudo, do download das IAs ao pacote, sem rodar testes (`--sem-ias` gera só o jogo; o do Windows sai com instalador, e completo só num Windows); no GitHub, `.github/workflows/compilar.yml`. Ver `docs/tecnico/compilar.md`.
