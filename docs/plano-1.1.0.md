@@ -6,7 +6,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 
 **Como ler**
 - **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo.
-- **Os 22 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
+- **Os 24 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
 - Os caminhos partem de `jogo/Assets/TribunalZureta/`, salvo quando começam por `docs/`, `scripts/` ou `arte/`.
 
 ## Resumo
@@ -35,6 +35,8 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | 20 | Som, conforto e acessibilidade | P1 | Usuário |
 | 21 | Conquistas: 19 novas e revisão das 10 atuais | P1 | Usuário |
 | 22 | Voz ou texto: uma escolha só por partida | P0 | Usuário |
+| 23 | Resolução e modo de tela | P1 | Usuário |
+| 24 | Conferir o PC e copiar diagnóstico | P1 | Aprovado |
 
 ## Decidido pelo usuário em 27/12/2026
 
@@ -49,12 +51,17 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | Registro da partida | Opção desligada por padrão; o arquivo nunca sai do PC | 4 |
 | Versão atual | O `main` de hoje vira a `v1.0.0` | 12 |
 | Voz ou texto | Uma escolha só: quem joga por texto não usa a voz durante a partida | 22 |
+| Ajuda a quem perde | O tribunal amolece a cada derrota no mesmo caso | 6 |
+| Dicas no resultado | **Não entram.** O jogo não diz o que faltou | 6 |
+| Perguntas à IA | Uma pergunta só, com duas ou mais respostas de uma vez | 18 |
+| Resolução | O jogador escolhe, nas Opções | 23 |
+| PC e diagnóstico | Conferir o PC na primeira abertura e botão "Copiar diagnóstico" | 24 |
 | Tamanho da versão | Entra tudo na 1.1.0, sem deixar nada para a 1.2.0 | todos |
 | Desempenho, gráficos, som e conforto | Entram todas as melhorias listadas | 18, 19, 20 |
 | Conquistas | Entram as 19 novas e a revisão das atuais; falta aprovar os nomes | 21 |
 | Novo modo | Entra o caso criado pela IA: tema sempre surpresa, até 1 minuto de espera, e o jogador escolhe quais casos guardar | 17 |
 
-Em aberto, só as sugestões da revisão (R1 a R5) e onde publicar. Os textos novos (avisos da partida guiada, carimbos, mensagens do microfone, nome do novo modo e conquistas) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
+Em aberto, só **onde publicar**, para decidir antes da etapa 7: o pacote com as IAs tem 12,6 GB, e o GitHub está descartado. Conferir o limite de tamanho e as regras sobre IA de cada loja. Os textos novos (avisos da partida guiada, carimbos, mensagens do microfone, nome do novo modo e conquistas) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
 
 ## O que a medição mostrou
 
@@ -94,42 +101,8 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - **O limite 7 já basta para as duas jogadas não absolverem ninguém.** O 8 só dificulta mais.
 - Quem faz as quatro jogadas do caso e acerta a testemunha oculta sempre ganha com limite 6. Com 7, os três juízes de nível 1 deixam de absolver quando a testemunha é neutra; com 8, também os cinco de nível 2.
 - **O recurso ajuda pouco:** soma de 1 a 10 pontos à chance de absolvição.
-- **O iniciante trava na carreira.** O próximo caso só abre com a vitória, e, com as regras novas, ele precisaria de umas 16 partidas para vencer o caso 1. Ver R1, abaixo.
+- **O iniciante trava na carreira.** O próximo caso só abre com a vitória, e, com as regras novas, ele precisaria de umas 16 partidas para vencer o caso 1. Por isso o tribunal amolece a cada derrota (item 6).
 - Encurtar já dificulta. **Não encurte e suba o limite ao mesmo tempo** sem simular: com 15 falas e limite 8, o atento quase nunca ganha.
-
----
-
-## Sugestões da revisão, a aprovar
-Vieram de uma releitura do plano e do código em 27/12/2026. **Nenhuma entra sem o usuário aprovar.**
-
-### R1. O tribunal amolece a cada derrota (importante)
-A cada condenação pelo juiz do caso, o limite de absolvição daquele caso cai 1 ponto, até 4. Venceu, volta ao normal para quem jogar de novo. Partidas até vencer, no simulador, com o recurso incluído e os mesmos jogadores inventados:
-
-| Regras | Iniciante, caso 1 | Iniciante, pior caso | Atento, carreira inteira |
-|---|---|---|---|
-| Hoje (34 falas, limite 6) | 5 | 9 | 31 |
-| Plano, sem ajuda | **16** | **26** | 60 |
-| Plano com R1 | 4 a 5 | 5 a 6 | 45 |
-
-- Mantém as 22 falas, o limite 7 e a dificuldade crescente. Quem joga bem não percebe.
-- O limite é fixado quando a partida começa e vai no diário do julgamento, para continuar igual depois de sair.
-- O jogo conta como piada: "O tribunal já conhece o réu. Quase sente falta."
-- No primeiro caso, uma pessoa de verdade aprende entre uma partida e outra, então deve ir melhor que o simulador.
-
-### R2. Dizer o que faltou, no resultado
-Quem perde vê até duas dicas sem resposta: "Uma prova falsa passou batida", "Ninguém reparou no furo do depoimento". Nunca fala da testemunha oculta. Transforma derrota em vontade de tentar de novo.
-
-### R3. Conferir o PC na primeira abertura
-Hoje, um PC fraco só descobre no julgamento, com "O tribunal não acordou" ou respostas lentas. Na primeira vez, medir memória, placa de vídeo e velocidade da IA numa pergunta curta, e avisar em linguagem simples: pronto, vai ficar lento, ou não vai rodar. Nunca impede de jogar.
-
-### R4. Reconhecer a fala mais rápido
-Antes de o juiz responder, a IA faz de duas a quatro perguntas em fila: qual foi a jogada, se usou uma regra inventada, qual artigo citou e como o juiz reage. As duas primeiras não dependem uma da outra, e o servidor atende dois pedidos por vez. Fazer juntas pode poupar uns 0,2 s por regra inventada. **Medir antes:** pode atrapalhar a memória da conversa e sair pior.
-
-### R5. "Copiar diagnóstico"
-Um botão nas Opções copia versão, sistema, placa de vídeo, memória e os últimos erros, sem nenhuma fala do jogador. Ajuda quem testar em Windows e AMD a relatar problemas.
-
-### Falta decidir antes da etapa 7
-**Onde publicar.** O pacote com as IAs tem 12,6 GB, e o GitHub está descartado. Conferir o limite de tamanho e as regras sobre IA de cada loja antes de escolher.
 
 ---
 
@@ -257,15 +230,31 @@ Um botão nas Opções copia versão, sistema, placa de vídeo, memória e os ú
 | 7 | todos os outros | Duas jogadas não bastam |
 | 8 | 14, 16, 18 e 19 | Fim da carreira, com juízes de nível 3 a 5 |
 
+4. **O tribunal amolece a cada derrota. [Aprovado]** A cada condenação pelo juiz do caso, o limite daquele caso cai 1 ponto, até 4. Depois da vitória, volta ao normal. Partidas até vencer, no simulador, com recurso e jogadores inventados:
+
+| Regras | Iniciante, caso 1 | Iniciante, pior caso | Atento, carreira inteira |
+|---|---|---|---|
+| Hoje (34 falas, limite 6) | 5 | 9 | 31 |
+| 22 falas e limite 7, sem ajuda | **16** | **26** | 60 |
+| Com a ajuda | 4 a 5 | 5 a 6 | 45 |
+
+   - O limite é fixado quando a partida começa e vai no `DiarioDoJulgamento`. Sem isso, continuar uma partida guardada daria outro resultado.
+   - Conta só derrota final para o juiz responsável, depois do recurso. Com outro juiz, o limite é o normal.
+   - O jogador fica sabendo por uma piada na abertura: "O tribunal já conhece o réu. Quase sente falta."
+   - Com o limite em 6 ou menos, duas boas jogadas voltam a bastar com juiz de nível 3 ou mais. É de propósito: só acontece com quem já perdeu.
+   - O resultado **não** diz o que o jogador deixou passar, por decisão do usuário.
+
 **Alternativa descartada:** diminuir o valor da boa jogada de 3 para 2. Ela é o melhor momento da partida e deve continuar pesando.
 
 **Tarefas**
 - [ ] Trava no núcleo, com testes nas duas jogadas e ao repetir um caso
+- [ ] Ajuda por derrota: conta no `Perfil`, limite no diário, piada nos idiomas e teste de que sair e continuar não muda o limite
 - [ ] Simular os limites nos 20 juízes, já com 22 falas
 - [ ] Atualizar `docs/jogo/tribunal.md`
 
 **Pronto quando**
-- Nenhum juiz absolve só com duas boas jogadas e falas neutras
+- Na primeira tentativa, nenhum juiz absolve só com duas boas jogadas e falas neutras
+- No simulador, o iniciante vence o caso 1 em até 5 partidas, em média, e nenhum caso passa de 6
 - Todo juiz absolve quem faz as quatro jogadas do caso e acerta a testemunha oculta, seja qual for o lado dela
 - No simulador, a absolvição média dos casos 14 a 20 é menor que a dos casos 1 a 6
 
@@ -565,6 +554,11 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 - [ ] **Não carregar o ouvido para quem joga por texto.** `MotorDeIA.LigarAsync` sempre carrega tudo. Com "Responder por: Texto", economiza cerca de 1 GB de RAM. Ele só carrega quando o jogador muda a opção para voz (item 22)
 - [ ] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
 - [ ] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
+- [ ] **Uma pergunta só, várias respostas. [Usuário]** Hoje, antes de o juiz falar, a IA responde de duas a quatro perguntas em fila: qual foi a jogada, se usou ou quebrou cada regra inventada, que artigo citou e como o juiz reage. Juntar numa pergunta que devolve tudo de uma vez, com gramática (exemplo: `jogada=H regra1=C reacao=A`)
+  - A reação hoje depende da jogada; junta, ela é sempre respondida, e o jogo só usa quando precisa
+  - **Risco já visto:** com todas as regras inventadas na mesma pergunta, a IA errou quase metade (comentário em `Reconhecedor.RegraAsync`). Testar em passos: jogada e reação; depois, com uma regra; depois, com duas
+  - Plano B, se errar mais: manter perguntas separadas e mandar duas ao mesmo tempo, porque o servidor atende dois pedidos por vez
+  - **Só entra se** acertar tanto quanto hoje (103 de 108 nas jogadas; mesmas contas nas reações) e for mais rápido. Medir na Maritaca e no Qwen
 - [ ] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset`, e as três cenas ainda têm uma luz. O jogo é todo interface. Libera um pouco de VRAM
 - [ ] **Continuar carregando com o jogo em segundo plano.** `runInBackground` está desligado: quem troca de janela durante o carregamento para o jogo. Ligar só enquanto a IA carrega ou cria um caso
 - [ ] **Parar de animar o que está coberto:** com livro, jornal ou placa na frente, congelar cenário e pecinhas
@@ -616,7 +610,6 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 
 **Conforto**
 - As abas das Opções (Som, Tela e Jogo) são feitas no item 15, porque ele já precisa delas
-- [ ] **Tela cheia ou janela** e resolução: hoje não há escolha
 - [ ] **Histórico da conversa:** reler o que o juiz e você disseram, com um botão na partida
 - [ ] **Corrigir a transcrição:** depois de falar, 2 segundos para apertar "Falar de novo" antes de o juiz receber. Evita perder a jogada porque o microfone entendeu errado
 - [ ] **Pausa de verdade:** abrir o menu para o relógio do silêncio
@@ -735,6 +728,63 @@ O save já tem esses dados.
 - Sair e continuar mantém o modo, mesmo depois de mudar a opção
 - Tirar o microfone no meio da partida leva à placa, e dá para terminar por texto
 
+## 23. Resolução e modo de tela
+**P1. [Usuário]:** "quero também poder escolher a resolução".
+
+**Hoje.** O jogo abre em tela cheia, na resolução do monitor, e não há escolha. A tela é desenhada em 1920x1080 e ampliada ou reduzida inteira; em monitor de outro formato, sobram faixas escuras. Por isso, trocar a resolução não desarruma nada.
+
+**Como fica.** Na aba Tela das Opções:
+
+| Opção | Escolhas |
+|---|---|
+| Modo de tela | Tela cheia (padrão) ou Janela |
+| Resolução | As que o monitor aceita, sem repetir por causa dos Hz, da maior para a menor. A do monitor vem marcada "recomendada" |
+| VSync | Item 16 |
+
+- Mínimo de 1280x720: abaixo disso, a legenda fica pequena demais para ler.
+- Em janela, só aparecem as que cabem no monitor. A janela pode ser arrastada, mas não esticada.
+- **Trocar pede confirmação:** "Ficou bom?", com 15 segundos. Sem resposta, volta ao que era. Assim, ninguém fica preso numa tela preta.
+- A escolha fica nas preferências do computador, não no save. Se o monitor mudou e não aceita mais a guardada, usa a dele.
+- Resolução menor também alivia a placa de vídeo, e sobra mais para a IA.
+
+**Tarefas**
+- [ ] `Opcoes.cs`: modo, largura e altura; aplicar ao abrir o jogo, antes dos avisos
+- [ ] Lista de resoluções numa função testável: sem repetidas, sem as menores que o mínimo, em ordem
+- [ ] Seletores na aba Tela e placa de confirmação com contagem, por teclado e controle
+- [ ] Recalcular o VSync depois da troca (item 16)
+- [ ] Alt+Enter também muda o modo: a opção na tela precisa acompanhar
+- [ ] Textos nos idiomas
+
+**Pronto quando**
+- Funciona em 1280x720, 1920x1080, 2560x1440 e 3840x2160, e num monitor 16:10 ou 21:9, sem texto cortado
+- Deixar os 15 segundos passarem volta à resolução anterior
+- Fechar e abrir o jogo mantém a escolha
+- Testado no Linux e no Windows
+
+## 24. Conferir o PC e copiar diagnóstico
+**P1. [Aprovado]**
+
+**Conferir o PC.** Hoje, um PC fraco só descobre no julgamento, com "O tribunal não acordou" ou respostas lentas.
+- Na primeira abertura, enquanto a IA carrega, o jogo mede memória, placa de vídeo e quanto a IA demora numa pergunta curta. Refaz se a placa mudar, ou por um botão na aba Tela.
+- O resultado vem em uma frase:
+
+| Resultado | Mensagem (rascunho) |
+|---|---|
+| Bom | "Seu PC está pronto para o tribunal." |
+| Lento | "Vai rodar, mas o juiz vai pensar devagar. Fechar outros programas ajuda." |
+| Não dá | "A IA não coube na sua placa de vídeo. O jogo precisa de 8 GB de memória de vídeo." |
+
+- Nunca impede de jogar. A memória de vídeo que a Unity informa é aproximada, então quem decide é o tempo medido.
+
+**Copiar diagnóstico.** Um botão nas Opções copia um texto com versão do jogo, sistema, processador, memória, placa de vídeo, idioma, tempo da IA e os últimos erros. **Nunca** entram falas do jogador, nome de usuário nem caminhos de pastas pessoais.
+
+**Tarefas**
+- [ ] Classificação em C# puro, com testes; os limites de tempo saem das medições do item 18
+- [ ] Guardar os últimos 20 erros na memória e limpar os caminhos antes de copiar, com teste
+- [ ] Textos nos idiomas
+
+**Pronto quando** alguém com outro PC copia o diagnóstico, cola numa mensagem, e dá para entender o problema sem perguntar mais nada.
+
 ---
 
 ## Teste com pessoas
@@ -761,13 +811,13 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7 | O simulador passa nos critérios e o usuário joga de novo |
 | 4. Clareza | 8, 9, 10, 16 | Três pessoas jogam e as metas são atingidas |
-| 5. Acabamento | 13, 14, 18, 19, 20, 21 | As medidas do item 18 passam no PC mínimo ou no mais fraco disponível |
+| 5. Acabamento | 13, 14, 18, 19, 20, 21, 23, 24 | As medidas do item 18 passam no PC mínimo ou no mais fraco disponível |
 | 6. Novo modo | 17 | O protótipo passa na medição e uma partida criada pela IA vai até o fim |
 | 7. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
 
-**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 22 itens, esperar o fim para jogar esconderia os problemas.
+**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 24 itens, esperar o fim para jogar esconderia os problemas.
 
-**Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) e limite de absolvição da partida (R1, se aprovado). Uma migração e um fixture.
+**Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) e limite de absolvição da partida (6). Uma migração e um fixture.
 
 Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes EditMode e PlayMode passando.
 
@@ -786,4 +836,4 @@ Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes Edi
 | Mudança de regra descartar partida guardada | Avisar na tela e nas novidades |
 | A IA criar casos sem graça ou incoerentes | Medir no protótipo antes de mexer na Unity (item 17) |
 | O novo modo atrasar o resto | Ele vem depois das etapas 1 a 5, que já fazem uma versão completa |
-| A versão demorar por ter 22 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
+| A versão demorar por ter 24 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
