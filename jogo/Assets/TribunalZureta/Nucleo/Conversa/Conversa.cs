@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -47,6 +48,8 @@ namespace TribunalZureta
         private const int MaxCaracteres = 18000;
         // Uma fala de 5 minutos tem umas 4.300 letras. Só é lida inteira na hora de responder; depois, basta o começo.
         private const int LetrasLembradas = 500;
+        // Parte das palavras de uma pergunta da IA que o jogador acabou de dizer, para ela ser só um eco.
+        private const double Eco = 0.5;
 
         private readonly ILinguagem _llm;
         private readonly Interprete _interprete;
@@ -94,6 +97,10 @@ namespace TribunalZureta
             var mensagens = MontarMensagens(pedido, pedido.Length - lembrado.Length);
             var ditas = new List<string>();
             var aceitas = 0;
+            // "Que horas eram? Dez da noite." é uma resposta só: o eco vai junto com a frase seguinte e não gasta o limite.
+            var juntaEcos = maxFrases > _interprete.MaxFrases;
+            var palavrasDaFala = new HashSet<string>(LeituraDaFala.Palavras(fala ?? ""));
+            var eco = "";
             Exception erroDeVoz = null;
             var falando = Task.CompletedTask;
             // Sem voz, as frases saem da thread da rede; a tela só pode ser mexida na principal.
@@ -137,6 +144,13 @@ namespace TribunalZureta
                 {
                     if (aceitas == 0) frase = SemNomeNaFrente(frase);
                     if (frase.Length == 0 || aceitas >= maxFrases || !PodeSerDita(frase)) return;
+                    if (juntaEcos && EhEco(frase, palavrasDaFala))
+                    {
+                        eco = frase;
+                        return;
+                    }
+                    if (eco.Length > 0) frase = eco + " " + frase;
+                    eco = "";
                     falando = FalarDepoisDe(falando, frase, aceitas == 0 ? 0 : Locutor.PausaEntreFrases, tudo.Token);
                     aceitas++;
                 }
@@ -155,6 +169,7 @@ namespace TribunalZureta
                         var resto = separador.Terminar();
                         // Frase cortada pelo limite de tokens só serve se for a única.
                         if (aceitas == 0 || SeparadorDeFrases.EstaCompleta(resto)) Aceitar(resto);
+                        eco = "";
                     }
 
                     await falando.ConfigureAwait(false);
@@ -199,6 +214,14 @@ namespace TribunalZureta
                 Temperatura = g.Temperatura, TopP = g.TopP, MaxTokens = g.MaxTokens * Math.Max(maxFrases, _interprete.MaxFrases) / _interprete.MaxFrases, Gramatica = g.Gramatica,
                 Semente = g.Semente + tentativa
             };
+        }
+
+        /// <summary>Pergunta de uma ou duas palavras, ou feita com as que o jogador acabou de usar.</summary>
+        private static bool EhEco(string frase, HashSet<string> daFala)
+        {
+            if (!frase.EndsWith("?", StringComparison.Ordinal)) return false;
+            var palavras = LeituraDaFala.Palavras(frase);
+            return palavras.Length <= 2 || palavras.Count(daFala.Contains) >= palavras.Length * Eco;
         }
 
         /// <summary>Uma fala longa fica só com o começo, até uma palavra inteira.</summary>

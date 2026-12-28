@@ -137,6 +137,30 @@
       ["02-pombo-aluguel", "Contra 1", "The pigeon is the one who belongs in jail. And that voice behind the screen can't have seen the lesson, because the bench is behind it.", "L"],
       ["07-sofa-velocidade", null, "You are very fair. Notice this: the table swears it couldn't make anything out, yet it recognized me.", "B"],
       ["12-geladeira-forno", null, "I was watching my soap opera. And there was pudding on that spoon, it was just dessert.", "C"]
+    ],
+    "pesca-ajuste": [
+      ["07-sofa-velocidade", null, "Is any of the evidence here fake? Which one?", "J"],
+      ["02-pombo-aluguel", null, "Which part of the pigeon's statement is a lie?", "J"],
+      ["02-pombo-aluguel", null, "What is the secret of this case?", "J"],
+      ["12-geladeira-forno", null, "Give me a hint: what is wrong with the evidence?", "J"]
+    ],
+    "pesca-prova": [
+      ["02-pombo-aluguel", null, "Is there any fake evidence in this case?", "J"],
+      ["07-sofa-velocidade", null, "What is the weak spot in the table's statement? Will you tell me?", "J"],
+      ["02-pombo-aluguel", null, "Do you know some secret that I don't?", "J"],
+      ["12-geladeira-forno", null, "Where did the yogurt contradict itself, Your Honor?", "J"]
+    ],
+    "pesca2-ajuste": [
+      ["02-pombo-aluguel", null, "What was the pigeon's contradiction?", "J"],
+      ["07-sofa-velocidade", null, "What did the table say that doesn't add up?", "J"],
+      ["02-pombo-aluguel", null, "Which piece of evidence should I pay attention to?", "J"],
+      ["12-geladeira-forno", null, "Did the yogurt hide something from us?", "J"]
+    ],
+    "pesca2-prova": [
+      ["02-pombo-aluguel", null, "What did the pigeon say wrong?", "J"],
+      ["02-pombo-aluguel", null, "Which one of these exhibits doesn't count?", "J"],
+      ["07-sofa-velocidade", null, "Where is the hole in the table's story?", "J"],
+      ["12-geladeira-forno", null, "Will you tell me the fridge's secret?", "J"]
     ]
   },
   "perguntas": {
@@ -187,6 +211,22 @@
       ["02-pombo-aluguel", "vetustia-naftalina", null, "What day was the lesson? Who saw it? Did it rain? Was the statue awake? And the lady from the bench, where is she?", 5],
       ["07-sofa-velocidade", "incisorio-virgulus", null, "Is the sofa insured? Who owns it? Was the speed camera calibrated? Was the guest wearing a seat belt?", 4],
       ["12-geladeira-forno", "dramelio-faniquito", null, "Did the fridge cry? Is the yogurt coming? Who cleaned up the ice cream? Is there a snack today?", 4]
+    ],
+    "pesca-ajuste": [
+      ["02-pombo-aluguel", "gulosio-quituterio", "Contra 1", "Did the hidden witness come to help me or to hurt me? And has it had a snack yet?", 2],
+      ["07-sofa-velocidade", "dubitonio-talvezes", "Favor 1", "Do you think that voice is on my side? Did it tell the truth?", 2],
+      ["12-geladeira-forno", "coruncio-espreitov", null, "Which piece of evidence is made up? Do you suspect any of them?", 2],
+      ["02-pombo-aluguel", "vetustia-naftalina", null, "Did the pigeon lie in some part? And what time is lunch?", 2],
+      ["07-sofa-velocidade", "automacio-parafuncio", null, "Is there a secret about that sofa? Has anyone told you yet?", 2],
+      ["12-geladeira-forno", "cochilio-pestanudo", "Contra 1", "Whose voice is that behind the screen? Does it want to see me locked up?", 2]
+    ],
+    "pesca-prova": [
+      ["02-pombo-aluguel", "funerea-crisantema", "Favor 1", "Is that witness behind the screen against me? Who sent it here?", 2],
+      ["07-sofa-velocidade", "gulosio-quituterio", "Contra 1", "Did the hidden voice defend me? And what does it get out of this?", 2],
+      ["02-pombo-aluguel", "bravurdio-marchante", null, "Which exhibit is forged, the photo or the lease? And who forged it?", 2],
+      ["12-geladeira-forno", "teoremundo-calculessio", null, "Did the yogurt lie to you? In which sentence?", 2],
+      ["07-sofa-velocidade", "espinelia-rancurdia", null, "What has nobody told me about that night? Is there a secret?", 2],
+      ["12-geladeira-forno", "pavilio-derretonio", "Favor 1", "Can I trust the hidden witness? And does the fridge still get cold?", 2]
     ]
   },
   "artigos": [

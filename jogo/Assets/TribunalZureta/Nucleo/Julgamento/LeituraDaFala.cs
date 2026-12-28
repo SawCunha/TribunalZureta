@@ -77,30 +77,40 @@ namespace TribunalZureta
             .GroupBy(p => p.Key).ToDictionary(g => g.Key, g => g.First().Value, StringComparer.Ordinal);
 
         /// <summary>
-        /// Quantas perguntas a fala faz, pelos pontos de interrogação. "Né?" e "certo?" no fim não contam,
+        /// As perguntas que a fala faz, pelos pontos de interrogação. "Né?" e "certo?" no fim não contam,
         /// e "quem assinou e por que ele não veio?" são duas.
         /// </summary>
         /// <returns>Null se faltam os pontos e só a LLM pode contar: fala digitada ou transcrita sem pontuação.</returns>
-        public static int? Perguntas(string fala)
+        public static IReadOnlyList<string> Perguntas(string fala)
         {
             var texto = SemAcento(fala).Replace('’', '\'');
             if (texto.IndexOf('?') < 0)
             {
                 var pontuada = texto.IndexOfAny(new[] { '.', '!', '…' }) >= 0;
-                return (pontuada || Palavras(texto).Length < PalavrasDeDuasPerguntas) && !FraseInterrogativa.IsMatch(texto) ? 0 : (int?)null;
+                return (pontuada || Palavras(texto).Length < PalavrasDeDuasPerguntas) && !FraseInterrogativa.IsMatch(texto) ? Array.Empty<string>() : null;
             }
 
-            var total = 0;
+            // Sem acento, as letras costumam ficar no mesmo lugar: a pergunta sai como foi dita.
+            var original = texto.Length == fala.Length ? fala : texto;
+            var perguntas = new List<string>();
             foreach (Match m in Regex.Matches(texto, @"([^.!?…]+)[!…]*\?"))
             {
-                var frase = m.Groups[1].Value.Trim(' ', '¿', '¡', ',', '\n', '\r', '\t');
-                var semMuleta = Muleta.Replace(frase, "");
+                var inicio = m.Groups[1].Index;
+                while (inicio < m.Groups[1].Index + m.Groups[1].Length && " ¿¡,\n\r\t".IndexOf(texto[inicio]) >= 0) inicio++;
+                var frase = texto.Substring(inicio, m.Groups[1].Index + m.Groups[1].Length - inicio).TrimEnd();
+                var semMuleta = Muleta.Replace(frase, "").TrimEnd(' ', ',');
                 // "Quem assinou, hein?" pergunta; "foi o pombo, né?" só pede confirmação.
                 if (semMuleta.Length == 0 || semMuleta.Length < frase.Length && !ComecaPerguntando.IsMatch(semMuleta)) continue;
-                total++;
-                if (Interrogativa.IsMatch(semMuleta)) total += OutraPergunta.Matches(semMuleta).Count;
+                var comeco = 0;
+                if (Interrogativa.IsMatch(semMuleta))
+                    foreach (Match outra in OutraPergunta.Matches(semMuleta))
+                    {
+                        perguntas.Add(original.Substring(inicio + comeco, outra.Index - comeco).Trim() + "?");
+                        comeco = outra.Index;
+                    }
+                perguntas.Add(original.Substring(inicio + comeco, semMuleta.Length - comeco).Trim() + "?");
             }
-            return total;
+            return perguntas;
         }
 
         /// <summary>Artigo de linguagem que a fala quebra, ou null. No máximo um por fala.</summary>

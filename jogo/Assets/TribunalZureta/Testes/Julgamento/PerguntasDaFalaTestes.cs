@@ -31,7 +31,14 @@ namespace TribunalZureta.Testes
         [TestCase("Y usted, ¿se sentó ahí?", 1)]
         [TestCase("Fue la paloma, ¿verdad?", 0)]
         [TestCase("Fue la paloma, ¿no? ¿Quién la vio?", 1)]
-        public void Perguntas_ContaPelosPontos_SemAsMuletas(string fala, int esperadas) => Assert.AreEqual(esperadas, LeituraDaFala.Perguntas(fala));
+        public void Perguntas_ContaPelosPontos_SemAsMuletas(string fala, int esperadas) => Assert.AreEqual(esperadas, LeituraDaFala.Perguntas(fala).Count);
+
+        [TestCase("De quem é essa assinatura? E por que o pombo não veio depor?", "De quem é essa assinatura?", "E por que o pombo não veio depor?")]
+        [TestCase("Não fui eu. Quem assinou e por que ele não está aqui?", "Quem assinou?", "e por que ele não está aqui?")]
+        [TestCase("Quem viu, hein? Foi você, né? Que horas eram?!", "Quem viu?", "Que horas eram?")]
+        [TestCase("¿Quién firmó? ¿Y dónde está él?", "Quién firmó?", "Y dónde está él?")]
+        [TestCase("Who’s that? And why isn’t he here?", "Who’s that?", "And why isn’t he here?")]
+        public void Perguntas_SaemComoForamDitas(string fala, params string[] esperadas) => CollectionAssert.AreEqual(esperadas, LeituraDaFala.Perguntas(fala));
 
         [TestCase("de quem é essa assinatura e por que o pombo não veio")]
         [TestCase("i want to know who signed that and where the pigeon is")]
@@ -48,8 +55,9 @@ namespace TribunalZureta.Testes
             foreach (var f in grupos.Properties().SelectMany(g => g.Value))
             {
                 var fala = (string)f[3];
-                Assert.That(LeituraDaFala.Perguntas(fala), Is.EqualTo((int)f[4]).Or.Null, fala);
-                if (fala.Contains("?")) Assert.IsNotNull(LeituraDaFala.Perguntas(fala), fala);
+                var perguntas = LeituraDaFala.Perguntas(fala);
+                if (fala.Contains("?")) Assert.IsNotNull(perguntas, fala);
+                if (perguntas != null) Assert.AreEqual((int)f[4], perguntas.Count, fala);
             }
         }
     }

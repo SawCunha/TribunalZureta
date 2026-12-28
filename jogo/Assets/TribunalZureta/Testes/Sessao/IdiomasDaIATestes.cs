@@ -24,7 +24,8 @@ namespace TribunalZureta.Testes
             public Task GerarAsync(IReadOnlyList<Mensagem> mensagens, OpcoesDeGeracao opcoes, Func<string, bool> aoReceber, CancellationToken cancelar)
             {
                 if (opcoes.Gramatica == null) Pedido = mensagens[mensagens.Count - 1].Texto;
-                aoReceber(opcoes.Gramatica == null ? "Hm." : Escolhas.Dequeue());
+                // As segundas leituras respondem com número; "0" deixa valer a primeira.
+                aoReceber(opcoes.Gramatica == null ? "Hm." : opcoes.Gramatica.StartsWith("root ::= [1-", StringComparison.Ordinal) ? "0" : Escolhas.Dequeue());
                 return Task.CompletedTask;
             }
         }

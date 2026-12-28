@@ -160,6 +160,25 @@ namespace TribunalZureta.Testes
         }
 
         [Test]
+        public async Task EcoDaPergunta_VaiComAResposta_ENaoGastaOLimite()
+        {
+            var eco = new[] { "Que horas eram? ", "Dez. ", "Quem viu? ", "O radar. ", "E o senhor, gosta de pombo? ", "Sobrou. " };
+            var llm = new LlmFalsa(eco, eco, new[] { "Dez. ", "Quem viu? " });
+            var c = new Conversa(llm, Personagem());
+            var ditas = new List<string>();
+            await c.ResponderAsync("Que horas eram? Quem viu?", null, null, ditas.Add, CancellationToken.None, 3);
+            Assert.That(ditas, Is.EqualTo(new[] { "Que horas eram? Dez.", "Quem viu? O radar.", "E o senhor, gosta de pombo?" }));
+
+            ditas.Clear();
+            await c.ResponderAsync("Que horas eram?", null, null, ditas.Add, CancellationToken.None);
+            Assert.That(ditas, Is.EqualTo(new[] { "Que horas eram?", "Dez." }), "sem limite maior, nada muda");
+
+            ditas.Clear();
+            await c.ResponderAsync("Que horas eram? Quem viu?", null, null, ditas.Add, CancellationToken.None, 3);
+            Assert.That(ditas, Is.EqualTo(new[] { "Dez." }), "eco sem resposta não é dito");
+        }
+
+        [Test]
         public async Task Palavrao_DivididoEntrePedacos_NuncaChegaAVozNemATela()
         {
             var voz = new VozFalsa();

@@ -15,7 +15,8 @@ using TribunalZureta;
 ///   e, com "ruim" no fim, um réu que se defende mal, para chegar ao recurso
 ///   dotnet run --project scripts/motor -- julgar pt-BR jogadas --direcao arquivo.json --grupo ajuste
 /// --direcao troca só as partes escritas no arquivo (ver scripts/testes-ia/candidatas/), sem mexer na direção do jogo;
-/// --grupo mede só os grupos de jogadas com esse pedaço no nome. Em português só há frases de jogadas.
+///   dotnet run --project scripts/motor -- julgar pt-BR perguntas --grupo ajuste   (o juiz responde a todas? só lendo)
+/// --grupo mede só os grupos de jogadas ou de perguntas com esse pedaço no nome. Em português só há frases desses dois.
 /// As frases ficam em scripts/testes-ia/frases/. As de "ajuste" servem para acertar os textos da IA; as de "prova", só para medir.
 /// </summary>
 internal static class Juizes

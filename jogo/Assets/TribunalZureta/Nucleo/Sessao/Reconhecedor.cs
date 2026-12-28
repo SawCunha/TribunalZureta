@@ -32,7 +32,10 @@ namespace TribunalZureta
             _artigos = causa.Preencher(causa.Textos.Artigo.Qual, ("artigos", string.Join("\n", Enumerable.Range(1, Regulamento.Artigos).Select(n => $"{n}. {causa.Artigo(n)}"))));
         }
 
-        /// <summary>O que o réu fez. Se a fala tem mais de uma jogada, as instruções pedem a mais forte.</summary>
+        /// <summary>
+        /// O que o réu fez. Nos dois enganos mais comuns, uma segunda pergunta, bem mais curta, confere a primeira:
+        /// mudar a primeira para corrigi-los piorava as outras jogadas.
+        /// </summary>
         public async Task<Jogada> JogadaAsync(string fala, bool ocultaDepos, CancellationToken cancelar)
         {
             var comOculta = ocultaDepos && _comOculta != null;
@@ -40,16 +43,53 @@ namespace TribunalZureta
             var letra = await PerguntarAsync(comOculta ? _comOculta : _semOculta, $"\"{Limpa(fala)}\" ->", $"root ::= [A-{ultima}]", cancelar).ConfigureAwait(false);
             var indice = letra.Length == 1 ? letra[0] - 'A' : -1;
             if (indice < 0 || indice > ultima - 'A') throw new FalhaDeMotorException($"Jogada inválida: \"{letra}\".");
-            return Ordem[indice];
+            var jogada = Ordem[indice];
+            var textos = _causa.Textos.Jogadas;
+            switch (jogada)
+            {
+                case Jogada.Improvisar:
+                case Jogada.Ofender:
+                    // Elogio já reconhecido não é conferido: a segunda leitura vê deboche demais.
+                    // Com várias perguntas, também não: elas já custam outra leitura, e o réu esperaria demais.
+                    if (LeituraDaFala.Perguntas(fala)?.Count > 1) return jogada;
+                    var leitura = await ConferirAsync(textos.ElogioOuOfensa, fala, 3, cancelar).ConfigureAwait(false);
+                    return leitura == 1 ? Jogada.Elogiar : leitura == 2 ? Jogada.Ofender : jogada;
+                case Jogada.ContestarProvaFalsa:
+                case Jogada.ApontarContradicao:
+                case Jogada.UsarProvaVerdadeira:
+                case Jogada.ContarSegredo:
+                case Jogada.DesmentirOculta:
+                case Jogada.UsarOculta:
+                    // "Qual prova é falsa?" não contesta prova nenhuma: o réu ganharia o ponto e ainda ouviria a resposta.
+                    if (LeituraDaFala.Perguntas(fala)?.Count == 0) return jogada;
+                    return await ConferirAsync(textos.SoPergunta, fala, 2, cancelar).ConfigureAwait(false) == 1 ? Jogada.Improvisar : jogada;
+                default:
+                    return jogada;
+            }
         }
 
-        /// <summary>Quantas perguntas a fala faz. A LLM só conta quando faltam os pontos de interrogação.</summary>
-        public async Task<int> PerguntasAsync(string fala, CancellationToken cancelar)
+        /// <returns>O número escolhido, ou 0 se a segunda leitura falhar: aí vale a primeira.</returns>
+        private async Task<int> ConferirAsync(string instrucoes, string fala, int opcoes, CancellationToken cancelar)
         {
-            if (LeituraDaFala.Perguntas(fala) is int contadas) return contadas;
-            var resposta = await PerguntarAsync(_causa.Textos.Perguntas.Contar, $"\"{Limpa(fala)}\" ->", "root ::= [0-4]", cancelar).ConfigureAwait(false);
-            return int.TryParse(resposta, out var numero) ? numero : throw new FalhaDeMotorException($"Contagem inválida: \"{resposta}\".");
+            try
+            {
+                var resposta = await PerguntarAsync(instrucoes, $"\"{Limpa(fala)}\" ->", $"root ::= [1-{opcoes}]", cancelar).ConfigureAwait(false);
+                return int.TryParse(resposta, out var numero) ? numero : 0;
+            }
+            catch (FalhaDeMotorException) { return 0; }
         }
+
+        /// <summary>Quantas perguntas a fala faz, e quais. A LLM só conta quando faltam os pontos de interrogação; aí, a lista vem vazia.</summary>
+        public async Task<(int Quantas, IReadOnlyList<string> Quais)> PerguntasAsync(string fala, CancellationToken cancelar)
+        {
+            if (LeituraDaFala.Perguntas(fala) is IReadOnlyList<string> achadas) return (achadas.Count, achadas);
+            var resposta = await PerguntarAsync(_causa.Textos.Perguntas.Contar, $"\"{Limpa(fala)}\" ->", "root ::= [0-4]", cancelar).ConfigureAwait(false);
+            return int.TryParse(resposta, out var numero) ? (numero, Array.Empty<string>()) : throw new FalhaDeMotorException($"Contagem inválida: \"{resposta}\".");
+        }
+
+        /// <summary>Se o réu pede a resposta do caso: a prova falsa, a mentira, o segredo ou o lado de uma testemunha. Na dúvida, sim.</summary>
+        public async Task<bool> PedeRespostaAsync(string fala, CancellationToken cancelar) =>
+            await ConferirAsync(_causa.Textos.Perguntas.PedeResposta, fala, 2, cancelar).ConfigureAwait(false) != 2;
 
         /// <summary>Que artigo o réu citou, pelo número e pelo conteúdo, e se ele serve ao caso.</summary>
         public async Task<Citacao> CitacaoAsync(string fala, CancellationToken cancelar)
