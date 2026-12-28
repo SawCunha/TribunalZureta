@@ -28,7 +28,7 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 primeiras conq
 | Contagens em `EstatisticasPapel` | 21 | Contradições, segredo, ofensas, último aviso, regras inventadas, sessões encerradas, panes e casos da IA |
 
 - **Voz ou texto:** "Responder por", nas Opções, vale para a partida inteira, inclusive o recurso e a Pena Suprema. Na barra, só aparece a ação do modo. Quem sai e continua segue no mesmo modo. Se a voz não funciona (sem microfone, ouvido da IA com falha ou duas tentativas mudas), uma placa oferece "Tentar de novo" ou "Continuar por texto", só até o fim daquele julgamento. "Testar microfone", na mesma placa, abre o teste das Opções.
-- **Opções:** divididas nas abas Som (volumes, aparelhos e "Testar som e microfone") e Jogo (idioma, resposta, palavrão e botões). Na aba Tela, "Este PC" mostra se a IA roda bem e copia o diagnóstico.
+- **Opções:** divididas nas abas Som (volumes, aparelhos e "Testar som e microfone") e Jogo (idioma, resposta, palavrão e botões). Na aba Tela, "Este PC" mostra se a IA roda bem e copia o diagnóstico. A aba Conforto tem tamanho e ritmo da legenda e "Menos movimento".
 - Mudou o formato? Suba `DadosPerfil.VersaoAtual`, crie a migração em `Migracoes` e guarde um save da versão antiga em `Testes/Fixtures/`.
 - Trocar `companyName` ou `productName` na Unity muda a pasta e "some" com os saves. Decidir antes de lançar.
 

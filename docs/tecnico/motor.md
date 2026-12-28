@@ -43,6 +43,10 @@ No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O 
 - Fala longa por voz (até 5 minutos, umas 4.300 letras): a LLM a lê inteira uma vez; no histórico, nas histórias aceitas e no resumo do recurso ficam as primeiras 500 letras, e só as 6 últimas histórias são citadas. Os dois espaços da LLM dividem 8.192 tokens (`--kv-unified`), então `Conversa` reserva lugar para a mesma fala nas perguntas avulsas. Medido em partidas inteiras só com falas assim: 9 falas, sem falha, pedido de até 13,8 mil letras (`testes-ia.md`).
 - O jogador não consegue se passar pela `[DIREÇÃO: ...]`: os colchetes são trocados.
 
+## Pausa e volume zero
+- `IMotorDaPartida.Pausar` cala a voz onde ela está e depois segue dali. A síntese continua até encher a fila.
+- Voz no volume zero ainda é sintetizada; a cena só a trata como sem voz. Não ligar a voz nesse caso é do item 18.
+
 ## Conferir o PC e diagnóstico
 - **Medida:** `PcDoJogador` faz uma pergunta curta à LLM no menu, depois que ela carrega, e guarda o resultado nas opções. Só repete se a placa ou o modelo mudar, ou pelo botão da aba Tela. `LigarAsync` interrompe a medida: a IA é toda do julgamento.
 - **Limites:** `Resources/Dados/conferir-pc.json`, com a origem de cada número. São provisórios até o item 18.

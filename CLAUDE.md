@@ -26,7 +26,7 @@ A LLM, a voz e o ouvido carregam quando o jogo abre e recarregam na troca de idi
 
 Cenas depois do menu herdam de `Jogo/Cenas/TelaDeCena.cs` (som, seleção, cortina e relógio) e passam dados por `Partida`. Animação: contas em `Animacao.cs`, personagens com `Boneco`, sempre com `translate`, `scale` e `rotate`.
 
-Todo texto da interface fica em `Resources/Dados/textos.json`, em PT-BR, inglês e espanhol (América Latina e Espanha): no UXML, escreva `text="#chave"`; no código, `Textos.De("chave")`. As opções do jogador ficam em `Opcoes.cs`, fora do save.
+Todo texto da interface fica em `Resources/Dados/textos.json`, em PT-BR, inglês e espanhol (América Latina e Espanha): no UXML, escreva `text="#chave"`; no código, `Textos.De("chave")`. As opções do jogador ficam em `Opcoes.cs`, fora do save. Animação nova consulta `MenosMovimento.Ligado`.
 
 A abertura tem duas partes: os quadros de aviso e créditos, na interface por causa dos idiomas (`Jogo/Menu/AvisosDaAbertura.cs` e `Avisos.uss`), e depois o vídeo do logo.
 
@@ -39,7 +39,7 @@ Arte e som do menu são gerados por script; edite o script, não o arquivo expor
 - `arte/menu/gerar_menu.py`: atalhos do menu (livro dos juízes e status) e símbolos dos vereditos, copiados para `Jogo/Menu/Arte/`
 - `arte/historia/gerar_historia.py`: retrato e folha da história do juiz, copiados para `Jogo/Historia/Arte/`
 - `arte/comum/traco.py`: cores e formas usadas por vários desses scripts
-- `arte/som/gerar_som.py`: música e efeitos, pelo SoundCraft. Os tempos do som da abertura seguem os quadros do vídeo, e o martelo do menu segue as batidas da música (112 por minuto, também em `MenuInicial.cs`)
+- `arte/som/gerar_som.py`: música e efeitos, pelo SoundCraft. Os tempos do som da abertura seguem os quadros do vídeo, e o martelo do menu segue as batidas da música (112 por minuto, também em `MenuInicial.cs`). Rode só a parte que mudou, com o nome dela como argumento (`plateia`, `medalha`, `martelos`, `julgamento`, `recurso`, `suprema`, `sala`...), para não regravar as outras
 - `scripts/gerar-fala-do-teste.py`: a fala do Microfônio no teste de som, `Resources/Personagens/narrador/teste-<idioma>.wav`; rode de novo se mudar `teste.fala`
 
 Código em `jogo/Assets/TribunalZureta/`: `Nucleo/` é C# puro, sem `UnityEngine`; `Jogo/` liga o núcleo à Unity; `Testes/` são testes EditMode e `TestesPlay/`, PlayMode (`-testPlatform PlayMode`). Crie, mova e apague arquivos junto com o `.meta`. Nenhum `.cs` fica solto na raiz dessas pastas: cada um vai na subpasta do assunto (`Progressao/`, `Conteudo/`, `Julgamento/`, `Conversa/`, `Voz/`, `Comum/`...), e os testes repetem a mesma divisão.
