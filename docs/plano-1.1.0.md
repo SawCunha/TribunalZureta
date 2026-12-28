@@ -20,7 +20,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 
 | Item | Onde está | O que falta |
 |---|---|---|
-| 2 | Ramo `wip/item-2`, e as mesmas mudanças sem commit na pasta principal | Rodar o PlayMode completo (foi interrompido), ouvir os nomes, documentar e fazer o commit |
+| 2 | Nesta branch, com commit feito sem o PlayMode completo, a pedido do usuário | Rodar o PlayMode completo, ouvir os nomes e documentar |
 | 25 | Ramo `wip/item-25`, na cópia `.claude/worktrees/agent-adf730c35fff9c861` | Medir a segunda versão dos textos, conferir as respostas, rodar os testes e juntar |
 
 - **Item 2:** código, textos nos idiomas e testes escritos. EditMode passou, 474 de 474, já com o texto novo do item 3. Dos testes PlayMode novos, os 2 que falharam na primeira vez passaram depois de corrigidos. Na transcrição dos nomes em português, só "o cone" saiu errado ("Koni"); "o ípsilon" virou "o Y". A página para ouvir é `item2/index.html`, na pasta abaixo.

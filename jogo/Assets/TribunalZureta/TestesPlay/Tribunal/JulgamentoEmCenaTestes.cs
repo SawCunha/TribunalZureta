@@ -22,6 +22,7 @@ namespace TribunalZureta.Testes
             public string Jogada = "J", Reacao = "C", Frase = "Prossiga, réu.", Regra = "O réu deve rimar com guarda-chuva.", Conferida = "C", Instrucoes;
             public int FalhasAoLigar;
             public bool FalhaAoReconhecer;
+            public readonly List<string> Pedidos = new List<string>();
 
             public Task LigarAsync(Idioma idioma, CancellationToken cancelar) =>
                 FalhasAoLigar-- > 0 ? Task.FromException(new FalhaDeMotorException("sem placa")) : Demora?.Task ?? Task.CompletedTask;
@@ -36,6 +37,7 @@ namespace TribunalZureta.Testes
 
             public Task GerarAsync(IReadOnlyList<Mensagem> mensagens, OpcoesDeGeracao opcoes, Func<string, bool> aoReceber, CancellationToken cancelar)
             {
+                Pedidos.Add(string.Join("\n", mensagens.Select(m => m.Texto)));
                 if (opcoes.Gramatica != null && FalhaAoReconhecer) return Task.FromException(new FalhaDeMotorException("caiu"));
                 if (opcoes.Gramatica == null && !opcoes.Avulsa) Instrucoes = mensagens[0].Texto;
                 // A pergunta sobre a regra inventada tem as mesmas letras da reação.
@@ -363,6 +365,7 @@ namespace TribunalZureta.Testes
         public IEnumerator Narrador_LeODepoimento_ESaiAntesDaTestemunhaOculta()
         {
             yield return Continuar(j => j.Fase == Fase.Interrogatorio && Tem(j, x => x.Fala > 21));
+            var depoimento = string.Format(Textos.De("partida.depoimento.de"), CasoEm("pt-BR").Testemunha);
             bool leu = false, anunciou = false, ouviu = false;
             for (var n = 0; !ouviu; n++)
             {
@@ -373,12 +376,13 @@ namespace TribunalZureta.Testes
                 var saiu = 0f;
                 yield return Ate(() =>
                 {
-                    if (QuemLe("partida.narrador"))
+                    var lendo = Texto("legenda-quem") == depoimento;
+                    if (lendo || QuemLe("partida.narrador"))
                     {
                         saiu = Time.realtimeSinceStartup;
                         if (!NarradorNaSala) return MinhaVez; // chega no quadro seguinte
-                        if (Peca("acao-depoimento").enabledSelf) anunciou = true;
-                        else leu = true;
+                        if (lendo) leu = true;
+                        else if (Peca("acao-depoimento").enabledSelf) anunciou = true;
                     }
                     else if (Time.realtimeSinceStartup > saiu + 0.6f)
                     {
@@ -390,6 +394,108 @@ namespace TribunalZureta.Testes
             }
             Assert.IsTrue(leu, "Ele não apareceu no depoimento.");
             Assert.IsTrue(anunciou, "Ele não apresentou a testemunha oculta.");
+        }
+
+        private TextosDoCaso CasoEm(string idioma) =>
+            TextosDoCaso.Ler(Resources.Load<TextAsset>(TextosDoCaso.Caminho(_caso.Id, idioma)).text, RegrasDoTribunal.Ler(Resources.Load<TextAsset>("Dados/regras-do-tribunal").text));
+
+        /// <summary>Joga até o juiz comentar o depoimento e anota cada legenda e a expressão do narrador nela.</summary>
+        private IEnumerator OuvirODepoimento(List<(string Quem, string Texto, string Narrador)> legendas, Action aCadaQuadro = null)
+        {
+            JulgamentoEmCena.Leitura = 0.05f;
+            for (var n = 0; !Peca("acao-depoimento").enabledSelf; n++)
+            {
+                Assert.Less(n, 25, "O depoimento não veio.");
+                legendas.Clear();
+                yield return Falar($"História número {n}, com um tio diferente.");
+                yield return Ate(() => !MinhaVez, "a vez passar");
+                yield return Ate(() =>
+                {
+                    aCadaQuadro?.Invoke();
+                    var agora = (Texto("legenda-quem"), Texto("legenda-texto"), NarradorNaSala ? Peca("narrador")[0][0].resolvedStyle.backgroundImage.vectorImage.name : null);
+                    if (legendas.Count == 0 || legendas[legendas.Count - 1] != agora) legendas.Add(agora);
+                    return MinhaVez;
+                }, "o julgamento andar", 60f);
+            }
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator Depoimento_TemAnuncioEFecho_NoIdiomaDoJulgamento([Values("pt-BR", "en")] string idiomaDoJogo)
+        {
+            Opcoes.Idioma = idiomaDoJogo; // o julgamento guardado está em português
+            yield return Continuar(j => j.Fase == Fase.Interrogatorio && Tem(j, x => x.Fala > 14));
+            var vistas = new List<(string Quem, string Texto, string Narrador)>();
+            yield return OuvirODepoimento(vistas);
+
+            const string Narrador = "Microfônio Vozeirão", Anuncio = "Atenção: depoimento por escrito. Quem assina é o cone. Eu só empresto a voz.", Fim = "Fim do depoimento. Volto a ser eu.";
+            // A mesma legenda aparece de novo quando só a expressão dele muda.
+            var ordem = vistas.Select(v => (v.Quem, v.Texto)).Where((v, i) => i == 0 || v != (vistas[i - 1].Quem, vistas[i - 1].Texto)).ToList();
+            var comeco = ordem.IndexOf((Narrador, Anuncio));
+            Assert.GreaterOrEqual(comeco, 0, "Faltou o anúncio.");
+            var esperado = new List<(string, string)> { (Narrador, Anuncio) };
+            esperado.AddRange(CasoEm("pt-BR").Depoimento.Select(p => ("Depoimento: o cone", p)));
+            esperado.Add((Narrador, Fim));
+            esperado.Add((Texto("painel-nome"), _motor.Frase));
+            CollectionAssert.AreEqual(esperado, ordem.Skip(comeco).Take(esperado.Count));
+
+            CollectionAssert.Contains(vistas, (Narrador, Anuncio, "calmo"));
+            foreach (var paragrafo in CasoEm("pt-BR").Depoimento) CollectionAssert.Contains(vistas, ("Depoimento: o cone", paragrafo, "lendo"));
+            CollectionAssert.Contains(vistas, (Narrador, Fim, "calmo"));
+
+            Assert.IsTrue(_motor.Pedidos.Any(p => p.Contains(CasoEm("pt-BR").Depoimento[0])), "A IA não recebeu o depoimento.");
+            foreach (var pedido in _motor.Pedidos)
+            {
+                StringAssert.DoesNotContain("empresto a voz", pedido);
+                StringAssert.DoesNotContain("Volto a ser eu", pedido);
+            }
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator PularODepoimento_PulaOFecho_MasNaoOAnuncio()
+        {
+            ServicoPerfil.Atual.RegistrarJulgamento(new ResultadoJulgamento { CasoId = _caso.Id, OponenteId = _caso.Juiz, Papel = Papel.Bandido, Veredito = Veredito.Condenado });
+            yield return Continuar(j => j.Fase == Fase.Interrogatorio && Tem(j, x => x.Fala > 14));
+            var vistas = new List<(string Quem, string Texto, string Narrador)>();
+            var pulou = false;
+            yield return OuvirODepoimento(vistas, () =>
+            {
+                if (Texto("legenda-quem") != "Depoimento: o cone")
+                {
+                    Assert.IsFalse(Visivel("pular"), "Só o depoimento pode ser pulado.");
+                    return;
+                }
+                if (pulou || !Visivel("pular")) return;
+                pulou = true;
+                using (var evento = NavigationSubmitEvent.GetPooled())
+                {
+                    evento.target = Peca("pular");
+                    Peca("pular").SendEvent(evento);
+                }
+            });
+            Assert.IsTrue(pulou, "Não deu para pular.");
+            Assert.IsTrue(vistas.Any(v => v.Texto.StartsWith("Atenção: depoimento", StringComparison.Ordinal)), "Faltou o anúncio.");
+            Assert.AreEqual(1, vistas.Where(v => v.Quem == "Depoimento: o cone").Select(v => v.Texto).Distinct().Count(), "O depoimento seguiu depois de pulado.");
+            Assert.IsFalse(vistas.Any(v => v.Texto == Textos.De("partida.depoimento.fim")), "O fecho saiu para quem pulou.");
+            Assert.AreEqual((Texto("painel-nome"), _motor.Frase), (vistas[vistas.Count - 1].Quem, vistas[vistas.Count - 1].Texto));
+        }
+
+        [UnityTest]
+        public IEnumerator AnuncioDoDepoimento_CabeNaLegenda_EmTodoCasoEIdioma()
+        {
+            yield return Abrir();
+            yield return Ate(() => Visivel("legenda") && MinhaVez, "a legenda aparecer");
+            var (quem, texto) = ((Label)Peca("legenda-quem"), (Label)Peca("legenda-texto"));
+            foreach (var idioma in Textos.Idiomas)
+            foreach (var caso in ServicoPerfil.LerCatalogo().Casos)
+            {
+                var testemunha = TextosDoCaso.Ler(Resources.Load<TextAsset>(TextosDoCaso.Caminho(caso.Id, idioma)).text, RegrasDoTribunal.Ler(Resources.Load<TextAsset>("Dados/regras-do-tribunal").text)).Testemunha;
+                quem.text = string.Format(Textos.De("partida.depoimento.de", idioma), testemunha);
+                texto.text = string.Format(Textos.De("partida.depoimento.anuncio", idioma), testemunha);
+                yield return null;
+                yield return null;
+                Assert.Less(quem.worldBound.xMax, Peca("legenda").worldBound.xMax, $"{idioma}: {quem.text}");
+                Assert.IsFalse(Peca("legenda").worldBound.Overlaps(Peca("painel").worldBound), $"{idioma}: {texto.text}");
+            }
         }
 
         [UnityTest, Timeout(120000)]
