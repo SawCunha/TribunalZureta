@@ -179,6 +179,21 @@ namespace TribunalZureta.Testes
         }
 
         [Test]
+        public async Task FrasesProntas_SaemAntes_EALlmSoLeOQueRecebeu()
+        {
+            var llm = new LlmFalsa(new[] { "Dita. Sobra. " }, new[] { "Ok." });
+            var c = new Conversa(llm, Personagem());
+            var ditas = new List<string>();
+            var sozinha = new[] { new Mensagem(Autor.Sistema, "sem caso"), new Mensagem(Autor.Jogador, "fale") };
+            var resposta = await c.ResponderAsync(null, "recusou", null, ditas.Add, CancellationToken.None, 1, new[] { "Pronta." }, sozinha);
+            Assert.That(ditas, Is.EqualTo(new[] { "Pronta.", "Dita." }));
+            Assert.That(resposta.Texto, Is.EqualTo("Pronta. Dita."));
+            Assert.That(llm.Pedidos[0], Is.EqualTo(sozinha));
+            await Responder(c);
+            Assert.That(llm.Pedidos[1].Select(m => m.Texto), Does.Contain("[DIREÇÃO: recusou]").And.Contain("Pronta. Dita."));
+        }
+
+        [Test]
         public async Task Palavrao_DivididoEntrePedacos_NuncaChegaAVozNemATela()
         {
             var voz = new VozFalsa();

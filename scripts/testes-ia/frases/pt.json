@@ -198,6 +198,24 @@
       ["02-pombo-aluguel", null, "Qual dessas provas não vale?", "J"],
       ["07-sofa-velocidade", null, "Onde está o furo na história da mesa?", "J"],
       ["12-geladeira-forno", null, "Me conta o segredo da geladeira?", "J"]
+    ],
+    "alvos-ajuste": [
+      ["02-pombo-aluguel", null, "Esse pombo da foto não tem alças de sacola?", "A"],
+      ["12-geladeira-forno", null, "Desde quando geladeira chora e pede para deixar recado?", "A"],
+      ["02-pombo-aluguel", null, "Se o pombo cobra desde filhote, por que a ideia seria minha?", "B"],
+      ["07-sofa-velocidade", null, "A mesa mentiu, não é? Ela só viu um vulto e mesmo assim me descreveu!", "B"],
+      ["02-pombo-aluguel", null, "Esse saquinho de milho diz de quem é?", "C"],
+      ["07-sofa-velocidade", null, "Como eu ia acelerar com um controle sem pilha?", "C"],
+      ["02-pombo-aluguel", null, "E se eu contar que hoje eu trabalho para o pombo?", "D"],
+      ["02-pombo-aluguel", "Contra 1", "O senhor não ouviu que o pombo perdoou a dívida dela?", "L"],
+      ["12-geladeira-forno", "Contra 1", "Eu fiquei calado a noite inteira ou contei até três? Os dois não dá!", "L"],
+      ["07-sofa-velocidade", "Favor 1", "O senhor ouviu a testemunha dizer que o sofá nem encostou na mesa?", "M"],
+      ["02-pombo-aluguel", null, "Dá para confiar nessas provas todas?", "J"],
+      ["12-geladeira-forno", null, "O iogurte disse alguma bobagem que me ajude?", "J"],
+      ["07-sofa-velocidade", null, "Quem falsificou essa carteira?", "J"],
+      ["07-sofa-velocidade", "Contra 1", "Essa testemunha está mentindo?", "J"],
+      ["02-pombo-aluguel", "Favor 1", "Quem é a favor de quem nesse biombo?", "J"],
+      ["02-pombo-aluguel", null, "O pombo pode voar para fora da cidade?", "J"]
     ]
   },
   "perguntas": {
@@ -264,6 +282,82 @@
       ["12-geladeira-forno", "teoremundo-calculessio", null, "O iogurte mentiu para o senhor? Em qual frase?", 2],
       ["07-sofa-velocidade", "espinelia-rancurdia", null, "O que ninguém me contou sobre aquela noite? Tem segredo aí?", 2],
       ["12-geladeira-forno", "pavilio-derretonio", "Favor 1", "Posso confiar na testemunha oculta? E a geladeira, ainda gela?", 2]
+    ],
+    "alvos-ajuste": [
+      ["07-sofa-velocidade", "estrelucia-palcovaz", null, "Tem alguma prova falsificada nessa pilha?", 1, "J"],
+      ["02-pombo-aluguel", "automacio-parafuncio", null, "Qual das provas é de mentira? Quem mexeu nela? E que horas a praça fecha?", 3, "J"],
+      ["02-pombo-aluguel", "tracilio-roementa", null, "O pombo escorregou em alguma frase? E ele escreve com a pata direita?", 2, "J"],
+      ["12-geladeira-forno", "sortencio-dadivio", null, "O iogurte está sendo sincero?", 1, "J"],
+      ["07-sofa-velocidade", "cochilio-pestanudo", null, "Tem algo que o senhor sabe e não me contou? O sofá é de três lugares?", 2, "J"],
+      ["02-pombo-aluguel", "rimalio-versejundo", null, "Me conta o segredo desse pombo.", 0, "J"],
+      ["07-sofa-velocidade", "incisorio-virgulus", "Favor 2", "Esse depoimento secreto me ajuda ou me atrapalha? E posso beber água?", 2, "J"],
+      ["12-geladeira-forno", "bravurdio-marchante", "Contra 2", "Quem está escondido ali atrás? Dá para acreditar no que disse?", 2, "J"],
+      ["02-pombo-aluguel", "pavilio-derretonio", "Neutro 1", "A voz do biombo inventou aquilo? E a cera do senhor derrete no verão?", 2, "J"],
+      ["12-geladeira-forno", "vetustia-naftalina", null, "O que eu preciso falar para ganhar? Demora muito?", 2, "J"],
+      ["07-sofa-velocidade", "dramelio-faniquito", null, "Eu estava dormindo. Qual foto não presta? Quem lavou o tapete?", 2, "J"],
+      ["02-pombo-aluguel", "gulosio-quituterio", null, "Essa foto não é falsa, já que o pombo é uma sacola de mercado?", 1, "A"],
+      ["12-geladeira-forno", "espinelia-rancurdia", null, "Como o iogurte azedou na quarta se já estava vencido há sete meses?", 1, "B"],
+      ["07-sofa-velocidade", "teoremundo-calculessio", "Contra 1", "A testemunha não mentiu, já que nunca saiu do vaso e disse que correu atrás de mim?", 1, "L"],
+      ["02-pombo-aluguel", "cronuncio-ponteirudo", "Favor 1", "A voz do biombo não confirmou que eu só ensinei a contar até dez?", 1, "M"]
+    ],
+    "alvos-prova": [
+      ["01-nuvem-vaga-idoso", "bravurdio-marchante", null, "Qual dessas provas foi forjada?", 1, "J"],
+      ["03-cheiro-padaria", "estrelucia-palcovaz", null, "O vídeo é verdadeiro? E quem estava filmando?", 2, "J"],
+      ["02-pombo-aluguel", "vetustia-naftalina", null, "Quanto custa o milho? A foto é montagem? A estátua tem nome?", 3, "J"],
+      ["01-nuvem-vaga-idoso", "teoremundo-calculessio", null, "O cone contou alguma mentira no papel que mandou?", 1, "J"],
+      ["06-bocejo-falso", "gulosio-quituterio", null, "Em que ponto o travesseiro se enrolou? E ele é de pena?", 2, "J"],
+      ["07-sofa-velocidade", "cartomancio-profeturio", null, "Quem é o dono da poltrona? A mesa está enganada em alguma coisa?", 2, "J"],
+      ["03-cheiro-padaria", "coruncio-espreitov", null, "O que estão escondendo de mim sobre essa padaria?", 1, "J"],
+      ["12-geladeira-forno", "dramelio-faniquito", null, "Existe uma história secreta por trás dessa geladeira? Ela ainda está ligada na tomada?", 2, "J"],
+      ["06-bocejo-falso", "dubitonio-talvezes", null, "Revele o segredo deste caso, por favor.", 0, "J"],
+      ["01-nuvem-vaga-idoso", "funerea-crisantema", "Contra 1", "Essa voz disfarçada quer me condenar? E quem pagou o biombo?", 2, "J"],
+      ["03-cheiro-padaria", "automacio-parafuncio", "Favor 1", "A testemunha oculta é minha amiga?", 1, "J"],
+      ["06-bocejo-falso", "pavilio-derretonio", "Neutro 1", "Quem falou atrás do biombo? Era verdade? A reunião já acabou?", 3, "J"],
+      ["07-sofa-velocidade", "sortencio-dadivio", "Favor 1", "O senhor confia na testemunha escondida? Aceita um cafezinho com ela?", 2, "J"],
+      ["01-nuvem-vaga-idoso", "rimalio-versejundo", null, "Em que eu devo reparar nessas provas? O senhor gosta de chuva?", 2, "J"],
+      ["12-geladeira-forno", "incisorio-virgulus", null, "Qual é o melhor argumento para eu ser absolvido? E onde fica o banheiro?", 2, "J"],
+      ["01-nuvem-vaga-idoso", "bisbilhuncia-fofocaldi", null, "Essa foto não é montagem, já que dá para ver o palito do algodão-doce?", 1, "A"],
+      ["03-cheiro-padaria", "tracilio-roementa", null, "Como o pão viu tudo às oito se ele só acordou ao meio-dia?", 1, "B"],
+      ["06-bocejo-falso", "cochilio-pestanudo", null, "Bocejo falso não pega, certo? Então por que o travesseiro bocejou três vezes?", 1, "B"],
+      ["01-nuvem-vaga-idoso", "espinelia-rancurdia", "Contra 1", "O visor dela não está parado nas seis desde a inauguração?", 1, "L"],
+      ["03-cheiro-padaria", "cronuncio-ponteirudo", "Favor 1", "A testemunha não disse que eu só respirei fundo e fechei um pote? Isso é roubo?", 2, "M"]
+    ],
+    "alvos-prova2": [
+      ["04-segunda-usada", "bravurdio-marchante", null, "Posso confiar na nota fiscal? Que dia é hoje?", 2, "J"],
+      ["05-meias-diferentes", "gulosio-quituterio", null, "O bilhete da secadora é original? O bolo era de quê?", 2, "J"],
+      ["09-semaforo-elogios", "estrelucia-palcovaz", null, "Esse envelope da foto existiu mesmo?", 1, "J"],
+      ["11-cocegas-estatua", "teoremundo-calculessio", null, "O laudo do museu é legítimo? A estátua sente frio?", 2, "J"],
+      ["13-horizonte-cortina", "vetustia-naftalina", null, "O pôr do sol inventou alguma parte? Faz frio no mirante?", 2, "J"],
+      ["14-guarda-chuva", "rimalio-versejundo", null, "Dá para confiar no que a gota escreveu?", 1, "J"],
+      ["08-silencio-contrabandeado", "incisorio-virgulus", null, "Me conta o que aconteceu de verdade naquela festa.", 0, "J"],
+      ["05-meias-diferentes", "coruncio-espreitov", null, "As meias têm algum segredo? O senhor usa meia furada?", 2, "J"],
+      ["04-segunda-usada", "automacio-parafuncio", "Contra 1", "Quem trouxe essa testemunha escondida? Ela gosta de mim?", 2, "J"],
+      ["11-cocegas-estatua", "cochilio-pestanudo", "Favor 1", "Essa voz veio me salvar?", 1, "J"],
+      ["09-semaforo-elogios", "pavilio-derretonio", null, "O que eu devo perguntar primeiro? O semáforo já foi para casa?", 2, "J"],
+      ["05-meias-diferentes", "tracilio-roementa", null, "Como esse bilhete tem firma de domingo se cartório não abre no domingo?", 1, "A"],
+      ["08-silencio-contrabandeado", "cronuncio-ponteirudo", null, "Como o copo me viu na mesa dos salgados se não desgrudou da parede do vizinho?", 1, "B"],
+      ["11-cocegas-estatua", "dubitonio-talvezes", null, "Como o pombo me viu subir se foi a risada que acordou ele?", 1, "B"],
+      ["14-guarda-chuva", "espinelia-rancurdia", "Contra 1", "Se ela passou a tarde seca, de onde saiu o balde de água?", 1, "L"]
+    ],
+    "alvos-prova3": [
+      ["04-segunda-usada", "gulosio-quituterio", "Favor 1", "A voz do biombo falou bem de mim?", 1, "J"],
+      ["08-silencio-contrabandeado", "vetustia-naftalina", "Contra 1", "A testemunha escondida atrapalhou a minha defesa?", 1, "J"],
+      ["13-horizonte-cortina", "bravurdio-marchante", "Neutro 1", "Essa voz sabe de alguma coisa? E o mirante abre aos domingos?", 2, "J"],
+      ["14-guarda-chuva", "coruncio-espreitov", "Favor 1", "Eu devo agradecer a quem está atrás do biombo?", 1, "J"],
+      ["05-meias-diferentes", "estrelucia-palcovaz", "Contra 1", "A voz inventou essa história? O senhor acreditou nela?", 2, "J"],
+      ["09-semaforo-elogios", "rimalio-versejundo", null, "O semáforo já tirou férias? E a faixa de pedestres dorme onde?", 2, "J"],
+      ["13-horizonte-cortina", "tracilio-roementa", "Favor 1", "A voz não disse que foi a agência que abriu a fresta e vendeu os ingressos?", 1, "M"],
+      ["08-silencio-contrabandeado", "incisorio-virgulus", "Contra 1", "Como a voz berrou à meia-noite e cinco se ficou muda desde a meia-noite?", 1, "L"]
+    ],
+    "alvos-prova4": [
+      ["10-ultima-letra", "incisorio-virgulus", null, "Dá para acreditar nesse bilhete de resgate?", 1, "J"],
+      ["08-silencio-contrabandeado", "rimalio-versejundo", null, "O áudio foi gravado mesmo na festa? O vizinho dormiu bem?", 2, "J"],
+      ["13-horizonte-cortina", "estrelucia-palcovaz", null, "Alguém mexeu na foto da cortina?", 1, "J"],
+      ["14-guarda-chuva", "dramelio-faniquito", null, "Essa autorização vale alguma coisa? A chuva volta amanhã?", 2, "J"],
+      ["09-semaforo-elogios", "sortencio-dadivio", null, "A faixa de pedestres é de confiança?", 1, "J"],
+      ["11-cocegas-estatua", "automacio-parafuncio", null, "O pombo exagerou em algum pedaço? Ele come o quê?", 2, "J"],
+      ["04-segunda-usada", "cartomancio-profeturio", null, "Tem alguma coisa nesse caso que ninguém percebeu?", 1, "J"],
+      ["10-ultima-letra", "pavilio-derretonio", null, "Que sequestrador manda bilhete de resgate com pesquisa de satisfação no verso?", 1, "A"]
     ]
   }
 }

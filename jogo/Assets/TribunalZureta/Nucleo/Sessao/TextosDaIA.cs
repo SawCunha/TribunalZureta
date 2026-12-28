@@ -87,8 +87,23 @@ namespace TribunalZureta
         public sealed class DasPerguntas
         {
             public string Contar { get; set; }
-            /// <summary>Alguma delas pede o que o jogador tem de descobrir sozinho?</summary>
-            public string PedeResposta { get; set; }
+            /// <summary>Um trecho da fala pede o que o jogador tem de descobrir sozinho? Responde com o número de um <see cref="Pesca"/>.</summary>
+            public string Alvo { get; set; }
+            /// <summary>O trecho já diz um fato que o jogador descobriu? Então ele acusa, e não pesca.</summary>
+            public string CitaFato { get; set; }
+            /// <summary>Se outra pergunta da mesma fala continua a que foi recusada: "quem é essa voz? Ela gosta de mim?".</summary>
+            public string Continua { get; set; }
+            /// <summary>Como as duas vão escritas para a LLM: em espanhol, com o "¿", sem o qual ela erra mais.</summary>
+            public string DuasPerguntas { get; set; }
+            /// <summary>Entra nos fatos depois que a testemunha oculta depõe.</summary>
+            public string FatoDaOculta { get; set; }
+            /// <summary>Frases prontas para recusar. O juiz nem lê o pedido: assim, não confirma, não nega e não palpita.</summary>
+            public Dictionary<Pesca, List<string>> Recusas { get; set; }
+            /// <summary>Frase do juiz depois da recusa, escrita sem saber do caso nem do que o réu pediu.</summary>
+            public string DepoisDaRecusa { get; set; }
+            public string PedidoDepoisDaRecusa { get; set; }
+            /// <summary>De que ele reclama nessa frase, uma por vez: sem isso, todos reclamavam da cadeira.</summary>
+            public List<string> CoisasDaSala { get; set; }
         }
 
         /// <summary>As manchetes da tela de carregamento.</summary>
@@ -155,8 +170,13 @@ namespace TribunalZureta
             if (r == null || new[] { r.Inventar, r.JaInventadas, r.Pedido, r.AindaNaoFalou, r.Proibido, r.Lembrar, r.Conferir, r.Fala }.Any(string.IsNullOrWhiteSpace))
                 throw new FormatException("Faltam textos das regras inventadas.");
             if (string.IsNullOrWhiteSpace(t.Jogadas?.SoPergunta) || string.IsNullOrWhiteSpace(t.Jogadas.ElogioOuOfensa)) throw new FormatException("Falta a segunda leitura das jogadas.");
-            if (string.IsNullOrWhiteSpace(t.Perguntas?.Contar) || string.IsNullOrWhiteSpace(t.Perguntas.PedeResposta)) throw new FormatException("Faltam os textos que leem as perguntas.");
-            foreach (var chave in new[] { "fim", "variasPerguntas", "muitasPerguntas", "perguntasDoCaso", "semPalpite", "outroPonto" })
+            if (string.IsNullOrWhiteSpace(t.Perguntas?.Contar) || string.IsNullOrWhiteSpace(t.Perguntas.Alvo)
+                || string.IsNullOrWhiteSpace(t.Perguntas.CitaFato) || string.IsNullOrWhiteSpace(t.Perguntas.Continua) || string.IsNullOrWhiteSpace(t.Perguntas.DuasPerguntas) || string.IsNullOrWhiteSpace(t.Perguntas.FatoDaOculta)
+                || string.IsNullOrWhiteSpace(t.Perguntas.DepoisDaRecusa) || string.IsNullOrWhiteSpace(t.Perguntas.PedidoDepoisDaRecusa)
+                || t.Perguntas.CoisasDaSala == null || t.Perguntas.CoisasDaSala.Count == 0) throw new FormatException("Faltam os textos que leem as perguntas.");
+            foreach (var p in (Pesca[])Enum.GetValues(typeof(Pesca)))
+                if (t.Perguntas.Recusas == null || !t.Perguntas.Recusas.TryGetValue(p, out var recusas) || recusas.Count == 0 || recusas.Any(string.IsNullOrWhiteSpace)) throw new FormatException($"Faltam recusas para '{p}'.");
+            foreach (var chave in new[] { "fim", "variasPerguntas", "muitasPerguntas", "umaPergunta", "recusou", "outroPonto" })
                 if (!t.Complementos.TryGetValue(chave, out var texto) || string.IsNullOrWhiteSpace(texto)) throw new FormatException($"Falta o complemento '{chave}'.");
             if (string.IsNullOrWhiteSpace(t.Jornal?.Instrucoes) || string.IsNullOrWhiteSpace(t.Jornal.Pedido)) throw new FormatException("Faltam os textos do jornal.");
             if (t.SemPalavras == null || t.SemPalavras.Count == 0) throw new FormatException("Faltam as falas de reserva.");
@@ -167,6 +187,9 @@ namespace TribunalZureta
         public static string Preencher(string modelo, IReadOnlyDictionary<string, string> valores) =>
             Regex.Replace(modelo, @"\{(\w+)\}", m => valores.TryGetValue(m.Groups[1].Value, out var v) && v != null ? v : throw new FormatException($"Sem valor para {m.Value}."));
     }
+
+    /// <summary>O que o réu tenta fazer o juiz contar, e só o jogador pode descobrir. Os números são os da pergunta à LLM.</summary>
+    public enum Pesca { ProvaFalsa = 1, Depoimento, Segredo, Oculta, Geral }
 
     /// <summary>Falas do juiz que não respondem a uma jogada.</summary>
     public enum Momento

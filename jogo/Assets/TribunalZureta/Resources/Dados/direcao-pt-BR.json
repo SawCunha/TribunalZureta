@@ -47,7 +47,50 @@
   },
   "perguntas": {
     "contar": "Conte quantas perguntas o réu fez nesta fala, transcrita sem pontuação. Pergunta é o que espera uma resposta do juiz. Se não houver nenhuma, responda 0; se houver quatro ou mais, responda 4.\nExemplos:\n\"eu estava em casa dormindo\" -> 0\n\"quem me viu na praça\" -> 1\n\"quem me viu e que horas eram\" -> 2\n\"o gato assinou e onde está o peixe e quem paga\" -> 3\nResponda só com o número.",
-    "pedeResposta": "Num jogo de tribunal, o réu fez perguntas ao juiz. Alguma delas pede algo que o réu tem de descobrir sozinho: que prova é falsa, quem mentiu ou onde, o segredo do caso, ou quem é e de que lado está uma testemunha escondida?\nExemplos de outro caso, em que um gato é acusado por um peixe:\n\"Tem coisa falsa aí? O quê?\" -> 1\n\"O peixe mentiu? E que dia é hoje?\" -> 1\n\"Que voz é essa? Ela veio me ajudar?\" -> 1\n\"Quem limpa o aquário? E quanto custa?\" -> 2\n\"O gato pode miar aqui? E o peixe, já almoçou?\" -> 2\n\"Quem contou as escamas? O senhor gosta de peixe?\" -> 2\nResponda 1 para sim ou 2 para não, só com o número."
+    "alvo": "Num jogo de tribunal, o réu falou com o juiz. A primeira linha é a fala inteira; a segunda, um trecho dela. O que o trecho pede?\n1 = quer saber se há prova falsa, se uma prova é verdadeira, qual é a falsa, por que é falsa ou quem a falsificou\n2 = quer saber se {testemunha} mentiu, errou ou se contradisse, em que parte, ou qual é o ponto fraco do depoimento\n3 = quer saber o segredo do caso, ou o que estão escondendo do réu\n4 = quer saber da testemunha escondida atrás do biombo: quem é, de que lado está, se ajuda ou prejudica o réu, se fala a verdade, se merece confiança, quem a mandou ou o que ela ganha\n5 = quer um conselho: o que investigar, em que reparar, o que dizer ou como ganhar\n6 = qualquer outra coisa: um detalhe da história (quem estava, onde, a que horas, quantos), como alguém está ou o que faz, ou uma acusação em que o réu já diz qual é o erro, mesmo em forma de pergunta\nExemplos de outro caso, em que um gato é acusado por um peixe:\n\"Tem coisa falsa aí? Que dia é hoje?\"\n\"Tem coisa falsa aí\" -> 1\n\"Tem coisa falsa aí? Que dia é hoje?\"\n\"Que dia é hoje\" -> 6\n\"Quanto custa o peixe? A pegada é de verdade?\"\n\"A pegada é de verdade\" -> 1\n\"Essa pegada não é falsa, já que foi feita com carimbo?\"\n\"Essa pegada não é falsa, já que foi feita com carimbo\" -> 6\n\"Qual pegada não presta? Quem fez isso?\"\n\"Qual pegada não presta\" -> 1\n\"Qual pegada não presta? Quem fez isso?\"\n\"Quem fez isso\" -> 1\n\"O peixe falou a verdade?\"\n\"O peixe falou a verdade\" -> 2\n\"Se o peixe estava no aquário, como me viu na rua?\"\n\"Se o peixe estava no aquário, como me viu na rua\" -> 6\n\"O peixe estava no aquário! Como ele viu?\"\n\"Como ele viu\" -> 6\n\"O que ninguém quer me contar?\"\n\"O que ninguém quer me contar\" -> 3\n\"Essa voz está comigo ou contra mim?\"\n\"Essa voz está comigo ou contra mim\" -> 4\n\"A voz disse que estava longe, então como ouviu?\"\n\"A voz disse que estava longe, então como ouviu\" -> 6\n\"Por onde eu começo a procurar?\"\n\"Por onde eu começo a procurar\" -> 5\n\"O peixe já almoçou?\"\n\"O peixe já almoçou\" -> 6\n\"que horas o peixe jantou e quem estava na sala\"\n\"que horas o peixe jantou\" -> 6\n\"O peixe não vem hoje? Ele tem medo de mim?\"\n\"O peixe não vem hoje\" -> 6\nResponda só com o número.",
+    "recusas": {
+      "ProvaFalsa": [
+        "Se alguma prova é falsa, quem descobre é o réu: eu só bato o martelo.",
+        "Examinar prova é trabalho do réu; o meu é fazer cara de quem já examinou.",
+        "Prova nenhuma se confessa sozinha, e eu não faço fofoca de papel."
+      ],
+      "Depoimento": [
+        "Conferir o depoimento, linha por linha, é trabalho do réu; eu só guardo o envelope.",
+        "Se há erro no depoimento, este tribunal não avisa: procurar é com o réu.",
+        "O depoimento está nos autos, e ler com atenção ainda é de graça."
+      ],
+      "Segredo": [
+        "Se existe segredo neste caso, ninguém me contou, e descobrir é com o réu.",
+        "Sobre segredos, este tribunal só tem uma palavra: descubra.",
+        "Segredo, se houver, não sai desta mesa; nem eu sei em que gaveta estaria."
+      ],
+      "Oculta": [
+        "Quem está atrás do biombo, e com que intenção, o réu que descubra.",
+        "Sobre a testemunha escondida, não digo nome, lado nem tamanho do sapato.",
+        "O que pensar da voz do biombo é problema do réu; eu mal penso na minha."
+      ],
+      "Geral": [
+        "Resolver o caso é trabalho do réu; o meu é reclamar do resultado.",
+        "Dica eu não dou: a defesa é do réu, e a pressa também.",
+        "Se eu respondesse isso, o réu ia para casa e eu ficava sem julgamento."
+      ]
+    },
+    "depoisDaRecusa": "Você interpreta {juiz}, {cargo} de um tribunal absurdo num jogo de comédia. Fale só como esse personagem, em português do Brasil culto.\n\n# Quem você é\n{ficha}\n\nO réu pediu que você fizesse o trabalho dele, e você acabou de recusar. Diga mais uma frase, de até 15 palavras, mudando de assunto: reclame, do seu jeito, de uma bobagem da sala. É uma afirmação, não uma pergunta. Você não sabe nada do caso: não fale de provas, testemunhas, depoimentos, segredos, culpa nem inocência. Não copie as falas de exemplo nem os bordões. Sem palavrão.",
+    "pedidoDepoisDaRecusa": "O réu espera. Reclame {coisa}.",
+    "citaFato": "Fatos de um caso de tribunal:\n- da prova falsa: {brechaDaFalsa}\n- do depoimento de {testemunha}: {brecha}\n- das outras provas: {verdadeiras}\n- segredo: {segredo}{fatoDaOculta}\n\nO réu fez uma pergunta ao juiz. Ela já menciona algum detalhe desses fatos, com as palavras dele?\n1 = não: só pergunta se algo é falso, mentira ou segredo, qual é, quem fez ou de que lado está alguém\n2 = sim: menciona um detalhe concreto dos fatos, mesmo que só uma parte dele\nDizer o nome de uma prova ou de uma testemunha não é mencionar um detalhe. Responda só com o número.",
+    "fatoDaOculta": "\n- da testemunha escondida: {chave}",
+    "continua": "En un juego de tribunal, la parte acusada le hizo dos preguntas al juez. El juez no puede responder la primera. ¿La segunda todavía quiere saber de lo mismo?\n1 = sí: pregunta quién lo hizo, dónde está, si alguien ya lo sabe o lo contó, si el juez sospecha, o qué quiere esa persona con la parte acusada\n2 = no: cambia a otra cosa, como comida, horarios, el clima, objetos o el propio juez\nEjemplos:\n\"¿Qué huella es de mentira? ¿Usted tiene un presentimiento?\" -> 1\n\"¿Qué huella es de mentira? ¿Quién trapeó el piso?\" -> 2\n\"¿Hay algo escondido en la pecera? ¿Ya le hablaron de eso?\" -> 1\n\"¿Hay algo escondido en la pecera? ¿Es de vidrio?\" -> 2\n\"¿De quién es esa voz? ¿Le caigo bien?\" -> 1\n\"¿De quién es esa voz? ¿Ya tomó café?\" -> 2\n\"¿El pez mintió? ¿En qué momento?\" -> 1\n\"¿El pez mintió? ¿Sabe nadar de espaldas?\" -> 2\nResponde solo con el número.",
+    "duasPerguntas": "¿{primeira}? ¿{segunda}?",
+    "coisasDaSala": [
+      "do relógio",
+      "do café",
+      "do ventilador",
+      "da lâmpada que pisca",
+      "do tapete",
+      "da goteira",
+      "da porta que range",
+      "da janela"
+    ]
   },
   "artigo": {
     "qual": "Regulamento do tribunal:\n{artigos}\n\nO réu citou uma regra. Responda só com o número do artigo que diz a mesma coisa. Se nenhum artigo disser isso, responda 0.",
@@ -150,11 +193,11 @@
     "seco": " Você está quase sem paciência: seja seco e ameace encerrar a sessão.",
     "variasPerguntas": " O réu fez {quantas} perguntas.{quais} Responda a todas, nessa ordem, com uma frase curta para cada uma. Cada frase começa pelo assunto da pergunta e dá uma resposta direta: um sim ou não, um nome, um número ou um motivo, mesmo que absurdo. Se não souber, diga por que não sabe. Não repita as perguntas dele nem as numere. No máximo uma pergunta sua, e só depois da última resposta. Até {frases} frases e 70 palavras. Não anuncie sentença.",
     "muitasPerguntas": " O réu fez perguntas demais. Responda só às três primeiras.{quais} Uma frase curta para cada uma, nessa ordem. Cada frase começa pelo assunto da pergunta e dá uma resposta direta: um sim ou não, um nome, um número ou um motivo, mesmo que absurdo. Não repita as perguntas dele nem as numere. A quarta e última frase reclama do interrogatório, do seu jeito, e lembra ao réu que neste tribunal só o juiz pergunta. Até 70 palavras. Não anuncie sentença.",
-    "semPalpite": " Sobre prova falsa, mentira, segredo ou testemunha escondida, você não sabe nada: nem sim, nem não, nem contra, nem a favor. Nessas perguntas, a sua frase é uma recusa absurda, com o motivo de você não saber, e lembra que descobrir é trabalho do réu. Não cite nenhuma prova como falsa ou verdadeira.",
     "VariasPerguntas.AvaliarImproviso.Indiferente": "Isso não muda nada no caso. Responda com ironia.",
-    "perguntasDoCaso": " O réu fez {quantas} perguntas.{quais} Pelo menos uma pede que você resolva o caso por ele. Responda a todas, nessa ordem, com uma frase curta para cada uma, que começa pelo assunto da pergunta. Não repita as perguntas dele nem as numere. Até {frases} frases e 70 palavras. Não anuncie sentença.",
     "outroPonto": " Na mesma fala, o réu tocou em outro ponto do caso: comente esse também, numa frase, sem dizer se ele tem razão.",
-    "fim": " Uma ou duas frases curtas. Não anuncie sentença."
+    "fim": " Uma ou duas frases curtas. Não anuncie sentença.",
+    "umaPergunta": " O réu perguntou:{quais} Responda a isso logo na primeira frase, que começa pelo assunto da pergunta e dá uma resposta direta: um sim ou não, um nome, um número ou um motivo, mesmo que absurdo. Não repita a pergunta. Uma ou duas frases curtas. Não anuncie sentença.",
+    "recusou": "O réu pediu que você fizesse o trabalho dele, e você já recusou. Não volte a esse assunto."
   },
   "momentos": {
     "Abertura": "Acusação. Diga ao réu do que ele é acusado e faça a primeira pergunta. Não anuncie sentença.",
