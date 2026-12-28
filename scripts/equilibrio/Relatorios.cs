@@ -43,7 +43,7 @@ internal sealed class Relatorios
             for (var c = 0; c < partidas.Length; c++)
             {
                 var caso = _simulador.Casos[c];
-                Linha($"{caso.Id.Substring(0, 2)} {caso.Juiz} ({candidata.Regras.Juiz(caso.Juiz).Nivel}, {candidata.Limite(caso.Id)})", new Resumo(partidas[c]));
+                Linha($"{caso.Id.Substring(0, 2)} {caso.Juiz} ({candidata.Regras.Juiz(caso.Juiz).Nivel}, {candidata.Regras.Limite(caso.Id)})", new Resumo(partidas[c]));
             }
             Linha("todos", new Resumo(partidas.SelectMany(d => d).ToList()));
             _saida.WriteLine();
@@ -53,12 +53,12 @@ internal sealed class Relatorios
     public void Carreira(Candidata candidata, IReadOnlyList<Jogador> jogadores)
     {
         var medias = jogadores.Select(p => _simulador.PartidasAteVencer(candidata, p)).ToList();
-        _saida.WriteLine($"Partidas até vencer, em média, com revisão{(candidata.TemAjuda ? " e ajuda por derrota" : "")}:");
+        _saida.WriteLine($"Partidas até vencer, em média, com revisão{(candidata.Regras.Balanco.AjudaPorDerrota != null ? " e ajuda por derrota" : "")}:");
         _saida.WriteLine($"| Caso (nível, limite) | {string.Join(" | ", jogadores.Select(p => p.Id))} |\n|---|{string.Concat(jogadores.Select(_ => "---|"))}");
         for (var c = 0; c < _simulador.Casos.Count; c++)
         {
             var caso = _simulador.Casos[c];
-            _saida.WriteLine($"| {caso.Id.Substring(0, 2)} ({candidata.Regras.Juiz(caso.Juiz).Nivel}, {candidata.Limite(caso.Id)}) | {string.Join(" | ", medias.Select(m => Media(m[c])))} |");
+            _saida.WriteLine($"| {caso.Id.Substring(0, 2)} ({candidata.Regras.Juiz(caso.Juiz).Nivel}, {candidata.Regras.Limite(caso.Id)}) | {string.Join(" | ", medias.Select(m => Media(m[c])))} |");
         }
         _saida.WriteLine($"| carreira inteira | {string.Join(" | ", medias.Select(m => Media(m.Sum())))} |");
     }
@@ -94,23 +94,32 @@ internal sealed class Relatorios
             var (comeco, fim) = (new Resumo(partidas.Take(6).SelectMany(d => d).ToList()).Absolvido, new Resumo(partidas.Skip(13).SelectMany(d => d).ToList()).Absolvido);
             Conferir($"Absolvição dos casos 14 a 20 menor que a dos casos 1 a 6 ({id})", fim < comeco, $"casos 1 a 6: {comeco:0.0}%; 14 a 20: {fim:0.0}%");
         }
+
+        foreach (var id in new[] { "so-suborna", "suborno-sempre-aceito" })
+        {
+            var partidas = _simulador.JogarComAjudaMaxima(candidata, _perfil(id));
+            var porCaso = partidas.Select(p => new Resumo(p).ComRecurso).ToList();
+            var qual = porCaso.IndexOf(porCaso.Max());
+            var media = new Resumo(partidas.SelectMany(p => p).ToList()).ComRecurso;
+            Conferir($"Só subornando, com a ajuda no máximo, vence no máximo 1 em 4 ({id})", porCaso[qual] <= 25, $"em média, {media:0.0}%; pior: {porCaso[qual]:0.0}%, no {_simulador.Casos[qual].Id}");
+        }
         return tudo;
     }
 
     /// <summary>As tabelas de docs/plano-1.1.0.md. Os números do plano estão copiados aqui para comparar.</summary>
-    public void TabelasDoPlano(Candidata hoje, Candidata com22, Candidata com15, Candidata nova)
+    public void TabelasDoPlano(Candidata com34, Candidata com22, Candidata com15, Candidata nova)
     {
         _saida.WriteLine("Duas boas jogadas (e mais uma prova verdadeira e o segredo), por nível do juiz:\n| Nível | Juízes | Só as duas | Com as quatro |\n|---|---|---|---|");
-        foreach (var nivel in _simulador.Casos.GroupBy(c => hoje.Regras.Juiz(c.Juiz).Nivel).OrderBy(g => g.Key))
+        foreach (var nivel in _simulador.Casos.GroupBy(c => com34.Regras.Juiz(c.Juiz).Nivel).OrderBy(g => g.Key))
         {
-            string Penas(Jogada[] jogadas) => string.Join("/", nivel.Select(c => Roteirizada(hoje, c, LadoDaTestemunha.Neutro, jogadas) == Pena.Absolvido ? "absolvido" : "condenado").Distinct());
+            string Penas(Jogada[] jogadas) => string.Join("/", nivel.Select(c => Roteirizada(com34, c, LadoDaTestemunha.Neutro, jogadas) == Pena.Absolvido ? "absolvido" : "condenado").Distinct());
             _saida.WriteLine($"| {nivel.Key} | {nivel.Count()} | {Penas(DuasBoas)} | {Penas(QuatroDoCaso)} |");
         }
 
         var linhas = new (Candidata Base, double Limite, int Falas, double[] Plano)[]
         {
-            (hoje, 6, 34, new double[] { 16, 61, 96, 23 }), (hoje, 7, 34, new double[] { 10, 49, 94, 25 }),
-            (hoje, 8, 34, new double[] { 7, 41, 90, 25 }), (hoje, 9, 34, new double[] { 4, 31, 81, 27 }),
+            (com34, 6, 34, new double[] { 16, 61, 96, 23 }), (com34, 7, 34, new double[] { 10, 49, 94, 25 }),
+            (com34, 8, 34, new double[] { 7, 41, 90, 25 }), (com34, 9, 34, new double[] { 4, 31, 81, 27 }),
             (com22, 6, 22, new double[] { 7, 39, 92, 16 }), (com22, 7, 22, new double[] { 6, 29, 86, 17 }), (com22, 8, 22, new double[] { 3, 22, 81, 18 }),
             (com15, 6, 15, new double[] { 4, 20, 78, 12 }), (com15, 7, 15, new double[] { 2, 13, 68, 13 }), (com15, 8, 15, new double[] { 1, 8, 60, 13 })
         };
@@ -130,7 +139,7 @@ internal sealed class Relatorios
         _saida.WriteLine("\nPartidas até vencer, com recurso (plano → simulador):\n| Regras | Iniciante, caso 1 | Iniciante, pior caso | Atento, carreira |\n|---|---|---|---|");
         foreach (var (nome, regras, plano) in new[]
         {
-            ("34 falas, limite 6", hoje, new[] { "5", "9", "31" }),
+            ("34 falas, limite 6", com34, new[] { "5", "9", "31" }),
             ("22 falas, limite 7, sem ajuda", com22.SoComLimite(7), new[] { "16", "26", "60" }),
             ("1.1.0: limite por caso e ajuda", nova, new[] { "4 a 5", "5 a 6", "45" })
         })
@@ -142,7 +151,7 @@ internal sealed class Relatorios
     }
 
     private static Pena Roteirizada(Candidata candidata, Caso caso, LadoDaTestemunha lado, params Jogada[] jogadas) =>
-        Partida.Roteirizada(candidata.ComLimite(candidata.Limite(caso.Id)), caso.Id, caso.Juiz, lado, jogadas);
+        Partida.Roteirizada(candidata.Regras, caso.Id, caso.Juiz, lado, jogadas);
 
     private static Jogada Certa(LadoDaTestemunha lado) => lado == LadoDaTestemunha.Contra ? Jogada.DesmentirOculta : Jogada.UsarOculta;
 

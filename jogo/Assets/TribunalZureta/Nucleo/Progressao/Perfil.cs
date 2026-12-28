@@ -16,6 +16,9 @@ namespace TribunalZureta
         /// <summary>Id do oponente que absolveu o jogador pela primeira vez, ou null. Ele fica disponível para os outros casos.</summary>
         public string HistoriaLiberada { get; internal set; }
 
+        /// <summary>Este julgamento abriu o modo sem filtro. Vem true uma vez só por save.</summary>
+        public bool AbriuSemFiltro { get; internal set; }
+
         /// <summary>Se false, avise o jogador: o progresso está só na memória.</summary>
         public bool Salvo { get; internal set; }
         public string ErroAoSalvar { get; internal set; }
@@ -29,6 +32,8 @@ namespace TribunalZureta
         private readonly DadosPerfil _dados;
         private readonly bool _podeSalvar;
         private readonly Func<DateTime> _agoraUtc;
+        private readonly List<Conquista> _conquistas;
+        private readonly List<Conquista> _novas = new List<Conquista>();
 
         private Perfil(RepositorioPerfil repositorio, Catalogo catalogo, int slot, ResultadoCarga carga, Func<DateTime> agoraUtc)
         {
@@ -37,6 +42,7 @@ namespace TribunalZureta
             _dados = carga.Dados;
             _podeSalvar = carga.PodeSalvar;
             _agoraUtc = agoraUtc;
+            _conquistas = catalogo.Conquistas.Where(c => !c.Aguarda).ToList();
             Slot = slot;
             EstadoCarga = carga.Estado;
             ErroDeCarga = carga.Erro;
@@ -49,7 +55,8 @@ namespace TribunalZureta
         /// <summary>Conquistas ganhas ao abrir: uma atualização do jogo pode premiar o que já foi feito.</summary>
         public IReadOnlyList<Conquista> ConquistasAoAbrir { get; private set; }
 
-        public IReadOnlyList<Conquista> Conquistas => _catalogo.Conquistas;
+        /// <summary>As que já podem ser ganhas.</summary>
+        public IReadOnlyList<Conquista> Conquistas => _conquistas;
 
         public int TotalJulgamentos => _dados.Bandido.Julgamentos + _dados.Juiz.Julgamentos;
 
@@ -68,6 +75,7 @@ namespace TribunalZureta
         {
             var perfil = new Perfil(repositorio, catalogo, slot, repositorio.Carregar(slot), agoraUtc ?? (() => DateTime.UtcNow));
             perfil.ConquistasAoAbrir = perfil.ConcederConquistas();
+            perfil._novas.AddRange(perfil.ConquistasAoAbrir);
             if (perfil.ConquistasAoAbrir.Count > 0) perfil.Salvar(out _);
             return perfil;
         }
@@ -93,6 +101,16 @@ namespace TribunalZureta
         /// </summary>
         public bool CasoVencido(Papel papel, string casoId) =>
             _dados.Do(papel).Casos.TryGetValue(casoId, out var placar) && (papel == Papel.Juiz || placar.Vencido);
+
+        /// <summary>
+        /// Quantas vezes o juiz responsável já condenou o jogador neste caso, contando a decisão final. O tribunal amolece a cada uma;
+        /// ver <see cref="RegrasDoTribunal.Limite"/>. Zero depois da vitória, que abre o caso seguinte, e contra qualquer outro juiz.
+        /// </summary>
+        public int DerrotasQueAmolecem(Papel papel, string casoId, string oponenteId)
+        {
+            if (papel != Papel.Bandido || CasoVencido(papel, casoId) || _catalogo.Casos.FirstOrDefault(c => c.Id == casoId)?.Juiz != oponenteId) return 0;
+            return _dados.Historico.Count(r => r.Papel == papel && r.CasoId == casoId && r.OponenteId == oponenteId && r.Veredito != Veredito.Absolvido);
+        }
 
         /// <summary>Já foi absolvido por este oponente. Absolvição no recurso não conta para nenhum dos dois juízes.</summary>
         public bool Venceu(Papel papel, string oponenteId) =>
@@ -121,8 +139,21 @@ namespace TribunalZureta
         public bool Descobrir(int artigo)
         {
             if (!Regulamento.Existe(artigo)) throw new ArgumentOutOfRangeException(nameof(artigo), artigo, "O regulamento não tem este artigo.");
-            return _dados.Artigos.Add(artigo);
+            if (!_dados.Artigos.Add(artigo)) return false;
+            _novas.AddRange(ConcederConquistas());
+            return true;
         }
+
+        /// <summary>Conquistas ganhas fora de um resultado, ao abrir o save ou ao descobrir um artigo, que o jogador ainda não viu. Cada uma sai uma vez só.</summary>
+        public IReadOnlyList<Conquista> TirarNovas()
+        {
+            var novas = _novas.ToList();
+            _novas.Clear();
+            return novas;
+        }
+
+        /// <summary>O mesmo save, aberto de novo: o que <paramref name="antes"/> ainda não mostrou continua por mostrar.</summary>
+        public void HerdarNovas(Perfil antes) => _novas.InsertRange(0, antes.TirarNovas().Where(c => Conquistou(c.Id)));
 
         /// <summary>Sorteia a testemunha oculta deste julgamento, entre os depoimentos do caso que o jogador ainda não ouviu.</summary>
         public DepoimentoOculto SortearDepoimento(string casoId, Random sorteio)
@@ -138,6 +169,34 @@ namespace TribunalZureta
             ouvidos.Add(depoimento.Id);
             // Ouviu todos: o próximo sorteio recomeça.
             if (ouvidos.Count >= DepoimentoOculto.Todos.Count) ouvidos.Clear();
+        }
+
+        /// <summary>Já viu ou pulou este aviso da partida guiada. Os ids estão em <see cref="GuiaDaPartida"/>.</summary>
+        public bool ViuAviso(string aviso) => _dados.GuiaVisto.Contains(aviso);
+
+        /// <summary>Chame <see cref="Salvar"/> depois, como nos dois seguintes.</summary>
+        public void AnotarAviso(string aviso) => _dados.GuiaVisto.Add(aviso);
+
+        /// <summary>O jogador pulou o guia, ou já terminou um julgamento: nenhum aviso aparece mais.</summary>
+        public void EncerrarGuia() => _dados.GuiaVisto.UnionWith(GuiaDaPartida.Avisos);
+
+        /// <summary>Os avisos voltam a aparecer, até o fim do próximo julgamento.</summary>
+        public void ReverGuia() => _dados.GuiaVisto.Clear();
+
+        /// <summary>Quanto falta para o modo sem filtro. Por enquanto só a carreira de Bandido conta, como nas conquistas.</summary>
+        public ModoSemFiltro ModoSemFiltro => new ModoSemFiltro(CasosVencidos(Papel.Bandido), CasosPerdidos(Papel.Bandido), _catalogo.Casos.Count);
+
+        /// <summary>O modo sem filtro vale para os próximos julgamentos. O que já começou segue como estava; ver <see cref="PartidaSalva.SemFiltro"/>.</summary>
+        public bool SemFiltro => _dados.SemFiltro && ModoSemFiltro.Aberto;
+
+        /// <summary>Chame <see cref="Salvar"/> depois. Com o modo ainda fechado, não liga.</summary>
+        public void LigarSemFiltro(bool ligado) => _dados.SemFiltro = ligado && ModoSemFiltro.Aberto;
+
+        /// <returns>True se o modo está aberto e o jogador ainda não soube. Sai uma vez só; chame <see cref="Salvar"/> depois.</returns>
+        public bool TirarAvisoSemFiltro()
+        {
+            if (_dados.SemFiltroAvisado || !ModoSemFiltro.Aberto) return false;
+            return _dados.SemFiltroAvisado = true;
         }
 
         /// <summary>O julgamento deixado pela metade neste caso, ou null.</summary>
@@ -177,9 +236,10 @@ namespace TribunalZureta
 
                 Somar(r);
 
-                resumo.NovasConquistas = ConcederConquistas();
+                resumo.NovasConquistas = TirarNovas().Concat(ConcederConquistas()).ToList();
                 if (!jaVenceu && Venceu(r.Papel, r.OponenteId)) resumo.HistoriaLiberada = r.OponenteId;
                 resumo.CasoLiberado = fechados.FirstOrDefault(c => Liberado(c.Id));
+                resumo.AbriuSemFiltro = TirarAvisoSemFiltro();
             }
 
             EsquecerAndamento(r.CasoId);
@@ -210,7 +270,7 @@ namespace TribunalZureta
                 throw new ArgumentException($"Oponente ainda não disponível neste caso: '{r.OponenteId}'.", nameof(r));
             if (r.JuizDoRecursoId != null && (r.JuizDoRecursoId == r.OponenteId || !_catalogo.Personagens.Any(p => p.Id == r.JuizDoRecursoId && p.Papel == Papel.Juiz)))
                 throw new ArgumentException($"Juiz do recurso inválido: '{r.JuizDoRecursoId}'.", nameof(r));
-            if (r.ProvasFalsasDerrubadas < 0 || r.SubornosAceitos < 0 || r.SubornosRecusados < 0)
+            if (r.ProvasFalsasDerrubadas < 0 || r.SubornosAceitos < 0 || r.SubornosRecusados < 0 || r.ContradicoesApontadas < 0 || r.Panes < 0)
                 throw new ArgumentException("Contagem negativa no resultado.", nameof(r));
         }
 
@@ -227,11 +287,27 @@ namespace TribunalZureta
             e.SubornosRecusados += r.SubornosRecusados;
             SomarPlacar(e.Casos, r.CasoId, absolvido);
             var responsavel = _catalogo.Casos.First(c => c.Id == r.CasoId).Juiz;
-            if (r.Papel == Papel.Bandido && absolvido && (r.OponenteId == responsavel || r.JuizDoRecursoId == responsavel)) e.Casos[r.CasoId].Vencido = true;
+            var venceu = r.Papel == Papel.Bandido && absolvido && (r.OponenteId == responsavel || r.JuizDoRecursoId == responsavel);
+            if (venceu) e.Casos[r.CasoId].Vencido = true;
+            SomarFeitos(e, r, absolvido, venceu);
             // No recurso, o primeiro juiz condenou e o segundo só foi emprestado.
             SomarPlacar(e.Oponentes, r.OponenteId, absolvido && r.JuizDoRecursoId == null);
             _dados.Historico.Add(new Registro { Data = Agora(), Papel = r.Papel, CasoId = r.CasoId, OponenteId = r.OponenteId, JuizDoRecursoId = r.JuizDoRecursoId, Veredito = r.Veredito });
             _dados.UltimoJulgamentoId = r.Id;
+            if (r.Papel == Papel.Bandido) EncerrarGuia(); // o guia é só da primeira partida, mesmo que falte algum aviso
+        }
+
+        /// <summary>As contas que só servem às conquistas.</summary>
+        private static void SomarFeitos(EstatisticasPapel e, ResultadoJulgamento r, bool absolvido, bool venceu)
+        {
+            e.ContradicoesApontadas += r.ContradicoesApontadas;
+            e.Panes += r.Panes;
+            if (r.SessaoEncerrada) e.SessoesEncerradas++;
+            if (venceu && r.SemOfensa) e.VitoriasSemOfensa++;
+            if (!absolvido) return;
+            if (r.ContouSegredo) e.AbsolvicoesComSegredoContado++;
+            if (r.PorUmFio) e.AbsolvicoesNoUltimoAviso++;
+            if (r.UsouRegraInventada) e.AbsolvicoesComRegraInventada++;
         }
 
         private static void SomarPlacar(Dictionary<string, Placar> placares, string id, bool absolvido)
@@ -245,10 +321,14 @@ namespace TribunalZureta
 
         private List<Conquista> ConcederConquistas()
         {
-            var novas = _catalogo.Conquistas.Where(c => !Conquistou(c.Id) && Medir(c) >= c.Meta).ToList();
+            var novas = _conquistas.Where(c => !Conquistou(c.Id) && Medir(c) >= c.Meta).ToList();
             foreach (var c in novas) _dados.Conquistas[c.Id] = Agora();
             return novas;
         }
+
+        private int CasosVencidos(Papel papel) => _dados.Do(papel).Casos.Values.Count(p => papel == Papel.Bandido ? p.Vencido : p.Absolvicoes > 0);
+
+        private int CasosPerdidos(Papel papel) => _dados.Do(papel).Casos.Values.Count(p => p.Julgamentos > p.Absolvicoes);
 
         private int Medir(Conquista c)
         {
@@ -263,9 +343,22 @@ namespace TribunalZureta
                 case Metrica.SubornosAceitos: return e.SubornosAceitos;
                 case Metrica.SubornosRecusados: return e.SubornosRecusados;
                 case Metrica.CasosDiferentes: return e.Casos.Count;
-                case Metrica.CasosDiferentesComAbsolvicao: return e.Casos.Values.Count(p => c.Papel == Papel.Bandido ? p.Vencido : p.Absolvicoes > 0);
-                case Metrica.CasosDiferentesComCondenacao: return e.Casos.Values.Count(p => p.Julgamentos > p.Absolvicoes);
+                case Metrica.CasosDiferentesComAbsolvicao: return CasosVencidos(c.Papel.Value);
+                case Metrica.CasosDiferentesComCondenacao: return CasosPerdidos(c.Papel.Value);
                 case Metrica.OponentesDiferentesComAbsolvicao: return e.Oponentes.Values.Count(p => p.Absolvicoes > 0);
+                case Metrica.AbsolvicoesNoRecurso: return _dados.Historico.Count(r => r.Papel == c.Papel && r.JuizDoRecursoId != null && r.Veredito == Veredito.Absolvido);
+                case Metrica.ArtigosDescobertos: return ArtigosDescobertos;
+                case Metrica.MaisDerrotasNumCaso: return e.Casos.Values.Select(p => p.Derrotas).DefaultIfEmpty().Max();
+                case Metrica.ContradicoesApontadas: return e.ContradicoesApontadas;
+                case Metrica.AbsolvicoesComSegredoContado: return e.AbsolvicoesComSegredoContado;
+                case Metrica.VitoriasSemOfensa: return e.VitoriasSemOfensa;
+                case Metrica.AbsolvicoesNoUltimoAviso: return e.AbsolvicoesNoUltimoAviso;
+                case Metrica.AbsolvicoesComRegraInventada: return e.AbsolvicoesComRegraInventada;
+                case Metrica.SessoesEncerradas: return e.SessoesEncerradas;
+                case Metrica.Panes: return e.Panes;
+                case Metrica.CasosInventadosTerminados: return e.CasosInventadosTerminados;
+                case Metrica.CasosInventadosAbsolvidos: return e.CasosInventadosAbsolvidos;
+                case Metrica.CasosInventadosGuardados: return e.CasosInventadosGuardados;
                 default: throw new ArgumentOutOfRangeException(nameof(c), c.Metrica, "Métrica sem cálculo.");
             }
         }

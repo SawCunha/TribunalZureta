@@ -22,7 +22,9 @@ namespace TribunalZureta
         public sealed class RegrasUsadas
         {
             public int Falas { get; set; }
+            /// <summary>O limite desta partida e o normal do caso. O primeiro é menor se o réu já perdeu este caso.</summary>
             public double Absolve { get; set; }
+            public double? AbsolveNormal { get; set; }
             public double Minima { get; set; }
             public double Maxima { get; set; }
             public bool TemPenaSuprema { get; set; }
@@ -187,7 +189,7 @@ namespace TribunalZureta
 
                 _r.Regras = new RegrasUsadas
                 {
-                    Falas = _regras.Balanco.Falas, Absolve = _j.Absolve, Minima = _regras.Balanco.Minima, Maxima = _regras.Balanco.Maxima,
+                    Falas = _regras.Balanco.Falas, Absolve = _j.Absolve, AbsolveNormal = _regras.Limite(_diario.CasoId), Minima = _regras.Balanco.Minima, Maxima = _regras.Balanco.Maxima,
                     TemPenaSuprema = _regras.TemPenaSuprema(_diario.CasoId)
                 };
                 (_r.Fase, _r.NaFase, _r.Troca, _r.Pena) = (_j.Fase, _j.Fala, _j.Troca, _j.Pena);
@@ -210,7 +212,8 @@ namespace TribunalZureta
                         (linha.NaFase, linha.DaFase) = (_antes.Fala, _antes.Total);
                         Ouvir(linha, passo.Fala);
                         linha.Jogada = lance.Jogada;
-                        linha.JaApareceu = JaApareceu(lance.Jogada.Value);
+                        linha.Adiantada = lance.Adiantada;
+                        linha.JaApareceu = JaApareceu(lance.Adiantada ?? lance.Jogada.Value);
                         linha.BoaJogada = lance.BoaJogada;
                         linha.Infracao = lance.Infracao;
                         linha.Palavrao = lance.Palavrao;

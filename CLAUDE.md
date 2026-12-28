@@ -26,20 +26,21 @@ A LLM, a voz e o ouvido carregam quando o jogo abre e recarregam na troca de idi
 
 Cenas depois do menu herdam de `Jogo/Cenas/TelaDeCena.cs` (som, seleção, cortina e relógio) e passam dados por `Partida`. Animação: contas em `Animacao.cs`, personagens com `Boneco`, sempre com `translate`, `scale` e `rotate`.
 
-Todo texto da interface fica em `Resources/Dados/textos.json`, em PT-BR, inglês e espanhol (América Latina e Espanha): no UXML, escreva `text="#chave"`; no código, `Textos.De("chave")`. As opções do jogador ficam em `Opcoes.cs`, fora do save.
+Todo texto da interface fica em `Resources/Dados/textos.json`, em PT-BR, inglês e espanhol (América Latina e Espanha): no UXML, escreva `text="#chave"`; no código, `Textos.De("chave")`. As opções do jogador ficam em `Opcoes.cs`, fora do save. Animação nova consulta `MenosMovimento.Ligado`.
 
 A abertura tem duas partes: os quadros de aviso e créditos, na interface por causa dos idiomas (`Jogo/Menu/AvisosDaAbertura.cs` e `Avisos.uss`), e depois o vídeo do logo.
 
 Arte e som do menu são gerados por script; edite o script, não o arquivo exportado para `Jogo/Menu/`:
 - `arte/abertura/`: `gerar_svg.py` (logo e cenário) e depois `animar_abertura.py` (vídeo, pelo AniCraft)
 - `arte/acoes/gerar_acoes.py`: símbolos e teclas da barra de ações rápidas, copiados para `Resources/Acoes/` e `Jogo/Acoes/Arte/`
-- `arte/conquistas/gerar_conquistas.py`: um símbolo por conquista, com o id dela, copiado para `Resources/Conquistas/`
-- `arte/casos/gerar_casos.py`: mural de seleção e tribunal de cada caso (`previa` como argumento monta as telas em `<id>/previa.png`, com o Chrome). Cada caso tem `<id>/desenho.py` (testemunha, objeto, cenário, pecinha, cores, movimentos e câmera das aberturas), `<id>/desfecho.py` (as cenas de vitória e derrota; `desfechos NN` como argumento monta as prévias) e `<id>/svg/`; em `comum/` ficam os móveis e o mural (`moveis.py`), o livro do regulamento (`livro.py`) e o que mais de um caso usa (`pecas.py`). Também gera os `Posicoes.uss` das duas cenas e `Resources/Dados/cenas.json`. Copia para `Resources/Casos/<id>/` e as pastas `Arte/` de `Jogo/Tribunal/`, `Jogo/Selecao/` e `Jogo/Regulamento/`. Sem letras de texto nos desenhos, por causa dos idiomas
-- `arte/personagens/gerar_personagens.py --unity`: Narrador e juízes, copiados para `Resources/Personagens/<id>/` como `<expressao>.svg` (boca fechada) e `<expressao>-fala.svg` (boca aberta). Cada um tem `<id>/desenho.py` e `<id>/svg/`; as peças de todos ficam em `comum/`
+- `arte/conquistas/gerar_conquistas.py`: um símbolo por conquista, com o id dela, e o cadeado das secretas (`secreta`), copiado para `Resources/Conquistas/`
+- `arte/casos/gerar_casos.py`: mural de seleção e tribunal de cada caso (`previa` como argumento monta as telas em `<id>/previa.png`, com o Chrome). Cada caso tem `<id>/desenho.py` (testemunha, objeto, cenário, pecinha, cores, movimentos e câmera das aberturas), `<id>/desfecho.py` (as cenas de vitória e derrota; `desfechos NN` como argumento monta as prévias) e `<id>/svg/`; em `comum/` ficam os móveis e o mural (`moveis.py`), o livro do regulamento (`livro.py`), a plateia (`plateia.py`), os efeitos da sala (`efeitos.py`, copiados para `Resources/Comum/Efeitos/`) e o que mais de um caso usa (`pecas.py`). Também gera os `Posicoes.uss` das duas cenas e `Resources/Dados/cenas.json`. Copia para `Resources/Casos/<id>/` e as pastas `Arte/` de `Jogo/Tribunal/`, `Jogo/Selecao/` e `Jogo/Regulamento/`. Sem letras de texto nos desenhos, por causa dos idiomas
+- `arte/personagens/gerar_personagens.py --unity`: Narrador e juízes, copiados para `Resources/Personagens/<id>/` como `<expressao>.svg` (inteiro, de boca fechada), `<expressao>-fala.svg` (sem a boca) e as camadas que vão por cima: `-boca-meia`, `-boca-aberta`, `-piscando` e `-pensando`. Só `Boneco` as junta. Cada um tem `<id>/desenho.py` e `<id>/svg/`; as peças de todos ficam em `comum/`
 - `arte/menu/gerar_menu.py`: atalhos do menu (livro dos juízes e status) e símbolos dos vereditos, copiados para `Jogo/Menu/Arte/`
 - `arte/historia/gerar_historia.py`: retrato e folha da história do juiz, copiados para `Jogo/Historia/Arte/`
+- `arte/ata/gerar_ata.py`: papel timbrado da ata, copiado para `Jogo/Ata/Arte/`
 - `arte/comum/traco.py`: cores e formas usadas por vários desses scripts
-- `arte/som/gerar_som.py`: música e efeitos, pelo SoundCraft. Os tempos do som da abertura seguem os quadros do vídeo, e o martelo do menu segue as batidas da música (112 por minuto, também em `MenuInicial.cs`)
+- `arte/som/gerar_som.py`: música e efeitos, pelo SoundCraft. Os tempos do som da abertura seguem os quadros do vídeo, e o martelo do menu segue as batidas da música (112 por minuto, também em `MenuInicial.cs`). Rode só a parte que mudou, com o nome dela como argumento (`plateia`, `medalha`, `martelos`, `julgamento`, `recurso`, `suprema`, `sala`...), para não regravar as outras
 - `scripts/gerar-fala-do-teste.py`: a fala do Microfônio no teste de som, `Resources/Personagens/narrador/teste-<idioma>.wav`; rode de novo se mudar `teste.fala`
 
 Código em `jogo/Assets/TribunalZureta/`: `Nucleo/` é C# puro, sem `UnityEngine`; `Jogo/` liga o núcleo à Unity; `Testes/` são testes EditMode e `TestesPlay/`, PlayMode (`-testPlatform PlayMode`). Crie, mova e apague arquivos junto com o `.meta`. Nenhum `.cs` fica solto na raiz dessas pastas: cada um vai na subpasta do assunto (`Progressao/`, `Conteudo/`, `Julgamento/`, `Conversa/`, `Voz/`, `Comum/`...), e os testes repetem a mesma divisão.
@@ -53,6 +54,10 @@ O que o jogo pede à LLM fica em `Resources/Dados/direcao-<idioma>.json`: chave 
 O registro opcional de cada partida é montado em `Nucleo/Registro/`; ver "No código" de `docs/jogo/tribunal.md`.
 
 As regras do julgamento ficam em `Nucleo/Julgamento/` e os números de equilíbrio, em `Resources/Dados/regras-do-tribunal.json`; como usar, em "No código" de `docs/jogo/tribunal.md`. Antes de mudar um número, simule: `dotnet run --project scripts/equilibrio`.
+
+`Nucleo/Diagnostico/` e `Jogo/Diagnostico/` conferem o PC e copiam o diagnóstico, que nunca leva falas, nomes nem pastas; aviso novo no log entra em `ErroSemConversa.Avisos`.
+
+`Nucleo/Tela/` decide a resolução e o modo de tela, e `Jogo/Tela/` os aplica; no editor e em batch, a tela é simulada. O que depende do monitor é refeito em `RitmoDeQuadros.Recalcular`.
 
 O motor de IA (LLM, voz e ouvido) está pronto e testado no Linux; leia `docs/tecnico/motor.md` antes de usá-lo ou mudá-lo. `Motor/` também é C# puro: abre os servidores locais e o sherpa-onnx de `Plugins/`; a conversa fica em `Nucleo/Conversa/` e a ligação com a cena, em `Jogo/Voz/`. `dotnet run --project scripts/motor` testa tudo com os modelos de verdade, mesmo com o editor aberto.
 
@@ -81,7 +86,7 @@ Decidido pelo usuário:
 - Crimes sempre absurdos, nunca graves
 - Narrador com voz clara, que respeita a pontuação
 - Todos os textos dos casos e dos juízes em PT-BR, inglês e espanhol (América Latina e Espanha)
-- 60 quadros por segundo fixos e uma única qualidade gráfica, sem opção para o jogador
+- 30 quadros por segundo fixos, com contornos suavizados, e uma única qualidade gráfica, sem opção para o jogador
 - Cada caso tem um juiz responsável, só dele. O caso só é vencido, e só abre o seguinte, com a absolvição desse juiz ou no recurso contra ele. O juiz que absolve fica disponível para qualquer caso; o do recurso, não. Casos já jogados podem ser revisitados
 - Todas as IAs rodam localmente, sem API, para não ter custos
 - PC mínimo do jogador: 8 GB de RAM e 8 GB de VRAM
@@ -98,3 +103,10 @@ O ponto em que o trabalho parou, as pendências e as etapas estão em `docs/plan
 As skills de gamedev ficam em `.agents/skills/`; `.claude/skills/` contém apenas links simbólicos para lá. Quase todas vêm de `gamedev-skills/awesome-gamedev-agent-skills`; `create-ui`, `sprite-editor`, `optimize-audio`, `project-auditor-fixes`, `analyze-profiler-captures` e `unity-pipeline` vêm de `Unity-Technologies/skills`. Todas têm commit e hash fixados em `skills-lock.json`, então edições locais divergem do lockfile.
 
 O conjunto cobre várias engines (Godot, Unity, Unreal, Phaser, Roblox etc.). Este projeto usa só Unity: prefira as `unity-*`, as oficiais acima e as neutras de engine.
+
+<!-- skills-jogo:inicio -->
+## Skills de jogo
+Para qualquer tarefa deste jogo, siga a skill `jogo-maestro`. O estado do projeto está em `docs/`.
+As skills de outros autores ficam em `.skills-jogo/biblioteca/`. Ache a certa com
+`uv run .claude/skills/jogo-maestro/scripts/rota.py buscar "assunto" --engine unity`, sem abrir uma por uma.
+<!-- skills-jogo:fim -->

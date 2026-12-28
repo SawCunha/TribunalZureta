@@ -32,17 +32,18 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 
 **Improviso (decidido pelo usuário):** em alguns momentos o jogo deixa aberto, e a IA avalia se aceita ou não o que o réu disse, mesmo que seja inventado. A ideia é virar zoeira. Como funciona (aprovado):
 - **Jogadas do caso**, como contestar a foto falsa ou apontar a contradição: o efeito é fixo, para a boa jogada sempre valer.
+- **Jogada adiantada:** só vale jogada sobre o que já apareceu. Contestar, usar ou desmentir algo que o tribunal ainda não mostrou vira improviso, o juiz estranha, e a jogada continua disponível para depois.
 - **Improviso**, como inventar testemunha, desculpa ou história: o juiz decide na hora entre aceitar, recusar ou desconfiar, conforme a personalidade e o nível.
 - O que ele aceitar vale até o fim da partida, e ele pode cobrar depois.
 - O improviso ajuda ou atrapalha um pouco. A sentença e a pena continuam com o jogo.
 
-**Duração:** 34 falas no interrogatório; a defesa final é a "meia" (metade de 69, pedido do usuário).
+**Duração:** 22 falas no interrogatório, decidido pelo usuário em 27/12/2026 (eram 34); depois, a defesa final. O depoimento sai na fala 7. A paciência dos juízes não mudou: no simulador, ela continua punindo quem insiste em irritar.
 
 **Fases:** acusação, interrogatório, defesa final e sentença, mas um juiz pouco correto pode pular ou inverter alguma. Ver "Desvios do juiz", abaixo.
 
 **Nível de seguir as regras:** de 1 (ignora quase tudo) a 5 (segue à risca). Cada juiz começa em um nível, que muda durante a partida.
 - Pode deixar o juiz menos correto: irritação, bajulação, suborno, tédio ou pressa.
-- Suborno recusado piora a situação do Bandido.
+- Suborno recusado piora a situação do Bandido. Suborno aceito rende cada vez menos na mesma partida, para só subornar não garantir a vitória.
 - Com alguns juízes, a bajulação tem efeito contrário.
 - Faz o juiz voltar às regras: prova forte, citar a regra certa e medo de ser pego. Pedir desculpas não faz.
 
@@ -56,7 +57,7 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 Pedida pelo usuário em 27/12/2026. Já funciona no protótipo, sem voz e só no caso do pombo, que é o único caso do protótipo. Os 20 casos já têm os textos.
 
 - **Partida sempre diferente (pedido do usuário):** 9 depoimentos por caso, de 3 testemunhas nos 3 lados. O jogo sorteia um que o jogador ainda não viu, e também a ordem das provas e dos assuntos.
-- Aparece no meio do interrogatório (entre as falas 14 e 20), atrás de um biombo, **com a voz disfarçada** para não ser identificada. O texto pode dar pistas engraçadas de quem ela é.
+- Aparece no meio do interrogatório (entre as falas 9 e 12), atrás de um biombo, **com a voz disfarçada** para não ser identificada. O texto pode dar pistas engraçadas de quem ela é.
 - O jogo sorteia o lado dela perante o jogador: **contra, a favor ou neutra**. Ninguém avisa qual foi; o jogador descobre pelo que ela diz.
 - Pontos (aprovados): contra, desmenti-la vale 3; a favor, usar o que ela disse vale 3, e atacá-la não vale nada e cansa o juiz; neutra, aproveitar a dúvida vale 1.
 - Textos por lado em `docs/casos/`, seção "Testemunha oculta". Sorteio e voz disfarçada já existem no código da Unity (ver "Lado da testemunha", acima).
@@ -107,6 +108,24 @@ Na cena, `TribunalEmCena.Acoes.Ligar(AcaoRapida.X, metodo)` acende um botão da 
 
 **Na tela:** `Jogo/Tribunal/JulgamentoEmCena.cs` conduz a partida do começo ao resultado e `QuadroDoJulgamento.cs` mostra legenda, painel do juiz, papéis e perguntas. O tribunal só julga se `Partida.Depoimento` vier preenchido pela seleção. Voz de cada um, expressão e o que agrada ou irrita ficam em `Resources/Dados/atores.json`; as vozes de lá são provisórias. A IA julga no idioma do jogo; um julgamento guardado continua no idioma em que começou, e a tela avisa. Nos testes, `JulgamentoEmCena.CriarMotor` troca a IA por uma de mentira.
 
+**Ata do julgamento:** na placa de resultado, "Ver a ata" mostra uma folha com o caso, a sentença, a melhor fala do réu e a resposta que ela teve, e "Guardar imagem" salva um PNG em `atas/`. Ela é feita para quem ainda não jogou: `SigiloDoCaso` barra palavrão, a solução do caso, o segredo e a testemunha oculta, e na dúvida barra. `FalasMarcantes` é o único lugar que escolhe falas; as respostas do juiz ficam em `SessaoDoTribunal.Respostas`.
+
+**Pausa:** Esc ou voltar abre "Julgamento em pausa" (`JulgamentoEmPausa.cs`). Param a voz, a legenda e o relógio do silêncio; a LLM e a transcrição terminam por trás, e o que trouxerem espera. Tempo de partida se mede com `Agora`, nunca com `Time.realtimeSinceStartup`, e quem abre placa ou começa fala nova chama `EsperarPausaAsync` antes.
+
+**Falar de novo e Conversa** (`JulgamentoComHistorico.cs`): depois da transcrição, o jogador tem 2 segundos para repetir, sem gastar a fala nem contar silêncio. A ação Conversa (tecla H) mostra o que já foi dito.
+
+**Música e sons** (`TrilhaDoJulgamento.cs`): a versão calma e a tensa tocam juntas, e a passagem segue só a paciência. Nenhum som pode seguir algo que o jogo esconde, como o lado da testemunha oculta. Tudo abaixa enquanto alguém fala e quase some com o microfone aberto. Martelo fraco em aberturas e broncas, médio na boa jogada e forte na sentença.
+
+**Primeira partida guiada:** `GuiaDaPartida` decide qual aviso serve agora, e `JulgamentoGuiado.cs` o lê na voz do Microfônio. Chame `GuiarAsync` só entre falas, com a vez do réu fechada. O guia ensina que existem prova falsa e furo no depoimento, mas nunca diz quais. Modo que não passe por `Perfil.RegistrarJulgamento` precisa chamar `Perfil.EncerrarGuia` no fim.
+
+**Modo sem filtro** (`ModoSemFiltro`): os juízes xingam, debocham e implicam desde a primeira fala. Só a fala muda: a chave `semFiltro` de `direcao-<idioma>.json` entra em `Causa.Instrucoes`, no lugar do trecho do palavrão, e em nenhum outro pedido à LLM. Preconceito, ameaça e insulto sexual continuam barrados por `FiltroDePalavrao.Grave`. A partida guarda o modo em que começou, inclusive no recurso.
+
+**Efeitos da sala** (`Jogo/Tribunal/Efeitos/`): sombras, luz da sentença, balão de quem pensa, o que o martelo levanta, susto da testemunha e papéis do desfecho. As peças são criadas uma vez, usam `EfeitosDaSala.Relogio`, que para na pausa, e têm versão parada para `MenosMovimento`. A testemunha só se assusta com a contradição dela. O tamanho da boca vem do volume da voz (`AberturaDaBoca`). O carimbo precisa caber entre o painel e a legenda cheia, nos três tamanhos de letra.
+
+**Plateia e carimbo:** a plateia, à direita, mostra o que sairia se a sentença fosse agora: a favor (absolvição), dividida (pena mínima) ou contra. A conta é de `Plateia.Opiniao`, refeita pelo diário, e no recurso só vale o que se ganhou nele. O ganho com a testemunha oculta fica guardado até o réu ganhar outra coisa, e as jogadas com ela nunca geram carimbo, som nem pisca: senão a tela contaria de que lado ela está. A boa jogada bate um carimbo (`Carimbos.De` e `TribunalEmCena.Festejar`); a falta faz piscar o medidor que piorou. Efeito novo deve consultar `MenosMovimento.Ligado`.
+
+**Julgamento guardado e atualização:** `Julgamento.Abrir` refaz a partida pelo diário e recusa a que não termina no mesmo ponto ou não mostrou as mesmas provas e testemunhas (`DiarioDoJulgamento.Mostrado`). Aí a tela avisa ("O julgamento guardado prescreveu") e o caso começa de novo; a carreira não muda. `scripts/equilibrio/candidatas/34-falas.json` guarda as regras antigas, para comparar.
+
 **Registro da partida:** com "Guardar registro das partidas" ligada (aba Jogo das Opções; desligada por padrão), cada partida gera um arquivo em `<pasta de dados>/registros/`, que explica a sentença fala a fala e mostra o lado da testemunha oculta. Nenhuma tela do jogo mostra isso, nada sai do PC, e só ficam os 20 últimos. O conteúdo é montado em `Nucleo/Registro/`, refazendo a partida pelo diário (`Julgamento.Rever`); `GravadorDoRegistro` grava em segundo plano, e uma falha não interrompe a partida. Depois de `=== DADOS PARA SCRIPTS ===` vem um JSON por linha, que `RegistroDaPartida.Ler` lê.
 
 **Narrador na sala:** ele sobe de trás do balcão, à esquerda, quando lê, e desce quando termina. `LerAsync` recebe a expressão dele (`calmo` ou `lendo`), ou null para deixá-lo fora; duas leituras seguidas não o fazem descer e subir. Quem mexe a boca é `TribunalEmCena.Falando` (`Boca`). O lugar dele fica em `POS_TRIBUNAL`, em `arte/casos/gerar_casos.py`.
@@ -134,6 +153,10 @@ Palavrão do jogador: `Lance.Palavrao` avisa, e a fala conta como ofensa (a prim
 
 **Desvios:** `Nucleo/Julgamento/Desvios.cs`. `Julgamento.Troca` diz a troca de fase que aconteceu, e a cena continua só seguindo `Fase`; com `DispensouDefesaFinal`, chame `DispensarDefesaAsync` antes da sentença. Com `PodeInventarRegra`, chame `SessaoDoTribunal.InventarRegraAsync`. Só valem se `DiarioDoJulgamento.Desvios` for verdadeiro: julgamentos guardados antes disso continuam sem eles.
 
+**Limite de absolvição:** `RegrasDoTribunal.Limite` dá o do caso (`absolvePorCaso`, ou 7) menos 1 ponto por derrota final para o juiz responsável, até 4 (`Perfil.DerrotasQueAmolecem`). Depois da vitória, volta ao normal. Ele é fixado em `DiarioDoJulgamento.Absolve` quando a partida começa: use sempre `Julgamento.Absolve`, nunca o número do JSON. O jogador só ouve uma piada na abertura (`partida.conhecido`).
+
+**Trava:** `Julgamento.JaApareceu` diz se o assunto da jogada já apareceu; depende de `DiarioDoJulgamento.ProvaFalsa`, que a cena preenche. O que a LLM reconheceu fica em `Lance.Adiantada`.
+
 **Equilíbrio:** `scripts/equilibrio/` joga milhares de partidas com as regras do `Nucleo/`, sem Unity, LLM nem GPU. Rode antes de mudar um número de `regras-do-tribunal.json`, com `dotnet run --project scripts/equilibrio -- ` e:
 
 | Comando | Mostra |
@@ -144,7 +167,7 @@ Palavrão do jogador: `Lance.Palavrao` avisa, e a fala conta como ofensa (a prim
 | `criterios` | Se as regras passam nos critérios da 1.1.0; sai com erro se algum falhar |
 | `tabelas` | As tabelas do plano ao lado das medidas |
 
-`--regras ARQ` testa outro arquivo de regras, que pode ter só as diferenças; há exemplos em `scripts/equilibrio/candidatas/`. `--trava` só deixa jogar com o que já apareceu. Os perfis de jogador ficam em `perfis.json`, com chances inventadas até o teste com pessoas. O limite por caso, a ajuda por derrota e a trava ainda são imitados pelo simulador (`Candidata.cs`), até entrarem no `Nucleo/`.
+`--regras ARQ` testa outro arquivo de regras, que pode ter só as diferenças; há exemplos em `scripts/equilibrio/candidatas/`. `--sem-trava` deixa jogar com o que ainda não apareceu. Os perfis de jogador ficam em `perfis.json`, com chances inventadas até o teste com pessoas.
 
 Diferenças do protótipo, para seguir as regras aprovadas: a primeira ofensa só rende advertência; suborno recusado sempre custa paciência; Incisório perde um pouco de paciência com número de artigo errado.
 

@@ -29,6 +29,7 @@ namespace TribunalZureta
         private CancellationTokenSource _parar;
         private Task _ligando;
         private bool _esperandoEscolha, _trocando, _comOuvido;
+        private double _segundosParaLigar;
 
         /// <summary>Os testes desligam, para abrir o menu sem carregar os modelos.</summary>
         public static bool LigaComOJogo { get; set; } = true;
@@ -56,6 +57,20 @@ namespace TribunalZureta
                 // Ligado, sem ouvido e sem erro: ele ainda está carregando.
                 var falhou = motor._ligando.IsFaulted || motor.Motor?.ErroDoOuvido != null;
                 return (falhou ? EstadoDoOuvido.Falhou : EstadoDoOuvido.Acordando, null);
+            }
+        }
+
+        /// <summary>Para o diagnóstico. Só olha: não liga nada.</summary>
+        internal static (string Llm, string Voz, double SegundosParaLigar) EstadoDaIA
+        {
+            get
+            {
+                var motor = _doJogoTodo;
+                if (motor == null || motor._ligando == null) return ("desligado", "desligada", 0);
+                if (!motor._ligando.IsCompleted) return ("carregando", "carregando", 0);
+                if (motor.Motor == null) return ("não ligou", "não ligou", 0);
+                return (motor.Motor.PidDaLlm != 0 ? "ligado" : "caiu", motor.Motor.ErroDaVoz != null ? "não ligou" : motor.Motor.PidDaVoz != 0 ? "ligada" : "caiu",
+                    motor._segundosParaLigar);
             }
         }
 
@@ -97,6 +112,7 @@ namespace TribunalZureta
         public static async void Preparar()
         {
             if (!LigaComOJogo) return;
+            PcDoJogador.VoltouAoMenu();
             var idioma = Idiomas.DoCodigo(Opcoes.Idioma);
             var motor = DoJogoTodo;
             motor._comOuvido = Opcoes.Resposta == FormaDeResposta.Voz;
@@ -105,10 +121,16 @@ namespace TribunalZureta
             {
                 await motor._ligando;
                 await motor.AcertarOuvidoAsync();
+                PcDoJogador.Ligou(motor);
             }
             catch (OperationCanceledException) { /* O jogador trocou de idioma ou saiu. */ }
             // A partida tenta de novo e avisa o jogador.
-            catch (Exception e) { Debug.LogWarning("A IA não ligou no menu: " + e.Message); }
+            catch (Exception e)
+            {
+                Debug.LogWarning("A IA não ligou no menu: " + e.Message);
+                // Se outra carga já começou, quem fala do PC é ela.
+                if (motor._ligando != null && motor._ligando.IsFaulted) PcDoJogador.NaoLigou(e);
+            }
         }
 
         /// <summary>Volta na hora se o idioma já está ligado; senão, espera ele carregar.</summary>
@@ -116,11 +138,13 @@ namespace TribunalZureta
         /// <param name="cancelar">Só para de esperar: os modelos continuam carregando.</param>
         public async Task LigarAsync(Idioma idioma, bool comOuvido = true, CancellationToken cancelar = default)
         {
+            PcDoJogador.EntrouNaPartida();
             _comOuvido = comOuvido;
             if (!Serve(idioma)) Recomecar(idioma, 0);
             await EsperarAsync(_ligando, cancelar);
             await EsperarAsync(AcertarOuvidoAsync(), cancelar);
             Calar();
+            Pausar(false);
             _som.volume = Opcoes.Ganho(Opcoes.VolumeVoz);
             Locutor = Motor.Voz == null ? null : new Locutor(Motor.Voz, _saida);
         }
@@ -142,8 +166,14 @@ namespace TribunalZureta
             if (_saida != null) _saida.Limpar();
         }
 
+        public void Pausar(bool pausada)
+        {
+            if (_saida != null) _saida.Pausada = pausada;
+        }
+
         public void Desligar()
         {
+            PcDoJogador.Parar();
             _parar?.Cancel();
             _parar = null;
             _ligando = null;
@@ -198,8 +228,13 @@ namespace TribunalZureta
                 await Task.Delay(espera, cancelar);
                 _esperandoEscolha = false;
             }
+            // Antes de a LLM ocupar a placa, para saber quanta memória de vídeo sobrava.
+            PcDoJogador.ViuPlacas(await PerguntaDasPlacas.PerguntarAsync(Arquivos(), cancelar));
+            cancelar.ThrowIfCancellationRequested();
             var motor = new MotorDeIA(Arquivos(), idioma, Path.Combine(Application.persistentDataPath, "servidores"));
+            var relogio = System.Diagnostics.Stopwatch.StartNew();
             await motor.LigarAsync(cancelar, _comOuvido);
+            _segundosParaLigar = relogio.Elapsed.TotalSeconds;
             if (cancelar.IsCancellationRequested)
             {
                 motor.Dispose();

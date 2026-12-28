@@ -172,7 +172,7 @@ namespace TribunalZureta
             var chegada = 0.9f + 0.1f * Animacao.Mola(_chegadaDoArtigo);
             _artigo.Escalar(chegada, chegada);
             _artigo.style.opacity = _chegadaDoArtigo;
-            _lacre.Girar(7f * (1f - _chegadaDoArtigo) * Mathf.Sin(_chegadaDoArtigo * 20f));
+            _lacre.Girar(MenosMovimento.Ligado ? 0f : 7f * (1f - _chegadaDoArtigo) * Mathf.Sin(_chegadaDoArtigo * 20f));
         }
     }
 }

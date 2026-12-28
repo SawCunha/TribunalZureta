@@ -13,6 +13,7 @@ namespace TribunalZureta.Testes
         public void Calar()
         {
             MotorDoJogo.LigaComOJogo = false;
+            MenosMovimento.Ligado = false; // a escolha de quem roda os testes mudaria onde as peças estão
             _volume = AudioListener.volume;
             AudioListener.volume = 0f;
         }
@@ -22,6 +23,7 @@ namespace TribunalZureta.Testes
         {
             MotorDoJogo.LigaComOJogo = true;
             AudioListener.volume = _volume;
+            MenosMovimento.Ligado = Opcoes.MenosMovimento;
         }
     }
 }

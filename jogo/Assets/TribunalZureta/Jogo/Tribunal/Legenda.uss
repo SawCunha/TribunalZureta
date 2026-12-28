@@ -1,0 +1,30 @@
+/* Tamanhos maiores da legenda, das Opções. Vão para a esquerda, e não até o painel do juiz, que pode descer bastante. */
+.legenda.legenda--grande {
+    left: 250px;
+    width: 1020px;
+}
+
+.legenda.legenda--enorme {
+    left: 30px;
+    width: 1240px;
+}
+
+.legenda--grande .legenda-texto {
+    font-size: 40px;
+}
+
+.legenda--enorme .legenda-texto {
+    font-size: 52px;
+}
+
+.legenda--grande .legenda-quem {
+    top: -40px;
+    height: 54px;
+    font-size: 32px;
+}
+
+.legenda--enorme .legenda-quem {
+    top: -50px;
+    height: 64px;
+    font-size: 40px;
+}

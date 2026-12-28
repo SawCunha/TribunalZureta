@@ -33,3 +33,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Skills de jogo: refaça com o instalador
+.skills-jogo/biblioteca/
+.skills-jogo/anterior/

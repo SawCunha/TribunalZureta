@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
 namespace TribunalZureta.Testes
@@ -80,8 +81,8 @@ namespace TribunalZureta.Testes
                 ordens.Add(ordem);
                 var eventos = ordem.Trim().Split(' ');
                 CollectionAssert.AreEquivalent(new[] { "P1", "P2", "P3", "P4", "A1", "A2", "A3", "A4", "A5", "D0", "T0" }, eventos.Select(e => e.Substring(e.Length - 2)));
-                Assert.That(FalaDe(eventos, "D0"), Is.InRange(11, 13));
-                Assert.That(FalaDe(eventos, "T0"), Is.InRange(14, 20));
+                CollectionAssert.Contains(Regras().Roteiro.Depoimento, FalaDe(eventos, "D0"));
+                CollectionAssert.Contains(Regras().Roteiro.TestemunhaOculta, FalaDe(eventos, "T0"));
                 Assert.AreEqual(Fase.DefesaFinal, j.Fase);
                 Passar(j, 1);
                 Assert.AreEqual(Fase.Sentenca, j.Fase);
@@ -316,6 +317,8 @@ namespace TribunalZureta.Testes
             var j = Novo(Incisorio);
             j.Jogar("A foto é uma sacola", Jogada.ContestarProvaFalsa);
             j.Jogar("Ele já cobrava antes", Jogada.ApontarContradicao);
+            j.Jogar("O contrato não é meu", Jogada.UsarProvaVerdadeira);
+            j.Jogar("Eu conto tudo", Jogada.ContarSegredo);
             Assert.Throws<InvalidOperationException>(() => j.Resultado());
             PassarAte(j, Fase.Encerrado);
 
@@ -526,6 +529,40 @@ namespace TribunalZureta.Testes
                 Assert.AreEqual(j.Diario().Id, j.Resultado().Id);
             }
             CollectionAssert.IsSupersetOf(fases, new[] { Fase.DefesaFinal, Fase.DefesaRecusada, Fase.Sentenca, Fase.SegundaInstancia, Fase.PenaSuprema, Fase.Encerrado });
+        }
+
+        [Test]
+        public void Interrogatorio_Tem22Falas_EOdepoimentoVemAntesDaOculta()
+        {
+            var j = Novo();
+            Assert.AreEqual(22, j.TotalDeFalas);
+            Assert.Less(Regras().Roteiro.Depoimento.Max(), Regras().Roteiro.TestemunhaOculta.Min());
+            Passar(j, 21);
+            Assert.AreEqual(Fase.Interrogatorio, j.Fase);
+            Passar(j, 1);
+            Assert.AreEqual(Fase.DefesaFinal, j.Fase);
+        }
+
+        /// <summary>Quem parou cedo cai na mesma fala com qualquer roteiro, mas veria provas e testemunhas que ninguém mostrou.</summary>
+        [Test]
+        public void Diario_DeOutroRoteiro_ERecusado_MesmoParandoNaMesmaFala()
+        {
+            var json = JObject.Parse(Dados("regras-do-tribunal.json"));
+            json["balanco"]["falas"] = 34;
+            json["roteiro"]["provasEAssuntos"] = new JArray(4, 7, 10, 15, 19, 22, 25, 28, 31);
+            json["roteiro"]["depoimento"] = new JArray(11, 12, 13);
+            json["roteiro"]["testemunhaOculta"] = new JArray(14, 16, 17, 18, 20);
+            json["desvios"]["trocaDeFase"]["falasDoCorte"] = new JArray(24, 26, 28, 30);
+            var antigas = RegrasDoTribunal.Ler(json.ToString());
+            var j = Julgamento.Abrir(antigas, new DiarioDoJulgamento { CasoId = Pombo, JuizId = Dramelio, Papel = Papel.Bandido, Depoimento = "Contra 1", Semente = 1 });
+            Assert.DoesNotThrow(() => Julgamento.Abrir(Regras(), j.Diario()), "Quem ainda não falou não viu nada.");
+            Passar(j, 9);
+
+            Assert.AreEqual(10, Julgamento.Abrir(antigas, j.Diario()).Fala);
+            Assert.Throws<FormatException>(() => Julgamento.Abrir(Regras(), j.Diario()));
+            var semMostrado = j.Diario();
+            semMostrado.Mostrado = null; // como os saves de antes
+            Assert.Throws<FormatException>(() => Julgamento.Abrir(Regras(), semMostrado));
         }
 
         [Test]

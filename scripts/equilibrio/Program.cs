@@ -16,7 +16,7 @@ using TribunalZureta;
 ///   dotnet run --project scripts/equilibrio -- tabelas       as tabelas do plano, ao lado do que está escrito nele
 /// Opções:
 ///   --regras ARQUIVO   candidata; pode ter só o que muda (ver Candidata.cs e candidatas/)
-///   --trava            jogada sobre o que ainda não apareceu vira improviso (item 6)
+///   --sem-trava        aceita jogada sobre o que ainda não apareceu, como até a 1.0.0
 ///   --perfil ID        só este perfil; pode repetir
 ///   --perfis ARQUIVO   outros jogadores, no formato de perfis.json
 ///   --semente N        padrão 1: a mesma semente repete o resultado
@@ -35,7 +35,7 @@ internal static class Program
         try
         {
             string comando = null, regras = null, perfis = Pasta + "perfis.json";
-            var (semente, partidas, trava) = (1, 400, false);
+            var (semente, partidas, trava) = (1, 400, true);
             var ids = new List<string>();
             for (var i = 0; i < args.Length; i++)
             {
@@ -47,7 +47,7 @@ internal static class Program
                     case "--perfil": ids.Add(Valor()); break;
                     case "--semente": semente = int.Parse(Valor()); break;
                     case "--partidas": partidas = int.Parse(Valor()); break;
-                    case "--trava": trava = true; break;
+                    case "--sem-trava": trava = false; break;
                     default:
                         if (comando != null || args[i].StartsWith("-", StringComparison.Ordinal)) throw new ArgumentException($"Não entendi '{args[i]}'.");
                         comando = args[i];
@@ -64,15 +64,15 @@ internal static class Program
             Jogador Perfil(string id) => todos.FirstOrDefault(p => p.Id == id) ?? throw new ArgumentException($"Não há perfil '{id}'.");
 
             var casos = Catalogo.Ler(File.ReadAllText(Dados + "conteudo.json"), File.ReadAllText(Dados + "conquistas.json")).Casos;
-            Candidata Ler(string arquivo) => Candidata.Ler(Dados + "regras-do-tribunal.json", arquivo, trava);
-            var candidata = Ler(regras);
-            var estranho = candidata.CasosComLimite.FirstOrDefault(id => casos.All(c => c.Id != id));
+            Candidata Ler(string arquivo, bool comTrava) => Candidata.Ler(Dados + "regras-do-tribunal.json", arquivo, comTrava);
+            var candidata = Ler(regras, trava);
+            var estranho = candidata.Regras.Balanco.AbsolvePorCaso?.Keys.FirstOrDefault(id => casos.All(c => c.Id != id));
             if (estranho != null) throw new FormatException($"absolvePorCaso tem um caso que não existe: '{estranho}'.");
 
             var simulador = new Simulador(semente, partidas, casos);
             var relatorios = new Relatorios(simulador, Perfil, Console.Out);
             var escolhidos = ids.Count == 0 ? todos : ids.Select(Perfil).ToList();
-            Console.WriteLine($"Regras: {candidata.Nome}{(trava ? ", com trava" : "")}. Semente {semente}, {partidas} partidas por juiz e perfil (margem de até {98 / Math.Sqrt(partidas):0.0} pontos por juiz e {98 / Math.Sqrt(partidas * casos.Count):0.0} no total).\n");
+            Console.WriteLine($"Regras: {candidata.Nome}{(trava ? "" : ", sem a trava")}. Semente {semente}, {partidas} partidas por juiz e perfil (margem de até {98 / Math.Sqrt(partidas):0.0} pontos por juiz e {98 / Math.Sqrt(partidas * casos.Count):0.0} no total).\n");
             var ok = true;
             switch (comando)
             {
@@ -82,7 +82,7 @@ internal static class Program
                 case "criterios": ok = relatorios.Criterios(candidata); break;
                 case "tabelas":
                     if (regras != null) throw new ArgumentException("\"tabelas\" usa as candidatas do plano, sem --regras.");
-                    relatorios.TabelasDoPlano(candidata, Ler(Pasta + "candidatas/22-falas.json"), Ler(Pasta + "candidatas/15-falas.json"), Ler(Pasta + "candidatas/1.1.0.json"));
+                    relatorios.TabelasDoPlano(Ler(Pasta + "candidatas/34-falas.json", false), Ler(Pasta + "candidatas/22-falas.json", false), Ler(Pasta + "candidatas/15-falas.json", false), Ler(null, true));
                     break;
                 default: throw new ArgumentException($"Não entendi '{comando}'.");
             }

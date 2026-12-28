@@ -13,18 +13,21 @@ namespace TribunalZureta
             public string[] Escolhas;
             public Action<int> AoEscolher;
             public Action AoCancelar;
+            public bool Medalhas, NoFim;
         }
 
         private const float PassoDoRolo = 90f;
 
         private readonly TribunalEmCena _cena;
         private readonly Action<VisualElement, bool> _ligarFoco;
-        private readonly VisualElement _painel, _paciencia, _regras, _irritacao, _legenda, _escrever, _papel, _escolhas;
-        private readonly Label _aviso, _nome, _fala, _fase, _inventadas, _quem, _texto, _contador, _titulo, _corpo;
+        private readonly VisualElement _painel, _paciencia, _regras, _irritacao, _caixaDaLegenda, _escrever, _papel, _escolhas;
+        private readonly Label _aviso, _nome, _fala, _fase, _inventadas, _contador, _titulo, _corpo;
         private readonly Button _pular;
         private readonly TextField _campo;
         private readonly ScrollView _rolo;
         private readonly List<Placa> _placas = new List<Placa>();
+        private readonly PiscaDosMedidores _pisca;
+        private readonly LegendaNaTela _legenda;
         private readonly int _letras;
         private Focusable _antes;
         private Action _aoPular;
@@ -45,9 +48,9 @@ namespace TribunalZureta
             _paciencia = tela.Q("paciencia");
             _regras = tela.Q("regras");
             _irritacao = tela.Q("irritacao");
-            _legenda = tela.Q("legenda");
-            _quem = tela.Q<Label>("legenda-quem");
-            _texto = tela.Q<Label>("legenda-texto");
+            _pisca = new PiscaDosMedidores(tela);
+            _caixaDaLegenda = tela.Q("legenda");
+            _legenda = new LegendaNaTela(tela, letras);
             _pular = tela.Q<Button>("pular");
             _escrever = tela.Q("escrever");
             _campo = tela.Q<TextField>("campo");
@@ -80,7 +83,7 @@ namespace TribunalZureta
         public bool TemPlaca => _placas.Count > 0;
 
         /// <summary>O que está na legenda agora.</summary>
-        public (string Quem, string Texto) Legenda { get; private set; }
+        public (string Quem, string Texto) Legenda => _legenda.Atual;
 
         // ---- Legenda, aviso e painel ----
 
@@ -93,17 +96,19 @@ namespace TribunalZureta
             _aviso.text = Textos.De(chave);
         }
 
-        public void Legendar(string quem, string texto)
-        {
-            Legenda = (quem, texto);
-            _legenda.style.display = string.IsNullOrEmpty(texto) ? DisplayStyle.None : DisplayStyle.Flex;
-            _quem.text = quem;
-            // Uma fala de 5 minutos cobriria a tela: mostra só o fim, que é o que o jogador acabou de dizer.
-            _texto.text = texto != null && texto.Length > _letras ? "..." + texto.Substring(texto.Length - _letras) : texto;
-        }
+        public void Legendar(string quem, string texto) => _legenda.Mostrar(quem, texto);
 
-        public void Atualizar(Julgamento j, string nome)
+        /// <summary>Uma fala em andamento; ver <see cref="LegendaNaTela.Ler"/>.</summary>
+        public void LegendarFala(string quem, string texto, int novo, bool ouvindo, float porLetra) => _legenda.Ler(quem, texto, novo, ouvindo, porLetra);
+
+        public void AnimarLegenda(float segundos) => _legenda.Animar(segundos);
+
+        public void Animar(float segundos) => _pisca.Animar(segundos);
+
+        /// <param name="avisar">Ver <see cref="PiscaDosMedidores.Conferir"/>.</param>
+        public void Atualizar(Julgamento j, string nome, bool avisar = true)
         {
+            _pisca.Conferir(j, avisar);
             _painel.style.display = DisplayStyle.Flex;
             _nome.text = nome;
             _paciencia.Escalar((float)j.Paciencia / j.Juiz.Paciencia, 1f);
@@ -133,19 +138,26 @@ namespace TribunalZureta
             else if (tinhaFoco) SelecionarAlgo();
         }
 
+        /// <param name="chave">O que Pular diz enquanto não é o de sempre. Null volta ao normal.</param>
+        public void RotularPular(string chave)
+        {
+            _pular.text = Textos.De(chave ?? "partida.pular");
+            _pular.EnableInClassList("pular-leitura--guia", chave != null);
+        }
+
         /// <summary>Durante uma cena, só a legenda e Pular ficam na tela, mais embaixo.</summary>
         public void PrepararCena()
         {
             Avisar(null);
             Legendar(null, null);
             _painel.style.display = DisplayStyle.None;
-            _legenda.AddToClassList("legenda--na-cena");
+            _caixaDaLegenda.AddToClassList("legenda--na-cena");
             _pular.AddToClassList("pular-leitura--na-cena");
         }
 
         public void TerminarCena()
         {
-            _legenda.RemoveFromClassList("legenda--na-cena");
+            _caixaDaLegenda.RemoveFromClassList("legenda--na-cena");
             _pular.RemoveFromClassList("pular-leitura--na-cena");
         }
 
@@ -206,10 +218,12 @@ namespace TribunalZureta
 
         /// <summary>Põe uma placa na frente das outras. Escolher ou cancelar devolve a de trás.</summary>
         /// <param name="aoCancelar">Null: Esc não fecha esta placa.</param>
-        public void Mostrar(string titulo, string texto, string[] escolhas, Action<int> aoEscolher, Action aoCancelar)
+        /// <param name="medalhas">Abre espaço para as conquistas do resultado.</param>
+        /// <param name="noFim">Abre rolada até a última linha.</param>
+        public void Mostrar(string titulo, string texto, string[] escolhas, Action<int> aoEscolher, Action aoCancelar, bool medalhas = false, bool noFim = false)
         {
             if (!TemPlaca && !Escrevendo) _antes = _cena.Tela.focusController.focusedElement;
-            _placas.Add(new Placa { Titulo = titulo, Texto = texto, Escolhas = escolhas, AoEscolher = aoEscolher, AoCancelar = aoCancelar });
+            _placas.Add(new Placa { Titulo = titulo, Texto = texto, Escolhas = escolhas, AoEscolher = aoEscolher, AoCancelar = aoCancelar, Medalhas = medalhas, NoFim = noFim });
             Montar();
         }
 
@@ -252,8 +266,14 @@ namespace TribunalZureta
             _titulo.text = placa.Titulo;
             _corpo.text = placa.Texto;
             _rolo.scrollOffset = UnityEngine.Vector2.zero;
+            // A altura do texto só é conhecida depois de ele ser medido.
+            if (placa.NoFim) _rolo.schedule.Execute(() =>
+            {
+                if (TemPlaca && _placas[_placas.Count - 1] == placa) _rolo.scrollOffset = new UnityEngine.Vector2(0f, _rolo.verticalScroller.highValue);
+            }).StartingIn(40);
             _escolhas.Clear();
             _papel[0].EnableInClassList("papel--largo", placa.Escolhas.Length > 2);
+            _papel[0].EnableInClassList("papel--medalhas", placa.Medalhas);
             for (var i = 0; i < placa.Escolhas.Length; i++)
             {
                 var escolha = i;

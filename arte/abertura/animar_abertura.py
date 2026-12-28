@@ -1,12 +1,31 @@
 #!/usr/bin/env python3
 """Monta abertura.anicraft com o anicraft-cli e exporta o vídeo. Rode gerar_svg.py antes.
-Uso: animar_abertura.py [--sem-video]"""
+Uso: animar_abertura.py [--sem-video | --so-webm]
+--so-webm só converte de novo o abertura.mp4 que já existe para o vídeo do jogo."""
 import json, math, random, subprocess, sys, tempfile
 from pathlib import Path
 
 AQUI = Path(__file__).parent.resolve()
 POS = json.loads((AQUI / "posicoes.json").read_text())
 FPS, FIM, BATE = 60, 216, 108
+FPS_DO_JOGO = 30                                     # o mesmo de RitmoDeQuadros.cs
+VIDEO = AQUI / "abertura.mp4"
+
+
+def gravar_webm():
+    """VP8: o formato que a Unity toca tanto no Windows quanto no Linux.
+    Fica só com os quadros pares: a animação continua feita em 60, e a duração e a hora da batida, que o som segue, não mudam."""
+    webm = AQUI.parents[1] / "jogo/Assets/TribunalZureta/Jogo/Menu/Arte/abertura.webm"
+    passo = FPS // FPS_DO_JOGO
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", VIDEO, "-an", "-vf", f"select='not(mod(n,{passo}))',setpts=N/{FPS_DO_JOGO}/TB", "-r", str(FPS_DO_JOGO),
+                    "-c:v", "libvpx", "-b:v", "9M", "-crf", "8", "-qmin", "2", "-qmax", "30",
+                    "-cpu-used", "2", "-threads", "4", "-auto-alt-ref", "0", "-pix_fmt", "yuv420p", webm], check=True)
+    print("gravado", webm)
+
+
+if "--so-webm" in sys.argv:
+    gravar_webm()
+    sys.exit()
 TMP = Path(tempfile.mkdtemp())
 
 
@@ -123,11 +142,6 @@ final.unlink(missing_ok=True)
 cli("run", meio, TMP / "2.json", "--save", final)
 print("gravado", final, len(passos), "chaves")
 if "--sem-video" not in sys.argv:
-    video = AQUI / "abertura.mp4"
-    cli("export", final, "--format", "video", "--out", video, "--overwrite")
-    print("gravado", video)
-    # VP8: o formato que a Unity toca tanto no Windows quanto no Linux.
-    webm = AQUI.parents[1] / "jogo/Assets/TribunalZureta/Jogo/Menu/Arte/abertura.webm"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-an", "-c:v", "libvpx", "-b:v", "9M", "-crf", "8", "-qmin", "2", "-qmax", "30",
-                    "-cpu-used", "2", "-threads", "6", "-auto-alt-ref", "0", "-pix_fmt", "yuv420p", webm], check=True)
-    print("gravado", webm)
+    cli("export", final, "--format", "video", "--out", VIDEO, "--overwrite")
+    print("gravado", VIDEO)
+    gravar_webm()

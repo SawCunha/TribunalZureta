@@ -69,7 +69,7 @@ namespace TribunalZureta
         {
             if (Tela == null) return;
             // Uma travada no carregamento conta como um quadro só: ela não pode pular a entrada.
-            var segundos = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            var segundos = RitmoDeQuadros.Passo;
             Relogio += segundos;
             Animar(Relogio, segundos);
             _cortina.Atualizar(segundos);

@@ -5,10 +5,12 @@
     <ui:Style src="Tribunal.uss" />
     <ui:Style src="Julgamento.uss" />
     <ui:Style src="Cenas.uss" />
+    <ui:Style src="Legenda.uss" />
     <ui:Style src="Jornal.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
     <ui:Template name="TesteDeSom" src="../Menu/TesteDeSom.uxml" />
     <ui:Template name="Historia" src="../Historia/Historia.uxml" />
+    <ui:Template name="Ata" src="../Ata/Ata.uxml" />
     <ui:VisualElement name="tela" class="tela">
         <ui:VisualElement name="palco" class="palco">
             <ui:VisualElement name="sala" class="sala" picking-mode="Ignore">
@@ -27,6 +29,8 @@
                 <ui:VisualElement name="cortina-dir" picking-mode="Ignore" />
                 <ui:VisualElement name="bambolina" picking-mode="Ignore" />
                 <ui:VisualElement name="narrador" picking-mode="Ignore" />
+                <ui:VisualElement name="plateia" picking-mode="Ignore" />
+                <ui:Label name="plateia-plaqueta" class="plateia-plaqueta" picking-mode="Ignore" />
                 <ui:VisualElement name="balcao" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:Label name="aviso" text="#partida.sem-caso" class="aviso-da-sala" picking-mode="Ignore" />
@@ -35,14 +39,17 @@
                 <ui:VisualElement class="painel-linha">
                     <ui:Label text="#partida.paciencia" class="painel-rotulo" />
                     <ui:VisualElement class="medidor"><ui:VisualElement name="paciencia" class="medidor-cheio medidor-cheio--paciencia" /></ui:VisualElement>
+                    <ui:VisualElement name="paciencia-seta" class="medidor-seta" />
                 </ui:VisualElement>
                 <ui:VisualElement class="painel-linha">
                     <ui:Label text="#partida.regras" class="painel-rotulo" />
                     <ui:VisualElement class="medidor"><ui:VisualElement name="regras" class="medidor-cheio" /></ui:VisualElement>
+                    <ui:VisualElement name="regras-seta" class="medidor-seta" />
                 </ui:VisualElement>
                 <ui:VisualElement class="painel-linha">
                     <ui:Label text="#partida.irritacao" class="painel-rotulo" />
                     <ui:VisualElement class="medidor"><ui:VisualElement name="irritacao" class="medidor-cheio medidor-cheio--irritacao" /></ui:VisualElement>
+                    <ui:VisualElement name="irritacao-seta" class="medidor-seta medidor-seta--sobe" />
                 </ui:VisualElement>
                 <ui:Label name="painel-fala" class="painel-fala" />
                 <ui:Label name="painel-fase" class="painel-nota painel-nota--fase" />
@@ -83,6 +90,9 @@
                 <ui:Label name="legenda-quem" class="legenda-quem" picking-mode="Ignore" />
                 <ui:Label name="legenda-texto" class="legenda-texto" picking-mode="Ignore" />
             </ui:VisualElement>
+            <ui:VisualElement name="carimbo-lugar" class="carimbo-lugar" picking-mode="Ignore">
+                <ui:Label name="carimbo" class="carimbo" picking-mode="Ignore" />
+            </ui:VisualElement>
             <ui:Button name="pular" text="#partida.pular" class="botao pular-leitura" />
             <ui:VisualElement name="comandos" class="camada" picking-mode="Ignore">
                 <ui:VisualElement name="acoes" class="barra-de-acoes tribunal-acoes" picking-mode="Ignore" />
@@ -99,6 +109,7 @@
             <ui:VisualElement name="papel" class="aviso">
                 <ui:VisualElement class="placa papel">
                     <ui:Label name="papel-titulo" class="placa-titulo" />
+                    <ui:VisualElement name="medalhas-ganhas" class="medalhas-ganhas" picking-mode="Ignore" />
                     <ui:ScrollView name="papel-rolo" horizontal-scroller-visibility="Hidden" class="papel-rolo">
                         <ui:Label name="papel-texto" class="papel-texto" />
                     </ui:ScrollView>
@@ -108,6 +119,7 @@
             <ui:Instance template="TesteDeSom" name="teste-de-som" class="camada" picking-mode="Ignore" />
             <ui:Instance template="Regulamento" name="regulamento" class="camada" picking-mode="Ignore" />
             <ui:Instance template="Historia" name="historia" class="camada" picking-mode="Ignore" />
+            <ui:Instance template="Ata" name="ata" class="camada" picking-mode="Ignore" />
             <ui:Label name="infracao" text="#partida.artigo-55" class="infracao" picking-mode="Ignore" />
         </ui:VisualElement>
     </ui:VisualElement>

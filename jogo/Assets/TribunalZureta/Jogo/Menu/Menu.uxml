@@ -2,9 +2,13 @@
     <ui:Style src="Posicoes.uss" />
     <ui:Style src="Menu.uss" />
     <ui:Style src="Avisos.uss" />
+    <ui:Style src="EstePc.uss" />
+    <ui:Style src="OpcoesDeTela.uss" />
+    <ui:Style src="LinhaSemFiltro.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
     <ui:Template name="TesteDeSom" src="TesteDeSom.uxml" />
     <ui:Template name="Juizes" src="../Juizes/Juizes.uxml" />
+    <ui:Template name="EstePc" src="EstePc.uxml" />
     <ui:VisualElement name="tela" class="tela" focusable="true">
         <ui:VisualElement name="palco" class="palco">
             <ui:VisualElement name="raios" picking-mode="Ignore" />
@@ -34,6 +38,7 @@
             </ui:VisualElement>
             <ui:Label name="feito-com" text="#menu.feito-com" class="versao versao--esquerda" picking-mode="Ignore" />
             <ui:Label name="versao" class="versao" picking-mode="Ignore" />
+            <ui:Label name="recado-do-pc" class="recado-do-pc" picking-mode="Ignore" />
             <ui:VisualElement name="tela-perfis" class="aviso">
                 <ui:VisualElement class="placa placa--perfis">
                     <ui:Label text="#perfis.titulo" class="placa-titulo" />
@@ -65,6 +70,7 @@
                         <ui:Button name="aba-som" text="#opcoes.aba.som" class="aba" />
                         <ui:Button name="aba-tela" text="#opcoes.aba.tela" class="aba" />
                         <ui:Button name="aba-jogo" text="#opcoes.aba.jogo" class="aba" />
+                        <ui:Button name="aba-conforto" text="#opcoes.aba.conforto" class="aba" />
                     </ui:VisualElement>
                     <ui:VisualElement name="opcoes-paineis" class="opcoes-paineis">
                         <ui:VisualElement name="painel-som">
@@ -86,22 +92,51 @@
                                 <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
                             </ui:Button>
                         </ui:VisualElement>
-                        <!-- Vazia até a resolução e o VSync chegarem; enquanto isso, a aba não aparece (Abas.cs). -->
-                        <ui:VisualElement name="painel-tela" />
+                        <!-- Linhas novas entram antes de "este-pc", que ocupa o pé da aba. Cabe mais 1, a do VSync. -->
+                        <ui:VisualElement name="painel-tela" class="painel-tela">
+                            <TribunalZureta.Seletor name="modo-de-tela" rotulo="#opcoes.tela.modo" class="seletor--tela" />
+                            <ui:VisualElement name="linha-resolucao" class="linha linha-resolucao">
+                                <TribunalZureta.Seletor name="resolucao" rotulo="#opcoes.tela.resolucao" class="seletor--tela" />
+                                <ui:Button name="resolucao-aplicar" text="#opcoes.tela.aplicar" class="resolucao-aplicar" />
+                            </ui:VisualElement>
+                            <ui:Instance template="EstePc" name="este-pc" class="este-pc" />
+                        </ui:VisualElement>
                         <ui:VisualElement name="painel-jogo">
                             <TribunalZureta.Seletor name="idioma" rotulo="#opcoes.idioma" class="seletor--medio" />
                             <TribunalZureta.Seletor name="resposta" rotulo="#opcoes.resposta" />
                             <TribunalZureta.Seletor name="palavrao" rotulo="#opcoes.palavrao" />
+                            <TribunalZureta.Seletor name="sem-filtro" rotulo="#opcoes.semfiltro" class="seletor--sem-filtro" />
                             <TribunalZureta.Seletor name="registro" rotulo="#opcoes.registro" class="seletor--rotulo-longo" />
                             <ui:Button name="abrir-registros" text="#opcoes.registro.pasta" class="linha-abrir">
                                 <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
                             </ui:Button>
-                            <ui:Button name="botoes-da-partida" text="#opcoes.botoes" class="linha-abrir">
-                                <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
-                            </ui:Button>
+                            <ui:VisualElement class="linha linha--dupla">
+                                <ui:Button name="botoes-da-partida" text="#opcoes.botoes" class="linha-abrir linha-abrir--dividida">
+                                    <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Button name="rever-guia" text="#opcoes.guia" class="linha-abrir linha-abrir--dividida linha-abrir--resto">
+                                    <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
+                                </ui:Button>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="painel-conforto">
+                            <TribunalZureta.Seletor name="legenda-tamanho" rotulo="#opcoes.legenda" class="seletor--rotulo-longo" />
+                            <TribunalZureta.Seletor name="legenda-ritmo" rotulo="#opcoes.ritmo" class="seletor--rotulo-longo" />
+                            <TribunalZureta.Seletor name="menos-movimento" rotulo="#opcoes.movimento" class="seletor--rotulo-longo" />
+                            <ui:Label name="conforto-amostra" text="#opcoes.legenda.amostra" class="conforto-amostra" picking-mode="Ignore" />
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Button name="opcoes-voltar" text="#menu.voltar" class="botao botao--menor opcoes-voltar" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="tela-confirmar" class="aviso">
+                <ui:VisualElement class="placa">
+                    <ui:Label text="#opcoes.tela.pergunta" class="placa-titulo" />
+                    <ui:Label name="tela-contagem" class="placa-texto" />
+                    <ui:VisualElement class="placa-escolhas">
+                        <ui:Button name="tela-desfazer" text="#opcoes.tela.desfazer" class="botao botao--menor" />
+                        <ui:Button name="tela-manter" text="#opcoes.tela.manter" class="botao botao--menor" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="tela-botoes" class="aviso">
@@ -123,7 +158,9 @@
                 <ui:VisualElement class="placa placa--conquistas">
                     <ui:Label text="#menu.conquistas" class="placa-titulo" />
                     <ui:Label name="conquistas-total" class="conquistas-total" />
-                    <ui:VisualElement name="medalhas" class="medalhas" />
+                    <ui:ScrollView name="medalhas-rolo" horizontal-scroller-visibility="Hidden" class="medalhas-rolo">
+                        <ui:VisualElement name="medalhas" />
+                    </ui:ScrollView>
                     <ui:VisualElement class="detalhe">
                         <ui:VisualElement class="detalhe-textos">
                             <ui:Label name="detalhe-nome" class="detalhe-nome" />

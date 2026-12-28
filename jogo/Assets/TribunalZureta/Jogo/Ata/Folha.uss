@@ -1,0 +1,154 @@
+/* A imagem que o jogador guarda, sempre de 1600x1200. Os lugares seguem o papel de arte/ata/gerar_ata.py. */
+.folha {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1600px;
+    height: 1200px;
+    background-color: var(--vinho);
+    background-image: url("project://database/Assets/TribunalZureta/Jogo/Ata/Arte/papel.svg");
+    overflow: hidden;
+}
+
+.folha Label {
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    white-space: normal;
+}
+
+.folha .folha-jogo {
+    position: absolute;
+    left: 282px;
+    top: 56px;
+    color: var(--ouro);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 68px;
+    white-space: nowrap;
+}
+
+.folha .folha-titulo {
+    position: absolute;
+    left: 284px;
+    top: 134px;
+    color: var(--creme);
+    font-size: 38px;
+    white-space: nowrap;
+}
+
+.folha-canto {
+    position: absolute;
+    right: 84px;
+    top: 72px;
+    align-items: flex-end;
+}
+
+.folha .folha-numero {
+    color: var(--creme);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 46px;
+    white-space: nowrap;
+}
+
+.folha .folha-data {
+    color: var(--creme);
+    font-size: 32px;
+    white-space: nowrap;
+}
+
+.folha-dados {
+    position: absolute;
+    left: 96px;
+    top: 250px;
+    width: 1020px;
+    height: 376px;
+    justify-content: center;
+}
+
+.folha .folha-caso {
+    margin: 0 0 14px 0;
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 52px;
+}
+
+.folha .folha-dado {
+    margin: 0 0 10px 0;
+    font-size: 34px;
+}
+
+.folha-moldura {
+    position: absolute;
+    left: 1178px;
+    top: 278px;
+    width: 292px;
+    height: 322px;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.folha-retrato {
+    position: absolute;
+    left: -10px;
+    top: 6px;
+    width: 312px;
+    height: 343px;
+}
+
+.folha-veredito {
+    position: absolute;
+    left: 1098px;
+    top: 524px;
+    width: 116px;
+    height: 116px;
+    rotate: -10deg;
+}
+
+.folha-falas {
+    position: absolute;
+    left: 96px;
+    top: 648px;
+    width: 1408px;
+    height: 424px;
+    justify-content: center;
+}
+
+.folha-balao {
+    width: 1330px;
+    flex-shrink: 0;
+    padding: 12px 26px 14px 26px;
+    border-width: 6px;
+    border-radius: 26px;
+    border-color: var(--tinta);
+    background-color: #FFFFFF;
+}
+
+.folha-balao--reu {
+    border-bottom-left-radius: 4px;
+}
+
+.folha-balao--juiz {
+    margin-top: 16px;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background-color: var(--ouro);
+}
+
+.folha .folha-quem {
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 26px;
+}
+
+.folha .folha-fala {
+    font-size: 42px;
+}
+
+.folha .folha-rodape {
+    position: absolute;
+    left: 96px;
+    top: 1086px;
+    width: 1408px;
+    height: 40px;
+    -unity-text-align: middle-center;
+    font-size: 24px;
+}

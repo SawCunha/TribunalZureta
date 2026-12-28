@@ -309,7 +309,7 @@ namespace TribunalZureta
             for (var i = 0; i < _fotos.Count; i++) BalancarFoto(i, relogio);
             AnimarRetrato(relogio);
             _livro.Animar(segundos);
-            _livrinho.Girar(4f * Mathf.Sin(relogio * 1.8f));
+            _livrinho.Girar(MenosMovimento.Ligado ? 0f : 4f * Mathf.Sin(relogio * 1.8f));
             _juizes.Animar(relogio, segundos);
             _historia.Animar(segundos);
         }
@@ -324,7 +324,7 @@ namespace TribunalZureta
                 foto.Corpo.style.opacity = Animacao.Parte(relogio, inicio, 0.12f);
                 var alfinete = Animacao.Mola(Animacao.Parte(relogio, inicio + QuedaDaFoto * 0.7f, 0.2f));
                 foto.Alfinete.Escalar(alfinete, alfinete);
-                foto.Fio?.Escalar(Animacao.Suave(Animacao.Parte(relogio, inicio + QuedaDaFoto + 0.1f, 0.25f)), 1f);
+                foto.Fio?.Escalar(Animacao.Suave(Animacao.Salto(Animacao.Parte(relogio, inicio + QuedaDaFoto + 0.1f, 0.25f))), 1f);
             }
             _pasta.Mover(640f * (1f - Animacao.Mola(Animacao.Parte(relogio, 0.55f, 0.5f))), 0f);
             _entrou = relogio > FimDaEntrada;
@@ -334,7 +334,7 @@ namespace TribunalZureta
         {
             var foto = _fotos[i];
             var queda = Animacao.Parte(relogio, InicioDasFotos + i * EntreFotos, QuedaDaFoto);
-            var tamanho = 1f + 0.7f * (1f - Animacao.Suave(queda));
+            var tamanho = 1f + 0.7f * (1f - Animacao.Suave(Animacao.Salto(queda)));
             var giro = 0.9f * Mathf.Sin(relogio * 1.1f + i * 1.7f);
             if (i == _escolhida)
             {
@@ -344,18 +344,18 @@ namespace TribunalZureta
             var tranco = relogio - foto.Balanco;
             if (tranco < 0.6f) giro += 9f * (1f - tranco / 0.6f) * Mathf.Sin(tranco * 34f);
             foto.Corpo.Escalar(tamanho, tamanho);
-            foto.Corpo.Girar(giro);
+            foto.Corpo.Girar(MenosMovimento.Ligado ? 0f : giro);
         }
 
         private void AnimarRetrato(float relogio)
         {
             var desde = relogio - Mathf.Max(_trocou, InicioDasFotos); // na entrada, espera a cortina
-            var carimbo = Animacao.Parte(desde, 0.3f, 0.18f);
+            var carimbo = Animacao.Salto(Animacao.Parte(desde, 0.3f, 0.18f));
             _resultado.Escalar(2.2f - 1.2f * carimbo, 2.2f - 1.2f * carimbo);
             _resultado.style.opacity = carimbo;
             if (!_fotos[_escolhida].Aberta)
             {
-                _lacrado.Girar(desde < 0.5f ? 5f * (1f - desde * 2f) * Mathf.Sin(desde * 30f) : 0f);
+                _lacrado.Girar(desde < 0.5f && !MenosMovimento.Ligado ? 5f * (1f - desde * 2f) * Mathf.Sin(desde * 30f) : 0f);
                 return;
             }
             var chegada = Animacao.Mola(Animacao.Parte(desde, 0f, 0.3f));

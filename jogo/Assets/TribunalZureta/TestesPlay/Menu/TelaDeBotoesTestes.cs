@@ -189,7 +189,7 @@ namespace TribunalZureta.Testes
             Assert.AreEqual("K", Nome("falar-teclado"));
             yield return Teclar(Key.UpArrow);
             Assert.AreEqual("botao-falar-teclado", Foco);
-            foreach (var acao in new[] { "escrever", "artigos", "provas", "depoimento", "segredo" })
+            foreach (var acao in new[] { "escrever", "artigos", "provas", "depoimento", "segredo", "conversa" })
             {
                 yield return Teclar(Key.DownArrow);
                 Assert.AreEqual($"botao-{acao}-teclado", Foco);

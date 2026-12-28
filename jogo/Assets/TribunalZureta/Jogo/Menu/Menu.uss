@@ -236,7 +236,7 @@
 }
 
 .aba {
-    width: 280px;
+    width: 208px;
     height: 74px;
     margin: 0 10px;
     padding: 0;
@@ -247,7 +247,7 @@
     color: var(--tinta);
     -unity-font-definition: var(--fonte-titulo);
     -unity-text-align: middle-center;
-    font-size: 36px;
+    font-size: 30px;
     transition-property: background-color;
     transition-duration: 120ms;
 }
@@ -272,7 +272,7 @@
 /* Altura da aba mais cheia: a placa não muda de tamanho de uma para outra. */
 .opcoes-paineis {
     width: 100%;
-    height: 516px;
+    height: 602px; /* as 7 linhas da aba Jogo */
     margin-top: 16px;
 }
 
@@ -393,6 +393,29 @@
     display: none;
 }
 
+/* Mostra na hora o tamanho escolhido para a legenda. */
+.conforto-amostra {
+    margin: 14px 0 0 0;
+    padding: 14px 24px;
+    border-width: 6px;
+    border-radius: 26px;
+    border-color: var(--tinta);
+    background-color: var(--creme);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-left;
+    font-size: 31px;
+    white-space: normal;
+}
+
+.conforto-amostra--grande {
+    font-size: 40px;
+}
+
+.conforto-amostra--enorme {
+    font-size: 52px;
+}
+
 .volume .unity-base-field__input {
     height: 56px;
     margin: 0;
@@ -477,6 +500,25 @@
     font-size: 56px;
 }
 
+/* Duas opções na mesma linha. A primeira tem o lugar de "Botones de la partida". */
+.linha--dupla {
+    flex-direction: row;
+}
+
+.linha-abrir--dividida {
+    width: 510px;
+    flex-shrink: 0;
+    font-size: 32px;
+}
+
+.linha-abrir--resto {
+    width: auto;
+    margin-left: 10px;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
 .opcoes-voltar {
     margin-top: 18px;
 }
@@ -517,7 +559,7 @@
 }
 
 .acao {
-    height: 90px;
+    height: 80px;
     flex-direction: row;
     align-items: center;
 }
@@ -542,7 +584,7 @@
 
 .campo {
     width: 320px;
-    height: 84px;
+    height: 76px;
     margin: 0 0 0 16px;
     padding: 0;
     flex-shrink: 0;
@@ -655,17 +697,60 @@
     font-size: 34px;
 }
 
+/* Duas fileiras inteiras e a ponta da terceira, para se notar que a lista rola. */
+.medalhas-rolo {
+    width: 100%;
+    height: 584px;
+}
+
+.medalhas-rolo .unity-scroller--vertical {
+    width: 20px;
+    border-width: 0;
+    border-radius: 10px;
+    background-color: var(--creme-escuro);
+}
+
+.medalhas-rolo .unity-scroller__low-button,
+.medalhas-rolo .unity-scroller__high-button {
+    display: none;
+}
+
+.medalhas-rolo .unity-scroller--vertical > .unity-scroller__slider {
+    width: 20px;
+    margin: 0;
+}
+
+.medalhas-rolo .unity-base-slider__tracker {
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.medalhas-rolo .unity-base-slider__dragger {
+    left: 0;
+    width: 20px;
+    border-width: 0;
+    border-radius: 10px;
+    background-color: var(--tinta);
+}
+
+.medalhas-titulo {
+    margin: 0 0 4px 8px;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 36px;
+}
+
 .medalhas {
     width: 100%;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: space-between;
 }
 
 .medalha {
     width: 280px;
     height: 262px;
-    margin: 0 0 6px 0;
+    margin: 0 2px 6px 2px;
     padding: 8px 6px 0 6px;
     align-items: center;
     border-width: 6px;
@@ -701,6 +786,21 @@
     -unity-text-align: middle-center;
     font-size: 26px;
     flex-grow: 1;
+}
+
+.medalha-nova {
+    position: absolute;
+    right: 14px;
+    top: 6px;
+    margin: 0;
+    padding: 2px 14px;
+    border-width: 4px;
+    border-radius: 16px;
+    border-color: var(--tinta);
+    background-color: var(--ouro);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    font-size: 24px;
 }
 
 .medalha--falta .medalha-nome {
