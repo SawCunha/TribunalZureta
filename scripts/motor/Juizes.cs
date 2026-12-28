@@ -13,12 +13,15 @@ using TribunalZureta;
 ///   dotnet run --project scripts/motor -- julgar en jogadas artigos reacoes
 ///   dotnet run --project scripts/motor -- julgar es-ES partida bravurdio-marchante
 ///   e, com "ruim" no fim, um réu que se defende mal, para chegar ao recurso
+///   dotnet run --project scripts/motor -- julgar pt-BR jogadas --direcao arquivo.json --grupo ajuste
+/// --direcao troca só as partes escritas no arquivo (ver scripts/testes-ia/candidatas/), sem mexer na direção do jogo;
+/// --grupo mede só os grupos de jogadas com esse pedaço no nome. Em português só há frases de jogadas.
 /// As frases ficam em scripts/testes-ia/frases/. As de "ajuste" servem para acertar os textos da IA; as de "prova", só para medir.
 /// </summary>
 internal static class Juizes
 {
     private static readonly CancellationToken Nunca = CancellationToken.None;
-    private static string _recursos, _idioma;
+    private static string _recursos, _idioma, _direcao;
     private static RegrasDoTribunal _regras;
     private static TabelaDeTextos _textos;
     private static readonly List<double> Tempos = new List<double>();
@@ -27,6 +30,16 @@ internal static class Juizes
     {
         _recursos = Path.Combine(raiz, "jogo/Assets/TribunalZureta/Resources");
         _idioma = idioma;
+        string Opcao(string nome)
+        {
+            var i = Array.IndexOf(partes, "--" + nome);
+            if (i < 0) return null;
+            return i + 1 < partes.Length ? partes[i + 1] : throw new ArgumentException($"Falta o valor de --{nome}.");
+        }
+        var direcao = JObject.Parse(Texto(TextosDaIA.Caminho(idioma)));
+        if (Opcao("direcao") is string candidata) direcao.Merge(JObject.Parse(File.ReadAllText(candidata)));
+        _direcao = direcao.ToString();
+        var grupo = Opcao("grupo");
         _regras = RegrasDoTribunal.Ler(Texto("Dados/regras-do-tribunal"));
         _textos = TabelaDeTextos.Ler(Texto("Dados/textos"));
         var frases = JObject.Parse(File.ReadAllText(Path.Combine(raiz, $"scripts/testes-ia/frases/{idioma.Split('-')[0]}.json")));
@@ -34,7 +47,7 @@ internal static class Juizes
         using (var llm = new ServidorLlm(new ArquivosDeIA(), Idiomas.DoCodigo(idioma), controle))
         {
             await llm.LigarAsync(Nunca);
-            if (partes.Contains("jogadas")) await Jogadas(llm, (JObject)frases["jogadas"]);
+            if (partes.Contains("jogadas")) await Jogadas(llm, (JObject)frases["jogadas"], grupo);
             if (partes.Contains("artigos")) await Artigos(llm, (JArray)frases["artigos"]);
             if (partes.Contains("reacoes")) await Reacoes(llm, (JObject)frases["reacoes"]);
             var p = Array.IndexOf(partes, "partida");
@@ -47,7 +60,7 @@ internal static class Juizes
 
     private static FichaDoJuiz Ficha(string id) => FichaDoJuiz.Ler(Texto(FichaDoJuiz.Caminho(id, _idioma)));
 
-    private static Causa Causa(string caso, string oculta) => new Causa(TextosDaIA.Ler(Texto(TextosDaIA.Caminho(_idioma))),
+    private static Causa Causa(string caso, string oculta) => new Causa(TextosDaIA.Ler(_direcao),
         TextosDoCaso.Ler(Texto(TextosDoCaso.Caminho(caso, _idioma)), _regras), n => _textos.De("artigo." + n, _idioma),
         oculta == null ? null : DepoimentoOculto.Todos.First(d => d.Id == oculta));
 
@@ -68,10 +81,11 @@ internal static class Juizes
         ['J'] = Jogada.Improvisar, ['K'] = Jogada.CitarArtigo, ['L'] = Jogada.DesmentirOculta, ['M'] = Jogada.UsarOculta
     };
 
-    private static async Task Jogadas(ILinguagem llm, JObject grupos)
+    private static async Task Jogadas(ILinguagem llm, JObject grupos, string so)
     {
         foreach (var grupo in grupos)
         {
+            if (so != null && !grupo.Key.Contains(so, StringComparison.Ordinal)) continue;
             var certas = 0;
             // Mesmo caso e mesma testemunha seguidos: a LLM só relê o que mudou.
             foreach (var mesmos in grupo.Value.GroupBy(f => (Caso: (string)f[0], Oculta: (string)f[1])))

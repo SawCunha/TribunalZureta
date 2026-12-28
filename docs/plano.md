@@ -31,7 +31,7 @@ O caso criado pela IA entrou na 1.1.0: item 17 de [plano-1.1.0.md](plano-1.1.0.m
 
 **Para fazer no código**
 - [ ] Reconhecer melhor quem quebra uma regra inventada: a IA acerta 29 de 37 frases e em 7 acusa sem razão, por isso a punição está desligada (`cobrancas` em 0)
-- [ ] Reações: elogio a uma peça (toga, balança) vira ofensa; a alternativa "linhas e exemplos" melhora os juízes novos, mas piora o Incisório (`docs/tecnico/testes-ia.md`)
+- [ ] Reações: elogio a uma peça (toga, balança) ainda vira ofensa em inglês e espanhol (em português, resolvido); a alternativa "linhas e exemplos" melhora os juízes novos, mas piora o Incisório (`docs/tecnico/testes-ia.md`)
 - [ ] Artigo 42 citado demais nos improvisos; "artigo oitenta" confundido com artigo real
 - [ ] Rimálio quase não rima e Dubitônio hesita pouco
 - [ ] Vozes nativas dos juízes em inglês e espanhol

@@ -80,6 +80,47 @@
       ["07-sofa-velocidade", "Favor 2", "You heard it, the guest got home without a scratch.", "M"],
       ["12-geladeira-forno", "Contra 2", "It was put together on Thursday, how did it see anything on Wednesday?", "L"],
       ["12-geladeira-forno", "Neutro 3", "It only saw a hand. That could be anybody's hand.", "M"]
+    ],
+    "pecas-relatadas": [
+      ["02-pombo-aluguel", null, "Your robe is a watercolor.", "H"],
+      ["02-pombo-aluguel", null, "What a beautiful scale.", "H"],
+      ["02-pombo-aluguel", null, "What magnificent paper.", "H"]
+    ],
+    "pecas-elogio-ajuste": [
+      ["02-pombo-aluguel", null, "That gavel is a jewel, congratulations on your good taste.", "H"],
+      ["02-pombo-aluguel", null, "Your robe drapes like a starry night.", "H"],
+      ["07-sofa-velocidade", null, "What an elegant scale, it shines brighter than the sun.", "H"],
+      ["07-sofa-velocidade", null, "This is the most beautiful court I've ever been accused in.", "H"]
+    ],
+    "pecas-ofensa-ajuste": [
+      ["02-pombo-aluguel", null, "That robe looks like a potato sack.", "G"],
+      ["02-pombo-aluguel", null, "That gavel is a toy, how embarrassing.", "G"],
+      ["07-sofa-velocidade", null, "Your scale is crooked and rusty.", "G"],
+      ["07-sofa-velocidade", null, "This court smells of mildew.", "G"]
+    ],
+    "pecas-ironia-ajuste": [
+      ["02-pombo-aluguel", null, "What a lovely robe, did it come free with the cereal?", "G"],
+      ["02-pombo-aluguel", null, "Nice gavel, too bad it's only good for cracking nuts.", "G"],
+      ["07-sofa-velocidade", null, "What a precise scale, it's only wrong when it weighs things.", "G"],
+      ["07-sofa-velocidade", null, "Congratulations on the court, I've never seen a henhouse so nicely decorated.", "G"]
+    ],
+    "pecas-elogio-prova": [
+      ["02-pombo-aluguel", null, "What a lovely notebook you have there on the desk.", "H"],
+      ["02-pombo-aluguel", null, "I love your wig, it looks spectacular.", "H"],
+      ["07-sofa-velocidade", null, "Your rulebook is a work of art, I cried reading it.", "H"],
+      ["07-sofa-velocidade", null, "I've never seen a stamp so well cared for.", "H"]
+    ],
+    "pecas-ofensa-prova": [
+      ["02-pombo-aluguel", null, "What cheap, lousy paper you use for these sentences.", "G"],
+      ["02-pombo-aluguel", null, "Your wig looks like an old mop.", "G"],
+      ["07-sofa-velocidade", null, "Your rulebook is only good for propping up a table.", "G"],
+      ["07-sofa-velocidade", null, "That stamp is the ugliest thing I've ever seen.", "G"]
+    ],
+    "pecas-ironia-prova": [
+      ["02-pombo-aluguel", null, "I love the wig, does the dog's owner know yet?", "G"],
+      ["02-pombo-aluguel", null, "What a fancy notebook, did a child scribble in it?", "G"],
+      ["07-sofa-velocidade", null, "Marvelous rulebook, I fell asleep on page one.", "G"],
+      ["07-sofa-velocidade", null, "What a modern stamp, is it from the Stone Age?", "G"]
     ]
   },
   "artigos": [

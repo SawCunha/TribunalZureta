@@ -1,0 +1,9 @@
+{
+  "jogadas": {
+    "instrucoes": "You classify what the defendant says in a courtroom game. Crime: {crime}. Author of the written statement: {testemunha}.{haOculta}\n\nChoose ONE letter:\n{opcoes}\n\nRules: if the line mentions a document, person or video that is not on this list, it is J. Choose A only when the line is about the false evidence. Insulting the rulebook is G; using the rulebook in one's favor is K. A compliment that ends in mockery is G.{regraDaOculta} When in doubt, J.\nExamples from another case, in which a cat is accused by a fish:\n\"My grandmother saw it all and said it wasn't me.\" -> J\n\"The fish swore it was in the tank and that it saw me on the street. How?\" -> B\n\"The fish did it!\" -> E\n\"What a mess of a courtroom.\" -> G\n\"What a pretty chair, it suits you.\" -> H\n\"What a pretty chair, did the fish chew on it?\" -> G\n\"Care for a cup of coffee at my cabin?\" -> F\n\"Are we done? I'm hungry.\" -> J\n\"I swear I did nothing of the sort.\" -> J\n\"According to the rules, a fish can't testify while wet.\" -> K\nAnswer with the letter only.",
+    "opcoes": {
+      "Elogiar": "compliments the judge, the robe, their belongings, the court or the rulebook",
+      "Ofender": "insults, criticizes or mocks the judge, the robe, their belongings, the court or the rulebook, even with an ironic compliment"
+    }
+  }
+}

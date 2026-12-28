@@ -13,6 +13,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o README são atualizados e sai um commit.
 
 - **Item 1, Microfônio aparece:** pronto em 27/12/2026; falta ver a boca com a voz de verdade.
+- **Item 3, elogio a uma peça:** pronto em português em 27/12/2026; inglês e espanhol seguem no item 25.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
 ## Resumo
@@ -200,14 +201,19 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 **Candidata B:** a A, mais um exemplo de elogio a um objeto nas instruções.
 
 **Tarefas**
-- [ ] `scripts/testes-ia/candidatas/`: um arquivo por candidata
-- [ ] Permitir `--direcao` no teste de jogadas: hoje ele só existe em `reacoes` e `partida` (`scripts/motor/Medicao.cs`)
-- [ ] Escrever 24 frases novas: 8 elogios a peças, 8 ofensas a peças e 8 ironias ("que toga linda, achou no lixo?"). Metade para ajustar, metade para conferir
-- [ ] Medir na Maritaca; se ganhar, traduzir e medir no Qwen
+- [x] `scripts/testes-ia/candidatas/`: um arquivo por candidata
+- [x] Permitir `--direcao` no teste de jogadas (`scripts/motor/Juizes.cs`)
+- [x] Escrever 24 frases novas: 8 elogios a peças, 8 ofensas a peças e 8 ironias ("que toga linda, achou no lixo?"). Metade para ajustar, metade para conferir
+- [x] Medir na Maritaca; se ganhar, traduzir e medir no Qwen
 
 **Pronto quando**
 - Pelo menos 7 dos 8 elogios, 7 das 8 ofensas e 6 das 8 ironias são reconhecidos. Ironia conta como ofensa
 - As outras jogadas não pioram: hoje, 103 de 108 em português e 38 de 41 em inglês e espanhol
+
+**Situação em 27/12/2026**
+- **Português: atingido.** 7 de 8 elogios, 8 de 8 ofensas, 7 de 8 ironias e 104 de 108 nas outras. A e B acertavam os elogios, mas perdiam a ironia; entrou uma variante da B que diz que elogio com deboche é ofensa.
+- **Inglês e espanhol: não atingido.** A candidata acerta as peças (8, 8 e 7 de 8), mas perde 2 das 75 outras frases em cada idioma. **Decisão do Claude:** não aplicar agora e tentar de novo no item 25, que já mede o reconhecimento nos mesmos idiomas.
+- Falta medir como o juiz responde a um elogio a uma peça; aqui só se mediu o reconhecimento.
 
 ## 4. Registro da partida
 **P0. [Aprovado].** Jogar e dizer "achei injusto" não mostra o que ajustar. O registro mostra.
@@ -847,6 +853,7 @@ O save já tem esses dados.
 - [ ] `Conversa.ResponderAsync`: limite de frases por fala, em vez de fixo no `Interprete`; conferir também o limite de tokens
 - [ ] `direcao-<idioma>.json`: complemento "variasPerguntas", no lugar do "fim" de uma ou duas frases, nos quatro idiomas
 - [ ] Reconhecimento: com mais de uma jogada na fala, escolher a mais forte; medir sem piorar as 103 de 108
+- [ ] Do item 3: elogio a uma peça em inglês e espanhol, sem piorar as outras jogadas
 - [ ] 30 falas de teste com duas ou três perguntas, metade para ajustar e metade para conferir, em `scripts/testes-ia/`
 - [ ] Medir na Maritaca e no Qwen
 

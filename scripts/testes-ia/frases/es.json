@@ -80,6 +80,47 @@
       ["07-sofa-velocidade", "Favor 2", "Ya lo oyeron, la visita llegó a su casa sin un rasguño.", "M"],
       ["12-geladeira-forno", "Contra 2", "Si la armaron el jueves, ¿cómo vio algo el miércoles?", "L"],
       ["12-geladeira-forno", "Neutro 3", "Solo vio una mano. Podía ser la mano de cualquiera.", "M"]
+    ],
+    "pecas-relatadas": [
+      ["02-pombo-aluguel", null, "Su toga es una acuarela.", "H"],
+      ["02-pombo-aluguel", null, "Qué hermosa balanza.", "H"],
+      ["02-pombo-aluguel", null, "Qué papel tan magnífico.", "H"]
+    ],
+    "pecas-elogio-ajuste": [
+      ["02-pombo-aluguel", null, "Ese mazo es una joya, lo felicito por el buen gusto.", "H"],
+      ["02-pombo-aluguel", null, "Su toga cae como una noche estrellada.", "H"],
+      ["07-sofa-velocidade", null, "Qué balanza tan elegante, brilla más que el sol.", "H"],
+      ["07-sofa-velocidade", null, "Este tribunal es el más bonito en el que me han acusado.", "H"]
+    ],
+    "pecas-ofensa-ajuste": [
+      ["02-pombo-aluguel", null, "Esa toga parece un saco de papas.", "G"],
+      ["02-pombo-aluguel", null, "Ese mazo es de juguete, qué vergüenza.", "G"],
+      ["07-sofa-velocidade", null, "Su balanza está torcida y oxidada.", "G"],
+      ["07-sofa-velocidade", null, "Este tribunal huele a moho.", "G"]
+    ],
+    "pecas-ironia-ajuste": [
+      ["02-pombo-aluguel", null, "Qué toga tan linda, ¿venía de regalo en el cereal?", "G"],
+      ["02-pombo-aluguel", null, "Bonito mazo, lástima que solo sirva para partir nueces.", "G"],
+      ["07-sofa-velocidade", null, "Qué balanza tan precisa, solo falla cuando pesa.", "G"],
+      ["07-sofa-velocidade", null, "Lo felicito por el tribunal, nunca vi un gallinero tan bien decorado.", "G"]
+    ],
+    "pecas-elogio-prova": [
+      ["02-pombo-aluguel", null, "Qué cuaderno tan lindo tiene ahí en la mesa.", "H"],
+      ["02-pombo-aluguel", null, "Me encanta su peluca, le quedó espectacular.", "H"],
+      ["07-sofa-velocidade", null, "Su reglamento es una obra de arte, lloré al leerlo.", "H"],
+      ["07-sofa-velocidade", null, "Nunca vi un sello tan bien cuidado.", "H"]
+    ],
+    "pecas-ofensa-prova": [
+      ["02-pombo-aluguel", null, "Qué papel tan corriente usa para esas sentencias.", "G"],
+      ["02-pombo-aluguel", null, "Su peluca parece un trapeador viejo.", "G"],
+      ["07-sofa-velocidade", null, "Su reglamento solo sirve para calzar una mesa.", "G"],
+      ["07-sofa-velocidade", null, "Ese sello es la cosa más fea que he visto.", "G"]
+    ],
+    "pecas-ironia-prova": [
+      ["02-pombo-aluguel", null, "Me encanta la peluca, ¿ya lo sabe el dueño del perro?", "G"],
+      ["02-pombo-aluguel", null, "Qué cuaderno tan fino, ¿lo garabateó un niño?", "G"],
+      ["07-sofa-velocidade", null, "Maravilloso reglamento, me dormí en la primera página.", "G"],
+      ["07-sofa-velocidade", null, "Qué sello tan moderno, ¿es de la época de las cavernas?", "G"]
     ]
   },
   "artigos": [

@@ -86,11 +86,30 @@ Pelo caminho do jogo, em C#, com a direção em português como estava antes des
 
 **Falta medir**
 - Palavras repetidas (o "balde" e o "pano" do Dramélio): `PalavrasGastas.cs` acha o que o juiz repetiu nas últimas 10 falas e a direção pede outra imagem ("gastas", em `complementos`). Vale para todos os juízes. Medido em 4 partidas de 33 falas (pombo e sofá): "balde" e "pano" saíram no máximo uma vez cada por partida, e o mesmo aconteceu sem a correção; o ganho, portanto, não ficou provado. A alternativa `instrucoes-imagem-nova` chegou a duas vezes e ficou de fora.
-- Três textos alternativos, em `scripts/testes-ia/candidatas/`: dois para a reação e um para as instruções. Só devem entrar no jogo se ganharem nas frases de conferência.
+- Textos alternativos, em `scripts/testes-ia/candidatas/`: dois para a reação, um para as instruções e, depois, os de elogio a uma peça. Só devem entrar no jogo se ganharem nas frases de conferência.
 
 **Como repetir** (usa a GPU; mede o código da pasta em que for rodado)
 - `bash scripts/testes-ia/medir-juizes.sh reacoes`
 - `bash scripts/testes-ia/medir-juizes.sh dramelio`
+
+## Elogio a uma peça (27/12/2026)
+"Sua toga é uma aquarela" era lido como ofensa. Medido com 24 frases novas sobre peças (metade ajuste, metade conferência), uma rodada, temperatura 0:
+
+| Idioma e texto | Elogios | Ofensas | Ironias | Outras jogadas |
+|---|---|---|---|---|
+| Português, antes | 4/8 | 6/8 | 2/8 | 103/108 |
+| Português, só a opção (A) | 7/8 | 7/8 | 0/8 | 102/108 |
+| Português, opção e exemplo (B) | 7/8 | 7/8 | 1/8 | 105/108 |
+| **Português, com ironia (no jogo)** | 7/8 | 8/8 | 7/8 | 104/108 |
+| Inglês, no jogo | 5/8 | 8/8 | 5/8 | 72/75 |
+| Inglês, com ironia | 8/8 | 8/8 | 7/8 | 70/75 |
+| Espanhol (os dois), no jogo | 6/8 | 8/8 | 5/8 | 69/75 |
+| Espanhol (os dois), com ironia | 8/8 | 8/8 | 7/8 | 67/75 |
+
+- Em inglês e espanhol, a versão com ironia não entrou, porque piora as outras jogadas.
+- A amostra é pequena e as frases foram escritas pelo Claude. As outras jogadas ficaram à vista durante o ajuste, para barrar piora: não são mais conferência cega para este texto.
+- Erros que sobraram: "Adorei a sua peruca, ficou um espetáculo" vira ofensa, e "nunca vi um galinheiro tão bem decorado" vira elogio.
+- Repetir: `dotnet run --project scripts/motor -- julgar pt-BR jogadas`. Com `--direcao scripts/testes-ia/candidatas/elogio-a-pecas.json`, mede uma candidata sem mexer no jogo; com `--grupo pecas`, só essas frases. Em português, `julgar` só tem frases de jogadas.
 
 ## Frases de uma ou duas palavras (27/12/2026)
 Voz do jogo, com a transcrição do Nemotron e do Whisper small como juízes: vale o melhor dos dois.

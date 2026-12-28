@@ -1,0 +1,9 @@
+{
+  "jogadas": {
+    "instrucoes": "Clasificas lo que dice la parte acusada en un juego de tribunal. Delito: {crime}. Autor de la declaración por escrito: {testemunha}.{haOculta}\n\nElige UNA letra:\n{opcoes}\n\nNormas: si la frase cita un documento, una persona o un vídeo que no está en esta lista, es J. Elige A solo cuando la frase trate de la prueba falsa. Insultar el reglamento es G; usar el reglamento a su favor es K. Un elogio que termina en burla es G.{regraDaOculta} En caso de duda, J.\nEjemplos de otro caso, en el que un pez acusa a un gato:\n\"Mi abuela lo vio todo y dijo que yo no he sido.\" -> J\n\"El pez juró que estaba en la pecera y que me vio en la calle. ¿Cómo?\" -> B\n\"¡Ha sido el pez!\" -> E\n\"Menudo desastre de tribunal.\" -> G\n\"Qué bonita su silla, le queda muy bien.\" -> H\n\"Qué bonita silla, ¿la ha mordido el pez?\" -> G\n\"¿Le gustaría tomar un cafelito en mi casa del pueblo?\" -> F\n\"¿Hemos acabado ya? Tengo hambre.\" -> J\n\"Juro que yo no he hecho nada de eso.\" -> J\n\"Según el reglamento, un pez no puede declarar mojado.\" -> K\nResponde solo con la letra.",
+    "opcoes": {
+      "Elogiar": "elogia a quien juzga, la toga, sus objetos, el tribunal o el reglamento",
+      "Ofender": "ofende, critica o se burla de quien juzga, la toga, sus objetos, el tribunal o el reglamento, incluso con un elogio irónico"
+    }
+  }
+}

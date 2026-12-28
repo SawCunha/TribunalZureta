@@ -62,7 +62,7 @@ No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O 
 dotnet run --project scripts/motor                         # modelos de verdade, cerca de 1 minuto; aceita --idioma en ou es
 dotnet run --project scripts/motor -- conversar            # conversa por texto e salva a voz em .wav
 dotnet run --project scripts/motor -- --jogo <pasta>       # as IAs de um pacote do jogo já extraído
-dotnet run --project scripts/motor -- julgar en jogadas artigos reacoes   # os juízes, sem voz; também "partida"; ver Juizes.cs
+dotnet run --project scripts/motor -- julgar en jogadas artigos reacoes   # os juízes, sem voz; também "partida", --direcao e --grupo; ver Juizes.cs
 UNITY=~/Unity/Hub/Editor/6000.7.1f1/Editor/Unity   # o comando `unity` pede senha; ver CLAUDE.md
 "$UNITY" -batchmode -runTests -projectPath "$PWD/jogo" -testPlatform EditMode -testFilter ConversaTestes -testResults /tmp/edit.xml -logFile /tmp/edit.log  # sem modelos
 "$UNITY" -batchmode -runTests -projectPath "$PWD/jogo" -testPlatform PlayMode -testFilter Motor_ConversaOuveEFechaTudo -testResults /tmp/play.xml -logFile /tmp/play.log  # modelos de verdade, na Unity

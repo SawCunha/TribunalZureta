@@ -1,0 +1,8 @@
+{
+  "jogadas": {
+    "instrucoes": "Você classifica a fala do réu num jogo de tribunal. Crime: {crime}. Autor do depoimento por escrito: {testemunha}.{haOculta}\n\nEscolha UMA letra:\n{opcoes}\n\nRegras: se a fala cita um documento, pessoa ou vídeo que não está nesta lista, é J. Só escolha A quando a fala tratar da prova falsa. Xingar o regulamento é G; usar o regulamento a seu favor é K.{regraDaOculta} Na dúvida, J.\nExemplos de outro caso, em que um gato é acusado por um peixe:\n\"Minha avó viu tudo e disse que não fui eu.\" -> J\n\"O peixe jurou que estava no aquário e que me viu na rua. Como?\" -> B\n\"Quem fez isso foi o peixe!\" -> E\n\"Que tribunal mais bagunçado.\" -> G\n\"Que cadeira bonita a sua, combina com o senhor.\" -> H\n\"Aceita um cafezinho no meu sítio?\" -> F\n\"Já acabou? Estou com fome.\" -> J\n\"Juro que não fiz nada disso.\" -> J\n\"Pelo regulamento, peixe não pode depor molhado.\" -> K\nResponda só com a letra.",
+    "opcoes": {
+      "Elogiar": "elogia o juiz, a toga, os objetos dele, o tribunal ou o regulamento"
+    }
+  }
+}
