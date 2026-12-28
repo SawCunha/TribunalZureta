@@ -54,6 +54,8 @@ O registro opcional de cada partida é montado em `Nucleo/Registro/`; ver "No c�
 
 As regras do julgamento ficam em `Nucleo/Julgamento/` e os números de equilíbrio, em `Resources/Dados/regras-do-tribunal.json`; como usar, em "No código" de `docs/jogo/tribunal.md`. Antes de mudar um número, simule: `dotnet run --project scripts/equilibrio`.
 
+`Nucleo/Diagnostico/` e `Jogo/Diagnostico/` conferem o PC e copiam o diagnóstico, que nunca leva falas, nomes nem pastas; aviso novo no log entra em `ErroSemConversa.Avisos`.
+
 O motor de IA (LLM, voz e ouvido) está pronto e testado no Linux; leia `docs/tecnico/motor.md` antes de usá-lo ou mudá-lo. `Motor/` também é C# puro: abre os servidores locais e o sherpa-onnx de `Plugins/`; a conversa fica em `Nucleo/Conversa/` e a ligação com a cena, em `Jogo/Voz/`. `dotnet run --project scripts/motor` testa tudo com os modelos de verdade, mesmo com o editor aberto.
 
 Build de Linux e Windows: `python3 scripts/build.py`, em `dist/`, mesmo com o editor aberto; faz tudo, do download das IAs ao pacote, sem rodar testes (`--sem-ias` gera só o jogo; o do Windows sai com instalador, e completo só num Windows); no GitHub, `.github/workflows/compilar.yml`. Ver `docs/tecnico/compilar.md`.

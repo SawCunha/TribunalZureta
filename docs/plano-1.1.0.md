@@ -21,6 +21,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 24, conferir o PC e copiar diagnóstico:** feito em 28/12/2026; compila, falta rodar os testes e medir com a LLM.
 - **Item 9, primeira partida guiada:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 21, conquistas:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 15, testar som e microfone:** pronto em 28/12/2026, com EditMode 493 de 493 e PlayMode 113 de 116 (3 pulados usam as IAs de verdade). Falta testar com microfone.
@@ -32,7 +33,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | Item | Onde está | O que falta |
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
-| 24 | Ramo `wip/item-24` | Em andamento |
+| 23 | Ramo `wip/item-23` | Em andamento |
 | 20 | Ramo `wip/item-20` | Em andamento |
 | 14 | Ramo `wip/item-14` | Em andamento |
 | 13 | Ramo `wip/item-13` | Em andamento |
@@ -930,11 +931,19 @@ Falta:
 **Copiar diagnóstico.** Um botão nas Opções copia um texto com versão do jogo, sistema, processador, memória, placa de vídeo, idioma, tempo da IA e os últimos erros. **Nunca** entram falas do jogador, nome de usuário nem caminhos de pastas pessoais.
 
 **Tarefas**
-- [ ] Classificação em C# puro, com testes; os limites de tempo saem das medições do item 18
-- [ ] Guardar os últimos 20 erros na memória e limpar os caminhos antes de copiar, com teste
-- [ ] Textos nos idiomas
+- [x] Classificação em C# puro, com testes; os limites de tempo saem das medições do item 18
+- [x] Guardar os últimos 20 erros na memória e limpar os caminhos antes de copiar, com teste
+- [x] Textos nos idiomas
 
 **Pronto quando** alguém com outro PC copia o diagnóstico, cola numa mensagem, e dá para entender o problema sem perguntar mais nada.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes** e medir com a LLM. Decisões do Claude:
+- **Quando mede:** com a IA já carregada e o menu liberado. Descarta a primeira resposta e usa a mediana de três. Começar um julgamento interrompe a medida.
+- **Limites provisórios**, em `conferir-pc.json`: bom até 2 s, lento até 5 s. Com parte da LLM na CPU, a conta dá 5,1 s, quase em cima do limite.
+- **Quarto resultado:** "A IA não ligou neste PC", para quando a falha não é da placa.
+- **Diagnóstico sempre em português**, porque quem lê é o suporte. A mensagem de erro nunca é copiada: só frases conhecidas do código. O que não é reconhecido sai como "mensagem cortada".
+
+**Falta medir, junto com o item 18:** tempo da pergunta curta com os dois modelos, no jogo compilado; o mesmo com pouca VRAM; durante a abertura e com o menu parado; troca de idioma e queda do servidor no meio; e as mensagens reais de falta de memória do `llama-server`. Falta também colar o diagnóstico a partir de outro PC e testar no Windows.
 
 ## 25. O juiz responde a todas as perguntas da fala
 **P0. [Usuário]:** a IA "recebe várias perguntas e só responde uma"; ela deve "entender as 2 perguntas e responder as 2 ou mais".
@@ -1094,7 +1103,7 @@ Saltos calculados pelas durações que estão no código, com a tela em 1920x108
 - [ ] `ProjectSettings`: no Linux, desligar o automático e pôr Vulkan primeiro e OpenGL de reserva. O Windows fica no DirectX até ser testado
 - [ ] Antes de ligar a LLM, perguntar ao `llama-server` quais placas existem (`--list-devices`, 0,2 s). Sem placa com Vulkan, ele responde "nenhuma" e não dá erro. O aviso ao jogador é o do item 24
 - [ ] Avisar também quando faltar VRAM e parte da LLM for para a CPU: cai de 70 para 8 tokens por segundo
-- [ ] Guardar placa, driver e VRAM livre para o "Copiar diagnóstico" (item 24)
+- [ ] Guardar placa, driver e VRAM livre para o "Copiar diagnóstico" (item 24), em `DadosDoDiagnostico`. Hoje só sai a placa que a Unity usa
 - [ ] Aquecer os pipelines na tela de carregamento, com uma lista (`GraphicsStateCollection`) gravada em Vulkan. A Unity guarda o cache em `/tmp`, que em alguns PCs é apagado ao desligar
 - [ ] Desligar HDR, sombras e luzes sem uso: já está no item 18
 
