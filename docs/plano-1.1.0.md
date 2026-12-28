@@ -6,7 +6,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 
 **Como ler**
 - **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo.
-- **Os 26 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
+- **Os 27 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
 - Os caminhos partem de `jogo/Assets/TribunalZureta/`, salvo quando começam por `docs/`, `scripts/` ou `arte/`.
 
 ## Andamento
@@ -44,6 +44,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | 24 | Conferir o PC e copiar diagnóstico | P1 | Aprovado |
 | 25 | O juiz responde a todas as perguntas da fala | P0 | Usuário |
 | 26 | Juiz com memória, sentença pessoal e pular a fala | P1 | Aprovado |
+| 27 | Modo sem filtro, liberado ao vencer os 20 casos | P1 | Usuário |
 
 ## Decidido pelo usuário em 27/12/2026
 
@@ -61,6 +62,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | Ajuda a quem perde | O tribunal amolece a cada derrota no mesmo caso | 6 |
 | Simulador | O do item 5 vira a referência do equilíbrio, no lugar das tabelas antigas | 5 |
 | Só subornar | Pode vencer às vezes, depois de várias derrotas, mas não sempre: senão fica fácil demais | 6 |
+| Modo sem filtro | Libera o palavrão e solta a língua de todos os juízes; só abre depois dos 20 casos principais | 27 |
 | Dicas no resultado | **Não entram.** O jogo não diz o que faltou | 6 |
 | Várias perguntas numa fala | O juiz entende e responde todas, não só uma | 25 |
 | Reconhecer a fala | Perguntas internas à IA feitas ao mesmo tempo, se a medição mostrar ganho | 18 |
@@ -268,7 +270,7 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 
 5. **Só subornar não garante a vitória. [Usuário]** "Pode, mas não deve valer sempre, senão fica fácil demais." Com a ajuda no máximo, um juiz que sempre aceita suborno é vencido em 3 a 5 partidas só com isso.
    - A regra é do suborno, e não da ajuda, para o iniciante não ficar preso. Ponto de partida: na mesma partida, cada suborno aceito vale menos que o anterior.
-   - **Sugestão do Claude, a conferir com o usuário:** com o limite em 4 e um juiz que sempre aceita, quem só suborna vence no máximo 1 em cada 4 partidas.
+   - **[Aprovado]** Com o limite em 4 e um juiz que sempre aceita, quem só suborna vence no máximo 1 em cada 4 partidas.
 
 **Alternativa descartada:** diminuir o valor da boa jogada de 3 para 2. Ela é o melhor momento da partida e deve continuar pesando.
 
@@ -283,7 +285,7 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - Na primeira tentativa, nenhum juiz absolve só com duas boas jogadas e falas neutras
 - No simulador, o iniciante vence o caso 1 em até 5 partidas, em média, e nenhum caso passa de 6
 - Todo juiz absolve quem faz as quatro jogadas do caso e acerta a testemunha oculta, seja qual for o lado dela
-- No simulador, quem só suborna pode vencer às vezes com a ajuda no máximo, mas não sempre, e o iniciante continua dentro dos critérios
+- No simulador, quem só suborna vence no máximo 1 em cada 4 partidas com a ajuda no máximo, e o iniciante continua dentro dos critérios
 - No simulador, a absolvição média dos casos 14 a 20 é menor que a dos casos 1 a 6
 
 **Cuidado com o save.** `Julgamento.Abrir` refaz a partida pelas regras atuais e descarta a que não termina no mesmo ponto. Mudar falas, roteiro ou trava pode descartar julgamentos pela metade. Carreira, casos e conquistas não são afetados. Avisar o jogador na tela, em vez de só no log, e dizer isso nas novidades.
@@ -884,6 +886,44 @@ Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
 - Pular todas as falas não muda pontos, pena nem o que o juiz lembra
 - Um texto pulado aparece inteiro na legenda
 
+## 27. Modo sem filtro
+**P1. [Usuário]:** "quero um modo que além de desabilitar o palavrão reduz os filtros de todos os juízes. E esse modo só é liberado ao fazer os 20 casos principais".
+
+**Hoje.** A opção "palavrão livre" já deixa o juiz xingar, mas ele continua contido: xinga quando é ofendido ou perde a paciência e, fora disso, solta um palavrão de vez em quando.
+
+| | Filtro ligado | Palavrão livre (hoje) | Modo sem filtro |
+|---|---|---|---|
+| Palavrão do juiz | Nunca | Quando irritado, e às vezes | À vontade, do jeito de cada um |
+| Deboche, sarcasmo e implicância | Contidos | Contidos | Desde a primeira fala |
+| Opinião sobre o réu, o caso e os colegas | Discreta | Discreta | Diz o que pensa |
+| Preconceito, ameaça e insulto sexual | Barrados | Barrados | **Barrados** |
+
+- A última linha segue a decisão que já vale no palavrão livre: `FiltroDePalavrao.Grave` não muda em modo nenhum.
+- Cada juiz perde a compostura do jeito dele: a mania e a personalidade da ficha continuam, só que exageradas.
+- **Muda só a fala.** Pontos, reações, paciência e limite de absolvição são iguais, e o segredo, as brechas e o lado da testemunha oculta continuam escondidos.
+- O Microfônio não muda: os textos dele são escritos e servem a todos os modos.
+
+**Como abre**
+- Ao vencer os 20 casos principais, a mesma conta da conquista Ficha Limpa. Quem já venceu os 20 recebe na hora.
+- É por save, porque depende da carreira dele. Antes, a opção aparece com cadeado e "Vença os 20 casos para liberar".
+- Depois de aberto, liga e desliga nas Opções; começa desligado. Ligado, libera o palavrão, seja qual for a opção de palavrão.
+- Vale para os 20 casos, para o recurso e para o caso criado pela IA (item 17).
+- A partida guarda o modo em que começou, para sair e continuar sem mudar o tom.
+
+**Tarefas**
+- [ ] Núcleo: o modo está aberto para este `Perfil`?, com testes em 19 e 20 casos vencidos e em save antigo
+- [ ] `direcao-<idioma>.json`: complemento "semFiltro", no lugar do trecho do palavrão livre, nos quatro idiomas
+- [ ] `Interprete.PalavraoLivre` ligado pelo modo, sem tocar em `Grave`
+- [ ] Opção com cadeado, aviso na tela de resultado quando abrir e textos nos idiomas; nome a aprovar (rascunho: "Tribunal sem filtro")
+- [ ] Medir 5 falas de cada um dos 20 juízes, na Maritaca e no Qwen, comparadas com as do palavrão livre
+- [ ] O usuário ler uma amostra antes de entrar
+
+**Pronto quando**
+- Com 19 casos vencidos, está fechado; com 20, abre e avisa
+- Nas 100 falas medidas em cada modelo, nenhuma ofensa grave chega à tela ou à voz, e o jogador não fica sem resposta porque a fala foi barrada
+- As mesmas jogadas dão os mesmos pontos e a mesma pena com o modo ligado e desligado
+- O usuário reconhece cada juiz pela fala e acha graça
+
 ---
 
 ## Teste com pessoas
@@ -910,13 +950,13 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7 | O simulador passa nos critérios e o usuário joga de novo |
 | 4. Clareza | 8, 9, 10, 16, 26 | Três pessoas jogam e as metas são atingidas |
-| 5. Acabamento | 13, 14, 18, 19, 20, 21, 23, 24 | As medidas do item 18 passam no PC mínimo ou no mais fraco disponível |
+| 5. Acabamento | 13, 14, 18, 19, 20, 21, 23, 24, 27 | As medidas do item 18 passam no PC mínimo ou no mais fraco disponível |
 | 6. Novo modo | 17 | O protótipo passa na medição e uma partida criada pela IA vai até o fim |
 | 7. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
 
-**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 26 itens, esperar o fim para jogar esconderia os problemas.
+**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 27 itens, esperar o fim para jogar esconderia os problemas.
 
-**Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) e limite de absolvição da partida (6). Uma migração e um fixture.
+**Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) limite de absolvição da partida (6) e modo sem filtro, no save e na partida pela metade (27). Uma migração e um fixture.
 
 Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes EditMode e PlayMode passando.
 
@@ -935,4 +975,4 @@ Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes Edi
 | Mudança de regra descartar partida guardada | Avisar na tela e nas novidades |
 | A IA criar casos sem graça ou incoerentes | Medir no protótipo antes de mexer na Unity (item 17) |
 | O novo modo atrasar o resto | Ele vem depois das etapas 1 a 5, que já fazem uma versão completa |
-| A versão demorar por ter 26 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
+| A versão demorar por ter 27 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
