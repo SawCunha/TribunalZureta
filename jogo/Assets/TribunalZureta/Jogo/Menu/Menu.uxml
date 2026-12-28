@@ -4,6 +4,7 @@
     <ui:Style src="Avisos.uss" />
     <ui:Style src="EstePc.uss" />
     <ui:Style src="OpcoesDeTela.uss" />
+    <ui:Style src="LinhaSemFiltro.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
     <ui:Template name="TesteDeSom" src="TesteDeSom.uxml" />
     <ui:Template name="Juizes" src="../Juizes/Juizes.uxml" />
@@ -104,6 +105,7 @@
                             <TribunalZureta.Seletor name="idioma" rotulo="#opcoes.idioma" class="seletor--medio" />
                             <TribunalZureta.Seletor name="resposta" rotulo="#opcoes.resposta" />
                             <TribunalZureta.Seletor name="palavrao" rotulo="#opcoes.palavrao" />
+                            <TribunalZureta.Seletor name="sem-filtro" rotulo="#opcoes.semfiltro" class="seletor--sem-filtro" />
                             <TribunalZureta.Seletor name="registro" rotulo="#opcoes.registro" class="seletor--rotulo-longo" />
                             <ui:Button name="abrir-registros" text="#opcoes.registro.pasta" class="linha-abrir">
                                 <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />

@@ -16,6 +16,7 @@ using TribunalZureta;
 ///   dotnet run --project scripts/motor -- falar lista.json pasta   grava uma lista de falas, sem LLM; ver scripts/testes-ia/testar-vozes-juizes.py
 ///   dotnet run --project scripts/motor -- julgar IDIOMA partes   os juízes, sem voz; ver Juizes.cs
 ///   dotnet run --project scripts/motor -- reacoes|partida ...      mede os juízes; ver Medicao.cs
+///   dotnet run --project scripts/motor -- sem-filtro IDIOMA saida.md   os 20 juízes no modo sem filtro e com o palavrão livre; ver SemFiltro.cs
 ///   dotnet run --project scripts/motor -- jornal IDIOMA [NN ...]   as manchetes da tela de carregamento; ver Jornal.cs
 /// Opções: --idioma pt|en|es; --jogo pasta usa as IAs de um pacote do jogo, em pasta/ia
 /// </summary>
@@ -46,6 +47,13 @@ internal static class Program
         if (m >= 0)
         {
             await Jornal.Escrever(arquivos, Directory.GetCurrentDirectory(), args.ElementAtOrDefault(m + 1) ?? "pt-BR", args.Skip(m + 2).ToArray(), Path.Combine(Controle, "jornal"));
+            return 0;
+        }
+        var sf = Array.IndexOf(args, "sem-filtro");
+        if (sf >= 0)
+        {
+            if (args.Length < sf + 3) { Console.Error.WriteLine("Uso: sem-filtro IDIOMA saida.md [--juiz id]"); return 2; }
+            await SemFiltro.Comparar(arquivos, args[sf + 1], args[sf + 2], args.SkipWhile(a => a != "--juiz").Skip(1).FirstOrDefault(), Path.Combine(Controle, "sem-filtro-" + Environment.ProcessId));
             return 0;
         }
         var k = Array.IndexOf(args, "julgar");
