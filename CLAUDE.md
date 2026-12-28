@@ -34,8 +34,8 @@ Arte e som do menu são gerados por script; edite o script, não o arquivo expor
 - `arte/abertura/`: `gerar_svg.py` (logo e cenário) e depois `animar_abertura.py` (vídeo, pelo AniCraft)
 - `arte/acoes/gerar_acoes.py`: símbolos e teclas da barra de ações rápidas, copiados para `Resources/Acoes/` e `Jogo/Acoes/Arte/`
 - `arte/conquistas/gerar_conquistas.py`: um símbolo por conquista, com o id dela, e o cadeado das secretas (`secreta`), copiado para `Resources/Conquistas/`
-- `arte/casos/gerar_casos.py`: mural de seleção e tribunal de cada caso (`previa` como argumento monta as telas em `<id>/previa.png`, com o Chrome). Cada caso tem `<id>/desenho.py` (testemunha, objeto, cenário, pecinha, cores, movimentos e câmera das aberturas), `<id>/desfecho.py` (as cenas de vitória e derrota; `desfechos NN` como argumento monta as prévias) e `<id>/svg/`; em `comum/` ficam os móveis e o mural (`moveis.py`), o livro do regulamento (`livro.py`), a plateia (`plateia.py`) e o que mais de um caso usa (`pecas.py`). Também gera os `Posicoes.uss` das duas cenas e `Resources/Dados/cenas.json`. Copia para `Resources/Casos/<id>/` e as pastas `Arte/` de `Jogo/Tribunal/`, `Jogo/Selecao/` e `Jogo/Regulamento/`. Sem letras de texto nos desenhos, por causa dos idiomas
-- `arte/personagens/gerar_personagens.py --unity`: Narrador e juízes, copiados para `Resources/Personagens/<id>/` como `<expressao>.svg` (boca fechada) e `<expressao>-fala.svg` (boca aberta). Cada um tem `<id>/desenho.py` e `<id>/svg/`; as peças de todos ficam em `comum/`
+- `arte/casos/gerar_casos.py`: mural de seleção e tribunal de cada caso (`previa` como argumento monta as telas em `<id>/previa.png`, com o Chrome). Cada caso tem `<id>/desenho.py` (testemunha, objeto, cenário, pecinha, cores, movimentos e câmera das aberturas), `<id>/desfecho.py` (as cenas de vitória e derrota; `desfechos NN` como argumento monta as prévias) e `<id>/svg/`; em `comum/` ficam os móveis e o mural (`moveis.py`), o livro do regulamento (`livro.py`), a plateia (`plateia.py`), os efeitos da sala (`efeitos.py`, copiados para `Resources/Comum/Efeitos/`) e o que mais de um caso usa (`pecas.py`). Também gera os `Posicoes.uss` das duas cenas e `Resources/Dados/cenas.json`. Copia para `Resources/Casos/<id>/` e as pastas `Arte/` de `Jogo/Tribunal/`, `Jogo/Selecao/` e `Jogo/Regulamento/`. Sem letras de texto nos desenhos, por causa dos idiomas
+- `arte/personagens/gerar_personagens.py --unity`: Narrador e juízes, copiados para `Resources/Personagens/<id>/` como `<expressao>.svg` (inteiro, de boca fechada), `<expressao>-fala.svg` (sem a boca) e as camadas que vão por cima: `-boca-meia`, `-boca-aberta`, `-piscando` e `-pensando`. Só `Boneco` as junta. Cada um tem `<id>/desenho.py` e `<id>/svg/`; as peças de todos ficam em `comum/`
 - `arte/menu/gerar_menu.py`: atalhos do menu (livro dos juízes e status) e símbolos dos vereditos, copiados para `Jogo/Menu/Arte/`
 - `arte/historia/gerar_historia.py`: retrato e folha da história do juiz, copiados para `Jogo/Historia/Arte/`
 - `arte/ata/gerar_ata.py`: papel timbrado da ata, copiado para `Jogo/Ata/Arte/`
@@ -86,7 +86,7 @@ Decidido pelo usuário:
 - Crimes sempre absurdos, nunca graves
 - Narrador com voz clara, que respeita a pontuação
 - Todos os textos dos casos e dos juízes em PT-BR, inglês e espanhol (América Latina e Espanha)
-- 60 quadros por segundo fixos e uma única qualidade gráfica, sem opção para o jogador
+- 30 quadros por segundo fixos, com contornos suavizados, e uma única qualidade gráfica, sem opção para o jogador
 - Cada caso tem um juiz responsável, só dele. O caso só é vencido, e só abre o seguinte, com a absolvição desse juiz ou no recurso contra ele. O juiz que absolve fica disponível para qualquer caso; o do recurso, não. Casos já jogados podem ser revisitados
 - Todas as IAs rodam localmente, sem API, para não ter custos
 - PC mínimo do jogador: 8 GB de RAM e 8 GB de VRAM

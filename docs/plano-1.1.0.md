@@ -21,6 +21,8 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 28, Vulkan e 30 quadros:** código feito em 28/12/2026; compila, faltam os testes, as medidas no pacote e o usuário aprovar o movimento.
+- **Item 19, qualidade gráfica:** feito em 28/12/2026; compila, falta rodar os testes e o usuário comparar os vídeos.
 - **Item 13, ata do julgamento:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 23, resolução e modo de tela:** feito em 28/12/2026; compila, falta rodar os testes e trocar a tela de verdade.
 - **Item 24, conferir o PC e copiar diagnóstico:** feito em 28/12/2026; compila, falta rodar os testes e medir com a LLM.
@@ -37,8 +39,9 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
 | 27 | Ramo `wip/item-27` | Em andamento; conferir com a LLM fica para depois |
-| 28 | Ramo `wip/item-28` | Em andamento; as medidas esperam a placa livre |
-| 19 | Ramo `wip/item-19` | Em andamento |
+| 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
+| 16 | Ramo `wip/item-16` | Em andamento |
+| 18 | Ramo `wip/item-18` | Em andamento; medir fica para depois |
 | 14 | Ramo `wip/item-14` | Em andamento |
 
 - **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
@@ -703,7 +706,7 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 - [ ] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
 - [ ] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
 - [ ] **Reconhecer a fala mais rápido. [Aprovado]** Antes de o juiz falar, a IA responde de duas a quatro perguntas em fila: qual foi a jogada, se usou ou quebrou cada regra inventada, que artigo citou e como o juiz reage. As duas primeiras não dependem uma da outra, e o servidor atende dois pedidos por vez: mandar juntas. Pode poupar uns 0,2 s por regra inventada. **Medir antes:** pode disputar a memória da conversa e sair pior
-- [ ] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset`, e as três cenas ainda têm uma luz. O jogo é todo interface. Libera um pouco de VRAM
+- [ ] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset` (o MSAA do item 28 só funciona sem o HDR), e as três cenas ainda têm uma luz. O jogo é todo interface. Libera um pouco de VRAM
 - [ ] **Continuar carregando com o jogo em segundo plano.** `runInBackground` está desligado: quem troca de janela durante o carregamento para o jogo. Ligar só enquanto a IA carrega ou cria um caso
 - [ ] **Parar de animar o que está coberto:** com livro, jornal ou placa na frente, congelar cenário e pecinhas
 - [ ] **Limpar sobras do modelo da Unity:** `SampleScene`, `TutorialInfo`, `Readme.asset` e os pacotes que ninguém usa (navegação, visual scripting, tilemap...). Não muda os quadros; abre e compila mais rápido
@@ -720,19 +723,19 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 - [ ] O suavizador de bordas (MSAA) está desligado no URP. Ligar em 4x foi decidido em 28/12/2026 e é feito no item 28
 
 **Juízes**
-- [ ] **Piscar:** hoje, só testemunha e objeto piscam. O `traco.py` já sabe fechar os olhos (`fechado`); gerar `<expressao>-piscando.svg`. Quem usa máscara ou óculos escuros fica de fora
-- [ ] **Boca com três tamanhos**, conforme o volume da voz, no lugar de aberta e fechada
-- [ ] **Troca de expressão com amassadinho** de 0,15 s, em vez de corte seco
-- [ ] **Pose de pensar** enquanto a LLM escreve: olha para cima, com três pontinhos. Esconde a espera
+- [x] **Piscar:** hoje, só testemunha e objeto piscam. O `traco.py` já sabe fechar os olhos (`fechado`); gerar `<expressao>-piscando.svg`. Quem usa máscara ou óculos escuros fica de fora
+- [x] **Boca com três tamanhos**, conforme o volume da voz, no lugar de aberta e fechada
+- [x] **Troca de expressão com amassadinho** de 0,15 s, em vez de corte seco
+- [x] **Pose de pensar** enquanto a LLM escreve: olha para cima, com três pontinhos. Esconde a espera
 
 **Sala**
-- [ ] **Profundidade na abertura:** o cenário anda mais devagar que os móveis quando a câmera passeia
-- [ ] **Sombra chapada** embaixo da testemunha, do objeto e do Microfônio, para não parecerem colados
-- [ ] **Luz por momento:** a sala escurece um pouco na sentença, com foco no juiz; volta na absolvição
-- [ ] **Martelada com peso:** poeira, papéis que pulam e estrelinhas, além do tremor que já existe
-- [ ] **Absolvição e condenação:** confete na vitória, papel carimbado caindo na derrota
+- [x] **Profundidade na abertura:** o cenário anda mais devagar que os móveis quando a câmera passeia
+- [x] **Sombra chapada** embaixo da testemunha, do objeto e do Microfônio, para não parecerem colados
+- [x] **Luz por momento:** a sala escurece um pouco na sentença, com foco no juiz; volta na absolvição
+- [x] **Martelada com peso:** poeira, papéis que pulam e estrelinhas, além do tremor que já existe
+- [x] **Absolvição e condenação:** confete na vitória, papel carimbado caindo na derrota
 - A plateia é do item 8, que vem antes
-- [ ] **Testemunha reage** quando a contradição dela é apontada: encolhe e sua
+- [x] **Testemunha reage** quando a contradição dela é apontada: encolhe e sua
 
 **Regras**
 - Só `translate`, `scale`, `rotate` e troca de desenho, como hoje. Nada de textura pesada
@@ -741,6 +744,15 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 - Nenhum efeito tira o jogo da meta de quadros (30, item 28) com a LLM respondendo
 
 **Pronto quando** o usuário compara dois vídeos do mesmo trecho, antes e depois, e prefere o novo.
+
+**Situação:** feito em 28/12/2026, menos o MSAA, que é do item 28. Compila; **falta rodar os testes e ver tudo no jogo**: os vídeos e as prévias são montagens fora da Unity, com os desenhos reais. Decisões do Claude:
+- Piscar, pensar e boca são camadas pequenas por cima do desenho. Os SVG de personagens em `Resources` foram de 3,18 para 3,53 MB.
+- Não piscam os de rosto de peça: Automácio, Cronúncio, Dubitônio, Sortêncio e o Microfônio. **O usuário decide** se ficam assim (`SEM_PISCAR`, em `gerar_personagens.py`).
+- O fundo da abertura só anda mais devagar na horizontal: na vertical, a bambolina tapava o céu.
+- A testemunha só se assusta com a contradição dela, nunca com a testemunha oculta.
+- O carimbo subiu para o peito do juiz: a legenda o cobria.
+
+**Falta ver:** a comparação dos vídeos pelo usuário, o engasgo na troca de expressão, a memória e o pacote (item 18), e se o carimbo cabe com a fonte da Unity (a folga é de cerca de 9 px).
 
 ## 20. Som, conforto e acessibilidade
 **P1. [Usuário]** pediu mais qualidade; a lista foi sugerida pelo Claude e **[Aprovado]** inteira.
@@ -1130,22 +1142,30 @@ Saltos calculados pelas durações que estão no código, com a tela em 1920x108
 - [ ] Uma partida inteira em Vulkan com a LLM respondendo, comparada com o OpenGL
 
 **2. Vulkan**
-- [ ] `ProjectSettings`: no Linux, desligar o automático e pôr Vulkan primeiro e OpenGL de reserva. O Windows fica no DirectX até ser testado
-- [ ] Antes de ligar a LLM, perguntar ao `llama-server` quais placas existem (`--list-devices`, 0,2 s). Sem placa com Vulkan, ele responde "nenhuma" e não dá erro. O aviso ao jogador é o do item 24
-- [ ] Avisar também quando faltar VRAM e parte da LLM for para a CPU: cai de 70 para 8 tokens por segundo
-- [ ] Guardar placa, driver e VRAM livre para o "Copiar diagnóstico" (item 24), em `DadosDoDiagnostico`. Hoje só sai a placa que a Unity usa
+- [x] `ProjectSettings`: no Linux, desligar o automático e pôr Vulkan primeiro e OpenGL de reserva. O Windows fica no DirectX até ser testado
+- [x] Antes de ligar a LLM, perguntar ao `llama-server` quais placas existem (`--list-devices`, 0,2 s). Sem placa com Vulkan, ele responde "nenhuma" e não dá erro. O aviso ao jogador é o do item 24
+- [x] Avisar também quando faltar VRAM e parte da LLM for para a CPU: cai de 70 para 8 tokens por segundo
+- [x] Guardar placa, driver e VRAM livre para o "Copiar diagnóstico" (item 24), em `DadosDoDiagnostico`. Hoje só sai a placa que a Unity usa
 - [ ] Aquecer os pipelines na tela de carregamento, com uma lista (`GraphicsStateCollection`) gravada em Vulkan. A Unity guarda o cache em `/tmp`, que em alguns PCs é apagado ao desligar
 - [ ] Desligar HDR, sombras e luzes sem uso: já está no item 18
 
 **3. 30 quadros com contornos suavizados**
-- [ ] `RitmoDeQuadros.cs`: `QuadrosPorSegundo` em 30, e `RitmoDeQuadrosTestes`
+- [x] `RitmoDeQuadros.cs`: `QuadrosPorSegundo` em 30, e `RitmoDeQuadrosTestes`
 - [ ] Ligar o MSAA 4x em `UniversalRP.asset` e conferir a VRAM com o Qwen: a meta do item 18 é até 7,5 GB
 - [ ] Rever cortina, objeto caindo, carimbo e tremor em 30; se algum ficar duro, alongar um pouco a duração
-- [ ] Vídeo da abertura: é de 60 quadros; exportar em 30 por `arte/abertura/animar_abertura.py` e conferir o som
+- [x] Vídeo da abertura: é de 60 quadros; exportar em 30 por `arte/abertura/animar_abertura.py` e conferir o som
 - [ ] Conferir botões, digitação e controle: nenhum toque rápido pode se perder
-- [ ] Atualizar a decisão de 60 quadros no `CLAUDE.md` e em `docs/tecnico/padroes-codigo.md` (seção 9)
+- [x] Atualizar a decisão de 60 quadros no `CLAUDE.md` e em `docs/tecnico/padroes-codigo.md` (seção 9)
 
 **VSync (item 16) com 30 quadros.** O `vSyncCount` da Unity só vai até 4, então monitores rápidos ficam acima de 30: 60 Hz com N 2 dá 30; 75 Hz com N 2 dá 38; 120 Hz com N 4 dá 30; 144 Hz com N 4 dá 36; 165 Hz com N 4 dá 41. Em 240 Hz, N 4 daria 60: testar junto `OnDemandRendering.renderFrameInterval` em 2.
+
+**Situação:** em 28/12/2026, feito o que não depende de medir; compila, **falta rodar os testes, medir e o usuário aprovar o movimento**.
+- **MSAA 4x está ligado, mas ainda não chega à interface:** com o HDR ligado, a Unity desenha numa imagem intermediária sem suavização. Só vale depois que o item 18 desligar o HDR. Se nem assim aparecer na captura, voltar `m_MSAA` para 1.
+- **Durações para 30 quadros:** cortina 0,65 s; objeto caindo 0,8 s; carimbo 0,18 s; descida do martelo 0,10 s; tremor mais lento. Falta conferir no jogo.
+- **Travadas:** as animações andam por `RitmoDeQuadros.Passo`, até 0,1 s por quadro; a legenda segue o tempo real da voz.
+- **Placa ocupada por outro programa:** o jogo mede de novo e usa o resultado só naquela sessão.
+- **Aquecer os pipelines:** a Unity grava a lista só em pacote de desenvolvimento, sem código; o passo a passo está em `scripts/medir-desenho.py`.
+- **Medir:** `python3 scripts/medir-desenho.py PASTA_DO_PACOTE`, com o PC livre. O roteiro só foi testado com um jogo de mentira.
 
 **Pronto quando**
 - O log do pacote de Linux mostra Vulkan, e uma partida inteira termina sem erro nem engasgo maior que no OpenGL

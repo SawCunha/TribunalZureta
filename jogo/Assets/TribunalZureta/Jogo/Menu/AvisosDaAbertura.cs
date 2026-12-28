@@ -105,7 +105,7 @@ namespace TribunalZureta
             quadro.Placa.Escalar(placa, placa);
             quadro.Placa.Girar(-8f * (1f - placa));
             quadro.Boneco.Mexer(_relogio);
-            quadro.Boneco.Trocar(_relogio < TempoFalando && Mathf.Repeat(_relogio, 0.26f) < 0.13f);
+            quadro.Boneco.Abrir(_relogio < TempoFalando ? AberturaDaBoca.NoTempo(_relogio) : TamanhoDaBoca.Fechada);
         }
     }
 }

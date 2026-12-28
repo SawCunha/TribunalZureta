@@ -228,6 +228,9 @@ namespace TribunalZureta
                 await Task.Delay(espera, cancelar);
                 _esperandoEscolha = false;
             }
+            // Antes de a LLM ocupar a placa, para saber quanta memória de vídeo sobrava.
+            PcDoJogador.ViuPlacas(await PerguntaDasPlacas.PerguntarAsync(Arquivos(), cancelar));
+            cancelar.ThrowIfCancellationRequested();
             var motor = new MotorDeIA(Arquivos(), idioma, Path.Combine(Application.persistentDataPath, "servidores"));
             var relogio = System.Diagnostics.Stopwatch.StartNew();
             await motor.LigarAsync(cancelar, _comOuvido);

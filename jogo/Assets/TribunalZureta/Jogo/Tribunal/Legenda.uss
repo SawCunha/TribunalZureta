@@ -28,12 +28,3 @@
     height: 64px;
     font-size: 40px;
 }
-
-/* O carimbo sobe para não cobrir a legenda. */
-.carimbo-lugar.legenda--grande {
-    top: 400px;
-}
-
-.carimbo-lugar.legenda--enorme {
-    top: 380px;
-}

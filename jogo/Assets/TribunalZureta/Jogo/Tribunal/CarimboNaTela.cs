@@ -3,11 +3,11 @@ using UnityEngine.UIElements;
 
 namespace TribunalZureta
 {
-    /// <summary>O nome da boa jogada, que bate na frente da bancada junto com o martelo e some sozinho.</summary>
+    /// <summary>O nome da boa jogada, que bate acima da legenda, na altura do peito do juiz, junto com o martelo e some sozinho.</summary>
     internal sealed class CarimboNaTela
     {
-        private const float Queda = 0.12f, Fica = 2.4f, Saida = 0.2f; // s
-        private const float DeLonge = 2.2f, Inclinado = -5f;
+        private const float Queda = 0.18f, Fica = 2.4f, Saida = 0.2f; // s
+        private const float DeLonge = 2.2f, Inclinado = -3f;
 
         private readonly Label _texto;
         private float _bate = float.NegativeInfinity;

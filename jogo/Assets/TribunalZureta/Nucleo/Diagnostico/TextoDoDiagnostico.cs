@@ -20,6 +20,8 @@ namespace TribunalZureta
         public int MemoriaMb { get; set; }
         public string Placa { get; set; }
         public int MemoriaDeVideoMb { get; set; }
+        /// <summary>O que o llama-server respondeu antes de carregar o modelo.</summary>
+        public PlacasDaIA PlacasDaIA { get; set; } = PlacasDaIA.SemResposta;
         public string Desenho { get; set; }
         public string Tela { get; set; }
         public string Idioma { get; set; }
@@ -70,11 +72,12 @@ namespace TribunalZureta
             Linha("Processador", $"{V(d.Processador)} ({d.Nucleos} núcleos lógicos)");
             Linha("Memória", Gb(d.MemoriaMb) + (d.MemoriaMb > 0 && d.MemoriaMb < MemoriaMinimaMb ? " (abaixo do mínimo de 8 GB)" : ""));
             Linha("Placa de vídeo do jogo", $"{V(d.Placa)}, {Gb(d.MemoriaDeVideoMb)} de memória de vídeo (valor aproximado)");
-            Linha("Desenho", V(d.Desenho));
+            Linha("Desenho e driver", V(d.Desenho));
             Linha("Tela", V(d.Tela));
 
             texto.Append("\nIA\n");
             Linha("Modelo de linguagem", $"{V(d.Modelo)}, {d.Llm}");
+            Linha("Placas com Vulkan", Placas(d.PlacasDaIA, V));
             Linha("Voz", d.Voz);
             Linha("Ouvido", d.Ouvido);
             Linha("Microfones achados", d.Microfones.ToString(CultureInfo.InvariantCulture));
@@ -114,8 +117,18 @@ namespace TribunalZureta
                 ResultadoDoPc.NaoCabe => d.Conferencia.Segundos > 0
                     ? "a IA responde devagar demais. O mais provável é não caber inteira na placa de vídeo."
                     : "a IA não abriu porque faltou memória.",
+                ResultadoDoPc.SemVulkan => "a IA não achou placa de vídeo com Vulkan e roda no processador, devagar demais. O mais provável é faltar o driver da placa.",
                 _ => "a IA não ligou. Ver os erros no fim."
             };
+        }
+
+        private static string Placas(PlacasDaIA vistas, Func<string, string> limpar)
+        {
+            if (!vistas.Respondeu) return "não informado";
+            if (vistas.SemVulkan) return "nenhuma";
+            var textos = new List<string>();
+            foreach (var placa in vistas.Placas) textos.Add($"{limpar(placa.Nome)}, {Gb(placa.TotalMb)}, com {Numero(placa.LivreMb / 1024.0)} GB livres antes de a IA carregar");
+            return string.Join("; ", textos);
         }
 
         private static string Medida(DadosDoDiagnostico d)
@@ -131,7 +144,7 @@ namespace TribunalZureta
             tempo.TotalMinutes < 1 ? "há menos de 1 min" : tempo.TotalHours < 1 ? $"há {(int)tempo.TotalMinutes} min" : $"há {(int)tempo.TotalHours} h {tempo.Minutes} min";
 
         private static string Segundos(double valor) => Numero(valor) + " s";
-        private static string Gb(int mb) => mb > 0 ? Numero(mb / 1024.0) + " GB" : "tamanho não informado";
+        private static string Gb(long mb) => mb > 0 ? Numero(mb / 1024.0) + " GB" : "tamanho não informado";
         private static string Numero(double valor) => valor.ToString("0.0", CultureInfo.InvariantCulture).Replace('.', ',');
     }
 }

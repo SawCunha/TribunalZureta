@@ -33,6 +33,7 @@ namespace TribunalZureta
                 MemoriaMb = SystemInfo.systemMemorySize,
                 Placa = SystemInfo.graphicsDeviceName,
                 MemoriaDeVideoMb = SystemInfo.graphicsMemorySize,
+                PlacasDaIA = PcDoJogador.Placas,
                 Desenho = $"{SystemInfo.graphicsDeviceType}, {SystemInfo.graphicsDeviceVersion}",
                 Tela = $"{Screen.width}x{Screen.height}, {(Screen.fullScreen ? "tela cheia" : "janela")}, monitor de {Screen.currentResolution.width}x{Screen.currentResolution.height}",
                 Idioma = Opcoes.Idioma,

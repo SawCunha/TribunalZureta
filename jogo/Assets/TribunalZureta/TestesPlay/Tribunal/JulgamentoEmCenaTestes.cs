@@ -43,6 +43,9 @@ namespace TribunalZureta.Testes
 
             public TaskCompletionSource<bool> Demora;
 
+            /// <summary>Enquanto não termina, a fala do juiz não chega.</summary>
+            public TaskCompletionSource<bool> Escrevendo;
+
             public ILinguagem Llm => this;
             public Locutor Locutor => null;
             public IReconhecimentoDeVoz Ouvido { get; private set; }
@@ -51,15 +54,15 @@ namespace TribunalZureta.Testes
             public bool Pausado;
             public void Pausar(bool pausada) => Pausado = pausada;
 
-            public Task GerarAsync(IReadOnlyList<Mensagem> mensagens, OpcoesDeGeracao opcoes, Func<string, bool> aoReceber, CancellationToken cancelar)
+            public async Task GerarAsync(IReadOnlyList<Mensagem> mensagens, OpcoesDeGeracao opcoes, Func<string, bool> aoReceber, CancellationToken cancelar)
             {
                 Pedidos.Add(string.Join("\n", mensagens.Select(m => m.Texto)));
-                if (opcoes.Gramatica != null && FalhaAoReconhecer) return Task.FromException(new FalhaDeMotorException("caiu"));
+                if (opcoes.Gramatica != null && FalhaAoReconhecer) throw new FalhaDeMotorException("caiu");
+                if (opcoes.Gramatica == null && Escrevendo != null) await Escrevendo.Task;
                 if (opcoes.Gramatica == null && !opcoes.Avulsa) Instrucoes = mensagens[0].Texto;
                 // A pergunta sobre a regra inventada tem as mesmas letras da reação.
                 var sobreRegra = opcoes.Gramatica != null && mensagens[mensagens.Count - 1].Texto.StartsWith("Regra: ", StringComparison.Ordinal);
                 aoReceber(opcoes.Gramatica == null ? (opcoes.Avulsa ? Regra : Frase) : sobreRegra ? Conferida : opcoes.Gramatica.Contains("[A-C]") ? Reacao : Jogada);
-                return Task.CompletedTask;
             }
         }
 
@@ -1468,6 +1471,7 @@ namespace TribunalZureta.Testes
                 Assert.IsFalse(Visivel("paciencia-seta") || Visivel("regras-seta") || Visivel("irritacao-seta"), "Os medidores contaram.");
                 Assert.AreEqual(Visibility.Hidden, Peca("plateia")[0][1].resolvedStyle.visibility, "A plateia se espantou.");
                 Assert.AreEqual(plaqueta, Texto("plateia-plaqueta"), "A plateia mudou de lado.");
+                Assert.AreEqual(1f, Peca("testemunha").resolvedStyle.scale.value.y, 0.001f, "A testemunha contou.");
                 yield return null;
             }
             yield return Ate(() => MinhaVez, "o juiz responder");

@@ -53,6 +53,8 @@ No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O 
 - **Diagnóstico:** `Diagnostico.Copiar` só põe o texto na área de transferência. `ErroSemConversa` nunca copia a mensagem de erro, porque ela pode trazer falas e pastas.
 - **`Debug.LogWarning` novo:** acrescente o começo da frase em `ErroSemConversa.Avisos`; um teste cobra isso. Sem isso nada vaza, mas o aviso sai cortado.
 
+**Placas:** antes de ligar a LLM, `PerguntaDasPlacas` pergunta ao `llama-server` (`--list-devices`) que placas ele vê e quanta memória sobra. Sem Vulkan, o jogo avisa logo (`ResultadoDoPc.SemVulkan`). Sem resposta em 3 s, a IA liga como sempre.
+
 ## Medido (Ryzen 5 5500, RTX 5060)
 - A voz começa 1,0 a 1,5 s depois da fala do jogador, com instruções curtas.
 - Classificar uma jogada: 0,2 a 0,3 s. Texto pronto 0,1 s depois de soltar o botão.

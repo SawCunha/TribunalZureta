@@ -87,6 +87,7 @@ namespace TribunalZureta
             ResultadoDoPc.Bom => "pc.bom",
             ResultadoDoPc.Lento => "pc.lento",
             ResultadoDoPc.NaoCabe => "pc.nao-cabe",
+            ResultadoDoPc.SemVulkan => "pc.sem-vulkan",
             _ => "pc.nao-ligou"
         };
 

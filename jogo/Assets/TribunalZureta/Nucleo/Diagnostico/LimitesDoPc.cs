@@ -9,7 +9,9 @@ namespace TribunalZureta
         /// <summary>A LLM não coube na placa de vídeo, ou responde como se não tivesse cabido.</summary>
         NaoCabe,
         /// <summary>A LLM não abriu, por outro motivo: arquivo que falta, permissão, biblioteca...</summary>
-        NaoLigou
+        NaoLigou,
+        /// <summary>Nenhuma placa com Vulkan: a LLM roda toda no processador, devagar demais.</summary>
+        SemVulkan
     }
 
     /// <summary>A pergunta de medida e os limites de tempo. Ficam em Resources/Dados/conferir-pc.json, com a origem de cada número.</summary>

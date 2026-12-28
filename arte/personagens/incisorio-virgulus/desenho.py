@@ -1,5 +1,6 @@
 """Incisório Vírgulus. A ficha está em docs/personagens/incisorio-virgulus/ficha.md."""
 import math
+import pecas
 from pecas import *
 
 EXPRESSOES = ("calmo", "feliz", "irritado", "sentenca")   # a primeira é a de repouso
@@ -44,7 +45,11 @@ def desenhar(exp, fala):
     c += forma("M500 520 L462 622 L536 612 Z", papel, 9) + mancha("M502 534 L531 607 L506 610 Z", papel_esc)
     for lado, x in ((-1, 412), (1, 588)):
         c += f'<rect x="{x - 72}" y="444" width="144" height="116" rx="26" fill="#FFFBEF" stroke="{TINTA}" stroke-width="26"/>'
-        if feliz:
+        if pecas.momento == "piscando" and not feliz and not sentenca:
+            c += mancha(f"M{x - 68} 448 H{x + 68} V556 H{x - 68} Z", papel) + traco(f"M{x - 36} 508 Q{x} 534 {x + 36} 508", 11)
+        elif pecas.momento == "pensando" and not feliz and not sentenca:
+            c += mancha(f"M{x - 68} 448 H{x + 68} V556 H{x - 68} Z", "#FFFBEF") + bola(x + 18, 482, 17, TINTA, 0)
+        elif feliz:
             c += traco(f"M{x - 40} 514 Q{x} 462 {x + 40} 514", 13)
         elif sentenca:
             c += traco(f"M{x - 40} 502 Q{x} 526 {x + 40} 502", 13)
@@ -57,7 +62,10 @@ def desenhar(exp, fala):
         c += f'<rect x="{x - 72}" y="444" width="144" height="116" rx="26" fill="none" stroke="{TINTA}" stroke-width="28"/><rect x="{x - 72}" y="444" width="144" height="116" rx="26" fill="none" stroke="{OURO}" stroke-width="10"/>'
     c += traco("M484 494 Q500 480 516 494", 24) + traco("M484 494 Q500 480 516 494", 9, OURO)
     # Boca e bigode de duas vírgulas.
-    if fala:
+    if fala == MEIA:
+        c += forma("M454 698 Q500 666 546 698 L" + ("550 736 Q500 746 450 736 Z" if bravo else "534 726 Q500 738 466 726 Z"), TINTA, 9) + mancha("M478 727 Q500 712 522 727 Q500 736 478 727 Z", ROSA)
+        if bravo: c += mancha("M460 700 H540 L539 711 H461 Z", CREME)
+    elif fala:
         c += forma("M446 684 Q500 640 554 684 L" + ("566 748 Q500 762 434 748 Z" if bravo else "540 738 Q500 756 460 738 Z"), TINTA, 9) + mancha("M470 736 Q500 716 530 736 Q500 750 470 736 Z", ROSA)
         if bravo: c += mancha("M452 690 H548 L546 710 H454 Z", CREME)
     elif bravo:

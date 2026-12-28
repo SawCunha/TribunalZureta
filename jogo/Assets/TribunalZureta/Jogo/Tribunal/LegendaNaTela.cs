@@ -27,11 +27,8 @@ namespace TribunalZureta
             _quem = tela.Q<Label>("legenda-quem");
             _texto = tela.Q<Label>("legenda-texto");
             _limite = Math.Min(letras, LetrasPorTamanho[(int)Opcoes.Legenda]);
-            foreach (var peca in new[] { _caixa, tela.Q("carimbo-lugar") })
-            {
-                peca.EnableInClassList("legenda--grande", Opcoes.Legenda == TamanhoDaLegenda.Grande);
-                peca.EnableInClassList("legenda--enorme", Opcoes.Legenda == TamanhoDaLegenda.Enorme);
-            }
+            _caixa.EnableInClassList("legenda--grande", Opcoes.Legenda == TamanhoDaLegenda.Grande);
+            _caixa.EnableInClassList("legenda--enorme", Opcoes.Legenda == TamanhoDaLegenda.Enorme);
         }
 
         /// <summary>O texto inteiro, mesmo que só uma parte esteja à vista.</summary>

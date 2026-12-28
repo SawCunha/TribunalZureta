@@ -147,7 +147,7 @@ def musica():
     s.bounce(UNITY / "musica-menu.wav", MESTRE["musica-menu"], volta, volta * 2)
 
 
-# ---------------------------------------------------------------- Som da abertura: segundos = quadros / 60 do vídeo
+# ---------------------------------------------------------------- Som da abertura: segundos = quadros / 60 da animação (o vídeo do jogo tem 30, com os mesmos tempos)
 def abertura():
     s = Sessao("abertura", 60, 6)
     s.mesa = {"orgao": (-12, 0), "timpano": (-1, 0), "tuba": (-3, 0), "bumbo": (3, 0), "caixa": (-3, 0), "prato": (-4, .1), "bloco-grave": (0, .2), "xilofone": (1, .1),

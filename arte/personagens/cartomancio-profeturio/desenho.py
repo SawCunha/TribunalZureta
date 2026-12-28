@@ -30,7 +30,7 @@ def desenhar(exp, fala):
     s += estrela(250, 960, 24, OURO, 10, 7) + estrela(760, 1000, 20, OURO, -10, 6) + lua(700, 890, -14, .7)
     if sentenca: s += bate(cor, pele, OURO)
     else:
-        bolaC = bola(500, 990, 104, "#B9E8F2" if not (visao or press) else brilho_) + bola(500, 990, 70, "#DFF7FA" if not (visao or press) else "#E6FFF6" if visao else "#FFC2C4", 0) + traco("M432 950 Q446 914 486 902", 13, BRANCO) + (olho(500, 994, 48, 32, (0, 0), 16) if visao or press else espiral(500, 992, 42, 2, 7, "#5BA9C0")) + forma("M400 1070 H600 L626 1110 H374 Z", OURO)
+        bolaC = bola(500, 990, 104, "#B9E8F2" if not (visao or press) else brilho_) + bola(500, 990, 70, "#DFF7FA" if not (visao or press) else "#E6FFF6" if visao else "#FFC2C4", 0) + traco("M432 950 Q446 914 486 902", 13, BRANCO) + (olho(500, 994, 48, 32, (0, 0), 16, fixo=True) if visao or press else espiral(500, 992, 42, 2, 7, "#5BA9C0")) + forma("M400 1070 H600 L626 1110 H374 Z", OURO)
         return s + bolaC + membro(1, "aponta", cor, pele, OURO) + membro(-1, "peito", cor, pele, OURO) if press else s + bolaC + membro(1, "aberta" if visao else "peito", cor, pele, OURO) + membro(-1, "aberta" if visao else "peito", cor, pele, OURO)
     cartas = "".join(por(f'<rect x="-50" y="-150" width="100" height="150" rx="12" fill="{ROXO}" stroke="{TINTA}" stroke-width="10"/>' + (estrela(0, -76, 30, OURO, 0, 7) if k == 1 else lua(0, -76, 0, .8)), 650, 1050, -30 + k * 24) for k in range(3))
     return s + membro(-1, "baixo", cor, pele, OURO, cartas)

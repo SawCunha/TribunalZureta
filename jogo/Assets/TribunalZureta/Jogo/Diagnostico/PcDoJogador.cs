@@ -32,7 +32,8 @@ namespace TribunalZureta
     {
         private static LimitesDoPc _limites;
         private static Medicao _medindo;
-        private static ConferenciaDoPc _falha; // só desta sessão: na próxima, a IA pode ligar
+        private static ConferenciaDoPc _destaVez; // não vai para as opções: na próxima, a IA pode ligar ou ter a placa livre
+        private static PlacasDaIA _placas;
         private static ConferenciaDoPc _guardada;
         private static bool _leu, _naPartida, _refazer, _novidade;
 
@@ -45,7 +46,10 @@ namespace TribunalZureta
         public static LimitesDoPc Limites => _limites ??= LimitesDoPc.Ler(ServicoPerfil.LerTexto("Dados/conferir-pc"));
 
         /// <summary>Null se nada foi medido ainda.</summary>
-        public static ConferenciaDoPc Conferencia => _falha ?? Guardada;
+        public static ConferenciaDoPc Conferencia => _destaVez ?? Guardada;
+
+        /// <summary>As placas que a LLM pode usar, vistas antes de ela carregar.</summary>
+        public static PlacasDaIA Placas => _placas ?? PlacasDaIA.SemResposta;
 
         public static SituacaoDoPc Situacao => new SituacaoDoPc(_refazer || _medindo != null, Conferencia);
 
@@ -99,23 +103,46 @@ namespace TribunalZureta
             _medindo = null;
         }
 
+        /// <summary>Sem placa com Vulkan, avisa logo: medir a IA no processador levaria minutos, e o jogador pode entrar na partida antes.</summary>
+        internal static void ViuPlacas(PlacasDaIA placas)
+        {
+            _placas = placas;
+            if (!placas.SemVulkan || _destaVez?.Resultado == ResultadoDoPc.SemVulkan) return;
+            _destaVez = new ConferenciaDoPc { Resultado = ResultadoDoPc.SemVulkan };
+            _novidade = !_refazer;
+        }
+
         internal static void NaoLigou(Exception erro)
         {
-            _falha = new ConferenciaDoPc { Resultado = ErroSemConversa.FaltouMemoria(erro.Message) ? ResultadoDoPc.NaoCabe : ResultadoDoPc.NaoLigou };
+            if (Placas.SemVulkan)
+            {
+                _refazer = false;
+                return; // o aviso da placa já explica
+            }
+            _destaVez = new ConferenciaDoPc { Resultado = ErroSemConversa.FaltouMemoria(erro.Message) ? ResultadoDoPc.NaoCabe : ResultadoDoPc.NaoLigou };
             _novidade = !_refazer;
             _refazer = false;
         }
 
         internal static async void Ligou(MotorDoJogo motor)
         {
-            if (_falha != null)
+            if (Placas.SemVulkan)
             {
-                _falha = null;
+                _refazer = false;
+                return;
+            }
+            if (_destaVez != null && _destaVez.Segundos <= 0)
+            {
+                _destaVez = null;
                 _novidade = false; // o aviso de que ela não ligou não vale mais
             }
             if (_naPartida || _medindo != null || motor.Llm == null) return;
-            var chave = ConferenciaDoPc.CriarChave(SystemInfo.graphicsDeviceName, Path.GetFileName(MotorDoJogo.Arquivos().ModeloLlm(motor.Motor.Idioma)));
-            if (!_refazer && !ConferenciaDoPc.Falta(Guardada, chave)) return;
+            var modelo = new FileInfo(MotorDoJogo.Arquivos().ModeloLlm(motor.Motor.Idioma));
+            var chave = ConferenciaDoPc.CriarChave(SystemInfo.graphicsDeviceName, modelo.Name);
+            // Com a placa ocupada por outro programa, a medida guardada não vale, e a de agora não serve para a próxima vez.
+            var ocupada = modelo.Exists && Placas.OcupadaPara(modelo.Length);
+            if (!ocupada) _destaVez = null;
+            if (!_refazer && (ocupada ? _destaVez?.Chave == chave : !ConferenciaDoPc.Falta(Guardada, chave))) return;
 
             var pedida = _refazer;
             var medindo = _medindo = new Medicao();
@@ -129,14 +156,16 @@ namespace TribunalZureta
                 if (_medindo != medindo) return;
                 // Se o servidor caiu, ele religa sozinho no meio, e o tempo de carregar entraria na conta.
                 if (processo == 0 || motor.Motor == null || motor.Motor.PidDaLlm != processo) throw new FalhaDeMotorException("LLM caiu durante o pedido.");
-                Guardada = new ConferenciaDoPc
+                var achada = new ConferenciaDoPc
                 {
                     Chave = chave,
                     Resultado = limites.Classificar(medida.Segundos),
                     Segundos = Math.Round(medida.Segundos, 2),
                     PartesPorSegundo = Math.Round(medida.PartesPorSegundo, 1)
                 };
-                _novidade = !pedida;
+                if (ocupada) _destaVez = achada;
+                else Guardada = achada;
+                _novidade = !pedida && !(ocupada && achada.Resultado == ResultadoDoPc.Bom);
             }
             catch (OperationCanceledException) { /* O jogador começou a jogar, trocou de idioma ou saiu. */ }
             // Sem resultado novo, vale o anterior; a próxima vez no menu tenta de novo.
