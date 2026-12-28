@@ -19,6 +19,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 3, elogio a uma peça:** pronto em português em 27/12/2026; inglês e espanhol seguem no item 25.
 - **Item 4, registro da partida:** pronto em 28/12/2026. Com os itens 4, 15, 22 e 25 juntos: EditMode 571 de 571 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
+- **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 15, testar som e microfone:** pronto em 28/12/2026, com EditMode 493 de 493 e PlayMode 113 de 116 (3 pulados usam as IAs de verdade). Falta testar com microfone.
 - **Item 22, voz ou texto:** pronto em 28/12/2026, com EditMode 482 de 482 e PlayMode 99 de 102 (3 pulados usam as IAs de verdade). O save já está na versão 8. Falta testar com ouvido e microfone de verdade.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
@@ -29,7 +30,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
 | 6 | Ramo `wip/item-6` | Em andamento |
-| 8 | Ramo `wip/item-8` | Em andamento |
+| 9 | Ramo `wip/item-9` | Em andamento |
 | 14 | Ramo `wip/item-14` | Em andamento |
 | 21 | Ramo `wip/item-21` | Em andamento |
 
@@ -382,12 +383,20 @@ As quatro provas e os cinco assuntos continuam. O recurso segue com 4 falas na r
 - O lado da testemunha oculta continua secreto. O carimbo ao desmenti-la acabaria revelando: para ela, usar só a reação do juiz.
 
 **Tarefas**
-- [ ] Núcleo: três estados a partir de `Total` e dos limites, sem expor o número
-- [ ] Plateia: silhuetas na frente do balcão, sem cobrir a barra de ações
-- [ ] Som em `arte/som/gerar_som.py` e desenho pelos scripts de arte; sem letras no desenho, por causa dos idiomas
-- [ ] Textos nos idiomas
+- [x] Núcleo: três estados a partir de `Total` e dos limites, sem expor o número
+- [x] Plateia: silhuetas na frente do balcão, sem cobrir a barra de ações
+- [x] Som em `arte/som/gerar_som.py` e desenho pelos scripts de arte; sem letras no desenho, por causa dos idiomas
+- [x] Textos nos idiomas
 
 **Pronto quando** alguém que nunca jogou diz, no meio da partida, se está ganhando ou perdendo, e acerta.
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes** e ver no jogo aberto. Decisões do Claude:
+- A plateia fica no canto direito, e não na frente do balcão, onde estão a barra de ações e o Voltar.
+- Ela mostra o que sairia se a sentença fosse agora, então começa contra o réu.
+- Usar ou desmentir a testemunha oculta não gera carimbo, som, pisca nem mudança da plateia. O ganho só aparece quando o réu ganha outra coisa. Em mais de 25 mil comparações simuladas do mesmo jogo nos três lados, a tela não mudou.
+- A plateia só mostra a sentença depois que ela é lida.
+
+Falta o usuário ouvir o "Ooooh" (`plateia-ooh.wav`) e dizer se gosta da plateia começando contra; e o teste com quem nunca jogou.
 
 ## 9. Primeira partida guiada
 **P1. [Aprovado].** Não há explicação dentro do jogo. Quem chega não sabe que existe prova falsa, contradição ou segredo.
