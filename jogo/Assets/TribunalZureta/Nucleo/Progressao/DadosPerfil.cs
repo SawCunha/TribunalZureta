@@ -39,6 +39,9 @@ namespace TribunalZureta
         /// <summary>O jogador ligou o modo sem filtro neste save. Se ele já está aberto, quem diz são as estatísticas.</summary>
         public bool SemFiltro { get; set; }
 
+        /// <summary>O jogador já soube que o modo sem filtro abriu.</summary>
+        public bool SemFiltroAvisado { get; set; }
+
         public EstatisticasPapel Do(Papel papel) => papel == Papel.Juiz ? Juiz : Bandido;
 
         /// <summary>Conserta valores ausentes ou impossíveis vindos de um arquivo editado.</summary>

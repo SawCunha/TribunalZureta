@@ -55,6 +55,7 @@ namespace TribunalZureta
         private bool _guardado;
         private bool _penaLida; // antes disso, a plateia não pode adiantar a sentença
         private FormaDeResposta _resposta; // uma só até o fim, inclusive no recurso
+        private bool _semFiltro; // idem: desligar o modo nas Opções não muda um julgamento já começado
         private GravadorDoRegistro _registro; // null se o jogador não o ligou
 
         private readonly StringBuilder _dizendo = new StringBuilder();
@@ -222,6 +223,7 @@ namespace TribunalZureta
             // O julgamento guardado segue no idioma em que começou, mesmo que o jogador tenha trocado o do jogo.
             _idioma = guardada?.Idioma ?? Opcoes.Idioma;
             ResponderPor(guardada?.Resposta ?? Opcoes.Resposta);
+            _semFiltro = guardada?.SemFiltro ?? _perfil.SemFiltro;
             var idioma = Idiomas.DoCodigo(_idioma);
             _caso = TextosDoCaso.Ler(ServicoPerfil.LerTexto(TextosDoCaso.Caminho(Partida.CasoId, _idioma)), _regras);
 
@@ -259,7 +261,7 @@ namespace TribunalZureta
             _sessao = new SessaoDoTribunal(julgamento, _motor.Llm, causa,
                 id => FichaDoJuiz.Ler(ServicoPerfil.LerTexto(FichaDoJuiz.Caminho(id, _idioma))),
                 interprete => new Conversa(_motor.Llm, interprete, _temVoz ? _motor.Locutor : null),
-                idioma, Opcoes.PalavraoLivre, id => VozDe(id, aoVivo: true), guardada?.Sessao);
+                idioma, Opcoes.PalavraoLivre, id => VozDe(id, aoVivo: true), guardada?.Sessao, _semFiltro);
             if (Opcoes.GuardarRegistro) AbrirRegistro(guardada == null ? null : diario.Id);
             _quadro.Avisar(null);
             return true;
@@ -538,6 +540,7 @@ namespace TribunalZureta
             if (absolvido) linhas.Add(r.OponenteId == responsavel ? Textos.De("resultado.vencido") : string.Format(Textos.De("resultado.nao-vence"), NomeDe(responsavel)));
             if (resumo.HistoriaLiberada != null) linhas.Add(string.Format(Textos.De("resultado.novo-juiz"), NomeDe(resumo.HistoriaLiberada)));
             if (resumo.CasoLiberado != null) linhas.Add(string.Format(Textos.De("resultado.novo-caso"), Textos.De($"caso.{resumo.CasoLiberado.Id}.nome")));
+            if (resumo.AbriuSemFiltro) linhas.Add(string.Format(Textos.De("semfiltro.liberado"), _perfil.ModoSemFiltro.Total));
             // As primeiras caem na placa; as que não cabem vão por escrito.
             foreach (var conquista in resumo.NovasConquistas.Skip(MedalhasGanhas.Maximo)) linhas.Add(string.Format(Textos.De("resultado.conquista"), Textos.De($"conquista.{conquista.Id}.nome")));
             if (!resumo.Salvo)
@@ -1051,7 +1054,7 @@ namespace TribunalZureta
         /// <summary>Só na vez do jogador ou com a pena decidida: no meio de uma resposta, o julgamento e a conversa não combinam.</summary>
         private void GuardarPartida()
         {
-            _perfil.GuardarAndamento(new PartidaSalva { Diario = J.Diario(), Sessao = _sessao.Guardar(), Idioma = _idioma, Resposta = _resposta });
+            _perfil.GuardarAndamento(new PartidaSalva { Diario = J.Diario(), Sessao = _sessao.Guardar(), Idioma = _idioma, Resposta = _resposta, SemFiltro = _semFiltro });
             _guardado = Salvar();
             _registro?.Gravar(J.Diario());
         }

@@ -8,6 +8,8 @@
 - Pausa de verdade, histórico da conversa e "Falar de novo" depois da transcrição.
 - Desenho em Vulkan no Linux e 30 quadros por segundo, para sobrar placa para a IA. O jogo avisa quando a placa não tem Vulkan ou está sem memória livre.
 - Sala mais viva: juízes que piscam e pensam, boca que segue a voz, luz na sentença, poeira no martelo, confete e folhas carimbadas.
+- Vozes nativas para os 20 juízes e a testemunha oculta, em inglês e espanhol.
+- Modo "Tribunal sem filtro", liberado para quem venceu e perdeu os 20 casos.
 - Ata do julgamento: uma imagem com a sentença, a sua melhor fala e a resposta do juiz, para guardar e mostrar.
 - Aba Tela: tela cheia ou janela, e a resolução. A troca volta sozinha se você não confirmar em 15 segundos.
 - Aba Conforto: tamanho e ritmo da legenda e "Menos movimento".

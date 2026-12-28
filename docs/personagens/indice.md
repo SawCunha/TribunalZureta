@@ -95,4 +95,5 @@ Nomes, fichas, histórias e caso de cada um aprovados pelo usuário em 27/12/202
 - [x] Desenhos dos 17, ganchos e versões em inglês e espanhol aprovados pelo usuário
 - [ ] Testar os outros 17 na Maritaca, com o caso do pombo
 - [x] Voz dos 20 em português, gerada por IA, aprovada pelo usuário e ligada ao jogo
+- [ ] Vozes nativas dos 20 em inglês e espanhol: ligadas ao jogo, falta a aprovação do usuário
 - [ ] Bordões e falas em inglês e espanhol (as histórias já estão nos três idiomas)

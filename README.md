@@ -14,6 +14,7 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 - **20 juízes**, cada um com o seu caso, a sua mania e uma história que ele só conta depois de absolver você.
 - **Microfônio Vozeirão:** o narrador, um microfone de rádio antigo que sobe de trás do balcão para contar cada caso e lê o depoimento de quem não fala.
 - **Sala viva:** os juízes piscam, pensam e mexem a boca com a voz, a testemunha sua quando é desmentida, e o martelo levanta poeira.
+- **Tribunal sem filtro:** vença e perca os 20 casos para liberar juízes de língua solta. Ofensa grave continua barrada.
 - **Ata do julgamento:** guarde a sentença, a sua melhor fala e a resposta do juiz numa imagem para mostrar aos amigos, sem entregar a solução do caso.
 - **Tela cheia ou janela**, na resolução que você escolher, de 1280x720 para cima.
 - **Jogue do seu jeito:** legenda em três tamanhos, menos movimento, pausa de verdade, histórico da conversa e "Falar de novo" quando o microfone entende errado.
@@ -22,7 +23,7 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 - **Diário Zureta:** cada caso abre com um jornal de manchetes absurdas, escritas na hora pela IA.
 - **69 artigos** no regulamento, que você descobre e coleciona.
 - **25 conquistas**, três delas secretas, com medalhas que caem na tela.
-- **Voz ou texto:** escolha nas Opções como você responde, falando ou escrevendo; vale para o julgamento inteiro. O juiz sempre responde falando. Nas Opções, dá para testar o som e o microfone antes de jogar. Cada um dos 20 tem a sua voz, e grita ou sussurra quando perde a paciência.
+- **Voz ou texto:** escolha nas Opções como você responde, falando ou escrevendo; vale para o julgamento inteiro. O juiz sempre responde falando. Nas Opções, dá para testar o som e o microfone antes de jogar. Cada um dos 20 tem a sua voz, e grita ou sussurra quando perde a paciência, com sotaque nativo em inglês e espanhol.
 - **Pode perguntar à vontade:** se a sua fala tem duas ou três perguntas, o juiz responde a todas, do jeito dele.
 - **Testemunha oculta:** depõe atrás de um biombo, com a voz disfarçada, e ninguém avisa de que lado ela está.
 - **Plateia palpiteira:** ela torce contra, se divide ou fica do seu lado, e assim você sabe como vai a defesa.

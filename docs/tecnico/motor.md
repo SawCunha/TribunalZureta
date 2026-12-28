@@ -67,7 +67,7 @@ No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O 
 - **Microfone e voz real:** este PC não tem microfone; o ouvido só foi testado com arquivos de áudio.
 - **Windows:** o caminho está previsto, mas nada foi testado. Falta compilar o `zonos3-server` (`docs/tecnico/voz-windows.md`).
 - **Frase de uma ou duas palavras** ("Prossiga."): sozinha, a voz engole o fim ou solta sílabas a mais. O `Locutor` manda a frase com um enchimento depois ("Prossiga. — Vários pássaros...") e corta na pausa do travessão, ou num tempo máximo. Números em `testes-ia.md`. Acerta 104 de 120, contra 56 sem isso.
-- **Vozes:** Leonor e Thiago vêm com o ZONOS3-Mini (Apache-2.0) e são as do jogo em português. A Leonor sai embolada em inglês: por isso o narrador usa Savannah em inglês e Ximena em espanhol, também do modelo (`nativos`, em `atores.json`; `Ator.Em`). Faltam as vozes nativas dos juízes: com as de hoje, o ouvido errou 14% das palavras deles em inglês, contra 4% da Savannah.
+- **Vozes:** Leonor e Thiago vêm com o ZONOS3-Mini (Apache-2.0) e são as do jogo em português. A Leonor sai embolada em inglês: por isso o narrador usa Savannah em inglês e Ximena em espanhol, também do modelo (`nativos`, em `atores.json`; `Ator.Em`). Os juízes usam Savannah e Wyatt em inglês, Ximena e Rodrigo em espanhol; o tom que a voz nativa não disser é herdado. O modelo só tem esse par em espanhol, para os dois países. Falta o usuário ouvir.
 - Uma classificação levou 6 s no primeiro teste e não se repetiu. Suspeita: o driver da GPU compilando shaders, o que agora acontece no carregamento.
 - Tudo junto num PC com 8 GB de RAM.
 

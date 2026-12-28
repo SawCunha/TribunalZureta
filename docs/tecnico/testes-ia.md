@@ -145,10 +145,20 @@ Qwen3.5-9B, pelo mesmo código da partida, com os textos de `direcao-en.json`, `
 
 `dotnet run --project scripts/motor -- julgar en jogadas artigos reacoes` e `-- julgar es partida incisorio-virgulus`, a partir da raiz do repositório.
 
-**Vozes em inglês** (bordões dos 20 juízes e 4 trechos do narrador; palavras que o ouvido do jogo entendeu errado):
-- Narrador, com a voz nativa Savannah: 4%.
-- Juízes, com Leonor e Thiago, que não são nativos: 14%. Das 40 falas, 22 saíram perfeitas e 8 com mais de 30% de erro; uma saiu muda (Dramélio, "I've decided. Nobody hug me. Somebody hug me."). Dá para entender, mas com sotaque e tropeços: faltam as vozes nativas.
-- Espanhol: falta medir.
+**Vozes nativas em inglês e espanhol (28/12/2026)**, dos 20 juízes, ditas como no jogo. Palavras que o ouvido do jogo entendeu errado, de Leonor e Thiago para as nativas:
+
+| | Inglês | Espanhol, América Latina | Espanhol, Espanha |
+|---|---|---|---|
+| 100 falas das fichas, usadas no ajuste | 9,4 → 1,4% | 36,3 → 2,0% | 38,0 → 3,4% |
+| 40 falas novas, fora do ajuste | 9,3 → 1,2% | 27,5 → 1,5% | 29,2 → 1,3% |
+| Testemunha oculta | 39 → 2% | 39 → 1% | 39 → 1% |
+
+- Uma medição anterior deu 14% em inglês; a conta não se repetiu.
+- Reconhecer o juiz pela voz, por programa: 91 de 100 em inglês (antes 89) e 86 em espanhol da América Latina (antes 82). Em espanhol, os mais parecidos são Rimálio, Dubitônio, Corúncio, Automácio e Sortêncio.
+- O volume ao vivo ainda varia de 8 a 9 dB entre as falas.
+- Narrador em inglês, com Savannah: 4%.
+- Repetir (usa a GPU): `python3 scripts/testes-ia/testar-vozes-nativas.py`.
+- `scripts/motor` compila em `~/.cache/tribunal-zureta/motor`, comum a todas as cópias do projeto: não meça em duas ao mesmo tempo.
 
 **"O cone", na voz do narrador (28/12/2026):** o ouvido do jogo escreveu "Koni", mas acertou com outra semente e em outras frases. Escrever "cône" ou "côni" para a voz não deu ganho claro, então o texto ficou como está.
 

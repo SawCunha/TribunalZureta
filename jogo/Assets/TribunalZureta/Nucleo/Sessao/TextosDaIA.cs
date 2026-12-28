@@ -117,6 +117,8 @@ namespace TribunalZureta
         public string Instrucoes { get; set; }
         public string PalavraoBloqueado { get; set; }
         public string PalavraoLivre { get; set; }
+        /// <summary>Entra no lugar dos dois, no modo sem filtro.</summary>
+        public string SemFiltro { get; set; }
         public string Depoimento { get; set; }
         public string Oculta { get; set; }
         public string SegundaInstancia { get; set; }
@@ -159,6 +161,7 @@ namespace TribunalZureta
             foreach (var chave in new[] { "fim", "variasPerguntas", "muitasPerguntas", "perguntasDoCaso", "semPalpite", "outroPonto" })
                 if (!t.Complementos.TryGetValue(chave, out var texto) || string.IsNullOrWhiteSpace(texto)) throw new FormatException($"Falta o complemento '{chave}'.");
             if (string.IsNullOrWhiteSpace(t.Jornal?.Instrucoes) || string.IsNullOrWhiteSpace(t.Jornal.Pedido)) throw new FormatException("Faltam os textos do jornal.");
+            if (new[] { t.PalavraoBloqueado, t.PalavraoLivre, t.SemFiltro }.Any(string.IsNullOrWhiteSpace)) throw new FormatException("Faltam os textos do palavrão.");
             if (t.SemPalavras == null || t.SemPalavras.Count == 0) throw new FormatException("Faltam as falas de reserva.");
             return t;
         }

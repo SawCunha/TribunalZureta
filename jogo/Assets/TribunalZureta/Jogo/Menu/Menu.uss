@@ -272,7 +272,7 @@
 /* Altura da aba mais cheia: a placa não muda de tamanho de uma para outra. */
 .opcoes-paineis {
     width: 100%;
-    height: 516px;
+    height: 602px; /* as 7 linhas da aba Jogo */
     margin-top: 16px;
 }
 
