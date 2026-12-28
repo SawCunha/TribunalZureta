@@ -18,7 +18,7 @@ from criacao.sorteio import Sorteio, do_mesmo_caso, sortear
 BASES = {i: Base(i) for i in IDIOMAS}
 
 
-def criar(trocas=None, segundos=4.0, sorteio=SORTEIO, veredito="1", barrados=lambda t: []):
+def criar(trocas=None, segundos=4.0, sorteio=SORTEIO, veredito="contradiz", barrados=lambda t: []):
     """Um caso com as respostas prontas. `trocas` põe outras no lugar: {pedido: [primeira, segunda...]}."""
     respostas = [r for p in ORDEM for r in (trocas or {}).get(p, [pronta(p)])]
     llm = LlmFalsa(respostas, segundos, veredito)
@@ -61,7 +61,7 @@ class Caminho(unittest.TestCase):
         self.assertEqual([], caso.refeitas)
         self.assertEqual([], [str(a) for a in caso.achados(ERRO, FRACO)])
         self.assertTrue(caso.contradicao_justa)
-        self.assertEqual(8, len(llm.pedidos))
+        self.assertEqual(9, len(llm.pedidos))
         self.assertGreater(caso.tokens, 0)
 
     def test_so_a_etapa_que_falhou_e_refeita(self):
@@ -69,7 +69,7 @@ class Caminho(unittest.TestCase):
         caso, llm = criar({"provas": [ruim, pronta("provas")]})
         self.assertTrue(caso.passou, caso.falha)
         self.assertEqual(["provas"], caso.refeitas)
-        self.assertEqual(9, len(llm.pedidos))
+        self.assertEqual(10, len(llm.pedidos))
         # A segunda tentativa diz o que corrigir e usa outra semente; a primeira, não.
         d = BASES["pt-BR"].direcao
         primeira, segunda = llm.pedidos[1], llm.pedidos[2]
@@ -153,8 +153,8 @@ class Conferir(unittest.TestCase):
         # A segunda leitura da IA pode errar: refaz, mas não derruba o caso. Só a conta das contradições justas cai.
         dobro = {p: [pronta(p)] for p in ORDEM}
         dobro["contradicao"], dobro["depoimento"] = [pronta("contradicao")], [pronta("depoimento"), pronta("contradicao"), pronta("depoimento")]
-        dobro["oculta"], dobro["depoimentoOculto"] = [pronta("oculta")], [pronta("depoimentoOculto"), pronta("oculta"), pronta("depoimentoOculto")]
-        caso = self.achou("sem_contradicao", "depoimento", dobro, veredito="2")
+        dobro["depoimentoOculto"] = [pronta("depoimentoOculto"), pronta("oculta"), pronta("entrada"), pronta("depoimentoOculto")]
+        caso = self.achou("sem_contradicao", "depoimento", dobro, veredito="naoContradiz")
         self.assertTrue(caso.passou, caso.falha)
         self.assertFalse(caso.contradicao_justa)
 
@@ -172,21 +172,28 @@ class Conferir(unittest.TestCase):
 
     def oculta(self, codigo, pedido, antes, depois):
         texto = trocar(pedido, antes, depois)
-        a, b = (texto if p == pedido else pronta(p) for p in ("oculta", "depoimentoOculto"))
-        caso = self.achou(codigo, "oculta", {"oculta": [a], "depoimentoOculto": [b, a, b]})
+        a, e, b = (texto if p == pedido else pronta(p) for p in ("oculta", "entrada", "depoimentoOculto"))
+        caso = self.achou(codigo, "oculta", {"oculta": [a], "entrada": [e], "depoimentoOculto": [b, a, e, b]})
         self.assertFalse(caso.passou)
 
     def test_testemunha_oculta_que_entrega_o_lado(self):
         self.oculta("entrega_lado", "depoimentoOculto", "Não digo o meu nome.", "Vim aqui para acusar o réu.")
         self.oculta("entrega_lado", "depoimentoOculto", "Não digo o meu nome.", "Sou testemunha de acusação.")
-        self.oculta("entrega_lado", "oculta", "Chegou quente e já está esfriando com a demora.", "Ela vai depor contra o réu, e vai com gosto.")
+        self.oculta("entrega_lado", "entrada", "Chegou quente e já está esfriando com a demora.", "Ela vai depor contra o réu, e vai com gosto.")
 
     def test_testemunha_oculta_que_diz_quem_e(self):
         self.oculta("entrega_quem", "depoimentoOculto", "Não digo o meu nome.", "Eu sou a garrafa de café.")
-        self.oculta("entrega_quem", "oculta", "Chegou quente e já está esfriando com a demora.", "É uma garrafa e já está esfriando com a demora.")
+        self.oculta("entrega_quem", "entrada", pronta("entrada"), "ENTRADA: A garrafa está atrás de um biombo, com a voz disfarçada, e já esfria com a demora de vocês.")
+
+    def test_a_frase_da_entrada_que_diz_quem_ela_e_sai(self):
+        caso, _ = criar({"entrada": [trocar("entrada", "Chegou quente e já está esfriando com a demora.", "É uma garrafa. Chegou quente e já está esfriando.")]})
+        self.assertTrue(caso.passou, caso.falha)
+        self.assertEqual([], caso.refeitas)
+        self.assertNotIn("garrafa", caso.pronto["textos"]["ocultas"][0]["entrada"])
 
     def test_testemunha_oculta_igual_a_outra(self):
         self.oculta("oculta_igual", "oculta", "QUEM É: a garrafa de café", "QUEM É: o espelho da parede")
+        self.oculta("oculta_igual", "oculta", "QUEM É: a garrafa de café", "QUEM É: o biombo do fundo")
 
     def test_assunto_grave_e_grupo_de_pessoas(self):
         self.assertFalse(self.ruim("grave", "narracao", "narracao", "A firma parou.", "O chefe morreu.").passou)
@@ -198,6 +205,18 @@ class Conferir(unittest.TestCase):
     def test_crime_sem_o_objeto_desenhado_ou_repetido(self):
         self.ruim("sem_objeto", "crime", "crime", "promover um sofá a chefe", "promover um abajur a chefe")
         self.ruim("crime_usado", "crime", "crime", "promover um sofá a chefe sem que ele nunca tenha se levantado", "dirigir um sofá acima da velocidade da sala")
+
+    def test_narracao_de_outro_crime(self):
+        outra = "\n".join(BASES["pt-BR"].casos["08"]["narracao"][:6])
+        self.assertFalse(self.achou("sem_crime", "narracao", {"narracao": [outra, outra]}).passou)
+
+    def test_num_crime_de_falsidade_falso_nao_e_aviso(self):
+        c = Conferencia(BASES["pt-BR"], lambda t: [])
+        provas = [{"nome": n, "acusacao": "a", "falsa": n == "foto", "brecha": b} for n, b in (("ata", "Bocejo falso não pega"), ("foto", "A sombra está do lado errado"))]
+        self.assertEqual([], c.provas(provas, "falsificar o próprio bocejo"))
+        self.assertEqual(["falsas"], [a.codigo for a in c.provas(provas, "multar um bocejo")])
+        provas[0]["brecha"] = "É uma montagem"
+        self.assertEqual(["falsas"], [a.codigo for a in c.provas(provas, "falsificar o próprio bocejo")])
 
     def test_segredo_contado_na_narracao(self):
         self.ruim("segredo", "narracao", "narracao", "Ninguém estranhou.", "O réu era o estagiário do sofá, contratado em período de experiência, como almofada.")
@@ -213,7 +232,7 @@ class Conferir(unittest.TestCase):
         self.ruim("entrega_prova", "finais", "finais", "Quantas almofadas valem um voto?", "Por que a foto da coroa é falsa?")
 
     def test_outro_idioma(self):
-        ingles = "\n".join(BASES["en"].casos["07"]["narracao"])
+        ingles = "\n".join(BASES["en"].casos["07"]["narracao"][:6])
         caso, _ = criar({"narracao": [ingles, ingles]})
         self.assertIn("idioma", codigos(caso, "narracao"))
 
@@ -310,7 +329,7 @@ class Gramaticas(unittest.TestCase):
             todas = [formato.crime(d), *(formato.provas(d, n) for n in range(1, 5)), formato.narracao(), formato.contradicao(d), formato.finais(d), *(formato.oculta(d, l) for l in LADOS)]
             for linhas in todas: como_regex(formato.gramatica(linhas))
             narracao = como_regex(formato.gramatica(formato.narracao()))
-            aceitas = sum(bool(narracao.fullmatch("\n".join(c["narracao"]))) for c in base.casos.values() if 5 <= len(c["narracao"]) <= 7)
+            aceitas = sum(bool(narracao.fullmatch("\n".join(c["narracao"]))) for c in base.casos.values() if len(c["narracao"]) <= 7)
             self.assertGreater(aceitas, 5, i)
 
     def test_aspas_e_barras_do_trecho_nao_quebram(self):
@@ -330,7 +349,8 @@ class Sortear(unittest.TestCase):
     def test_nunca_remonta_um_caso_pronto_nem_repete_o_par(self):
         lote = sortear(2000, self.JUIZES)
         for s in lote:
-            usados = (s.testemunha, s.objeto, s.cenario, s.exemplo)
+            self.assertNotEqual(s.mentira, s.mentiraOculta)
+            usados = (s.testemunha, s.objeto, s.cenario, s.exemplo, s.exemplo2)
             self.assertFalse(any(do_mesmo_caso(a, b) for i, a in enumerate(usados) for b in usados[i + 1:]), s)
         pares = [(s.testemunha, s.objeto) for s in lote]
         for i in range(len(pares)): self.assertNotIn(pares[i], pares[max(0, i - 10):i])
@@ -377,8 +397,8 @@ class Servidor(unittest.TestCase):
         self.assertGreater(e.exception.resposta.segundos, .3)
 
     def test_a_segunda_leitura_e_medida_com_pares_conhecidos(self):
-        for veredito in "12":
-            llm = LlmFalsa([], veredito=veredito)
+        for veredito in ("contradiz", "naoContradiz"):
+            llm = LlmFalsa([], veredito=veredito, idioma="en")
             certos, total, erros = medir_segunda_leitura(Criador(BASES["en"], llm, lambda t: [], llm.relogio))
             self.assertEqual((8, 16, 8), (certos, total, len(erros)), "responder sempre a mesma coisa acerta só a metade")
 
@@ -414,12 +434,12 @@ class CasosAprovados(unittest.TestCase):
                 caso = {"crime": k["crime"], "minima": k["penaMinima"], "maxima": k["penaMaxima"], "testemunha": k["testemunha"], "fatos": k["fatos"], "segredo": k["segredo"],
                         "objeto": base.ingredientes["objetos"][n][0], "cenario": base.ingredientes["cenarios"][n]}
                 achados = [a for a in c.crime(caso) if a.codigo not in ("crime_usado", "sem_objeto")]  # nem todo caso feito à mão cita o objeto
-                achados += c.provas(k["provas"]) + c.narracao(k["narracao"], caso) + c.depoimento(k["depoimento"], k["depoimento"][:2], caso, sim)
+                achados += c.provas(k["provas"], k["crime"]) + c.narracao(k["narracao"], caso) + c.depoimento(k["depoimento"], k["depoimento"][:2], caso, sim)
                 achados += c.finais(k["perguntas"], k["ganchos"][base.juizes[0]], k["desfechos"], caso) + c.geral([textos_de(k)], [])
                 o = k["ocultas"][0]
                 for v in o["versoes"].values(): achados += c.oculta({"quem": o["quem"], "entrada": o["entrada"], "texto": v["texto"]}, v["texto"][:1], caso, sim)
-                if graves := sorted({a.codigo for a in achados if a.nivel == ERRO}): erros[n] = graves
-            self.assertLessEqual(len(erros), 5, (i, erros))
+                if graves := sorted({a.codigo for a in achados if a.nivel == ERRO and a.codigo != "sem_crime"}): erros[n] = graves
+            self.assertLessEqual(set(erros), {"11"}, (i, erros))  # cita uma "arma das cócegas", e essa regra protege: fica assim
             print(f"  {i}: a conferência recusaria {len(erros)} dos 20 casos aprovados: {erros}")
 
 

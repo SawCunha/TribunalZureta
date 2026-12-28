@@ -21,9 +21,9 @@ def simples(texto):
     return re.sub(r"[^a-z0-9]+", " ", sem).strip()
 
 
-def radicais(texto):
-    """O começo de cada palavra de 4 letras ou mais: "sofás" e "sofá", "ensinar" e "ensinou" contam como a mesma."""
-    return {p.rstrip("s")[:5] for p in simples(texto).split() if len(p) >= 4}
+def radicais(texto, menor=4):
+    """O começo de cada palavra de 4 letras ou mais (ou `menor`): "sofás" e "sofá", "ensinar" e "ensinou" contam como a mesma."""
+    return {p.rstrip("s")[:5] for p in simples(texto).split() if len(p) >= menor}
 
 
 def frases(texto):
@@ -36,7 +36,7 @@ class Base:
     def __init__(self, idioma):
         self.idioma = idioma
         direcao = ler_json(AQUI / f"direcao-{idioma}.json")
-        self.direcao = {k: "\n".join(v) if isinstance(v, list) else v for k, v in direcao.items()}
+        self.direcao = {k: "\n".join(v) if isinstance(v, list) and isinstance(v[0], str) else v for k, v in direcao.items()}
         self.direcao["pedidos"] = {k: "\n".join(v) for k, v in direcao["pedidos"].items()}
         self.ingredientes = ler_json(AQUI / f"ingredientes-{idioma}.json")
         self.pares = ler_json(AQUI / "pares-da-contradicao.json")[idioma]

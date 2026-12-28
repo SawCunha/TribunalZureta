@@ -1,6 +1,20 @@
 {
   "sobre": "Um caso escrito à mão, no formato em que a IA responde. Serve aos testes e ao relatório de exemplo.",
-  "sorteio": {"semente": 1, "testemunha": "17", "objeto": "07", "cenario": "06", "juiz": "cochilio-pestanudo", "absurdo": 1, "lado": "Contra", "falsa": 3, "suprema": false, "exemplo": "03"},
+  "sorteio": {
+    "semente": 1,
+    "testemunha": "17",
+    "objeto": "07",
+    "cenario": "06",
+    "juiz": "cochilio-pestanudo",
+    "absurdo": 1,
+    "lado": "Contra",
+    "falsa": 3,
+    "suprema": false,
+    "exemplo": "03",
+    "exemplo2": "05",
+    "mentira": 0,
+    "mentiraOculta": 1
+  },
   "respostas": {
     "crime": [
       "CRIME: promover um sofá a chefe sem que ele nunca tenha se levantado",
@@ -52,16 +66,17 @@
     ],
     "oculta": [
       "QUEM É: a garrafa de café",
-      "ENTRADA: Uma testemunha pediu para depor em segredo. Está atrás de um biombo, com a voz disfarçada. Chegou quente e já está esfriando com a demora.",
       "TRECHO 1: Fiquei a tarde toda fechada no armário, no escuro.",
       "TRECHO 2: Assisti à votação inteira da ponta da mesa, sem piscar.",
       "CHAVE: ela diz que ficou a tarde toda fechada no armário, mas conta que assistiu à votação da ponta da mesa."
+    ],
+    "entrada": [
+      "ENTRADA: Uma testemunha pediu para depor em segredo. Está atrás de um biombo, com a voz disfarçada. Chegou quente e já está esfriando com a demora."
     ],
     "depoimentoOculto": [
       "Não digo o meu nome. Digo apenas que, sem mim, ninguém aqui abre o olho.",
       "Fiquei a tarde toda fechada no armário, no escuro. Faço isso quando me sinto vazia.",
       "Assisti à votação inteira da ponta da mesa, sem piscar. Eram dezoito mãos para o alto, e nenhuma veio me buscar.",
-      "O réu passou por mim e nem perguntou se eu tinha açúcar. Isso diz muito sobre uma pessoa.",
       "Posso ir? Daqui a pouco, fico morna."
     ],
     "finais": [

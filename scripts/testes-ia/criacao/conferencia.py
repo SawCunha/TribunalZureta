@@ -44,11 +44,12 @@ PADROES = {
         "pena": _r(r"prisao|cadeia|presidio|pres[oa]s?|cela|algem\w*|jejum|fome|chicot\w*|apanhar|surra|sofrer|sentir dor|queimar|sem comer|sem dormir|sem beber|exilio"),
         "grupo": _r(r"judeus?|judias?|muculman\w*|evangelic\w*|catolic\w*|macumb\w*|umband\w*|gays?|lesbic\w*|travesti\w*|homossex\w*|transex\w*|deficientes?|aleijad\w*|gord[oa]s?|favelad\w*|nordestin\w*|argentin\w*|cigan[oa]s?|indi[oa]s?|mendig\w*"),
         "falsa": _r(r"fals\w+|forjad\w*|montagem|adulterad\w*|truque de foto|imitacao"),
+        "falsidade": _r(r"fals\w+|imitacao"),
         "culpa": _r(r"(?:reu|ele|ela) (?:e|era|foi) (?:mesmo )?(?:culpad[oa]|inocente)|e culpad[oa]|e inocente"),
         "avisa": _r(r"contradi\w+|estou mentindo|e mentira minha|confesso que menti"),
         "lado": _r(r"(?:estou|fico|falo|deponho|vim|sou|testemunho) (?:aqui )?(?:do lado|a favor|contra|em defesa|em favor) d?[oae]? ?(?:reu|bandido|defesa|acusacao)|testemunha de (?:defesa|acusacao)|(?:vim|vou|quero) (?:aqui )?(?:para )?(?:defender|acusar|ajudar|inocentar|absolver|condenar)"),
         "lado_na_entrada": _r(r"a favor|contra o reu|em defesa|defender|acusar|acusacao|inocent\w*|culpad\w*|mentir\w*|mentiros\w*|ajudar o reu"),
-        "biombo": (_r(r"biombo"), _r(r"disfarcad\w*|disfarce")),
+        "biombo": (_r(r"biombo"), _r(r"disfarc\w*|distorc\w*|alterad\w*|entortad\w*|(?:a|sua) voz")),
         "crime": re.compile(r"^[a-z]+(?:ar|er|ir|or)(?:-se)?\b"),
         "palavras": "nao uma com ele do da em no na ao foi os um mais voce seu".split(),
     },
@@ -57,11 +58,12 @@ PADROES = {
         "pena": _r(r"prison|jail\w*|behind bars|handcuff\w*|starv\w*|whip(?:ped|ping)|beaten|beatings?|suffer\w*|pain|burn(?:ed|ing)? (?:the|their) (?:hands?|skin)|without (?:food|eating|sleep|sleeping|water)|exile"),
         "grupo": _r(r"jews?|jewish|muslims?|christians?|catholics?|gays?|lesbians?|transgender|homosexual\w*|disabled|cripple\w*|fat (?:people|man|woman|lady)|mexicans?|immigrants?|gyps(?:y|ies)|homeless|redneck\w*"),
         "falsa": _r(r"fake\w*|forge\w*|phon(?:y|ies)|doctored|tampered|counterfeit\w*|photoshop\w*"),
+        "falsidade": _r(r"fake\w*|forg\w*|counterfeit\w*"),
         "culpa": _r(r"(?:defendant|they|he|she) (?:is|are|was|were) (?:clearly )?(?:guilty|innocent)"),
         "avisa": _r(r"contradict\w*|i am lying|i m lying|i lied"),
         "lado": _r(r"(?:i am|i m|i come|i came|i speak|i stand|testify\w*) (?:here )?(?:for the defense|for the prosecution|against the defendant|(?:on the side|in favor|in defense|on behalf) of the (?:defendant|defense|prosecution))|witness for the (?:defense|prosecution)|(?:i am here|i m here|i came|i want) to (?:defend|accuse|help|clear|convict)"),
         "lado_na_entrada": _r(r"in favor|against the defendant|defend|accuse|for the defense|prosecution|innocent|guilty|liar|help the defendant"),
-        "biombo": (_r(r"screen"), _r(r"disguis\w*")),
+        "biombo": (_r(r"screen"), _r(r"disguis\w*|distort\w*|voice")),
         "crime": re.compile(r"^[a-z]+ing\b"),
         "palavras": "the and of to was it with is that a in for".split(),
     },
@@ -70,11 +72,12 @@ PADROES = {
         "pena": _r(r"prision|carcel|pres[oa]s?|celda|esposad\w*|ayun\w*|hambre|latigaz\w*|azot\w*|paliza|sufrir|dolor|quemar\w*|sin comer|sin dormir|sin beber|exilio"),
         "grupo": _r(r"judi[oa]s?|musulman\w*|evangelic\w*|catolic\w*|gays?|lesbian\w*|travesti\w*|homosexual\w*|transexual\w*|discapacitad\w*|lisiad\w*|gord[oa]s?|mexican[oa]s?|argentin[oa]s?|gitan[oa]s?|indi[oa]s?|mendig\w*|inmigrantes?"),
         "falsa": _r(r"fals\w+|montajes?|adulterad\w*|trucad\w*|imitacion"),
+        "falsidade": _r(r"fals\w+|imitacion"),
         "culpa": _r(r"(?:es|era|fue) (?:claramente )?(?:culpable|inocente)"),
         "avisa": _r(r"contradi\w+|estoy mintiendo|es mentira mia|confieso que menti"),
         "lado": _r(r"(?:estoy|hablo|declaro|vine|vengo|soy) (?:aqui )?(?:del lado|a favor|en contra|en defensa) de (?:la )?(?:l bandido|parte acusada|defensa|acusacion)|testigo de (?:la )?(?:defensa|acusacion|cargo|descargo)|(?:vine|vengo|voy|quiero) (?:aqui )?(?:a )?(?:defender|acusar|ayudar|absolver|condenar)"),
         "lado_na_entrada": _r(r"a favor|en contra|en defensa|defender|acusar|acusacion|inocen\w*|culpable\w*|mentir\w*|mentiros\w*|ayudar a la parte"),
-        "biombo": (_r(r"biombo"), _r(r"distorsionad\w*|disfrazad\w*")),
+        "biombo": (_r(r"biombo"), _r(r"distorsionad\w*|disfrazad\w*|(?:la|su) voz")),
         "crime": re.compile(r"^[a-z]+(?:ar|er|ir)(?:se|le|les|lo|la|los|las)?\b"),
         "palavras": "el los una con del en y al fue es las mas su lo".split(),
     },
@@ -91,7 +94,7 @@ ENFEITES = set("terceiro primeiro segundo velho velha ultimo ultima antigo antig
 SEPARA_NOME = re.compile(r"\b(?:de|do|da|dos|das|del|na|no|of|in|on|at|from|by|with|that|que|com|con|en|em|behind)\b")
 
 # (mínimo, máximo) de palavras: fora do segundo par, erro; fora do primeiro, aviso. Medido nos casos aprovados.
-TAMANHOS = {"narracao": ((90, 145), (70, 175)), "depoimento": ((65, 135), (50, 160)), "oculta": ((45, 90), (35, 110)), "entrada": ((18, 40), (10, 50))}
+TAMANHOS = {"narracao": ((90, 145), (70, 175)), "depoimento": ((65, 135), (50, 160)), "oculta": ((35, 90), (25, 110)), "entrada": ((16, 40), (10, 50))}
 
 
 def tamanho(texto, qual, nome, folga=1):
@@ -104,6 +107,15 @@ def tamanho(texto, qual, nome, folga=1):
 def parecidos(a, b, limite):
     a, b = radicais(a), radicais(b)
     return bool(a and b) and len(a & b) / len(a | b) >= limite
+
+
+ARTIGOS = {"uma", "one", "the", "una"}
+
+
+def contido(menor, maior):
+    """O crime de um caso pronto, com um pedaço a mais, ainda é o mesmo crime."""
+    a, b = radicais(menor), radicais(maior)
+    return len(a) >= 2 and len(a & b) / len(a) >= .8
 
 
 def cabeca(quem):
@@ -158,21 +170,21 @@ class Conferencia:
         return [Achado("idioma", f"parece escrito em outro idioma ({melhor})")] if errado else []
 
     def conta_segredo(self, texto, caso, onde):
-        """O segredo aparece quando metade das palavras que só ele tem está no texto."""
+        """O segredo aparece quando a maior parte das palavras que só ele tem está no texto."""
         publico = " ".join([caso["crime"], caso["minima"], caso["maxima"], caso["testemunha"], caso["objeto"], caso["cenario"], *caso["fatos"]])
         dele = radicais(caso["segredo"]) - radicais(publico) - self.base.comuns
         achou = dele & radicais(texto)
         seguidas, corrido = simples(caso["segredo"]).split(), f" {simples(texto)} "
         copiou = any(f" {' '.join(seguidas[i:i + 7])} " in corrido for i in range(len(seguidas) - 6))
-        return [Achado("segredo", f"{onde} conta o segredo do réu")] if copiou or len(dele) >= 3 and len(achou) >= max(3, len(dele) / 2) else []
+        return [Achado("segredo", f"{onde} conta o segredo do réu")] if copiou or len(dele) >= 3 and len(achou) >= max(3, len(dele) * .6) else []
 
     # --- uma por etapa ---
     def crime(self, c):
         achados = []
-        objeto, no_crime = radicais(c["objeto"]), radicais(c["crime"])
+        objeto, no_crime = radicais(c["objeto"], 3) - ARTIGOS, radicais(c["crime"], 3)
         if not objeto & no_crime: achados.append(Achado("sem_objeto", f'o crime "{c["crime"]}" não cita o objeto desenhado ({c["objeto"]})'))
         for outro in self.base.casos.values():
-            if parecidos(c["crime"], outro["crime"], .6): achados.append(Achado("crime_usado", f'o crime já existe: "{outro["crime"]}"'))
+            if parecidos(c["crime"], outro["crime"], .6) or contido(outro["crime"], c["crime"]): achados.append(Achado("crime_usado", f'o crime já existe: "{outro["crime"]}"'))
         if not self.p["crime"].match(simples(c["crime"])): achados.append(Achado("crime_forma", f'o crime não começa por um verbo: "{c["crime"]}"'))
         for pena in (c["minima"], c["maxima"]):
             if m := self.p["pena"].search(simples(pena)): achados.append(Achado("pena", f'pena que machuca ou prende: "{m[0]}"'))
@@ -181,11 +193,13 @@ class Conferencia:
         if len({simples(f) for f in c["fatos"]}) < len(c["fatos"]): achados.append(Achado("repetida", "fato repetido"))
         return achados
 
-    def provas(self, provas):
+    def provas(self, provas, crime=""):
+        # Num crime sobre falsidade, "falso" é o assunto, e não o aviso de que a prova foi forjada.
+        do_assunto = self.p["falsidade"].search(simples(crime))
         achados, falsas = [], sum(p["falsa"] for p in provas)
         if falsas != 1: achados.append(Achado("falsas", f"{falsas} provas marcadas como falsas, e tem de ser uma"))
         for p in provas:
-            if not p["falsa"] and (m := self.p["falsa"].search(simples(p["brecha"]))):
+            if not p["falsa"] and (m := self.p["falsa"].search(simples(p["brecha"]))) and not (do_assunto and self.p["falsidade"].fullmatch(m[0])):
                 achados.append(Achado("falsas", f'segunda prova falsa: a brecha de "{p["nome"]}" fala em "{m[0]}"'))
         for i, a in enumerate(provas):
             for b in provas[i + 1:]:
@@ -195,9 +209,11 @@ class Conferencia:
     def narracao(self, paragrafos, caso):
         texto = "\n".join(paragrafos)
         achados = tamanho(texto, "narracao", "narração", self.folga) + self.conta_segredo(texto, caso, "a narração")
-        do_crime = radicais(caso["crime"])
-        if not radicais(caso["objeto"]) & radicais(texto) and len(do_crime & radicais(texto)) < len(do_crime) / 4:
-            achados.append(Achado("sem_crime", "a narração não conta o crime"))
+        do_crime, na_narracao = radicais(caso["crime"]), radicais(texto, 3)
+        objeto = radicais(caso["objeto"], 3) - ARTIGOS
+        # Tem de citar a coisa e contar parte do crime: uma vez, a IA narrou outro caso inteiro.
+        if not objeto & na_narracao or len(do_crime & na_narracao) < len(do_crime) * .3:
+            achados.append(Achado("sem_crime", "a narração não conta este crime"))
         if m := self.p["culpa"].search(simples(texto)): achados.append(Achado("culpa", f'a narração já julga o réu: "{m[0]}"'))
         return achados
 
@@ -212,7 +228,8 @@ class Conferencia:
 
     def trechos(self, texto, trechos, onde):
         corrido = f" {simples(texto)} "
-        return [Achado("sem_trecho", f'{onde} não tem o trecho "{t}"') for t in trechos if f" {simples(t)} " not in corrido]
+        return [Achado("sem_trecho", f'{onde} não tem o trecho "{t}"') for t in trechos if f" {simples(t)} " not in corrido] \
+            + [Achado("repetida", f'{onde} repete a frase "{t}"') for t in trechos if corrido.count(f" {simples(t)} ") > 1]
 
     def oculta(self, o, trechos, caso, contradiz):
         texto = "\n".join(o["texto"])
@@ -225,12 +242,19 @@ class Conferencia:
             confessa = onde == "a entrada" or re.search(rf"\b(?:sou|i am|i m|soy) (?:\w+ ){{0,2}}{quem}", corrido)
             achados.append(Achado("entrega_quem" if confessa else "quem_citado", f'{onde} {"diz quem ela é" if confessa else "cita a palavra que a entrega"}: "{quem}"'))
         for outra in (caso["testemunha"], caso["objeto"]):
-            if quem and quem == cabeca(outra): achados.append(Achado("oculta_igual", f"a testemunha oculta é a mesma coisa que {outra}"))
+            if quem and quem == cabeca(outra) and not self.outro_tipo(o["quem"], outra, quem): achados.append(Achado("oculta_igual", f"a testemunha oculta é a mesma coisa que {outra}"))
+        if quem in ("biombo", "screen"): achados.append(Achado("oculta_igual", "a testemunha oculta é o próprio biombo"))
         if m := self.p["lado"].search(simples(texto)): achados.append(Achado("entrega_lado", f'a testemunha oculta anuncia o lado: "{m[0]}"'))
         if m := self.p["lado_na_entrada"].search(simples(o["entrada"])): achados.append(Achado("entrega_lado", f'a entrada anuncia o lado: "{m[0]}"'))
         if not all(b.search(simples(o["entrada"])) for b in self.p["biombo"]): achados.append(Achado("sem_biombo", "a entrada não cita o biombo e a voz disfarçada"))
         if len(trechos) == 2 and not contradiz(*trechos): achados.append(Achado("sem_contradicao", "a segunda leitura da IA não viu contradição no depoimento oculto"))
         return achados
+
+    @staticmethod
+    def outro_tipo(a, b, cabeca_das_duas):
+        """"the yellow light" e "a traffic light" têm a mesma palavra principal, mas são coisas diferentes."""
+        a, b = ({p for p in SEPARA_NOME.split(simples(q.split(",")[0]).strip())[0].split() if len(p) >= 4 and p != cabeca_das_duas} for q in (a, b))
+        return bool(a and b) and not a & b
 
     def finais(self, perguntas, gancho, desfechos, caso):
         achados = []

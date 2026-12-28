@@ -4,9 +4,10 @@
     "",
     "# Tone",
     "- The narrator is serious and the facts are absurd. Nobody in court finds the crime strange or lets on that it is a joke.",
-    "- Put real bureaucracy in the wrong place: a bill, a cosigner, a rubber stamp, an internship, a line.",
+    "- Only one absurd thing per case: the crime. The rest of the world is normal and reacts to the crime logically, the way a serious office would.",
+    "- Each sentence makes sense by itself, to someone who has never seen the case, and follows from the one before. No poetic images and no loose ends.",
     "- Each step is worse than the last, and the final one breaks the pattern.",
-    "- Prefer the exact detail: \"shade fee\" beats \"other charges\".",
+    "- Prefer the concrete, exact detail to the generic one: the time, the job title, what was written on the paper.",
     "- End the sentence on the funny word. Never explain the joke.",
     "- Short sentences that sound good out loud.",
     "",
@@ -21,11 +22,29 @@
     "- Call the accused \"the defendant\", and use \"they\". The defendant is a person and is never the witness."
   ],
   "rotulos": {
-    "crime": "CRIME", "fato": "FACT {n}", "segredo": "SECRET", "minima": "MINIMUM SENTENCE", "maxima": "MAXIMUM SENTENCE", "titulo": "TITLE",
-    "verdadeira": "EVIDENCE {n}, REAL", "falsa": "EVIDENCE {n}, FAKE", "acusacao": "SEEMS TO SHOW", "brecha": "LOOPHOLE",
-    "trecho": "LINE {n}", "mentira": "CONTRADICTION", "quem": "WHO IT IS", "entrada": "ENTRANCE", "chave": "KEY",
-    "pergunta": "QUESTION {n}", "gancho": "JUDGE'S INTEREST", "vitoria": "ACQUITTED", "penaMinima": "SERVED THE MINIMUM", "penaMaxima": "SERVED THE MAXIMUM",
-    "recurso": "APPEAL OPENS", "vitoriaNoRecurso": "WON THE APPEAL", "derrotaNoRecurso": "LOST THE APPEAL"
+    "crime": "CRIME",
+    "fato": "FACT {n}",
+    "segredo": "SECRET",
+    "minima": "MINIMUM SENTENCE",
+    "maxima": "MAXIMUM SENTENCE",
+    "titulo": "TITLE",
+    "verdadeira": "EVIDENCE {n}, REAL",
+    "falsa": "EVIDENCE {n}, FAKE",
+    "acusacao": "SEEMS TO SHOW",
+    "brecha": "LOOPHOLE",
+    "trecho": "LINE {n}",
+    "mentira": "CONTRADICTION",
+    "quem": "WHO IT IS",
+    "entrada": "ENTRANCE",
+    "chave": "KEY",
+    "pergunta": "QUESTION {n}",
+    "gancho": "JUDGE'S INTEREST",
+    "vitoria": "ACQUITTED",
+    "penaMinima": "SERVED THE MINIMUM",
+    "penaMaxima": "SERVED THE MAXIMUM",
+    "recurso": "APPEAL OPENS",
+    "vitoriaNoRecurso": "WON THE APPEAL",
+    "derrotaNoRecurso": "LOST THE APPEAL"
   },
   "pedidos": {
     "crime": [
@@ -36,22 +55,24 @@
       "Place: {cenario}.",
       "Kind of absurdity: {absurdo}.",
       "",
-      "The drawings already exist and the player will see them. The crime is about the object and happens in that place, and the witness has a reason to be there.",
-      "Crimes that already exist, not to be repeated or imitated: {usados}.",
+      "The drawings already exist and the player will see them. The crime is about the object and happens in that place, and the witness has a reason to be there. The drawing is there so things can be recognized: do not describe all of its details, use only one or two.",
+      "The crime \"{usado}\" already exists. Yours has another action, very different from that one.",
       "",
-      "Example from another case, only for the tone:",
+      "Example from another case, only for the tone. Do not reuse any of its sentences or ideas:",
       "{exemplo}",
       "",
+      "{exemplo2}",
+      "",
       "Write the new case, one line per field:",
-      "CRIME: what the defendant is accused of doing with the object, starting with a verb ending in -ing, up to 12 words, no final period",
+      "CRIME: what the defendant did with the object, starting with a verb ending in -ing, up to 9 words, easy to understand at once, no final period. The action comes from the kind of absurdity requested above",
       "FACT 1: what the defendant did, where and at what time",
       "FACT 2: the ridiculous consequence, in which nobody gets hurt",
       "FACT 3: what the witness was doing there and what it gains by accusing the defendant",
       "FACT 4: a fact that helps the defendant",
       "FACT 5: another fact that helps the defendant",
-      "SECRET: something only the defendant knows and none of the facts above tells; it flips the roles: whoever seemed to be in charge takes orders",
+      "SECRET: the silly, human reason that made the defendant do it and that they are embarrassed to tell; none of the facts above tells this reason. One or two short, light sentences, with no illness, accident or sadness",
       "MINIMUM SENTENCE: a silly punishment tied to the crime, starting with a verb in its base form, no final period",
-      "MAXIMUM SENTENCE: a longer, more ridiculous punishment that neither hurts nor locks anyone up, starting with a verb in its base form, no final period",
+      "MAXIMUM SENTENCE: a similar punishment, but much longer, that neither hurts nor locks anyone up, starting with a verb in its base form, no final period",
       "TITLE: the name of the case on the poster, up to 6 words"
     ],
     "provas": [
@@ -60,7 +81,7 @@
       "What really happened:",
       "{fatos}",
       "",
-      "Example from another case, only for the tone:",
+      "Example from another case, only for the tone. Do not reuse any of its sentences or ideas:",
       "{exemplo}",
       "",
       "Write the prosecution's 4 pieces of evidence. They are things that fit on a table: a paper, a tag, a receipt, a photo, an object. A short quote in quotation marks makes them funnier.",
@@ -76,12 +97,12 @@
       "What really happened:",
       "{fatos}",
       "",
-      "Example of narration from another case, only for the tone:",
+      "Example of narration from another case, only for the tone. Do not reuse any of its sentences or ideas:",
       "{exemplo}",
       "",
-      "Write the narration that opens the trial, in 6 short paragraphs, one per line, 100 to 130 words in total:",
+      "Write the narration that opens the trial, in 6 paragraphs, one per line. Each has one or two short sentences, with up to 22 words in the whole paragraph:",
       "the ordinary scene, with day, time and place; the absurd thing arriving, treated as normal; the escalation in three steps, with the twist at the end; who was left worse off; the finger pointing at the defendant; and the hook: {testemunha} sent a written statement.",
-      "Tell the accusation, without saying whether the defendant is guilty or innocent and without telling the facts that help them. Spell out all numbers."
+      "Tell this crime, with this object and in this place, without saying whether the defendant is guilty or innocent and without telling the facts that help them. Spell out all numbers."
     ],
     "contradicao": [
       "The defendant is accused of {crime}.",
@@ -90,12 +111,10 @@
       "{fatos}",
       "",
       "{testemunha} will send a statement against the defendant and will lie without noticing it gives itself away. Create the contradiction: two sentences of its own that cannot both be true. Someone who only listens must be able to notice.",
-      "Good kinds: it says it saw something but was somewhere else; it says it never does a thing and then tells how it did; it gives a time when it could not have been there.",
+      "Kind of lie: {tipo}",
       "",
       "Example from another case, in which a fish accuses a cat:",
-      "LINE 1: I never leave the fishbowl, not even for Christmas.",
-      "LINE 2: I followed the cat to the corner and saw everything up close.",
-      "CONTRADICTION: it says it never leaves the fishbowl, but tells how it followed the cat to the corner.",
+      "{exemploDaMentira}",
       "",
       "Write both lines as the witness would say them, in the first person, 6 to 18 words each, tied to the night of the crime and to the witness's personality. In CONTRADICTION, one sentence shaped like \"it says..., but...\"."
     ],
@@ -105,10 +124,10 @@
       "What really happened:",
       "{fatos}",
       "",
-      "Example of a statement from another case, only for the tone:",
+      "Example of a statement from another case, only for the tone. Do not reuse any of its sentences or ideas:",
       "{exemplo}",
       "",
-      "Write the statement that {testemunha} sent by letter, in the first person, one paragraph per line, 70 to 110 words in total. The writer is arrogant and feels like the victim.",
+      "Write the statement that {testemunha} sent by letter, in the first person, one paragraph per line, with up to 20 words in each paragraph. The writer is arrogant and feels like the victim.",
       "Follow this order: an opening with a rule of its own; a life story in short sentences; a defense that makes it look worse; the accusation against the defendant; a goodbye with one last jab.",
       "In the accusation, these two lines go in exactly like this, each one at the start of its own paragraph:",
       "{trechos}",
@@ -128,8 +147,16 @@
       "",
       "Write:",
       "WHO IT IS: just the thing or the animal, with its article, in up to 6 words",
-      "ENTRANCE: what the narrator says when it arrives, 20 to 35 words. Mention the screen and the disguised voice, and end on a joke that is a clue. Do not say what it is, or whether it will help or accuse the defendant",
       "{campos}"
+    ],
+    "entrada": [
+      "In a comedy courtroom, a secret witness is about to testify. It is {quem}, but nobody can know.",
+      "",
+      "Write what the narrator says when it arrives, in 3 short sentences, 20 to 35 words in total: it asked for secrecy; it is behind a screen, with a disguised voice; and one last sentence, serious, with a funny detail that is a clue.",
+      "Never write the word \"{palavra}\", and do not say what it is, or whether it will help or accuse the defendant.",
+      "",
+      "Example, in which the witness is the doormat:",
+      "ENTRANCE: A witness has asked for secrecy. It is behind a screen, with a disguised voice. Everyone wiped their feet while walking past it. Nobody meant to."
     ],
     "depoimentoOculto": [
       "The defendant is accused of {crime}.",
@@ -138,10 +165,12 @@
       "",
       "Behind the screen, with a disguised voice, speaks {quem}. {lado}",
       "",
-      "Write what it says, in the first person, in 5 very short paragraphs, one per line, 50 to 80 words in total. The joke is the clumsy anonymity: it almost gives itself away, but never says what it is. It also never announces which side it is on.",
-      "These lines go in exactly like this, each one at the start of its own paragraph:",
+      "Write what it says, in the first person, one paragraph per line, with up to 16 words in each. Follow this order:",
+      "- first paragraph: it brags about its disguise, which is clumsy, telling nothing about the crime;",
+      "- then, one paragraph that starts exactly with each line below, in order, and does not repeat the line anywhere else:",
       "{trechos}",
-      "Spell out all numbers."
+      "- last paragraph: a silly complaint about being behind the screen, and the goodbye.",
+      "It almost gives itself away, but never writes the word \"{palavra}\" and never says which side it is on. Spell out all numbers."
     ],
     "finais": [
       "The defendant is accused of {crime}.",
@@ -155,21 +184,63 @@
       "Interests this judge had in other cases:",
       "{ganchos}",
       "",
-      "Example from another case, only for the tone:",
+      "Example from another case, only for the tone. Do not reuse any of its sentences or ideas:",
       "{exemplo}",
       "",
       "Write:",
       "QUESTION 1 to QUESTION 5: short, absurd questions the judge asks the defendant, each about a different detail of the case",
       "JUDGE'S INTEREST: what catches this judge's attention most in this case, given their obsession, in one sentence",
       "And one or two short sentences by the narrator for each ending, with the joke at the end:",
-      "ACQUITTED: the defendant was acquitted",
-      "SERVED THE MINIMUM: the defendant already serving the minimum sentence",
-      "SERVED THE MAXIMUM: the defendant already serving the maximum sentence",
+      "ACQUITTED: the defendant's life after being found innocent, with no sentence",
+      "SERVED THE MINIMUM: a funny scene of the defendant doing the minimum sentence",
+      "SERVED THE MAXIMUM: a funny scene of the defendant doing the maximum sentence",
       "APPEAL OPENS: what changed in the case during the recess",
-      "WON THE APPEAL: the defendant was acquitted in the new trial",
+      "WON THE APPEAL: how the new trial ended well for the defendant, with no sentence",
       "LOST THE APPEAL: the defendant lost again, and things got worse"
     ]
   },
+  "mentiras": [
+    [
+      "in LINE 1, the witness says it could not see anything (dark, facing away or eyes closed); in LINE 2, it describes a detail that only someone who saw it would know.",
+      "I had my back to the street all night and saw nothing.",
+      "The cat wore a green tie with a milk stain on it."
+    ],
+    [
+      "in LINE 1, the witness says it never leaves a certain place, far from the crime; in LINE 2, it tells how it was right next to the defendant.",
+      "I never leave the fishbowl, not even for Christmas.",
+      "I followed the cat to the corner and saw everything up close."
+    ],
+    [
+      "in LINE 1, the witness says it slept the whole time; in LINE 2, it tells what it saw happen at that hour.",
+      "I slept all afternoon, from two to six, without waking up once.",
+      "At four on the dot, I saw the cat open the window."
+    ],
+    [
+      "in LINE 1, the witness says it had never seen the defendant; in LINE 2, it tells an old habit of theirs.",
+      "I had never seen that cat before in my life.",
+      "Every Friday, for ten years, he has owed me the same sardine."
+    ],
+    [
+      "in LINE 1, the witness says it only arrived when everything was already over, in those words; in LINE 2, it tells how it saw the defendant begin.",
+      "I got there when they were already sweeping the floor.",
+      "I saw the cat walk in, pick a chair and start the whole thing."
+    ],
+    [
+      "in LINE 1, the witness says that, on principle, it never does a certain thing; in LINE 2, it tells how it did exactly that thing on that day.",
+      "I would never read somebody else's mail.",
+      "In the letter of the cat's that I read, the handwriting was awful."
+    ],
+    [
+      "in LINE 1, the witness says it was alone, with nobody around; in LINE 2, it repeats what somebody beside it said at that moment.",
+      "I was alone, without a soul around.",
+      "The lobster next to me saw it too and nudged me."
+    ],
+    [
+      "in LINE 1, the witness says it heard nothing (too much noise or bad ears); in LINE 2, it repeats, word for word, what the defendant whispered.",
+      "With all that noise, I did not hear a word all night.",
+      "The cat whispered, very softly: \"tonight we have fish\"."
+    ]
+  ],
   "lados": {
     "Contra": {
       "lado": "It accuses the defendant, but contradicts itself within its own testimony, and a listener can notice.",
@@ -180,7 +251,6 @@
       ],
       "exemplo": [
         "WHO IT IS: the doormat",
-        "ENTRANCE: A witness has asked for secrecy. It is behind a screen, with a disguised voice. Everyone wiped their feet while walking past it. Nobody meant to.",
         "LINE 1: I spent the whole night rolled up behind the door and saw nothing.",
         "LINE 2: I saw the defendant come in at nine, with wet paws.",
         "KEY: it says it spent the night rolled up and saw nothing, but tells how it saw the defendant come in at nine."
@@ -194,7 +264,6 @@
       ],
       "exemplo": [
         "WHO IT IS: the doormat",
-        "ENTRANCE: A witness has asked for secrecy. It is behind a screen, with a disguised voice. Everyone wiped their feet while walking past it. Nobody meant to.",
         "LINE 1: That night, the only paw that stepped on me was dry.",
         "KEY: it confirms that the only paw that came through that night was dry."
       ]
@@ -207,25 +276,40 @@
       ],
       "exemplo": [
         "WHO IT IS: the doormat",
-        "ENTRANCE: A witness has asked for secrecy. It is behind a screen, with a disguised voice. Everyone wiped their feet while walking past it. Nobody meant to.",
         "LINE 1: A paw went by, or a wet umbrella; from down here it all feels the same.",
         "KEY: it does not know whether what went by was a paw or a wet umbrella."
       ]
     }
   },
   "haContradicao": [
-    "In a courtroom game, the same witness said the two sentences below. Do they contradict each other?",
-    "1 = yes: if one is true, the other cannot be",
-    "2 = no: both can be true",
+    "In a courtroom game, the same witness said the two sentences below, about the same day. Do they contradict each other?",
+    "Here, things and animals talk, see, work and have a past. That is normal and is not a contradiction. A sentence about the witness's life, job or past can be true together with what it saw that day.",
+    "Think about what each sentence requires: where the witness was, whether it was awake, at what time, what it could see or know, and what it says it never does.",
+    "Answer in two lines: a reason of up to 20 words and the conclusion.",
+    "",
     "Examples:",
-    "\"I never leave the fishbowl.\" / \"I followed the cat to the corner.\" -> 1",
-    "\"I never leave the fishbowl.\" / \"The cat gave me a dirty look.\" -> 2",
-    "\"I slept all night.\" / \"At three in the morning, I saw the cat at the window.\" -> 1",
-    "\"I am a family fish.\" / \"The cat came in at nine.\" -> 2",
-    "Answer with the number only.",
+    "\"I never leave the fishbowl.\" / \"I followed the cat to the corner.\"",
+    "Someone who never leaves the fishbowl cannot have gone to the corner.",
+    "CONCLUSION: the two cannot both be true",
+    "\"I never leave the fishbowl.\" / \"The cat gave me a dirty look.\"",
+    "The cat can give a dirty look to someone in the fishbowl.",
+    "CONCLUSION: the two can both be true",
+    "\"I only wake up at ten.\" / \"At six, the cat was already meowing at my window.\"",
+    "Someone who only wakes up at ten was asleep at six and could not hear the cat.",
+    "CONCLUSION: the two cannot both be true",
+    "\"I am a family fish.\" / \"The cat came in at nine.\"",
+    "One sentence is about its origins and the other is about the cat.",
+    "CONCLUSION: the two can both be true",
+    "\"I slept all night.\" / \"I was born in a river and raised in captivity.\"",
+    "One sentence is about that night and the other is about its past.",
+    "CONCLUSION: the two can both be true",
     "",
     "\"{a}\" / \"{b}\""
   ],
+  "conclusoes": {
+    "contradiz": "CONCLUSION: the two cannot both be true",
+    "naoContradiz": "CONCLUSION: the two can both be true"
+  },
   "correcao": "Your previous attempt was rejected. Write another one from scratch, fixing this:",
   "correcoes": {
     "formato": "Fill in every field, in the order requested.",

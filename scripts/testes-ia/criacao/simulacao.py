@@ -6,7 +6,7 @@ from .sorteio import Sorteio
 
 PRONTAS = ler_json(AQUI / "respostas-prontas.json")
 SORTEIO = Sorteio(**PRONTAS["sorteio"])
-ORDEM = ("crime", "provas", "narracao", "contradicao", "depoimento", "oculta", "depoimentoOculto", "finais")
+ORDEM = ("crime", "provas", "narracao", "contradicao", "depoimento", "oculta", "entrada", "depoimentoOculto", "finais")
 
 
 def pronta(pedido):
@@ -16,16 +16,17 @@ def pronta(pedido):
 class LlmFalsa:
     """Devolve as respostas na ordem, e o relógio anda o tempo de cada uma. À pergunta da contradição, responde sempre "sim"."""
 
-    def __init__(self, respostas, segundos=4.0, veredito="1"):
+    def __init__(self, respostas, segundos=4.0, veredito="contradiz", idioma="pt-BR"):
+        self.conclusoes = Base(idioma).direcao["conclusoes"]
         self.respostas, self.segundos, self.veredito, self.agora, self.pedidos = list(respostas), segundos, veredito, 0.0, []
 
     def relogio(self):
         return self.agora
 
     def gerar(self, mensagens, gramatica, teto, temperatura, top_p, semente, prazo):
-        if gramatica.startswith('root ::= "1"'):
+        if gramatica.startswith("root ::= [^"):  # só a da leitura que confere começa assim
             self.agora += .2
-            return Resposta(self.veredito, .2, 1, 120)
+            return Resposta("Motivo qualquer.\n" + self.conclusoes[self.veredito], .2, 1, 120)
         self.pedidos.append((mensagens, gramatica, semente))
         resposta = self.respostas.pop(0)
         texto, dura = resposta if isinstance(resposta, tuple) else (resposta, self.segundos)

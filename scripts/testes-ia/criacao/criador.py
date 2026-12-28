@@ -5,8 +5,8 @@ import time
 from dataclasses import dataclass, field
 
 from . import formato
-from .base import FINAIS
-from .conferencia import AVISO, ERRO, FRACO, Achado, Conferencia
+from .base import FINAIS, frases, simples
+from .conferencia import AVISO, ERRO, FRACO, Achado, Conferencia, cabeca
 
 SEM_REFAZER = 45.0      # s: daqui em diante, nada é refeito
 LIMITE = 60.0           # s: daqui em diante, entra um caso de reserva
@@ -14,8 +14,8 @@ ETAPAS = ("crime", "provas", "narracao", "depoimento", "oculta", "finais")
 NOME_DA_ETAPA = {"crime": "1. Crime, fatos e segredo", "provas": "2. Provas", "narracao": "3. Narração", "depoimento": "4. Depoimento e contradição",
                  "oculta": "5. Testemunha oculta", "finais": "6. Perguntas, juiz e finais"}
 # Quanto a IA pode inventar em cada pedido, e um teto de tamanho para o caso de ela se perder.
-GERACAO = {"crime": (.9, 800), "provas": (.8, 800), "narracao": (.8, 500), "contradicao": (.7, 180), "depoimento": (.8, 450),
-           "oculta": (.8, 300), "depoimentoOculto": (.8, 350), "finais": (.8, 800)}
+GERACAO = {"crime": (.7, 800), "provas": (.7, 800), "narracao": (.7, 600), "contradicao": (.7, 180), "depoimento": (.7, 550),
+           "oculta": (.7, 220), "entrada": (.7, 160), "depoimentoOculto": (.7, 400), "finais": (.7, 800)}
 TOP_P = .95
 
 
@@ -164,24 +164,31 @@ class Criador:
 
     def contradiz(self, tentativa):
         def perguntar(a, b):
-            r = self.gerar([("user", preencher(self.d["haContradicao"], a=a, b=b))], 'root ::= "1" | "2"', 2, 0, 1)
+            # O motivo vem antes, e a conclusão, em palavras: respondendo só um número, a IA errava metade dos pares conhecidos.
+            r = self.gerar([("user", preencher(self.d["haContradicao"], a=a, b=b))], formato.veredito(self.d), 120, 0, 1)
             tentativa.chamadas.append(("haContradicao", r))
-            return r.texto.strip() == "1"
+            return r.texto.strip().endswith(self.d["conclusoes"]["contradiz"])
         return perguntar
 
     def exemplo(self):
         return self.base.casos[self.caso.sorteio.exemplo]
 
+    def mentira(self, qual):
+        """(tipo de contradição sorteado, o exemplo dele escrito no formato da resposta)"""
+        tipo, *trechos = self.d["mentiras"][qual]
+        return tipo, "\n".join(f'{self.d["rotulos"]["trecho"].replace("{n}", str(n))}: {t}' for n, t in enumerate(trechos, 1))
+
     # --- as etapas ---
     def etapa_crime(self, t, vez, recusados):
-        linhas, e = formato.crime(self.d), self.exemplo()
-        exemplo = formato.escrever({"crime": [e["crime"]], "fato": e["fatos"][:5], "segredo": [e["segredo"]], "minima": [e["penaMinima"]], "maxima": [e["penaMaxima"]],
-                                    "titulo": [self.base.nomes[self.caso.sorteio.exemplo]]}, linhas)
-        v = self.pedir(t, "crime", linhas, vez, recusados, exemplo, usados="; ".join(c["crime"] for c in self.base.casos.values()))
+        linhas = formato.crime(self.d)
+        exemplo, exemplo2 = (formato.escrever({"crime": [e["crime"]], "fato": e["fatos"][:5], "segredo": [e["segredo"]], "minima": [e["penaMinima"]], "maxima": [e["penaMaxima"]],
+                                               "titulo": [self.base.nomes[n]]}, linhas)
+                             for n in (self.caso.sorteio.exemplo, self.caso.sorteio.exemplo2) for e in (self.base.casos[n],))
+        v = self.pedir(t, "crime", linhas, vez, recusados, exemplo, exemplo2=exemplo2, usado=self.base.casos[self.caso.sorteio.objeto]["crime"])
         novo = {"fatos": v["fato"], **{k: v[k][0].rstrip(" .") for k in ("crime", "minima", "maxima", "titulo")}, "segredo": v["segredo"][0]}
         novo["crime"] = novo["crime"][0].lower() + novo["crime"][1:]
         t.achados += self.conferencia.crime({**self.dados, **novo})
-        t.achados += self.conferencia.geral([novo["crime"], novo["minima"], novo["maxima"], novo["segredo"], *novo["fatos"]], [novo["crime"], novo["minima"], novo["maxima"]], exemplo)
+        t.achados += self.conferencia.geral([novo["crime"], novo["minima"], novo["maxima"], novo["segredo"], *novo["fatos"]], [novo["crime"], novo["minima"], novo["maxima"]], exemplo + "\n" + exemplo2)
         # O título vai à parte: as maiúsculas dele não são nome de gente, mas o filtro vale igual.
         t.achados += [a for a in self.conferencia.geral([novo["titulo"]], []) if a.codigo != "nome_a_conferir"]
         t.valores = novo
@@ -195,7 +202,7 @@ class Criador:
         # O rótulo diz qual é a falsa. Na lista de rótulos da linha, a verdadeira vem primeiro, menos na sorteada.
         provas = [{"nome": n, "acusacao": a, "falsa": (qual == 0) == (i + 1 == s.falsa), "brecha": b}
                   for i, (n, a, b, qual) in enumerate(zip(v["prova"], v["acusacao"], v["brecha"], v["rotulo:prova"]))]
-        t.achados += self.conferencia.provas(provas) + self.conferencia.geral([p[k] for p in provas for k in ("nome", "acusacao", "brecha")], [], exemplo)
+        t.achados += self.conferencia.provas(provas, self.dados["crime"]) + self.conferencia.geral([p[k] for p in provas for k in ("nome", "acusacao", "brecha")], [], exemplo)
         t.valores = {"provas": provas}
 
     def etapa_narracao(self, t, vez, recusados):
@@ -205,21 +212,24 @@ class Criador:
         t.valores = {"paragrafos": v, "narracao": "\n".join(v)}
 
     def etapa_depoimento(self, t, vez, recusados):
-        c = self.pedir(t, "contradicao", formato.contradicao(self.d), vez, recusados, fatos=self.fatos())
+        tipo, exemplo_da_mentira = self.mentira(self.caso.sorteio.mentira)
+        c = self.pedir(t, "contradicao", formato.contradicao(self.d), vez, recusados, fatos=self.fatos(), tipo=tipo, exemploDaMentira=exemplo_da_mentira)
         exemplo = "\n".join(self.exemplo()["depoimento"])
         v = self.pedir(t, "depoimento", formato.carta("depoimento", c["trecho"]), vez, recusados, exemplo, fatos=self.fatos(), trechos="\n".join(c["trecho"]))["depoimento"]
-        t.achados += self.conferencia.depoimento(v, c["trecho"], self.dados, self.contradiz(t)) + self.conferencia.geral([*v, c["mentira"][0]], v, exemplo)
+        t.achados += self.conferencia.depoimento(v, c["trecho"], self.dados, self.contradiz(t)) + self.conferencia.geral([*v, c["mentira"][0]], v, exemplo + "\n" + exemplo_da_mentira)
         t.achados += self.conferencia.repetidas(v, self.dados["paragrafos"])
         t.valores = {"depoimento": v, "trechos": c["trecho"], "brecha": c["mentira"][0]}
 
     def etapa_oculta(self, t, vez, recusados):
         lado = self.caso.sorteio.lado
         textos = {k: "\n".join(v) if isinstance(v, list) else v for k, v in self.d["lados"][lado].items()}
+        if lado == "Contra": textos["lado"] += f' ({self.mentira(self.caso.sorteio.mentiraOculta)[0].rstrip(".")})'
         o = self.pedir(t, "oculta", formato.oculta(self.d, lado), vez, recusados, textos["exemplo"], fatos=self.fatos(), lado=textos["lado"], campos=textos["campos"])
         quem = o["quem"][0].rstrip(" .")
-        antes = 1 if lado == "Contra" else 2
-        v = self.pedir(t, "depoimentoOculto", formato.carta("texto", o["trecho"], antes, 1, 150), vez, recusados, fatos=self.fatos(), lado=textos["lado"], quem=quem, trechos="\n".join(o["trecho"]))["texto"]
-        nova = {"quem": quem, "entrada": o["entrada"][0], "texto": v, "chave": o["chave"][0], "lado": lado}
+        e = self.pedir(t, "entrada", formato.entrada(self.d), vez, recusados, quem=quem, palavra=cabeca(quem))
+        entrada = self.sem_a_palavra(e["entrada"][0], cabeca(quem), self.d["pedidos"]["entrada"])
+        v = self.pedir(t, "depoimentoOculto", formato.carta("texto", o["trecho"], 1, 1, 130, 2, False), vez, recusados, fatos=self.fatos(), lado=textos["lado"], quem=quem, palavra=cabeca(quem), trechos="\n".join(o["trecho"]))["texto"]
+        nova = {"quem": quem, "entrada": entrada, "texto": v, "chave": o["chave"][0], "lado": lado}
         t.achados += self.conferencia.oculta(nova, o["trecho"], self.dados, self.contradiz(t))
         t.achados += self.conferencia.geral([quem, nova["entrada"], nova["chave"], *v], [nova["entrada"], *v], textos["exemplo"])
         t.achados += self.conferencia.repetidas([nova["entrada"], *v], [*self.dados["paragrafos"], *self.dados["depoimento"]])
@@ -236,6 +246,13 @@ class Criador:
         t.achados += self.conferencia.finais(v["pergunta"], gancho, desfechos, self.dados)
         t.achados += self.conferencia.geral([*v["pergunta"], gancho, *desfechos.values()], list(desfechos.values()), exemplo + "\n" + ganchos)
         t.valores = {"perguntas": v["pergunta"], "gancho": gancho, "desfechos": desfechos}
+
+    @staticmethod
+    def sem_a_palavra(texto, palavra, exemplo):
+        """Tira da entrada a frase que diz quem é a testemunha, ou que veio do exemplo, se sobrar entrada. Mais barato do que pedir tudo de novo."""
+        boas = [f for f in frases(texto) if not re.search(rf"\b{palavra}(?:e?s)?\b", simples(f))
+                 and (simples(f) not in simples(exemplo) or "biombo" in simples(f) or "screen" in simples(f) or f == frases(texto)[0])]
+        return " ".join(boas) if len(boas) >= 2 else texto
 
     def fatos(self):
         return "\n".join("- " + f for f in self.dados["fatos"])

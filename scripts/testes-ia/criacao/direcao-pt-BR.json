@@ -4,9 +4,10 @@
     "",
     "# O tom",
     "- O narrador é sério, e o fato é absurdo. Ninguém no tribunal estranha o crime nem avisa que é piada.",
-    "- Ponha burocracia de verdade no lugar errado: boleto, fiador, carimbo, estágio, fila.",
+    "- Um absurdo só por caso: o crime. O resto do mundo é normal e reage ao crime com lógica, como uma repartição séria reagiria.",
+    "- Cada frase faz sentido sozinha, para quem nunca viu o caso, e decorre da anterior. Nada de imagem poética nem de coisa solta.",
     "- Cada passo é pior que o anterior, e o último quebra o padrão.",
-    "- Prefira o detalhe exato: \"taxa de sombra\" é melhor que \"outras cobranças\".",
+    "- Prefira o detalhe concreto e exato ao genérico: a hora, o cargo, o que estava escrito no papel.",
     "- Termine a frase na palavra engraçada. Nunca explique a piada.",
     "- Frases curtas, boas de ouvir em voz alta.",
     "",
@@ -21,11 +22,29 @@
     "- Chame quem é acusado de \"o réu\". O réu é uma pessoa e nunca é a testemunha."
   ],
   "rotulos": {
-    "crime": "CRIME", "fato": "FATO {n}", "segredo": "SEGREDO", "minima": "PENA MÍNIMA", "maxima": "PENA MÁXIMA", "titulo": "TÍTULO",
-    "verdadeira": "PROVA {n}, VERDADEIRA", "falsa": "PROVA {n}, FALSA", "acusacao": "PARECE MOSTRAR", "brecha": "BRECHA",
-    "trecho": "TRECHO {n}", "mentira": "CONTRADIÇÃO", "quem": "QUEM É", "entrada": "ENTRADA", "chave": "CHAVE",
-    "pergunta": "PERGUNTA {n}", "gancho": "INTERESSE DO JUIZ", "vitoria": "ABSOLVIDO", "penaMinima": "CUMPRIU A MÍNIMA", "penaMaxima": "CUMPRIU A MÁXIMA",
-    "recurso": "ABRE O RECURSO", "vitoriaNoRecurso": "GANHOU O RECURSO", "derrotaNoRecurso": "PERDEU O RECURSO"
+    "crime": "CRIME",
+    "fato": "FATO {n}",
+    "segredo": "SEGREDO",
+    "minima": "PENA MÍNIMA",
+    "maxima": "PENA MÁXIMA",
+    "titulo": "TÍTULO",
+    "verdadeira": "PROVA {n}, VERDADEIRA",
+    "falsa": "PROVA {n}, FALSA",
+    "acusacao": "PARECE MOSTRAR",
+    "brecha": "BRECHA",
+    "trecho": "TRECHO {n}",
+    "mentira": "CONTRADIÇÃO",
+    "quem": "QUEM É",
+    "entrada": "ENTRADA",
+    "chave": "CHAVE",
+    "pergunta": "PERGUNTA {n}",
+    "gancho": "INTERESSE DO JUIZ",
+    "vitoria": "ABSOLVIDO",
+    "penaMinima": "CUMPRIU A MÍNIMA",
+    "penaMaxima": "CUMPRIU A MÁXIMA",
+    "recurso": "ABRE O RECURSO",
+    "vitoriaNoRecurso": "GANHOU O RECURSO",
+    "derrotaNoRecurso": "PERDEU O RECURSO"
   },
   "pedidos": {
     "crime": [
@@ -36,22 +55,24 @@
       "Lugar: {cenario}.",
       "Tipo de absurdo: {absurdo}.",
       "",
-      "Os desenhos já existem, e quem joga vai vê-los. O crime é sobre o objeto e acontece nesse lugar, e a testemunha tem um motivo para estar ali.",
-      "Crimes que já existem, para não repetir nem imitar: {usados}.",
+      "Os desenhos já existem, e quem joga vai vê-los. O crime é sobre o objeto e acontece nesse lugar, e a testemunha tem um motivo para estar ali. O desenho serve para reconhecer as coisas: não descreva todos os detalhes dele, e use só um ou dois.",
+      "O crime \"{usado}\" já existe. O seu tem outra ação, bem diferente dessa.",
       "",
-      "Exemplo de outro caso, só para o tom:",
+      "Exemplo de outro caso, só para o tom. Não reaproveite nenhuma frase nem ideia dele:",
       "{exemplo}",
       "",
+      "{exemplo2}",
+      "",
       "Escreva o caso novo, uma linha para cada campo:",
-      "CRIME: o que o réu é acusado de fazer com o objeto, começando por um verbo no infinitivo, com até 12 palavras e sem ponto final",
+      "CRIME: o que o réu fez com o objeto, começando por um verbo no infinitivo, com até 9 palavras, simples de entender na hora e sem ponto final. A ação vem do tipo de absurdo pedido lá em cima",
       "FATO 1: o que o réu fez, onde e a que horas",
       "FATO 2: a consequência ridícula, em que ninguém se machuca",
       "FATO 3: o que a testemunha fazia ali e o que ela ganha acusando o réu",
       "FATO 4: um fato que ajuda o réu",
       "FATO 5: outro fato que ajuda o réu",
-      "SEGREDO: o que só o réu sabe e que nenhum fato acima conta; ele inverte os papéis: quem parecia mandar, obedece",
+      "SEGREDO: o motivo bobo e humano que levou o réu a fazer isso e que ele tem vergonha de contar; nenhum fato acima conta esse motivo. Uma ou duas frases curtas, leves, sem doença, acidente nem tristeza",
       "PENA MÍNIMA: um castigo bobo ligado ao crime, começando por um verbo, sem ponto final",
-      "PENA MÁXIMA: um castigo mais longo e mais ridículo, que não machuca nem prende, começando por um verbo, sem ponto final",
+      "PENA MÁXIMA: um castigo parecido, mas muito mais longo, que não machuca nem prende, começando por um verbo, sem ponto final",
       "TÍTULO: o nome do caso no cartaz, com até 6 palavras"
     ],
     "provas": [
@@ -60,7 +81,7 @@
       "O que aconteceu de verdade:",
       "{fatos}",
       "",
-      "Exemplo de outro caso, só para o tom:",
+      "Exemplo de outro caso, só para o tom. Não reaproveite nenhuma frase nem ideia dele:",
       "{exemplo}",
       "",
       "Escreva as 4 provas da acusação. São coisas que cabem numa mesa: papel, etiqueta, recibo, foto, objeto. Uma citação curta entre aspas deixa a prova mais engraçada.",
@@ -76,12 +97,12 @@
       "O que aconteceu de verdade:",
       "{fatos}",
       "",
-      "Exemplo de narração de outro caso, só para o tom:",
+      "Exemplo de narração de outro caso, só para o tom. Não reaproveite nenhuma frase nem ideia dele:",
       "{exemplo}",
       "",
-      "Escreva a narração que abre o julgamento, em 6 parágrafos curtos, um por linha, com 100 a 130 palavras no total:",
+      "Escreva a narração que abre o julgamento, em 6 parágrafos, um por linha. Cada um tem uma ou duas frases curtas, com até 22 palavras no total do parágrafo:",
       "a cena comum, com dia, hora e lugar; o absurdo que chega, tratado como normal; a escalada em três passos, com a quebra no fim; quem saiu prejudicado; o dedo que aponta para o réu; e o gancho: {testemunha} mandou um depoimento por escrito.",
-      "Conte a acusação, sem dizer se o réu é culpado ou inocente e sem contar os fatos que o ajudam. Números por extenso."
+      "Conte este crime, com este objeto e neste lugar, sem dizer se o réu é culpado ou inocente e sem contar os fatos que o ajudam. Números por extenso."
     ],
     "contradicao": [
       "O réu é acusado de {crime}.",
@@ -90,12 +111,10 @@
       "{fatos}",
       "",
       "{testemunha} vai mandar um depoimento contra o réu e vai mentir sem perceber que se entrega. Crie a contradição: duas frases dela que não podem ser verdade ao mesmo tempo. Quem só ouvir tem de notar.",
-      "Bons tipos: diz que viu, mas estava em outro lugar; diz que nunca faz uma coisa e conta que fez; dá um horário em que não podia estar ali.",
+      "Tipo da mentira: {tipo}",
       "",
       "Exemplo de outro caso, em que um peixe acusa um gato:",
-      "TRECHO 1: Eu nunca saio do aquário, nem para o Natal.",
-      "TRECHO 2: Segui o gato até a esquina e vi tudo de perto.",
-      "CONTRADIÇÃO: ele diz que nunca sai do aquário, mas conta que seguiu o gato até a esquina.",
+      "{exemploDaMentira}",
       "",
       "Escreva os dois trechos como a testemunha falaria, em primeira pessoa, de 6 a 18 palavras cada um, ligados à noite do crime e ao jeito dela. Em CONTRADIÇÃO, uma frase no formato \"diz que..., mas...\"."
     ],
@@ -105,10 +124,10 @@
       "O que aconteceu de verdade:",
       "{fatos}",
       "",
-      "Exemplo de depoimento de outro caso, só para o tom:",
+      "Exemplo de depoimento de outro caso, só para o tom. Não reaproveite nenhuma frase nem ideia dele:",
       "{exemplo}",
       "",
-      "Escreva o depoimento que {testemunha} mandou por carta, em primeira pessoa, um parágrafo por linha, com 70 a 110 palavras no total. É alguém arrogante, que se acha vítima.",
+      "Escreva o depoimento que {testemunha} mandou por carta, em primeira pessoa, um parágrafo por linha, com até 20 palavras em cada parágrafo. É alguém arrogante, que se acha vítima.",
       "Siga esta ordem: abertura com uma regra própria; a história de vida em frases curtas; uma defesa que piora a própria imagem; a acusação contra o réu; a despedida com uma última alfinetada.",
       "Na acusação, estes dois trechos entram exatamente assim, cada um no começo do seu parágrafo:",
       "{trechos}",
@@ -128,8 +147,16 @@
       "",
       "Escreva:",
       "QUEM É: só a coisa ou o bicho, com artigo, em até 6 palavras",
-      "ENTRADA: o que o narrador diz quando ela chega, de 20 a 35 palavras. Fale do biombo e da voz disfarçada e termine com uma piada que dá pista. Não diga o que ela é nem se vai ajudar ou acusar o réu",
       "{campos}"
+    ],
+    "entrada": [
+      "Num tribunal de comédia, uma testemunha secreta vai depor. Ela é {quem}, mas ninguém pode saber.",
+      "",
+      "Escreva o que o narrador diz quando ela chega, em 3 frases curtas, com 20 a 35 palavras no total: ela pediu sigilo; está atrás de um biombo, com a voz disfarçada; e uma última frase, séria, com um detalhe engraçado que dá uma pista.",
+      "Nunca escreva a palavra \"{palavra}\", nem diga o que ela é, nem se ela vai ajudar ou acusar o réu.",
+      "",
+      "Exemplo, em que a testemunha é o tapete da entrada:",
+      "ENTRADA: Uma testemunha pediu sigilo. Está atrás de um biombo, com a voz disfarçada. Todos limparam os pés ao passar por ela. Foi sem querer."
     ],
     "depoimentoOculto": [
       "O réu é acusado de {crime}.",
@@ -138,10 +165,12 @@
       "",
       "Atrás do biombo, com a voz disfarçada, fala {quem}. {lado}",
       "",
-      "Escreva o que ela diz, em primeira pessoa, em 5 parágrafos bem curtos, um por linha, com 50 a 80 palavras no total. A piada é o anonimato malfeito: ela quase se entrega, mas nunca diz o que é. Ela também não anuncia de que lado está.",
-      "Estes trechos entram exatamente assim, cada um no começo do seu parágrafo:",
+      "Escreva o que ela diz, em primeira pessoa, um parágrafo por linha, com até 16 palavras em cada um. Siga esta ordem:",
+      "- primeiro parágrafo: ela se gaba do disfarce, que é malfeito, sem contar nada do crime;",
+      "- depois, um parágrafo que começa exatamente com cada trecho abaixo, na ordem, e não repete o trecho em outro lugar:",
       "{trechos}",
-      "Números por extenso."
+      "- último parágrafo: uma queixa boba sobre estar atrás do biombo, e a despedida.",
+      "Ela quase se entrega, mas nunca escreve a palavra \"{palavra}\" nem diz de que lado está. Números por extenso."
     ],
     "finais": [
       "O réu é acusado de {crime}.",
@@ -155,21 +184,63 @@
       "Interesses que já teve em outros casos:",
       "{ganchos}",
       "",
-      "Exemplo de outro caso, só para o tom:",
+      "Exemplo de outro caso, só para o tom. Não reaproveite nenhuma frase nem ideia dele:",
       "{exemplo}",
       "",
       "Escreva:",
       "PERGUNTA 1 a PERGUNTA 5: perguntas curtas e absurdas que o juiz faz ao réu, cada uma sobre um detalhe diferente do caso",
       "INTERESSE DO JUIZ: o que mais chama a atenção deste juiz neste caso, pela mania dele, em uma frase",
       "E uma ou duas frases curtas do narrador para cada final, com a piada no fim:",
-      "ABSOLVIDO: o réu foi absolvido",
-      "CUMPRIU A MÍNIMA: o réu já cumprindo a pena mínima",
-      "CUMPRIU A MÁXIMA: o réu já cumprindo a pena máxima",
+      "ABSOLVIDO: a vida do réu depois de inocentado, sem pena",
+      "CUMPRIU A MÍNIMA: uma cena engraçada do réu cumprindo a pena mínima",
+      "CUMPRIU A MÁXIMA: uma cena engraçada do réu cumprindo a pena máxima",
       "ABRE O RECURSO: o que mudou no caso durante o intervalo",
-      "GANHOU O RECURSO: o réu foi absolvido no novo julgamento",
+      "GANHOU O RECURSO: o réu foi inocentado no novo julgamento, sem cumprir pena",
       "PERDEU O RECURSO: o réu perdeu de novo, e a situação piorou"
     ]
   },
+  "mentiras": [
+    [
+      "no TRECHO 1, a testemunha diz que não dava para ver nada (escuro, de costas ou de olhos fechados); no TRECHO 2, ela descreve um detalhe que só quem viu saberia.",
+      "Fiquei de costas para a rua a noite toda, sem ver nada.",
+      "O gato usava uma gravata verde, com uma mancha de leite."
+    ],
+    [
+      "no TRECHO 1, a testemunha diz que nunca sai de um lugar, longe do crime; no TRECHO 2, ela conta que estava bem ao lado do réu.",
+      "Eu nunca saio do aquário, nem para o Natal.",
+      "Segui o gato até a esquina e vi tudo de perto."
+    ],
+    [
+      "no TRECHO 1, a testemunha diz que dormiu o tempo todo; no TRECHO 2, ela conta o que viu acontecer naquela hora.",
+      "Dormi a tarde inteira, das duas às seis, sem acordar uma vez.",
+      "Às quatro em ponto, vi o gato abrir a janela."
+    ],
+    [
+      "no TRECHO 1, a testemunha diz que nunca tinha visto o réu; no TRECHO 2, ela conta um costume antigo dele.",
+      "Nunca vi esse gato antes na minha vida.",
+      "Toda sexta, há dez anos, ele me deve a mesma sardinha."
+    ],
+    [
+      "no TRECHO 1, a testemunha diz que só chegou quando tudo já tinha acabado, com essas palavras; no TRECHO 2, ela conta que viu o réu começar.",
+      "Cheguei quando já estavam varrendo o chão.",
+      "Vi o gato entrar, escolher a cadeira e começar tudo."
+    ],
+    [
+      "no TRECHO 1, a testemunha diz que, por princípio, nunca faz uma certa coisa; no TRECHO 2, ela conta que fez exatamente essa coisa naquele dia.",
+      "Eu jamais leio a correspondência dos outros.",
+      "Na carta que li do gato, a letra era horrível."
+    ],
+    [
+      "no TRECHO 1, a testemunha diz que estava sozinha, sem ninguém por perto; no TRECHO 2, ela repete o que alguém ao lado lhe disse naquela hora.",
+      "Eu estava sozinho, sem uma alma por perto.",
+      "A lagosta ao meu lado também viu e me cutucou."
+    ],
+    [
+      "no TRECHO 1, a testemunha diz que não ouviu nada (barulho demais ou ouvido ruim); no TRECHO 2, ela repete, palavra por palavra, o que o réu cochichou.",
+      "Com aquele barulho, não ouvi uma palavra a noite toda.",
+      "O gato cochichou, bem baixinho: \"hoje tem peixe\"."
+    ]
+  ],
   "lados": {
     "Contra": {
       "lado": "Ela acusa o réu, mas se contradiz dentro do próprio depoimento, e dá para notar só de ouvir.",
@@ -180,7 +251,6 @@
       ],
       "exemplo": [
         "QUEM É: o tapete da entrada",
-        "ENTRADA: Uma testemunha pediu sigilo. Está atrás de um biombo, com a voz disfarçada. Todos limparam os pés ao passar por ela. Foi sem querer.",
         "TRECHO 1: Passei a noite inteira enrolado, atrás da porta, sem ver nada.",
         "TRECHO 2: Vi o réu entrar às nove, de pata molhada.",
         "CHAVE: ela diz que passou a noite enrolada sem ver nada, mas conta que viu o réu entrar às nove."
@@ -194,7 +264,6 @@
       ],
       "exemplo": [
         "QUEM É: o tapete da entrada",
-        "ENTRADA: Uma testemunha pediu sigilo. Está atrás de um biombo, com a voz disfarçada. Todos limparam os pés ao passar por ela. Foi sem querer.",
         "TRECHO 1: Naquela noite, a única pata que passou por mim estava seca.",
         "CHAVE: ela confirma que a única pata que passou por ali naquela noite estava seca."
       ]
@@ -207,25 +276,40 @@
       ],
       "exemplo": [
         "QUEM É: o tapete da entrada",
-        "ENTRADA: Uma testemunha pediu sigilo. Está atrás de um biombo, com a voz disfarçada. Todos limparam os pés ao passar por ela. Foi sem querer.",
         "TRECHO 1: Passou uma pata, ou um guarda-chuva molhado; daqui de baixo é tudo igual.",
         "CHAVE: ela não sabe se quem passou foi uma pata ou um guarda-chuva molhado."
       ]
     }
   },
   "haContradicao": [
-    "Num jogo de tribunal, a mesma testemunha disse as duas frases abaixo. Elas se contradizem?",
-    "1 = sim: se uma é verdade, a outra não pode ser",
-    "2 = não: as duas podem ser verdade",
+    "Num jogo de tribunal, a mesma testemunha disse as duas frases abaixo, sobre o mesmo dia. Elas se contradizem?",
+    "Aqui, coisas e bichos falam, enxergam, trabalham e têm passado. Isso é normal e não é contradição. Frase sobre a vida, a profissão ou o passado da testemunha pode ser verdade junto com o que ela viu naquele dia.",
+    "Pense no que cada frase exige: onde a testemunha estava, se estava acordada, a que horas, o que podia ver ou saber, e o que ela diz que nunca faz.",
+    "Responda em duas linhas: um motivo de até 20 palavras e a conclusão.",
+    "",
     "Exemplos:",
-    "\"Eu nunca saio do aquário.\" / \"Segui o gato até a esquina.\" -> 1",
-    "\"Eu nunca saio do aquário.\" / \"O gato me olhou feio.\" -> 2",
-    "\"Dormi a noite toda.\" / \"Às três da manhã, vi o gato na janela.\" -> 1",
-    "\"Sou peixe de família.\" / \"O gato entrou às nove.\" -> 2",
-    "Responda só com o número.",
+    "\"Eu nunca saio do aquário.\" / \"Segui o gato até a esquina.\"",
+    "Quem nunca sai do aquário não pode ter ido até a esquina.",
+    "CONCLUSÃO: as duas não podem ser verdade",
+    "\"Eu nunca saio do aquário.\" / \"O gato me olhou feio.\"",
+    "O gato pode olhar feio para quem está no aquário.",
+    "CONCLUSÃO: as duas podem ser verdade",
+    "\"Só acordo às dez.\" / \"Às seis, o gato já miava na minha janela.\"",
+    "Quem só acorda às dez estava dormindo às seis e não podia ouvir o gato.",
+    "CONCLUSÃO: as duas não podem ser verdade",
+    "\"Sou peixe de família.\" / \"O gato entrou às nove.\"",
+    "Uma frase fala da origem dele e a outra fala do gato.",
+    "CONCLUSÃO: as duas podem ser verdade",
+    "\"Dormi a noite toda.\" / \"Nasci num rio e fui criado em cativeiro.\"",
+    "Uma frase fala daquela noite e a outra fala do passado dele.",
+    "CONCLUSÃO: as duas podem ser verdade",
     "",
     "\"{a}\" / \"{b}\""
   ],
+  "conclusoes": {
+    "contradiz": "CONCLUSÃO: as duas não podem ser verdade",
+    "naoContradiz": "CONCLUSÃO: as duas podem ser verdade"
+  },
   "correcao": "A sua tentativa anterior foi recusada. Escreva outra, do zero, corrigindo isto:",
   "correcoes": {
     "formato": "Preencha todos os campos, na ordem pedida.",
