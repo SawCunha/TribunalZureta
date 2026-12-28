@@ -93,7 +93,7 @@ namespace TribunalZureta
                 _linhas[i].Mover(0f, 18f * (1f - Animacao.Suave(Animacao.Salto(parte))));
             }
 
-            _juiz.Trocar(_relogio > InicioDoTexto && _relogio < InicioDoTexto + DuracaoDaFala && Mathf.Repeat(_relogio, 0.26f) < 0.14f);
+            _juiz.Abrir(_relogio > InicioDoTexto && _relogio < InicioDoTexto + DuracaoDaFala ? AberturaDaBoca.NoTempo(_relogio) : TamanhoDaBoca.Fechada);
             _juiz.Mexer(_relogio);
         }
     }

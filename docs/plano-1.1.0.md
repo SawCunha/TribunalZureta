@@ -21,6 +21,8 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 19, qualidade gráfica:** feito em 28/12/2026; compila, falta rodar os testes e o usuário comparar os vídeos.
+- **Item 13, ata do julgamento:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 23, resolução e modo de tela:** feito em 28/12/2026; compila, falta rodar os testes e trocar a tela de verdade.
 - **Item 24, conferir o PC e copiar diagnóstico:** feito em 28/12/2026; compila, falta rodar os testes e medir com a LLM.
 - **Item 20, som, conforto e acessibilidade:** feito em 28/12/2026; compila, falta rodar os testes e ouvir os sons.
@@ -35,10 +37,9 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | Item | Onde está | O que falta |
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
+| 27 | Ramo `wip/item-27` | Em andamento; conferir com a LLM fica para depois |
 | 28 | Ramo `wip/item-28` | Em andamento; as medidas esperam a placa livre |
-| 19 | Ramo `wip/item-19` | Em andamento |
 | 14 | Ramo `wip/item-14` | Em andamento |
-| 13 | Ramo `wip/item-13` | Em andamento |
 
 - **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
@@ -481,6 +482,14 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - A melhor fala do réu sai de `FatosParaResumo`, que já ordena as jogadas por interesse. A do juiz é a resposta àquela fala; hoje o jogo não guarda esse par, e precisa guardar.
 - O filtro de palavrão vale para a imagem, mesmo no modo livre.
 
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes**. Os PNG de exemplo foram gerados pelo jogo, no editor. Decisões do Claude:
+- **A solução do caso nunca sai na ata:** ficam fora as jogadas que a revelam e as falas com palavras do segredo, das brechas ou da testemunha oculta. Sem resposta liberada, sai "O escrivão preferiu não anotar." De 135 pares reais, 115 passaram. Uma paráfrase com palavras muito comuns ainda pode escapar.
+- **Sem palavrão**, mesmo no modo livre.
+- PNG de 1600x1200 em `atas/`, na pasta dos saves; nunca sobrescreve. A ata sai no idioma do julgamento.
+- O item 26 escolhe a fala por `FalasMarcantes`.
+
+**Falta ver:** Windows (orientação e cores da imagem), Vulkan, jogo compilado, atas de absolvição, Pena Suprema e recurso, a placa com 5 medalhas e a primeira ata da sessão, que chegou a 95 ms num quadro.
+
 ## 14. Vozes nativas
 **P1.** Em inglês, as vozes dos juízes erram 14% das palavras, contra 4% do narrador. Escolher uma voz nativa masculina e uma feminina por idioma, refazer os 20 tons e medir. O espanhol ainda nem foi medido.
 
@@ -711,19 +720,19 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 - [ ] O suavizador de bordas (MSAA) está desligado no URP. Ligar em 4x foi decidido em 28/12/2026 e é feito no item 28
 
 **Juízes**
-- [ ] **Piscar:** hoje, só testemunha e objeto piscam. O `traco.py` já sabe fechar os olhos (`fechado`); gerar `<expressao>-piscando.svg`. Quem usa máscara ou óculos escuros fica de fora
-- [ ] **Boca com três tamanhos**, conforme o volume da voz, no lugar de aberta e fechada
-- [ ] **Troca de expressão com amassadinho** de 0,15 s, em vez de corte seco
-- [ ] **Pose de pensar** enquanto a LLM escreve: olha para cima, com três pontinhos. Esconde a espera
+- [x] **Piscar:** hoje, só testemunha e objeto piscam. O `traco.py` já sabe fechar os olhos (`fechado`); gerar `<expressao>-piscando.svg`. Quem usa máscara ou óculos escuros fica de fora
+- [x] **Boca com três tamanhos**, conforme o volume da voz, no lugar de aberta e fechada
+- [x] **Troca de expressão com amassadinho** de 0,15 s, em vez de corte seco
+- [x] **Pose de pensar** enquanto a LLM escreve: olha para cima, com três pontinhos. Esconde a espera
 
 **Sala**
-- [ ] **Profundidade na abertura:** o cenário anda mais devagar que os móveis quando a câmera passeia
-- [ ] **Sombra chapada** embaixo da testemunha, do objeto e do Microfônio, para não parecerem colados
-- [ ] **Luz por momento:** a sala escurece um pouco na sentença, com foco no juiz; volta na absolvição
-- [ ] **Martelada com peso:** poeira, papéis que pulam e estrelinhas, além do tremor que já existe
-- [ ] **Absolvição e condenação:** confete na vitória, papel carimbado caindo na derrota
+- [x] **Profundidade na abertura:** o cenário anda mais devagar que os móveis quando a câmera passeia
+- [x] **Sombra chapada** embaixo da testemunha, do objeto e do Microfônio, para não parecerem colados
+- [x] **Luz por momento:** a sala escurece um pouco na sentença, com foco no juiz; volta na absolvição
+- [x] **Martelada com peso:** poeira, papéis que pulam e estrelinhas, além do tremor que já existe
+- [x] **Absolvição e condenação:** confete na vitória, papel carimbado caindo na derrota
 - A plateia é do item 8, que vem antes
-- [ ] **Testemunha reage** quando a contradição dela é apontada: encolhe e sua
+- [x] **Testemunha reage** quando a contradição dela é apontada: encolhe e sua
 
 **Regras**
 - Só `translate`, `scale`, `rotate` e troca de desenho, como hoje. Nada de textura pesada
@@ -732,6 +741,15 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 - Nenhum efeito tira o jogo da meta de quadros (30, item 28) com a LLM respondendo
 
 **Pronto quando** o usuário compara dois vídeos do mesmo trecho, antes e depois, e prefere o novo.
+
+**Situação:** feito em 28/12/2026, menos o MSAA, que é do item 28. Compila; **falta rodar os testes e ver tudo no jogo**: os vídeos e as prévias são montagens fora da Unity, com os desenhos reais. Decisões do Claude:
+- Piscar, pensar e boca são camadas pequenas por cima do desenho. Os SVG de personagens em `Resources` foram de 3,18 para 3,53 MB.
+- Não piscam os de rosto de peça: Automácio, Cronúncio, Dubitônio, Sortêncio e o Microfônio. **O usuário decide** se ficam assim (`SEM_PISCAR`, em `gerar_personagens.py`).
+- O fundo da abertura só anda mais devagar na horizontal: na vertical, a bambolina tapava o céu.
+- A testemunha só se assusta com a contradição dela, nunca com a testemunha oculta.
+- O carimbo subiu para o peito do juiz: a legenda o cobria.
+
+**Falta ver:** a comparação dos vídeos pelo usuário, o engasgo na troca de expressão, a memória e o pacote (item 18), e se o carimbo cabe com a fonte da Unity (a folga é de cerca de 9 px).
 
 ## 20. Som, conforto e acessibilidade
 **P1. [Usuário]** pediu mais qualidade; a lista foi sugerida pelo Claude e **[Aprovado]** inteira.

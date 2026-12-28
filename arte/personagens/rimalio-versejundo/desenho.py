@@ -23,7 +23,7 @@ def desenhar(exp, fala):
     c += olhos(474, 76, 46, 46, "fecha" if insp or sentenca else "bravo" if des else "calmo", pele, 15, (6, -6))
     c += sobr(394, 76, 20 if des else 6, -6 if des else -10 if not insp else 14, 44, 15) + nariz(pele, 586, .86, 0)
     c += "".join(por(forma("M0 -8 Q40 -30 70 -6 Q96 8 112 -30 Q118 24 74 26 Q30 26 0 10 Z", cab, 6), 500, 636, l * (16 if des else -6), .82, l < 0) for l in (-1, 1))
-    c += boca(664, "dentes" if des else "sorriso" if insp else "reto", fala, 38) + forma("M476 " + ("760" if fala else "734") + " Q500 716 524 " + ("760" if fala else "734") + " L500 826 Z", cab, 8)
+    c += boca(664, "dentes" if des else "sorriso" if insp else "reto", fala, 38) + forma("M476 " + pela_boca(fala, "734", "748", "760") + " Q500 716 524 " + pela_boca(fala, "734", "748", "760") + " L500 826 Z", cab, 8)
     c += "".join(cacho(x, y, 40, cab, "#7A5562") for x, y in ((380, 318), (450, 292), (550, 292), (620, 318)))
     c += forma("M300 268 Q250 130 480 110 Q760 100 740 250 Q700 300 520 280 Q380 270 330 312 Q306 300 300 268 Z", boina) + mancha("M734 250 Q746 130 600 116 Q680 170 650 278 Q710 276 734 250 Z", CARMIM) + traco("M496 110 Q500 80 520 66", 16) + traco("M340 220 Q380 160 470 150", 12, "#F0786A")
     c += por(forma("M0 0 Q-60 -90 -20 -210 Q50 -140 34 -20 Z", MENTA) + traco("M4 -4 Q-10 -100 -14 -180", 6, MENTA_ESC), 690, 230, 34)

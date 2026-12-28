@@ -45,7 +45,7 @@ namespace TribunalZureta
             if (!_pausado) _quadro?.AnimarLegenda(segundos);
             var trilha = _cena == null ? null : _cena.Trilha;
             if (trilha == null) return;
-            trilha.Voz = _temVoz && _motor.Nivel > NivelDaBoca;
+            trilha.Voz = _temVoz && _motor.Nivel > AberturaDaBoca.Silencio;
             trilha.Microfone = _gravando;
             trilha.Pausa = _pausado;
         }

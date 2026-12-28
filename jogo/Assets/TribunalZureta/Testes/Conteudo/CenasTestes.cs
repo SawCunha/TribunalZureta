@@ -91,6 +91,31 @@ namespace TribunalZureta.Testes
         }
 
         [Test]
+        public void TodaExpressao_TemAsBocas_EQuemNaoTemRostoDePecaPisca()
+        {
+            var dePeca = new[] { "automacio-parafuncio", "cronuncio-ponteirudo", "dubitonio-talvezes", "sortencio-dadivio" };
+            var atores = Ator.LerTodos(Resources.Load<TextAsset>("Dados/atores").text);
+            foreach (var quem in ServicoPerfil.LerCatalogo().Personagens)
+            {
+                foreach (var expressao in new[] { "calmo", atores[quem.Id].Agrada, atores[quem.Id].Irrita, "sentenca" })
+                    foreach (var camada in new[] { "", "-fala", "-boca-meia", "-boca-aberta" })
+                        Assert.IsNotNull(Resources.Load<VectorImage>($"Personagens/{quem.Id}/{expressao}{camada}"), $"{quem.Id}/{expressao}{camada}");
+                Assert.AreEqual(!dePeca.Contains(quem.Id), Resources.Load<VectorImage>($"Personagens/{quem.Id}/calmo-piscando") != null, quem.Id);
+                Assert.IsNotNull(Resources.Load<VectorImage>($"Personagens/{quem.Id}/calmo-pensando"), quem.Id);
+            }
+            foreach (var camada in new[] { "", "-fala", "-boca-meia", "-boca-aberta" })
+                foreach (var expressao in new[] { "calmo", "lendo" })
+                    Assert.IsNotNull(Resources.Load<VectorImage>($"Personagens/narrador/{expressao}{camada}"), expressao + camada);
+        }
+
+        [Test]
+        public void EfeitosDaSala_TemDesenho()
+        {
+            foreach (var nome in new[] { "sombra", "luz", "balao", "poeira", "papel", "estrela", "suor", "folha" })
+                Assert.IsNotNull(Resources.Load<VectorImage>("Comum/Efeitos/" + nome), nome);
+        }
+
+        [Test]
         public void TodoJuiz_TemHistoriaEmCadaIdioma()
         {
             foreach (var idioma in Textos.Idiomas)

@@ -12,16 +12,19 @@ namespace TribunalZureta
 
         public static string Pasta => Path.Combine(ServicoPerfil.Pasta, "registros");
 
-        public static void AbrirPasta()
+        public static void AbrirPasta() => AbrirPasta(Pasta);
+
+        /// <returns>False se a pasta não existe nem pôde ser criada.</returns>
+        internal static bool AbrirPasta(string pasta)
         {
-            var pasta = Pasta;
-            try { Directory.CreateDirectory(pasta); } // antes do primeiro registro ela ainda não existe
+            try { Directory.CreateDirectory(pasta); } // antes do primeiro arquivo ela ainda não existe
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
-                Debug.LogWarning("A pasta dos registros não pôde ser criada: " + e.Message);
-                return;
+                Debug.LogWarning("A pasta não pôde ser criada: " + e.Message);
+                return false;
             }
             Mostrar(pasta);
+            return true;
         }
 
         // O Windows abre o caminho direto; como endereço, ele erra os acentos do nome de usuário. O Linux só aceita endereço.

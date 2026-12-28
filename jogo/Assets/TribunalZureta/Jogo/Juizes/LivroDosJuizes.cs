@@ -177,7 +177,7 @@ namespace TribunalZureta
 
             var ficha = _fichas[_escolhido];
             if (!ficha.Encontrado) return;
-            ficha.Rosto.Trocar(_relogio < 1.1f && Mathf.Repeat(_relogio, 0.24f) < 0.13f);
+            ficha.Rosto.Abrir(_relogio < 1.1f ? AberturaDaBoca.NoTempo(_relogio) : TamanhoDaBoca.Fechada);
             ficha.Rosto.Mexer(_relogio);
         }
     }

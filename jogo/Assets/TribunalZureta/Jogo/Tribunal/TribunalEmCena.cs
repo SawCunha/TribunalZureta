@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -23,6 +24,7 @@ namespace TribunalZureta
         private const int ArtigoDaConsulta = 55; // proíbe ler o regulamento durante o julgamento
 
         [SerializeField] private AudioClip somDaAbertura, somDeVitoria, somDeDerrota, somDaPlateia, somDaMedalha;
+        [SerializeField] private VisualTreeAsset folhaDaAta;
         [SerializeField] private AudioClip marteloFraco, marteloMedio, marteloForte, plateiaMurmurio, plateiaRiso, plateiaAplauso;
         [SerializeField] private AudioClip musicaCalma, musicaTensa, musicaDoRecurso, musicaDaPenaSuprema;
 
@@ -31,6 +33,12 @@ namespace TribunalZureta
         private PecinhasDoCenario _vida;
         private PlateiaNaSala _plateia;
         private CarimboNaTela _carimbo;
+        private EfeitosDaSala _efeitos;
+        private PapeisDoDesfecho _papeis;
+        private RostoDoJuiz _rosto;
+        private VisualElement[] _fundo;
+        private readonly RostosNaMemoria _rostos = new RostosNaMemoria();
+        private readonly AberturaDaBoca _voz = new AberturaDaBoca();
         private int _marteladas, _quantasMarteladas;
         private ForcaDoMartelo _forca;
         private OpiniaoDaPlateia? _opiniao;
@@ -63,6 +71,18 @@ namespace TribunalZureta
         /// <summary>Quem abre e fecha a boca agora.</summary>
         internal Boca Falando { get; set; }
 
+        /// <summary>Volume da voz de quem fala, ou null se só há legenda.</summary>
+        internal float? NivelDaVoz { get; set; }
+
+        /// <summary>Para os efeitos, o pisca e os pontinhos de quem pensa.</summary>
+        internal bool Pausada { get; set; }
+
+        /// <summary>A LLM ainda escreve a fala do juiz.</summary>
+        internal bool Pensando { set => _efeitos.Pensando = value; }
+
+        /// <summary>Escurece a sala e deixa só o juiz no claro.</summary>
+        internal bool LuzNoJuiz { set => _efeitos.LuzNoJuiz = value; }
+
         protected override void Montar()
         {
             var catalogo = ServicoPerfil.LerCatalogo();
@@ -87,7 +107,8 @@ namespace TribunalZureta
             _martelo = Tela.Q("martelo");
             _cortinaEsq = Tela.Q("cortina-esq");
             _cortinaDir = Tela.Q("cortina-dir");
-            Tela.Q("cenario").style.backgroundImage = Boneco.Imagem($"Casos/{Partida.CasoId}/cenario");
+            _fundo = new[] { Tela.Q("cenario"), Tela.Q("vida") };
+            _fundo[0].style.backgroundImage = Boneco.Imagem($"Casos/{Partida.CasoId}/cenario");
             // Sem peça própria do caso, fica a comum, do Posicoes.uss.
             foreach (var peca in new[] { "bancada", "palanque", "mesa-provas", "bambolina" })
             {
@@ -105,18 +126,22 @@ namespace TribunalZureta
             _objeto.VestirCaso(Partida.CasoId, "objeto");
             _lugarDoJuiz = Tela.Q("juiz");
             _juiz = new Boneco(_lugarDoJuiz);
+            _rosto = new RostoDoJuiz(_lugarDoJuiz, _juiz);
             Expressar("calmo");
             _lugarDoNarrador = Tela.Q("narrador");
             _narrador = new Boneco(_lugarDoNarrador) { Movimento = Movimento.Respira };
             _narrador.VestirPersonagem("narrador", _roupaDoNarrador = "calmo");
+            _rostos.Preparar("narrador", "lendo");
             _lugarDoNarrador.style.display = DisplayStyle.None;
             _plateia = new PlateiaNaSala(Tela);
             _carimbo = new CarimboNaTela(Tela);
+            _efeitos = new EfeitosDaSala(Tela);
+            _papeis = new PapeisDoDesfecho(Tela);
             Falando = Boca.Ninguem;
             _chamouONarrador = _narradorEmPe = false;
             _narradorMudou = float.NegativeInfinity;
             _narradorSaiuDe = _alturaDoNarrador = NarradorEscondido;
-            foreach (var peca in new[] { _sala, _martelo, _cortinaEsq, _cortinaDir, _lugarDaTestemunha, _lugarDoObjeto, _lugarDoJuiz, _lugarDoNarrador }) peca.usageHints = UsageHints.DynamicTransform;
+            foreach (var peca in new[] { _sala, _martelo, _cortinaEsq, _cortinaDir, _lugarDaTestemunha, _lugarDoObjeto, _lugarDoJuiz, _lugarDoNarrador, _fundo[0], _fundo[1] }) peca.usageHints = UsageHints.DynamicTransform;
 
             var voltar = Tela.Q<Button>("voltar");
             voltar.clicked += AoCancelar;
@@ -180,6 +205,7 @@ namespace TribunalZureta
                     return;
                 }
                 var quadros = juizDoRecurso == null ? _dados.Abertura : _dados.Recurso;
+                LuzNoJuiz = false;
                 Recolher(true);
                 if (juizDoRecurso != null) Trilha.Passar(musicaDoRecurso);
                 else TocarNoLugar(somDaAbertura);
@@ -227,6 +253,7 @@ namespace TribunalZureta
             PorTrasDaCortina(() =>
             {
                 _desfecho.Mostrar(camadas, Partida.CasoId, suprema ? "Comum/Desfecho/suprema" : $"Casos/{Partida.CasoId}/desfecho-{nome}", _juizNaCena, venceu, noRecurso, Relogio);
+                _papeis.Cair(venceu, _efeitos.Relogio);
                 TocarNoLugar(venceu ? somDeVitoria : somDeDerrota);
                 mostrou.TrySetResult(true);
             });
@@ -239,6 +266,9 @@ namespace TribunalZureta
             _comandos.Mover(0f, recolhidos ? 240f : 0f);
             Bloquear(recolhidos);
         }
+
+        /// <summary>Carrega antes as expressões que quem julga vai usar.</summary>
+        internal void PrepararRostos(string juizId, Ator ator) => _rostos.Preparar(juizId, "calmo", ator.Agrada, ator.Irrita, "sentenca");
 
         /// <summary>Põe outro personagem da IA no lugar, sem cena: quem continua um recurso já viu a troca.</summary>
         internal void Sentar(string juizId)
@@ -262,6 +292,9 @@ namespace TribunalZureta
             _carimbo.Bater(carimbo, Relogio + AntesDaBatida);
             _plateia.Festejar(Relogio + AntesDaBatida + 0.1f);
         }
+
+        /// <summary>Apontaram uma contradição da testemunha: ela se encolhe com a martelada.</summary>
+        internal void AssustarTestemunha() => _efeitos.Assustar(AntesDaBatida);
 
         /// <param name="opiniao">Null tira a plateia da sala.</param>
         internal void MostrarPlateia(OpiniaoDaPlateia? opiniao)
@@ -290,6 +323,10 @@ namespace TribunalZureta
         /// <summary>Faz as medalhas caírem na placa que vai abrir. Uma lista vazia as tira de lá.</summary>
         internal void MostrarMedalhas(IEnumerable<Conquista> conquistas) => _medalhas.Mostrar(conquistas, Relogio);
 
+        /// <summary>A ata como imagem, desenhada fora da tela.</summary>
+        internal Task<(Texture2D Imagem, byte[] Pontos)> DesenharAtaAsync(ConteudoDaAta conteudo, CancellationToken sinal) =>
+            FolhaDaAta.DesenharAsync(GetComponent<PanelRenderer>().panelSettings, folhaDaAta, conteudo, sinal);
+
         internal void SairParaSelecao() => IrPara(Partida.CenaSelecao);
 
         /// <summary>Com uma placa na frente, nada atrás dela recebe seleção nem botão rápido.</summary>
@@ -302,7 +339,7 @@ namespace TribunalZureta
 
         /// <param name="expressao">Uma das que existem para ele em Resources/Personagens, como "calmo" ou "sentenca".</param>
         public void Expressar(string expressao) =>
-            _juiz.VestirPersonagem(_juizNaCena, expressao);
+            _rosto.Trocar(_juizNaCena, expressao, _efeitos?.Relogio ?? 0f);
 
         /// <summary>
         /// Chama o narrador para o canto da sala ou o manda embora. Só vale no quadro seguinte: quem termina uma leitura
@@ -368,7 +405,8 @@ namespace TribunalZureta
         {
             var chegou = Animacao.Mola(Animacao.Parte(relogio, _entrouATestemunha, 0.45f));
             _lugarDaTestemunha.Mover(0f, 420f * (1f - chegou));
-            _lugarDoObjeto.Mover(0f, -760f * (1f - Animacao.Quique(Animacao.Parte(relogio, _entrouOObjeto, 0.7f))));
+            var caiu = Animacao.Quique(Animacao.Parte(relogio, _entrouOObjeto, 0.8f));
+            _lugarDoObjeto.Mover(0f, -760f * (1f - caiu));
             _lugarDoJuiz.Mover(0f, 345f * (1f - Animacao.Mola(Animacao.Parte(relogio, _entrouOJuiz, 0.5f))));
 
             _testemunha.Mexer(relogio);
@@ -376,9 +414,13 @@ namespace TribunalZureta
             _objeto.Mexer(relogio + 0.7f);
             _objeto.Piscar(relogio + 2.1f);
             _juiz.Mexer(relogio * 0.8f);
-            var aberta = Mathf.Repeat(relogio, 0.24f) < 0.13f;
-            _juiz.Trocar(Falando == Boca.Juiz && aberta);
-            AnimarNarrador(relogio, Falando == Boca.Narrador && aberta);
+            var boca = Falando == Boca.Ninguem ? _voz.Calar() : NivelDaVoz != null ? _voz.Ouvir(NivelDaVoz.Value, segundos) : AberturaDaBoca.NoTempo(relogio);
+            _juiz.Abrir(Falando == Boca.Juiz ? boca : TamanhoDaBoca.Fechada);
+            _juiz.Pensar(_efeitos.Pensando);
+            _juiz.Piscar(_efeitos.Relogio);
+            AnimarNarrador(relogio, Falando == Boca.Narrador ? boca : TamanhoDaBoca.Fechada);
+            _efeitos.Animar(Pausada ? 0f : segundos, chegou, caiu, _narradorEmPe || _lugarDoNarrador.style.display == DisplayStyle.Flex ? 1f - _alturaDoNarrador / NarradorEscondido : 0f);
+            _rosto.Animar(_efeitos.Relogio);
             if (_plateia.Animar(relogio)) Tocar(somDaPlateia);
             _carimbo.Animar(relogio);
             _vida.Animar(relogio);
@@ -387,8 +429,9 @@ namespace TribunalZureta
             _cortinaDir.Escalar(1f + vento * Mathf.Sin(relogio * 0.9f + 1.4f), 1f);
             Trilha?.Atualizar(segundos);
             _abertura.Animar(relogio);
-            _abertura.Filmar(_sala, Martelar(relogio));
+            _abertura.Filmar(_sala, _fundo, Martelar(relogio));
             _desfecho.Animar(relogio);
+            _papeis.Animar(_efeitos.Relogio);
             _medalhas.Animar(relogio);
 
             _livro.Animar(segundos);
@@ -401,7 +444,7 @@ namespace TribunalZureta
             Acoes.Atualizar();
         }
 
-        private void AnimarNarrador(float relogio, bool bocaAberta)
+        private void AnimarNarrador(float relogio, TamanhoDaBoca boca)
         {
             if (_narradorEmPe != _chamouONarrador)
             {
@@ -416,7 +459,7 @@ namespace TribunalZureta
             _alturaDoNarrador = Mathf.LerpUnclamped(_narradorSaiuDe, _narradorEmPe ? 0f : NarradorEscondido, _narradorEmPe ? Animacao.Mola(parte) : Animacao.Suave(Animacao.Salto(parte)));
             _lugarDoNarrador.Mover(0f, _alturaDoNarrador);
             _narrador.Mexer(relogio * 0.8f);
-            _narrador.Trocar(bocaAberta);
+            _narrador.Abrir(boca);
         }
 
         // Levanta devagar, bate de uma vez, e a sala sente. Só para cima, e pouco: o balcão sobra 5 px embaixo da tela.
@@ -429,17 +472,18 @@ namespace TribunalZureta
             if (_marteladas < _quantasMarteladas && relogio >= batida)
             {
                 _marteladas++;
+                _efeitos.Bater(_forca);
                 Tocar(_forca == ForcaDoMartelo.Forte ? marteloForte : _forca == ForcaDoMartelo.Medio ? marteloMedio : marteloFraco);
             }
             if (MenosMovimento.Ligado) return 0f;
             var desde = _marteladas == 0 ? 1f : relogio - _primeiraMartelada - (_marteladas == 1 ? 0f : EntreMarteladas);
-            return desde < 0.25f ? -5f * (1f - desde * 4f) * Mathf.Abs(Mathf.Cos(desde * 60f)) : 0f;
+            return desde < 0.25f ? -5f * (1f - desde * 4f) * Mathf.Abs(Mathf.Cos(desde * 24f)) : 0f;
         }
 
         private static float Levantado(float relogio, float batida)
         {
             var falta = batida - relogio;
-            return falta < 0f || falta > 0.3f ? 0f : falta > 0.07f ? Animacao.Suave((0.3f - falta) / 0.23f) : falta / 0.07f;
+            return falta < 0f || falta > 0.3f ? 0f : falta > 0.1f ? Animacao.Suave((0.3f - falta) / 0.2f) : falta / 0.1f;
         }
     }
 }

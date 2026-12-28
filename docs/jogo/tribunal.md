@@ -108,6 +108,8 @@ Na cena, `TribunalEmCena.Acoes.Ligar(AcaoRapida.X, metodo)` acende um botão da 
 
 **Na tela:** `Jogo/Tribunal/JulgamentoEmCena.cs` conduz a partida do começo ao resultado e `QuadroDoJulgamento.cs` mostra legenda, painel do juiz, papéis e perguntas. O tribunal só julga se `Partida.Depoimento` vier preenchido pela seleção. Voz de cada um, expressão e o que agrada ou irrita ficam em `Resources/Dados/atores.json`; as vozes de lá são provisórias. A IA julga no idioma do jogo; um julgamento guardado continua no idioma em que começou, e a tela avisa. Nos testes, `JulgamentoEmCena.CriarMotor` troca a IA por uma de mentira.
 
+**Ata do julgamento:** na placa de resultado, "Ver a ata" mostra uma folha com o caso, a sentença, a melhor fala do réu e a resposta que ela teve, e "Guardar imagem" salva um PNG em `atas/`. Ela é feita para quem ainda não jogou: `SigiloDoCaso` barra palavrão, a solução do caso, o segredo e a testemunha oculta, e na dúvida barra. `FalasMarcantes` é o único lugar que escolhe falas; as respostas do juiz ficam em `SessaoDoTribunal.Respostas`.
+
 **Pausa:** Esc ou voltar abre "Julgamento em pausa" (`JulgamentoEmPausa.cs`). Param a voz, a legenda e o relógio do silêncio; a LLM e a transcrição terminam por trás, e o que trouxerem espera. Tempo de partida se mede com `Agora`, nunca com `Time.realtimeSinceStartup`, e quem abre placa ou começa fala nova chama `EsperarPausaAsync` antes.
 
 **Falar de novo e Conversa** (`JulgamentoComHistorico.cs`): depois da transcrição, o jogador tem 2 segundos para repetir, sem gastar a fala nem contar silêncio. A ação Conversa (tecla H) mostra o que já foi dito.
@@ -115,6 +117,8 @@ Na cena, `TribunalEmCena.Acoes.Ligar(AcaoRapida.X, metodo)` acende um botão da 
 **Música e sons** (`TrilhaDoJulgamento.cs`): a versão calma e a tensa tocam juntas, e a passagem segue só a paciência. Nenhum som pode seguir algo que o jogo esconde, como o lado da testemunha oculta. Tudo abaixa enquanto alguém fala e quase some com o microfone aberto. Martelo fraco em aberturas e broncas, médio na boa jogada e forte na sentença.
 
 **Primeira partida guiada:** `GuiaDaPartida` decide qual aviso serve agora, e `JulgamentoGuiado.cs` o lê na voz do Microfônio. Chame `GuiarAsync` só entre falas, com a vez do réu fechada. O guia ensina que existem prova falsa e furo no depoimento, mas nunca diz quais. Modo que não passe por `Perfil.RegistrarJulgamento` precisa chamar `Perfil.EncerrarGuia` no fim.
+
+**Efeitos da sala** (`Jogo/Tribunal/Efeitos/`): sombras, luz da sentença, balão de quem pensa, o que o martelo levanta, susto da testemunha e papéis do desfecho. As peças são criadas uma vez, usam `EfeitosDaSala.Relogio`, que para na pausa, e têm versão parada para `MenosMovimento`. A testemunha só se assusta com a contradição dela. O tamanho da boca vem do volume da voz (`AberturaDaBoca`). O carimbo precisa caber entre o painel e a legenda cheia, nos três tamanhos de letra.
 
 **Plateia e carimbo:** a plateia, à direita, mostra o que sairia se a sentença fosse agora: a favor (absolvição), dividida (pena mínima) ou contra. A conta é de `Plateia.Opiniao`, refeita pelo diário, e no recurso só vale o que se ganhou nele. O ganho com a testemunha oculta fica guardado até o réu ganhar outra coisa, e as jogadas com ela nunca geram carimbo, som nem pisca: senão a tela contaria de que lado ela está. A boa jogada bate um carimbo (`Carimbos.De` e `TribunalEmCena.Festejar`); a falta faz piscar o medidor que piorou. Efeito novo deve consultar `MenosMovimento.Ligado`.
 

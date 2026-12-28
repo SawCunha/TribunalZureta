@@ -84,3 +84,38 @@
     top: 962px;
     left: 1620px;
 }
+
+.balao-ponto {
+    position: absolute;
+    top: 34px;
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    background-color: var(--tinta);
+}
+
+.confete {
+    border-width: 3px;
+    border-color: var(--tinta);
+    border-radius: 4px;
+}
+
+.confete--0 {
+    background-color: var(--menta);
+}
+
+.confete--1 {
+    background-color: var(--ouro);
+}
+
+.confete--2 {
+    background-color: var(--perigo);
+}
+
+.confete--3 {
+    background-color: var(--creme);
+}
+
+.confete--4 {
+    background-color: #6BB6EE;
+}

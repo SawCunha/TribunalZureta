@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Ata.uss" />
+    <ui:VisualElement name="ata-fundo" class="ata-fundo">
+        <ui:VisualElement name="ata-previa" class="ata-previa" picking-mode="Ignore" />
+        <ui:VisualElement class="ata-lado" picking-mode="Ignore">
+            <ui:Label text="#ata.titulo" class="ata-titulo" picking-mode="Ignore" />
+            <ui:Label name="ata-recado" class="ata-recado" picking-mode="Ignore" />
+            <ui:Button name="ata-guardar" text="#ata.guardar" class="botao ata-botao" />
+            <ui:Button name="ata-pasta" text="#ata.pasta" class="botao ata-botao" />
+            <ui:Button name="ata-voltar" text="#menu.voltar" class="botao ata-botao" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

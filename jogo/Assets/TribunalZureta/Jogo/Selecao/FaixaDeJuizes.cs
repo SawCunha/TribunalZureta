@@ -102,7 +102,7 @@ namespace TribunalZureta
             for (var i = 0; i < _aqui.Count; i++)
             {
                 var falando = i == _escolhido && relogio - _trocou < 1.1f;
-                _aqui[i].Rosto.Trocar(falando && Mathf.Repeat(relogio, 0.24f) < 0.13f);
+                _aqui[i].Rosto.Abrir(falando ? AberturaDaBoca.NoTempo(relogio) : TamanhoDaBoca.Fechada);
                 if (i == _escolhido) _aqui[i].Rosto.Mexer(relogio);
             }
         }
