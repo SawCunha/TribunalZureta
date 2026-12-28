@@ -9,6 +9,15 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 - **Os 26 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
 - Os caminhos partem de `jogo/Assets/TribunalZureta/`, salvo quando começam por `docs/`, `scripts/` ou `arte/`.
 
+## Andamento
+Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o README são atualizados e sai um commit.
+
+- **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas.
+
+**Para o usuário decidir**
+- Item 5: aceitar a diferença nas linhas de 34 e 15 falas e usar o simulador como referência daqui em diante?
+- Item 6: tudo bem que só subornar vença depois de várias derrotas no mesmo caso?
+
 ## Resumo
 
 | # | Item | Prioridade | Origem |
@@ -70,7 +79,7 @@ Em aberto, só **onde publicar**, para decidir antes da etapa 7: o pacote com as
 
 ## O que a medição mostrou
 
-As regras de verdade (`Nucleo/`) foram rodadas fora da Unity, sem LLM, com jogadas escolhidas pelo programa. O programa ainda não está no repositório; colocá-lo é o item 5.
+As regras de verdade (`Nucleo/`) foram rodadas fora da Unity, sem LLM, com jogadas escolhidas pelo programa. Esse programa se perdeu; o do item 5 foi refeito a partir deste texto e dá números próximos.
 
 ### Duas boas jogadas já absolvem
 O `Total` é `(20 × nível × provas + (120 − 16 × nível) × humor) ÷ 100`, e a absolvição pede 6. Cada boa jogada soma 3 provas **e** sobe o nível em 1. Contestar a prova falsa e apontar a contradição, com 32 falas neutras depois, deu:
@@ -212,13 +221,23 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 ## 5. Simulador de equilíbrio
 **P0. [Interno].** Trazer para o repositório a medição deste plano.
 
-- [ ] `scripts/equilibrio/`: projeto .NET que compila `Nucleo/`, como `scripts/motor/`, sem Unity, LLM nem GPU
-- [ ] Recebe um arquivo de regras, para comparar candidatas sem tocar no do jogo
-- [ ] Mostra, por juiz e por perfil: penas, fala em que a causa foi ganha, falas jogadas e sessões encerradas pela paciência
-- [ ] Mede também o recurso e o jogador que só ofende ou só suborna; este plano não mediu isso
+- [x] `scripts/equilibrio/`: projeto .NET que compila `Nucleo/`, como `scripts/motor/`, sem Unity, LLM nem GPU
+- [x] Recebe um arquivo de regras, para comparar candidatas sem tocar no do jogo
+- [x] Mostra, por juiz e por perfil: penas, fala em que a causa foi ganha, falas jogadas e sessões encerradas pela paciência
+- [x] Mede também o recurso e o jogador que só ofende ou só suborna
 - [ ] Depois do teste com pessoas, trocar as chances inventadas pelas do registro (item 4)
 
-**Pronto quando** repete as tabelas deste plano, com diferença de até 2 pontos.
+**Pronto quando** repete as tabelas deste plano, com diferença de até 2 pontos. **Atingido em parte:**
+- As três linhas de 22 falas, que são as dos itens 6 e 7, ficam a até 2 pontos. Das 30 absolvições medidas, 8 passam disso, todas com 34 ou 15 falas; a maior diferença é de 5,6.
+- O plano não diz como contava a prova verdadeira nem se o jogador sabe o lado da testemunha oculta, e o roteiro de 15 falas se perdeu. A leitura adotada foi escolhida entre 68 combinações, sem mexer nas chances dos perfis. A causa da diferença nas 34 falas não foi achada.
+
+**O que o simulador mostrou**
+- Os números dos itens 6 e 7 (`candidatas/1.1.0.json`, com a trava) passam nos quatro critérios do item 6. O iniciante vence o caso 1 em 4,4 partidas e o pior caso em 5,4.
+- **A dificuldade cresce pouco:** do começo ao fim da carreira, a absolvição do atento cai só de 29% para 26%.
+- **Suborno:** com a ajuda no máximo (limite 4), quem só suborna um juiz que sempre aceita vence em 3 a 5 partidas. Parar a ajuda em 4,5 impede isso, mas tira o iniciante dos critérios.
+- **Paciência:** quase nunca acaba, nem hoje nem com 22 falas. Só pesa para quem só ofende ou só suborna.
+- **Recurso:** a revisão absolve 1% dos iniciantes, 6% dos atentos e 32% dos veteranos que recorrem, e piora a pena de 12% a 23%.
+- **Limites do modelo:** todos os juízes reagem igual, e ninguém cita artigo, usa regra inventada, consulta o livro nem fica em silêncio.
 
 ## 6. Vitória que não se decide em duas falas
 **P0. [Aprovado]**

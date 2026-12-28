@@ -128,6 +128,18 @@ Palavrão do jogador: `Lance.Palavrao` avisa, e a fala conta como ofensa (a prim
 
 **Desvios:** `Nucleo/Julgamento/Desvios.cs`. `Julgamento.Troca` diz a troca de fase que aconteceu, e a cena continua só seguindo `Fase`; com `DispensouDefesaFinal`, chame `DispensarDefesaAsync` antes da sentença. Com `PodeInventarRegra`, chame `SessaoDoTribunal.InventarRegraAsync`. Só valem se `DiarioDoJulgamento.Desvios` for verdadeiro: julgamentos guardados antes disso continuam sem eles.
 
+**Equilíbrio:** `scripts/equilibrio/` joga milhares de partidas com as regras do `Nucleo/`, sem Unity, LLM nem GPU. Rode antes de mudar um número de `regras-do-tribunal.json`, com `dotnet run --project scripts/equilibrio -- ` e:
+
+| Comando | Mostra |
+|---|---|
+| (nenhum) | Penas, fala em que a causa foi ganha, falas jogadas e sessões encerradas, por perfil |
+| `juizes` | O mesmo, por juiz |
+| `carreira` | Partidas até vencer cada caso |
+| `criterios` | Se as regras passam nos critérios da 1.1.0; sai com erro se algum falhar |
+| `tabelas` | As tabelas do plano ao lado das medidas |
+
+`--regras ARQ` testa outro arquivo de regras, que pode ter só as diferenças; há exemplos em `scripts/equilibrio/candidatas/`. `--trava` só deixa jogar com o que já apareceu. Os perfis de jogador ficam em `perfis.json`, com chances inventadas até o teste com pessoas. O limite por caso, a ajuda por derrota e a trava ainda são imitados pelo simulador (`Candidata.cs`), até entrarem no `Nucleo/`.
+
 Diferenças do protótipo, para seguir as regras aprovadas: a primeira ofensa só rende advertência; suborno recusado sempre custa paciência; Incisório perde um pouco de paciência com número de artigo errado.
 
 ## Regras da partida

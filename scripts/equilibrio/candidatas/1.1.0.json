@@ -1,0 +1,17 @@
+{
+  "balanco": {
+    "falas": 22,
+    "absolve": 7,
+    "absolvePorCaso": {
+      "07-sofa-velocidade": 6, "17-susto-reflexo": 6, "20-camisa-sem-nota": 6,
+      "14-guarda-chuva": 8, "16-abacaxi-advogado": 8, "18-eco-opiniao": 8, "19-folga-ferro": 8
+    },
+    "ajudaPorDerrota": { "desconto": 1, "minimo": 4 }
+  },
+  "roteiro": {
+    "provasEAssuntos": [2, 4, 6, 8, 11, 13, 16, 18, 20],
+    "depoimento": [7],
+    "testemunhaOculta": [9, 10, 12]
+  },
+  "desvios": { "trocaDeFase": { "falasDoCorte": [17, 19] }, "regraInventada": { "intervalo": 5 } }
+}

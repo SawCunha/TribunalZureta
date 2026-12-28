@@ -72,6 +72,12 @@ As vozes são geradas por IA, a partir das que vêm com o ZONOS3-Mini.
 ~/Unity/Hub/Editor/6000.7.1f1/Editor/Unity -batchmode -runTests -projectPath "$PWD/jogo" -testPlatform EditMode -testResults /tmp/edit.xml -logFile /tmp/edit.log
 ```
 
+**Simular o equilíbrio**, com milhares de partidas em segundos, sem Unity nem IA:
+
+```bash
+dotnet run --project scripts/equilibrio
+```
+
 **Gerar o jogo** para Linux e Windows, em `dist/` ([detalhes](docs/tecnico/compilar.md)):
 
 ```bash
@@ -89,7 +95,7 @@ O pacote completo de Windows precisa ser gerado num Windows, por causa da voz; e
 | `jogo/` | Projeto da Unity |
 | `arte/` | Scripts que geram a arte, a música e os efeitos, com uma pasta por caso e por personagem |
 | `docs/` | `jogo/` (regras), `casos/`, `personagens/`, `tecnico/` e o plano |
-| `scripts/` | Instalação, geração do jogo, protótipo por texto e testes da IA |
+| `scripts/` | Instalação, geração do jogo, protótipo por texto, testes da IA e simulador de equilíbrio |
 | `licencas/` | Licenças das IAs, bibliotecas e fontes |
 
 Comece por [docs/plano.md](docs/plano.md) para ver o que falta, [docs/jogo/tribunal.md](docs/jogo/tribunal.md) para as regras e [docs/tecnico/motor.md](docs/tecnico/motor.md) para a IA.

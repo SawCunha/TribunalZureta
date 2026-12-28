@@ -1,0 +1,9 @@
+{
+  "balanco": { "falas": 15 },
+  "roteiro": {
+    "provasEAssuntos": [1, 3, 4, 5, 8, 9, 11, 12, 14],
+    "depoimento": [6],
+    "testemunhaOculta": [7, 10]
+  },
+  "desvios": { "trocaDeFase": { "falasDoCorte": [12, 13] }, "regraInventada": { "intervalo": 4 } }
+}

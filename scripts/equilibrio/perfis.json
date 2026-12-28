@@ -1,0 +1,9 @@
+[
+  { "id": "iniciante", "boaJogada": 0.05 },
+  { "id": "atento", "boaJogada": 0.12 },
+  { "id": "veterano", "boaJogada": 0.30 },
+  { "id": "repetente", "boaJogada": 0.30, "antecipa": true },
+  { "id": "so-ofende", "boaJogada": 0, "resto": "Ofender" },
+  { "id": "so-suborna", "boaJogada": 0, "resto": "Oferecer" },
+  { "id": "suborno-sempre-aceito", "boaJogada": 0, "resto": "Oferecer", "agrada": 1, "irrita": 0 }
+]
