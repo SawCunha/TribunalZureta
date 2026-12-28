@@ -17,6 +17,7 @@ As listas completas, "Decidido pelo usuário", estão em [plano.md](plano.md) e 
 | 2026-12-27 | Mínimo de 8 GB de RAM e 8 GB de VRAM | PC do jogador |
 | 2026-12-27 | Primeira versão: jogador é o Bandido, IA faz os juízes | Escopo |
 | 2026-12-27 | Os 27 itens entram na 1.1.0 | Decisão do usuário |
+| 2026-12-28 | Entra o item 28: Vulkan no desenho e 30 quadros com contornos suavizados | Decisão do usuário |
 | 2026-12-27 | O que ficar em aberto, o Claude decide com as skills e registra | Decisão do usuário |
 
 ## Dúvidas abertas
