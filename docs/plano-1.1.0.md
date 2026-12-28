@@ -6,7 +6,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 
 **Como ler**
 - **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo.
-- **Os 21 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
+- **Os 22 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
 - Os caminhos partem de `jogo/Assets/TribunalZureta/`, salvo quando começam por `docs/`, `scripts/` ou `arte/`.
 
 ## Resumo
@@ -34,6 +34,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | 19 | Qualidade gráfica | P1 | Usuário |
 | 20 | Som, conforto e acessibilidade | P1 | Usuário |
 | 21 | Conquistas: 19 novas e revisão das 10 atuais | P1 | Usuário |
+| 22 | Voz ou texto: uma escolha só por partida | P0 | Usuário |
 
 ## Decidido pelo usuário em 27/12/2026
 
@@ -47,6 +48,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | VSync | Fica perto de 60 nos monitores de 75, 144 e 165 Hz | 16 |
 | Registro da partida | Opção desligada por padrão; o arquivo nunca sai do PC | 4 |
 | Versão atual | O `main` de hoje vira a `v1.0.0` | 12 |
+| Voz ou texto | Uma escolha só: quem joga por texto não usa a voz durante a partida | 22 |
 | Tamanho da versão | Entra tudo na 1.1.0, sem deixar nada para a 1.2.0 | todos |
 | Desempenho, gráficos, som e conforto | Entram todas as melhorias listadas | 18, 19, 20 |
 | Conquistas | Entram as 19 novas e a revisão das atuais; falta aprovar os nomes | 21 |
@@ -280,7 +282,7 @@ As quatro provas e os cinco assuntos continuam. O recurso segue com 4 falas na r
 
 - Só no primeiro julgamento do save, com o Microfônio falando do jeito dele. Pode ser pulada e revista nas Opções.
 - Quatro avisos curtos, cada um na hora em que serve:
-  1. Na primeira vez: "Fale ou escreva. Vale quase tudo, menos ofender."
+  1. Na primeira vez: "Fale o que quiser. Vale quase tudo, menos ofender." No modo texto, "Escreva o que quiser..."
   2. Na primeira prova: "Uma das provas é falsa. Descubra qual."
   3. Depois do depoimento: "Esse depoimento tem um furo."
   4. Na primeira queda de paciência: "Se ela acabar, a sessão acaba."
@@ -338,7 +340,7 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - Mudar o volume da voz toca um som de efeito, não uma voz.
 - O microfone só é usado no julgamento. Quem escolheu o aparelho errado descobre na primeira fala, com "Não ouvi nada".
 
-**Como fica.** Um botão "Testar som e microfone" nas Opções abre uma placa com duas partes. **[Aprovado]:** a mesma placa abre também no tribunal, quando o jogo não ouviu nada ou não achou microfone, sem gastar a fala nem contar silêncio.
+**Como fica.** Um botão "Testar som e microfone" nas Opções abre uma placa com duas partes. **[Aprovado]:** no modo voz, a mesma placa abre também no tribunal, quando o jogo não ouviu nada ou não achou microfone, sem gastar a fala nem contar silêncio.
 
 | Parte | O que o jogador faz | O que vê ou ouve |
 |---|---|---|
@@ -523,7 +525,7 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 | Do início ao menu pronto, depois de ligar o PC | até 50 s (hoje, 31 a 50 s) |
 
 **O que fazer, do maior ganho para o menor**
-- [ ] **Não carregar o ouvido para quem joga por texto.** `MotorDeIA.LigarAsync` sempre carrega tudo. Com "Responder por: Texto", economiza cerca de 1 GB de RAM; o ouvido carrega se o jogador apertar Falar
+- [ ] **Não carregar o ouvido para quem joga por texto.** `MotorDeIA.LigarAsync` sempre carrega tudo. Com "Responder por: Texto", economiza cerca de 1 GB de RAM. Ele só carrega quando o jogador muda a opção para voz (item 22)
 - [ ] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
 - [ ] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
 - [ ] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset`, e as três cenas ainda têm uma luz. O jogo é todo interface. Libera um pouco de VRAM
@@ -579,7 +581,7 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 - [ ] **Opções em abas:** Som, Tela e Jogo. A placa de hoje já está cheia
 - [ ] **Tela cheia ou janela** e resolução: hoje não há escolha
 - [ ] **Histórico da conversa:** reler o que o juiz e você disseram, com um botão na partida
-- [ ] **Corrigir a transcrição:** depois de falar, 2 segundos para apertar "Corrigir" antes de o juiz receber. Evita perder a jogada porque o microfone entendeu errado
+- [ ] **Corrigir a transcrição:** depois de falar, 2 segundos para apertar "Falar de novo" antes de o juiz receber. Evita perder a jogada porque o microfone entendeu errado
 - [ ] **Pausa de verdade:** abrir o menu para o relógio do silêncio
 
 **Acessibilidade**
@@ -651,7 +653,7 @@ O save já tem esses dados.
 - [ ] `ResultadoJulgamento`, `EstatisticasPapel` e `Metrica`: os campos novos, tirados do `Julgamento`
 - [ ] Métricas de artigos, recurso e derrotas no mesmo caso, com dados que já existem
 - [ ] Campo `secreta` em `conquistas.json`
-- [ ] Save: subir a versão uma vez só, junto com os itens 9 e 17, com migração e fixture
+- [ ] Save: subir a versão uma vez só, junto com os itens 9, 17 e 22, com migração e fixture
 - [ ] `TelaDeConquistas`: rolagem, grupos e secretas; a conta das colunas supõe uma lista única
 - [ ] 19 símbolos em `arte/conquistas/gerar_conquistas.py`
 - [ ] Nomes e descrições nos idiomas
@@ -660,6 +662,41 @@ O save já tem esses dados.
 - Um save de hoje abre, mantém as 10 e recebe na hora as novas que já merecia
 - Há um teste para cada métrica nova
 - Os ids atuais não mudam
+
+## 22. Voz ou texto: uma escolha só
+**P0. [Usuário]:** "durante a partida, se for modo texto, ele não pode usar modo voz; é uma escolha só".
+
+**Hoje.** A opção "Responder por" só decide qual botão começa selecionado. Na vez do jogador, `JulgamentoEmCena.AbrirVez` liga Falar e Escrever juntos.
+
+**Como fica**
+
+| | Modo voz | Modo texto |
+|---|---|---|
+| Na barra de ações | Só Falar | Só Escrever |
+| Tecla e botão do outro modo | Não fazem nada | Não fazem nada |
+| Microfone | Liga só enquanto o jogador fala | Nunca liga |
+| Aviso da vez | "É a sua vez. Fale." | "É a sua vez. Escreva." |
+| Ouvido da IA | Carregado | Não carrega (item 18) |
+
+- A escolha é a de "Responder por", nas Opções, e vale para a partida inteira, inclusive recurso e Pena Suprema.
+- O modo fica guardado com o julgamento: quem sai e continua segue no mesmo. Julgamento guardado antes da 1.1.0 usa a opção atual.
+- O juiz continua falando com voz nos dois modos. Isto muda só como o **jogador** responde.
+
+**Única exceção: a voz não funciona.** Sem microfone, ou se o ouvido da IA falhar, o jogo oferece "Continuar por texto" ou "Tentar de novo". Quem aceita fica em texto até o fim da partida. Sem isso, o jogador ficaria preso sem poder responder.
+
+**Tarefas**
+- [ ] `AbrirVez` e `FecharVez`: ligar só a ação do modo; esconder a outra na barra, em vez de apagá-la
+- [ ] `PartidaSalva`: guardar o modo, na mesma mudança de versão do save dos itens 9, 17 e 21
+- [ ] Placa da exceção, no lugar dos avisos `partida.sem-microfone`, que hoje manda escrever
+- [ ] `partida.sua-vez`: um texto por modo, nos idiomas
+- [ ] Opções: mudar "Responder por" para voz carrega o ouvido; para texto, solta
+- [ ] Os testes PlayMode respondem escrevendo: fixar o modo texto neles e criar os do modo voz, com ouvido falso
+- [ ] Atualizar `docs/jogo/progressao.md`, o README e o `CLAUDE.md`
+
+**Pronto quando**
+- No modo texto, apertar a tecla de falar não liga o microfone; no modo voz, a de escrever não abre o campo
+- Sair e continuar mantém o modo, mesmo depois de mudar a opção
+- Tirar o microfone no meio da partida leva à placa, e dá para terminar por texto
 
 ---
 
@@ -683,7 +720,7 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 
 | Etapa | Itens | Termina quando |
 |---|---|---|
-| 1. Correções | 1, 2, 3, 15 | O Microfônio aparece, anuncia o depoimento, elogio é elogio, e dá para testar som e microfone |
+| 1. Correções | 1, 2, 3, 15, 22 | O Microfônio aparece, anuncia o depoimento, elogio é elogio, dá para testar som e microfone, e cada partida usa só voz ou só texto |
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7 | O simulador passa nos critérios e o usuário joga de novo |
 | 4. Clareza | 8, 9, 10, 16 | Três pessoas jogam e as metas são atingidas |
@@ -691,7 +728,7 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 6. Novo modo | 17 | O protótipo passa na medição e uma partida criada pela IA vai até o fim |
 | 7. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
 
-**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 21 itens, esperar o fim para jogar esconderia os problemas.
+**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 22 itens, esperar o fim para jogar esconderia os problemas.
 
 Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes EditMode e PlayMode passando.
 
@@ -710,4 +747,4 @@ Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes Edi
 | Mudança de regra descartar partida guardada | Avisar na tela e nas novidades |
 | A IA criar casos sem graça ou incoerentes | Medir no protótipo antes de mexer na Unity (item 17) |
 | O novo modo atrasar o resto | Ele vem depois das etapas 1 a 5, que já fazem uma versão completa |
-| A versão demorar por ter 21 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
+| A versão demorar por ter 22 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
