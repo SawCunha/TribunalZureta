@@ -6,11 +6,13 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 
 **Como ler**
 - **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo.
-- **Os 27 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
+- **Os 28 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
 - Os caminhos partem de `jogo/Assets/TribunalZureta/`, salvo quando começam por `docs/`, `scripts/` ou `arte/`.
 
 ## Andamento
 Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o README são atualizados e sai um commit.
+
+**Testes no final, a pedido do usuário (28/12/2026):** cada item escreve os seus testes e confere se compila, mas EditMode e PlayMode só rodam no final. Até lá, o item fica como "falta rodar os testes". O pacote também só sai quando o usuário pedir.
 
 - **Item 1, Microfônio aparece:** pronto em 27/12/2026; falta ver a boca com a voz de verdade.
 - **Item 2, Microfônio anuncia o depoimento:** pronto em 28/12/2026, com EditMode 474 de 474 e PlayMode 89 de 91 (os 2 pulados usam as IAs de verdade). Falta o usuário ouvir os nomes.
@@ -62,6 +64,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | 25 | O juiz responde a todas as perguntas da fala | P0 | Usuário |
 | 26 | Juiz com memória, sentença pessoal e pular a fala | P1 | Aprovado |
 | 27 | Modo sem filtro, liberado ao vencer e perder os 20 casos | P1 | Usuário |
+| 28 | Vulkan no desenho e 30 quadros por segundo | P1 | Usuário |
 
 ## Decidido pelo usuário em 27/12/2026
 
@@ -92,6 +95,8 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | Tamanho da versão | Entra tudo na 1.1.0, sem deixar nada para a 1.2.0 | todos |
 | Desempenho, gráficos, som e conforto | Entram todas as melhorias listadas | 18, 19, 20 |
 | Conquistas | Entram as 19 novas e a revisão das atuais; falta aprovar os nomes | 21 |
+| Vulkan | O jogo desenha em Vulkan no Linux (28/12/2026) | 28 |
+| Quadros | **30 por segundo, com contornos suavizados** (MSAA 4x), no lugar dos 60 fixos (28/12/2026) | 28 |
 | Novo modo | Entra o caso criado pela IA: tema sempre surpresa, até 1 minuto de espera, e o jogador escolhe quais casos guardar | 17 |
 
 Em aberto, só **onde publicar**, para decidir antes da etapa 7: o pacote com as IAs tem 12,6 GB, e o GitHub está descartado. Conferir o limite de tamanho e as regras sobre IA de cada loja. Os textos novos (avisos da partida guiada, carimbos, mensagens do microfone, nome do novo modo e conquistas) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
@@ -514,6 +519,8 @@ Falta:
 
 **Como fica.** Opção "VSync" nas Opções, ligada por padrão. Desligada, vale o limite de 60 de hoje.
 
+**Mudou em 28/12/2026:** o jogo passa a 30 quadros, então a tabela e o limite de 60 acima não valem mais. Usar "VSync" do item 28, que deve ser feito antes deste.
+
 **Tarefas**
 - [ ] `RitmoDeQuadros.cs`: conta do N numa função testável; aplicar ao abrir, ao mudar a opção e quando o jogo troca de monitor
 - [ ] `Opcoes.cs`, `Menu.uxml` e `TelaDeOpcoes.cs`: a opção, com texto nos idiomas
@@ -623,8 +630,8 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 
 | Medida | Meta |
 |---|---|
-| Quadros por segundo no julgamento | 60, com 99% dos quadros em até 20 ms |
-| Pior quadro ao trocar a expressão do juiz | até 33 ms |
+| Quadros por segundo no julgamento | 30, com 99% dos quadros em até 40 ms |
+| Pior quadro ao trocar a expressão do juiz | até 50 ms |
 | Da fala do jogador à voz do juiz | até 2 s na maioria das falas, nunca mais de 5 s |
 | VRAM total com o Qwen | até 7,5 GB |
 | RAM total | até 7 GB, com o sistema |
@@ -641,7 +648,7 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 - [ ] **Limpar sobras do modelo da Unity:** `SampleScene`, `TutorialInfo`, `Readme.asset` e os pacotes que ninguém usa (navegação, visual scripting, tilemap...). Não muda os quadros; abre e compila mais rápido
 - [ ] Guardar os números de antes e depois em `docs/tecnico/desempenho.md`
 
-**Só se faltar GPU:** desenhar a 30 quadros enquanto o juiz pensa, com `OnDemandRendering`. Muda a decisão de 60 fixos, então precisa do usuário.
+**30 quadros:** decidido pelo usuário em 28/12/2026 (item 28).
 
 ## 19. Qualidade gráfica
 **P1. [Usuário]** pediu melhorias gráficas; a lista foi sugerida pelo Claude e **[Aprovado]** inteira.
@@ -649,7 +656,7 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que falta é vida: a sala é bem desenhada, mas quase parada, e os juízes não piscam.
 
 **Contornos**
-- [ ] O suavizador de bordas (MSAA) está desligado no URP. Comparar uma captura em 1080p ampliada, desligado e em 4x, olhando os contornos inclinados. Se melhorar, ligar e medir a VRAM
+- [ ] O suavizador de bordas (MSAA) está desligado no URP. Ligar em 4x foi decidido em 28/12/2026 e é feito no item 28
 
 **Juízes**
 - [ ] **Piscar:** hoje, só testemunha e objeto piscam. O `traco.py` já sabe fechar os olhos (`fechado`); gerar `<expressao>-piscando.svg`. Quem usa máscara ou óculos escuros fica de fora
@@ -670,7 +677,7 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 - Só `translate`, `scale`, `rotate` e troca de desenho, como hoje. Nada de textura pesada
 - Tudo sai dos scripts de `arte/`, sem letras nos desenhos
 - Cada efeito respeita "Menos movimento" (item 20)
-- Nenhum efeito tira o jogo dos 60 quadros com a LLM respondendo
+- Nenhum efeito tira o jogo da meta de quadros (30, item 28) com a LLM respondendo
 
 **Pronto quando** o usuário compara dois vídeos do mesmo trecho, antes e depois, e prefere o novo.
 
@@ -999,6 +1006,56 @@ Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
 - As mesmas jogadas dão os mesmos pontos e a mesma pena com o modo ligado e desligado
 - O usuário reconhece cada juiz pela fala e acha graça
 
+## 28. Vulkan no desenho e 30 quadros por segundo
+**P1. [Usuário]**, em 28/12/2026: manter o Vulkan e usá-lo da melhor forma. **Escolha dele: 30 quadros com contornos suavizados**, porque nenhuma animação precisa de 60.
+
+**Hoje.** A LLM já usa Vulkan. O jogo desenha em OpenGL no Linux, porque a escolha da API está no automático da Unity. O pacote `b602e5e` já abre em Vulkan com `-force-vulkan`, com a imagem certa na abertura.
+
+### O que o estudo mostrou
+Saltos calculados pelas durações que estão no código, com a tela em 1920x1080:
+
+| Quadros por segundo | Cortina: maior salto | Objeto caindo: maior salto | Quadros por vaivém do tremor | Quadros do carimbo (0,18 s) | Espera entre quadros |
+|---|---|---|---|---|---|
+| 60 | 45 px | 59 px | 9,9 | 10,8 | 17 ms |
+| **30** | 89 px | 110 px | 5,0 | 5,4 | 33 ms |
+| 20 | 133 px | 162 px | 3,3 | 3,6 | 50 ms |
+| 15 | 176 px | 211 px | 2,5 | 2,7 | 67 ms |
+
+- **30 é o menor valor que serve.** Os movimentos lentos (respirar, flutuar, raios) ficam bem; cortina, objeto e carimbo ficam menos lisos, mas legíveis. Com 20 ou menos, o carimbo quase some e o tremor vira piscada.
+- **30 quadros não melhoram a imagem sozinhos.** Eles liberam placa para gastar em bordas suavizadas (MSAA 4x, item 19) e nos efeitos da sala.
+- **Vulkan e OpenGL empataram** na abertura, em 1366x768, sem as IAs: 16,7 ms por quadro e CPU parecida. O Vulkan usou 65 MB de VRAM contra 69, e uns 190 MB **a mais** de RAM (cerca de 640 contra 450). Desligar as tarefas gráficas paralelas não reduziu isso.
+- **Não medido:** quanto a placa economiza com 30 quadros, se o MSAA muda os contornos do UI Toolkit e os quadros com a LLM respondendo. O driver da NVIDIA passou a recusar programas novos no meio das medições, com outra sessão usando a placa.
+
+### Tarefas
+**1. Medir**, para conferir o ganho e não para rever a escolha, com o PC livre e recém-ligado, no jogo compilado
+- [ ] 60, 30 e 30 com MSAA 4x, em 1080p: uso da placa, VRAM, tokens por segundo da LLM e tempo dos quadros, três vezes cada
+- [ ] Captura ampliada dos contornos inclinados, com e sem MSAA. Se o MSAA não mudar o UI Toolkit, achar outro jeito de suavizar e mostrar ao usuário
+- [ ] Uma partida inteira em Vulkan com a LLM respondendo, comparada com o OpenGL
+
+**2. Vulkan**
+- [ ] `ProjectSettings`: no Linux, desligar o automático e pôr Vulkan primeiro e OpenGL de reserva. O Windows fica no DirectX até ser testado
+- [ ] Antes de ligar a LLM, perguntar ao `llama-server` quais placas existem (`--list-devices`, 0,2 s). Sem placa com Vulkan, ele responde "nenhuma" e não dá erro. O aviso ao jogador é o do item 24
+- [ ] Avisar também quando faltar VRAM e parte da LLM for para a CPU: cai de 70 para 8 tokens por segundo
+- [ ] Guardar placa, driver e VRAM livre para o "Copiar diagnóstico" (item 24)
+- [ ] Aquecer os pipelines na tela de carregamento, com uma lista (`GraphicsStateCollection`) gravada em Vulkan. A Unity guarda o cache em `/tmp`, que em alguns PCs é apagado ao desligar
+- [ ] Desligar HDR, sombras e luzes sem uso: já está no item 18
+
+**3. 30 quadros com contornos suavizados**
+- [ ] `RitmoDeQuadros.cs`: `QuadrosPorSegundo` em 30, e `RitmoDeQuadrosTestes`
+- [ ] Ligar o MSAA 4x em `UniversalRP.asset` e conferir a VRAM com o Qwen: a meta do item 18 é até 7,5 GB
+- [ ] Rever cortina, objeto caindo, carimbo e tremor em 30; se algum ficar duro, alongar um pouco a duração
+- [ ] Vídeo da abertura: é de 60 quadros; exportar em 30 por `arte/abertura/animar_abertura.py` e conferir o som
+- [ ] Conferir botões, digitação e controle: nenhum toque rápido pode se perder
+- [ ] Atualizar a decisão de 60 quadros no `CLAUDE.md` e em `docs/tecnico/padroes-codigo.md` (seção 9)
+
+**VSync (item 16) com 30 quadros.** O `vSyncCount` da Unity só vai até 4, então monitores rápidos ficam acima de 30: 60 Hz com N 2 dá 30; 75 Hz com N 2 dá 38; 120 Hz com N 4 dá 30; 144 Hz com N 4 dá 36; 165 Hz com N 4 dá 41. Em 240 Hz, N 4 daria 60: testar junto `OnDemandRendering.renderFrameInterval` em 2.
+
+**Pronto quando**
+- O log do pacote de Linux mostra Vulkan, e uma partida inteira termina sem erro nem engasgo maior que no OpenGL
+- Num PC sem Vulkan, o jogo avisa em vez de ficar lento sem explicação
+- O jogo fica em 30 quadros, com os contornos visivelmente mais lisos na captura, e o usuário aprova o movimento
+- A resposta da LLM não fica mais lenta que hoje
+
 ---
 
 ## Teste com pessoas
@@ -1024,12 +1081,12 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 1. Correções | 1, 2, 3, 15, 22, 25 | O Microfônio aparece, anuncia o depoimento, elogio é elogio, dá para testar som e microfone, cada partida usa só voz ou só texto, e o juiz responde a tudo o que foi perguntado |
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7 | O simulador passa nos critérios e o usuário joga de novo |
-| 4. Clareza | 8, 9, 10, 16, 26 | Três pessoas jogam e as metas são atingidas |
+| 4. Clareza | 8, 9, 10, 28, 16, 26 | Três pessoas jogam e as metas são atingidas |
 | 5. Acabamento | 13, 14, 18, 19, 20, 21, 23, 24, 27 | As medidas do item 18 passam no PC mínimo ou no mais fraco disponível |
 | 6. Novo modo | 17 | O protótipo passa na medição e uma partida criada pela IA vai até o fim |
 | 7. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
 
-**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 27 itens, esperar o fim para jogar esconderia os problemas.
+**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 28 itens, esperar o fim para jogar esconderia os problemas.
 
 **Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) limite de absolvição da partida (6) e modo sem filtro, no save e na partida pela metade (27). Uma migração e um fixture. **Feito no item 22**; os campos estão em [progressao.md](jogo/progressao.md). A ata (item 13) ainda precisa de um campo para o par fala e resposta: opcional e vazio por padrão, não pede versão nova.
 
@@ -1050,4 +1107,4 @@ Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes Edi
 | Mudança de regra descartar partida guardada | Avisar na tela e nas novidades |
 | A IA criar casos sem graça ou incoerentes | Medir no protótipo antes de mexer na Unity (item 17) |
 | O novo modo atrasar o resto | Ele vem depois das etapas 1 a 5, que já fazem uma versão completa |
-| A versão demorar por ter 27 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
+| A versão demorar por ter 28 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
