@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="TesteDeSom.uss" />
+    <ui:VisualElement name="tela-teste" class="aviso tela-teste">
+        <ui:VisualElement name="teste-narrador" class="teste-narrador" picking-mode="Ignore" />
+        <ui:VisualElement class="placa placa--teste">
+            <ui:Label text="#opcoes.testar" class="placa-titulo" />
+            <TribunalZureta.Seletor name="teste-saida" rotulo="#opcoes.saida" class="seletor--longo" />
+            <ui:VisualElement class="teste-sons">
+                <ui:Button name="teste-musica" text="#teste.musica" class="botao teste-botao" />
+                <ui:Button name="teste-efeitos" text="#teste.efeitos" class="botao teste-botao" />
+                <ui:Button name="teste-voz" text="#teste.voz" class="botao teste-botao" />
+            </ui:VisualElement>
+            <TribunalZureta.Seletor name="teste-microfone" rotulo="#opcoes.microfone" class="seletor--longo" />
+            <ui:VisualElement class="teste-gravacao">
+                <ui:Button name="teste-gravar" text="#teste.gravar" class="botao teste-botao" />
+                <ui:VisualElement class="teste-trilho" picking-mode="Ignore">
+                    <ui:VisualElement name="teste-barra" class="teste-barra" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="teste-fala" picking-mode="Ignore">
+                <ui:Label name="teste-quem" class="teste-quem" picking-mode="Ignore" />
+                <ui:Label name="teste-recado" class="teste-recado" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="teste-nota" class="teste-nota" picking-mode="Ignore" />
+            <ui:Button name="teste-voltar" text="#menu.voltar" class="botao botao--menor" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

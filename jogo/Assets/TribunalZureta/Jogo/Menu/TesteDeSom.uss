@@ -1,0 +1,101 @@
+/* O narrador ocupa a esquerda; a placa fica ao lado dele. */
+.tela-teste {
+    padding-left: 380px;
+}
+
+.teste-narrador {
+    position: absolute;
+    left: 30px;
+    bottom: -10px;
+    width: 460px;
+    height: 506px;
+}
+
+.placa--teste {
+    width: 1320px;
+    padding: 30px 56px;
+}
+
+.teste-sons,
+.teste-gravacao {
+    width: 100%;
+    margin: 6px 0 30px 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.teste-gravacao {
+    margin-bottom: 44px;
+}
+
+.teste-botao {
+    width: 376px;
+    height: 84px;
+    margin: 0;
+    font-size: 34px;
+}
+
+.teste-trilho {
+    width: 784px;
+    height: 44px;
+    border-width: 6px;
+    border-radius: 22px;
+    border-color: var(--tinta);
+    background-color: var(--creme-escuro);
+    overflow: hidden;
+}
+
+.teste-barra {
+    width: 100%;
+    height: 100%;
+    background-color: var(--menta-escura);
+    transform-origin: 0 50%;
+    scale: 0 1;
+}
+
+/* Altura fixa: a placa não muda de tamanho enquanto o jogador fala. */
+.teste-fala {
+    width: 100%;
+    height: 168px;
+    padding: 30px 28px 14px 28px;
+    border-width: 6px;
+    border-radius: 26px;
+    border-color: var(--tinta);
+    background-color: #FFFFFF;
+}
+
+.teste-quem {
+    position: absolute;
+    left: 24px;
+    top: -28px;
+    height: 44px;
+    margin: 0;
+    padding: 0 20px;
+    border-radius: 16px;
+    background-color: var(--tinta);
+    color: var(--ouro);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 26px;
+}
+
+.teste-recado {
+    margin: 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    font-size: 31px;
+    white-space: normal;
+}
+
+.teste-nota {
+    width: 100%;
+    height: 40px;
+    margin: 8px 0 12px 0;
+    padding: 0;
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-texto);
+    -unity-text-align: middle-center;
+    font-size: 26px;
+}

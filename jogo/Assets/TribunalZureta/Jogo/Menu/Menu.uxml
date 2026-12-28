@@ -3,6 +3,7 @@
     <ui:Style src="Menu.uss" />
     <ui:Style src="Avisos.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
+    <ui:Template name="TesteDeSom" src="TesteDeSom.uxml" />
     <ui:Template name="Juizes" src="../Juizes/Juizes.uxml" />
     <ui:VisualElement name="tela" class="tela" focusable="true">
         <ui:VisualElement name="palco" class="palco">
@@ -60,26 +61,42 @@
             <ui:VisualElement name="tela-opcoes" class="aviso">
                 <ui:VisualElement class="placa placa--opcoes">
                     <ui:Label text="#menu.opcoes" class="placa-titulo" />
-                    <ui:VisualElement class="linha">
-                        <ui:SliderInt name="volume-musica" label="#opcoes.musica" low-value="0" high-value="10" fill="true" class="volume" />
-                        <ui:Label name="volume-musica-valor" class="volume-valor" picking-mode="Ignore" />
+                    <ui:VisualElement name="opcoes-abas" class="abas">
+                        <ui:Button name="aba-som" text="#opcoes.aba.som" class="aba" />
+                        <ui:Button name="aba-tela" text="#opcoes.aba.tela" class="aba" />
+                        <ui:Button name="aba-jogo" text="#opcoes.aba.jogo" class="aba" />
                     </ui:VisualElement>
-                    <ui:VisualElement class="linha">
-                        <ui:SliderInt name="volume-efeitos" label="#opcoes.efeitos" low-value="0" high-value="10" fill="true" class="volume" />
-                        <ui:Label name="volume-efeitos-valor" class="volume-valor" picking-mode="Ignore" />
+                    <ui:VisualElement name="opcoes-paineis" class="opcoes-paineis">
+                        <ui:VisualElement name="painel-som">
+                            <ui:VisualElement class="linha">
+                                <ui:SliderInt name="volume-musica" label="#opcoes.musica" low-value="0" high-value="10" fill="true" class="volume" />
+                                <ui:Label name="volume-musica-valor" class="volume-valor" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="linha">
+                                <ui:SliderInt name="volume-efeitos" label="#opcoes.efeitos" low-value="0" high-value="10" fill="true" class="volume" />
+                                <ui:Label name="volume-efeitos-valor" class="volume-valor" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="linha">
+                                <ui:SliderInt name="volume-voz" label="#opcoes.voz" low-value="0" high-value="10" fill="true" class="volume" />
+                                <ui:Label name="volume-voz-valor" class="volume-valor" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <TribunalZureta.Seletor name="saida" rotulo="#opcoes.saida" class="seletor--longo" />
+                            <TribunalZureta.Seletor name="microfone" rotulo="#opcoes.microfone" class="seletor--longo" />
+                            <ui:Button name="testar-som" text="#opcoes.testar" class="linha-abrir">
+                                <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                        <!-- Vazia até a resolução e o VSync chegarem; enquanto isso, a aba não aparece (Abas.cs). -->
+                        <ui:VisualElement name="painel-tela" />
+                        <ui:VisualElement name="painel-jogo">
+                            <TribunalZureta.Seletor name="idioma" rotulo="#opcoes.idioma" class="seletor--medio" />
+                            <TribunalZureta.Seletor name="resposta" rotulo="#opcoes.resposta" />
+                            <TribunalZureta.Seletor name="palavrao" rotulo="#opcoes.palavrao" />
+                            <ui:Button name="botoes-da-partida" text="#opcoes.botoes" class="linha-abrir">
+                                <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:VisualElement class="linha">
-                        <ui:SliderInt name="volume-voz" label="#opcoes.voz" low-value="0" high-value="10" fill="true" class="volume" />
-                        <ui:Label name="volume-voz-valor" class="volume-valor" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                    <TribunalZureta.Seletor name="saida" rotulo="#opcoes.saida" class="seletor--longo" />
-                    <TribunalZureta.Seletor name="microfone" rotulo="#opcoes.microfone" class="seletor--longo" />
-                    <TribunalZureta.Seletor name="idioma" rotulo="#opcoes.idioma" />
-                    <TribunalZureta.Seletor name="resposta" rotulo="#opcoes.resposta" />
-                    <TribunalZureta.Seletor name="palavrao" rotulo="#opcoes.palavrao" />
-                    <ui:Button name="botoes-da-partida" text="#opcoes.botoes" class="linha-abrir">
-                        <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
-                    </ui:Button>
                     <ui:Button name="opcoes-voltar" text="#menu.voltar" class="botao botao--menor opcoes-voltar" />
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -210,6 +227,7 @@
                     <ui:Button name="status-voltar" text="#menu.voltar" class="botao botao--menor" />
                 </ui:VisualElement>
             </ui:VisualElement>
+            <ui:Instance template="TesteDeSom" name="teste-de-som" class="camada" picking-mode="Ignore" />
             <ui:Instance template="Regulamento" name="regulamento" class="camada" picking-mode="Ignore" />
             <ui:Instance template="Juizes" name="livro-dos-juizes" class="camada" picking-mode="Ignore" />
             <ui:VisualElement name="carregamento" class="camada avisos carregamento">

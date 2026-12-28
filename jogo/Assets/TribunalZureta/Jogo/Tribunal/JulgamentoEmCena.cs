@@ -37,6 +37,8 @@ namespace TribunalZureta
         private QuadroDaHistoria _historia;
         private IMotorDaPartida _motor;
         private IMicrofone _microfone;
+        private TesteDeSom _teste;
+        private Action _aoFecharTeste;
         private DepoimentoOculto _depoimento;
         private Perfil _perfil;
         private Catalogo _catalogo;
@@ -87,6 +89,22 @@ namespace TribunalZureta
 
             _motor = CriarMotor != null ? CriarMotor(gameObject) : MotorDoJogo.DoJogoTodo;
 
+            var placa = cena.Tela.Q("tela-teste");
+            _teste = new TesteDeSom(placa, new TesteDeSom.Lugar
+            {
+                Dono = gameObject,
+                Microfone = _microfone,
+                Ouvido = () => (_motor.Ouvido != null ? EstadoDoOuvido.Pronto : EstadoDoOuvido.Falhou, _motor.Ouvido),
+                Idioma = () => _idioma,
+                Musica = cena.MudarMusica,
+                MusicaDeSempre = TribunalEmCena.MusicaNoJulgamento,
+                Efeito = cena.Confirmou,
+                AoMudar = cena.Confirmou,
+                AoVoltar = FecharTeste
+            });
+            placa.Query<Button>().ForEach(b => ligarFoco(b, true));
+            placa.Query<Seletor>().ForEach(s => ligarFoco(s, true));
+
             _jornal = new JornalDoCarregamento(cena.Tela);
             if (Leitura > 0f)
             {
@@ -103,6 +121,7 @@ namespace TribunalZureta
         internal bool Cancelar()
         {
             if (_historia.Aberto) _historia.Fechar();
+            else if (_teste.Aberto) FecharTeste();
             else if (_naCena && !_quadro.TemPlaca) _quadro.Pular(); // numa cena, Esc só adianta
             else if (_quadro.TemPlaca) { if (!_quadro.CancelarPlaca()) PerguntarSeSai(); }
             else if (_quadro.Escrevendo) _quadro.FecharCampo();
@@ -117,6 +136,7 @@ namespace TribunalZureta
         {
             _historia?.Animar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
             _jornal?.Animar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+            _teste?.Atualizar(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
             if (_cena != null) _cena.Falando = (_temVoz ? _motor.Nivel > NivelDaBoca : _lendo) ? _boca : Boca.Ninguem;
         }
 
@@ -124,6 +144,7 @@ namespace TribunalZureta
         {
             _parar.Cancel();
             _motor?.Calar();
+            _teste?.Dispose();
             if (_cena != null) _cena.ConsultouOsArtigos -= AoConsultar;
         }
 
@@ -597,7 +618,13 @@ namespace TribunalZureta
         /// <param name="motivo">Chave do texto que explica.</param>
         private async Task OferecerTextoAsync(string motivo)
         {
-            if (await EscolherAsync("partida.sem-voz", Textos.De(motivo), "partida.tentar", "partida.por-texto") == 1)
+            var escolha = await EscolherAsync("partida.sem-voz", Textos.De(motivo), "partida.tentar", "partida.por-texto", "partida.testar");
+            while (escolha == 2)
+            {
+                if (await TestarSomAsync()) return; // já funciona: não há mais o que perguntar
+                escolha = await EscolherAsync("partida.sem-voz", Textos.De(motivo), "partida.tentar", "partida.por-texto", "partida.testar");
+            }
+            if (escolha == 1)
             {
                 ResponderPor(FormaDeResposta.Texto);
                 await PedirOuvidoAsync(false);
@@ -608,6 +635,31 @@ namespace TribunalZureta
                 await PedirOuvidoAsync(false); // o que falhou no meio de uma fala sai antes
                 await PedirOuvidoAsync(true);
             }
+        }
+
+        /// <summary>Abre a placa de teste, a mesma das Opções.</summary>
+        /// <returns>True se a IA entendeu o jogador nela.</returns>
+        private async Task<bool> TestarSomAsync()
+        {
+            var fechou = new TaskCompletionSource<bool>();
+            using (Sinal.Register(() => fechou.TrySetCanceled()))
+            {
+                _aoFecharTeste = () => fechou.TrySetResult(_teste.Entendeu);
+                _cena.Bloquear(true);
+                _cena.Tela.Q("tela-teste").AddToClassList("aviso--aberto");
+                _cena.Selecionar(_teste.Abrir(gravar: true));
+                return await fechou.Task;
+            }
+        }
+
+        private void FecharTeste()
+        {
+            _cena.Voltou();
+            _teste.Fechar();
+            _cena.Tela.Q("tela-teste").RemoveFromClassList("aviso--aberto");
+            _cena.Bloquear(false);
+            _quadro.SelecionarAlgo();
+            _aoFecharTeste();
         }
 
         // Se não der, Falar traz a placa de volta.
@@ -622,11 +674,18 @@ namespace TribunalZureta
         {
             _apertouFalar = false;
             if (_motor.Ouvido == null) return SemOuvido;
-            try { return await GravarAsync(); }
+            var antes = _quadro.Legenda;
+            try
+            {
+                var falha = await GravarAsync();
+                if (_dita == null) _quadro.Legendar(antes.Quem, antes.Texto); // a pergunta do juiz volta para a tela
+                return falha;
+            }
             // Seja qual for a falha, o julgamento não pode acabar por causa dela.
             catch (Exception e) when (!(e is OperationCanceledException))
             {
                 Debug.LogWarning("O ouvido da IA falhou: " + e.Message);
+                _quadro.Legendar(antes.Quem, antes.Texto);
                 return SemOuvido;
             }
         }
@@ -637,7 +696,9 @@ namespace TribunalZureta
             {
                 if (!_microfone.Comecar(escuta, Microfones.ParaGravar())) return SemMicrofone;
                 _quadro.Avisar("partida.ouvindo");
-                var parcial = "";
+                // Na hora, para o jogador saber que já pode falar: a primeira palavra leva um instante.
+                var parcial = escuta.Parcial;
+                _quadro.Legendar(Textos.De("partida.voce"), parcial.Length > 0 ? parcial : "…");
                 bool segurou = false, interrompeu = false;
                 try
                 {

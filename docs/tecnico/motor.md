@@ -36,6 +36,7 @@ No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O 
 - Cada frase passa pelo filtro de palavrão **antes** da tela e da voz. Se nada passar em 3 tentativas, `Resposta.Texto` vem vazio, e o jogo deve usar uma fala pronta.
 - A legenda aparece quando a frase começa a ser ouvida.
 - Cancelar interrompe LLM, voz e áudio juntos; o histórico guarda só o que foi dito.
+- Teste de som e microfone (`Jogo/Menu/TesteDeSom.cs`): `MotorDoJogo.OuvidoDoMenu` diz se o ouvido está pronto, sem ligar nada; `EscutaDeTeste` mede e guarda até 5 s na memória; `MotorDoJogo.AplicarVolume` muda o volume da voz na hora. A primeira palavra aparece cerca de 1 s depois do começo da voz (medido com falas gravadas, sem microfone).
 - Se a LLM ou a voz cair, religa no pedido seguinte. Sem voz, o jogo segue com legendas. Sem ouvido, no modo voz, uma placa oferece tentar de novo ou continuar por texto; ver `ErroDaVoz` e `ErroDoOuvido`.
 - Os servidores só atendem este PC, com chave sorteada, e fecham com o jogo. Se o jogo travar, os que sobrarem são encerrados na próxima vez.
 - Fala longa por voz (até 5 minutos, umas 4.300 letras): a LLM a lê inteira uma vez; no histórico, nas histórias aceitas e no resumo do recurso ficam as primeiras 500 letras, e só as 6 últimas histórias são citadas. Os dois espaços da LLM dividem 8.192 tokens (`--kv-unified`), então `Conversa` reserva lugar para a mesma fala nas perguntas avulsas. Medido em partidas inteiras só com falas assim: 9 falas, sem falha, pedido de até 13,8 mil letras (`testes-ia.md`).

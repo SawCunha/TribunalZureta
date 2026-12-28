@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine.UIElements;
 
 namespace TribunalZureta
@@ -11,10 +9,9 @@ namespace TribunalZureta
         private readonly VisualElement _raiz;
         private readonly Action _aoMudarVolume;
         private readonly Action _aoMudarIdioma, _aoMudarResposta;
-        private readonly Seletor _resposta, _palavrao, _microfone, _saida;
-        private bool _trocandoSaida;
-        private IReadOnlyList<string> _microfones = Array.Empty<string>();
-        private IReadOnlyList<DispositivoDeSom> _saidas = Array.Empty<DispositivoDeSom>();
+        private readonly Seletor _resposta, _palavrao;
+        private readonly AparelhosDeSom _aparelhos;
+        private readonly Abas _abas;
 
         /// <param name="aoMudarVolume">Também chamado quando outra opção muda, para dar um retorno sonoro.</param>
         public TelaDeOpcoes(VisualElement raiz, Action aoMudarVolume, Action aoMudarIdioma, Action aoMudarResposta)
@@ -49,59 +46,21 @@ namespace TribunalZureta
                 Opcoes.PalavraoLivre = i == 1;
                 _aoMudarVolume();
             };
-            _microfone = raiz.Q<Seletor>("microfone");
-            _microfone.Mudou += i =>
-            {
-                Opcoes.Microfone = i == 0 ? "" : _microfones[i - 1];
-                _aoMudarVolume();
-            };
-            _saida = raiz.Q<Seletor>("saida");
-            _saida.Mudou += MudarSaida;
+            _aparelhos = new AparelhosDeSom(raiz.Q<Seletor>("saida"), raiz.Q<Seletor>("microfone"), aoMudarVolume, aoMudarVolume);
+            _abas = new Abas(raiz.Q("opcoes-abas"), raiz.Q("opcoes-paineis"));
             Traduzir();
         }
 
-        /// <summary>Procura os aparelhos de som ligados agora. Chame ao abrir a tela.</summary>
-        public async void ProcurarAparelhos()
+        /// <summary>Prepara a placa para abrir, na primeira aba.</summary>
+        /// <returns>A primeira linha, para receber a seleção.</returns>
+        public Focusable Mostrar()
         {
-            _microfones = Microfones.Listar();
-            MostrarAparelhos();
-            if (!SaidaDeAudio.EscolheNoJogo) return;
-            var saidas = await SaidaDeAudio.Listar();
-            if (_raiz.panel == null) return; // a cena mudou enquanto o sistema respondia
-            _saidas = saidas;
-            MostrarAparelhos();
+            ProcurarAparelhos();
+            return _abas.Abrir(0);
         }
 
-        private async void MudarSaida(int i)
-        {
-            Opcoes.Saida = i == 0 ? "" : _saidas[i - 1].Id;
-            if (_trocandoSaida) return; // a troca em curso repete até chegar na última escolha
-            _trocandoSaida = true;
-            string aplicada;
-            do
-            {
-                aplicada = Opcoes.Saida;
-                await SaidaDeAudio.Aplicar(aplicada);
-            } while (aplicada != Opcoes.Saida);
-            _trocandoSaida = false;
-            if (_raiz.panel != null) _aoMudarVolume(); // o som de amostra já sai no aparelho novo
-        }
-
-        // Um aparelho escolhido e desligado aparece como padrão, mas continua guardado para quando voltar.
-        private void MostrarAparelhos()
-        {
-            var padrao = Textos.De("opcoes.padrao");
-            var microfone = _microfones.ToList().IndexOf(Opcoes.Microfone);
-            _microfone.Definir(_microfones.Prepend(padrao).ToArray(), microfone + 1);
-
-            if (!SaidaDeAudio.EscolheNoJogo)
-            {
-                _saida.DefinirAcao(Textos.De("opcoes.saida.windows"), SaidaDeAudio.AbrirNoSistema);
-                return;
-            }
-            var saida = _saidas.ToList().FindIndex(s => s.Id == Opcoes.Saida);
-            _saida.Definir(_saidas.Select(s => s.Nome).Prepend(padrao).ToArray(), saida + 1);
-        }
+        /// <summary>Mostra os aparelhos ligados agora e os escolhidos, que a placa de teste também muda.</summary>
+        public void ProcurarAparelhos() => _aparelhos.Procurar();
 
         /// <summary>Refaz os textos que dependem do valor; os fixos são traduzidos por <see cref="Textos.Traduzir"/>.</summary>
         public void Traduzir()
@@ -109,7 +68,7 @@ namespace TribunalZureta
             _resposta.Definir(new[] { Textos.De("opcoes.resposta.voz"), Textos.De("opcoes.resposta.texto") }, (int)Opcoes.Resposta);
             _palavrao.Definir(new[] { Textos.De("opcoes.palavrao.bloqueado"), Textos.De("opcoes.palavrao.livre") }, Opcoes.PalavraoLivre ? 1 : 0);
             foreach (var nome in new[] { "volume-musica", "volume-efeitos", "volume-voz" }) MostrarVolume(nome);
-            MostrarAparelhos();
+            _aparelhos.Mostrar();
         }
 
         private void LigarVolume(string nome, int atual, Action<int> gravar)

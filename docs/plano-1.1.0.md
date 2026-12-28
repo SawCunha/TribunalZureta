@@ -15,15 +15,16 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 1, Microfônio aparece:** pronto em 27/12/2026; falta ver a boca com a voz de verdade.
 - **Item 2, Microfônio anuncia o depoimento:** pronto em 28/12/2026, com EditMode 474 de 474 e PlayMode 89 de 91 (os 2 pulados usam as IAs de verdade). Falta o usuário ouvir os nomes.
 - **Item 3, elogio a uma peça:** pronto em português em 27/12/2026; inglês e espanhol seguem no item 25.
+- **Item 15, testar som e microfone:** pronto em 28/12/2026, com EditMode 493 de 493 e PlayMode 113 de 116 (3 pulados usam as IAs de verdade). Falta testar com microfone.
 - **Item 22, voz ou texto:** pronto em 28/12/2026, com EditMode 482 de 482 e PlayMode 99 de 102 (3 pulados usam as IAs de verdade). O save já está na versão 8. Falta testar com ouvido e microfone de verdade.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
-**Retomado em 28/12/2026.** Etapa 1: faltam os itens 15 e 25.
+**Retomado em 28/12/2026.** Etapa 1: falta o item 25. Etapa 2 começada pelo item 4.
 
 | Item | Onde está | O que falta |
 |---|---|---|
 | 25 | Ramo `wip/item-25`, na cópia `.claude/worktrees/agent-adf730c35fff9c861` | Medir a segunda versão dos textos, conferir as respostas, rodar os testes e juntar |
-| 15 | Nesta branch | Em andamento |
+| 4 | Nesta branch | Em andamento |
 
 - **Item 25:** o código conta as perguntas e dá até 4 frases ao juiz. A primeira versão dos textos já respondia mais perguntas em português, mas piorou o reconhecimento das jogadas de 104 para 99 em 108. Um subagente mede agora a segunda versão.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
@@ -458,21 +459,31 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - Trocar de aparelho na placa vale na hora e fica salvo, como nas Opções.
 
 **Tarefas**
-- [ ] `Nucleo/Conversa/`: `MedidorDeEntrada`, em C# puro, com nível, pico e a classificação da tabela (nulo, baixo, bom, estourando). Os limites ficam como constantes e são ajustados com microfone de verdade
-- [ ] Uma `IEscuta` que mede, guarda até 5 segundos e repassa o som à escuta do `Ouvido`, se houver. Assim `CapturaDeMicrofone` é usada sem mudança, e o teste passa pelo mesmo caminho da partida
-- [ ] `Jogo/Menu/TesteDeSom.cs`: a placa, usada pelo menu e pelo tribunal; botões, foco por teclado e controle, e Esc para fechar
-- [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções tem 9 linhas e já é justa em 1080p; com esta, a do VSync (item 16) e a do registro (item 4) já não cabem: as Opções passam a ter abas, feitas **aqui**, na etapa 1, e não no item 20. `MenuInicialTestes` e `TelaDeBotoesTestes` contam as linhas e mudam junto
-- [ ] Volume da voz: `MotorDoJogo` só o aplica em `LigarAsync`. Aplicar também quando muda nas Opções, senão o teste sai no volume antigo
-- [ ] Transcrição ao vivo na placa, trocando o texto só quando `Parcial` muda
-- [ ] Na partida, legenda "Você: …" assim que o microfone abre
-- [ ] Fala do Microfônio pronta em áudio, por idioma, para o teste não depender da IA
-- [ ] Textos nos idiomas
+- [x] `Nucleo/Conversa/`: `MedidorDeEntrada`, em C# puro, com nível, pico e a classificação da tabela (nulo, baixo, bom, estourando). Os limites ficam como constantes e são ajustados com microfone de verdade
+- [x] Uma `IEscuta` que mede, guarda até 5 segundos e repassa o som à escuta do `Ouvido`, se houver. Assim `CapturaDeMicrofone` é usada sem mudança, e o teste passa pelo mesmo caminho da partida
+- [x] `Jogo/Menu/TesteDeSom.cs`: a placa, usada pelo menu e pelo tribunal; botões, foco por teclado e controle, e Esc para fechar
+- [x] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções tem 9 linhas e já é justa em 1080p; com esta, a do VSync (item 16) e a do registro (item 4) já não cabem: as Opções passam a ter abas, feitas **aqui**, na etapa 1, e não no item 20. `MenuInicialTestes` e `TelaDeBotoesTestes` contam as linhas e mudam junto
+- [x] Volume da voz: `MotorDoJogo` só o aplica em `LigarAsync`. Aplicar também quando muda nas Opções, senão o teste sai no volume antigo
+- [x] Transcrição ao vivo na placa, trocando o texto só quando `Parcial` muda
+- [x] Na partida, legenda "Você: …" assim que o microfone abre
+- [x] Fala do Microfônio pronta em áudio, por idioma, para o teste não depender da IA
+- [x] Textos nos idiomas
 
 **Pronto quando**
 - Testes EditMode do medidor, com som nulo, baixo, bom e estourado gerados no código
 - Com microfone de verdade, a primeira palavra aparece em até 1 segundo, na placa e na partida
 - Testes PlayMode, com captura falsa: a transcrição muda durante a fala, sem microfone, IA carregando, e fechar a placa no meio da gravação solta o aparelho
 - Funciona com microfone de verdade no Linux e no Windows (item 11). Este PC não tem microfone: até lá, a parte de gravar fica **não testada**
+
+**Situação:** pronto no código em 28/12/2026; **nada foi testado com microfone de verdade**. Decisões do Claude:
+- **No tribunal, a placa abre por um botão**, "Testar microfone", dentro de "O tribunal não ouve você" (item 22), e não sozinha. Assim, a saída por texto continua à vista. Se a IA entende o jogador no teste, Voltar devolve a vez.
+- A aba Tela existe, mas fica escondida até ter opções. As linhas dos itens 16 e 23 entram em `painel-tela`; a do item 4, em `painel-jogo`.
+- No modo texto, a placa não carrega o ouvido: só barra e gravação, com um aviso.
+
+Falta:
+- medir a primeira palavra com microfone: com falas gravadas, no ritmo de um microfone, ela apareceu de 0,98 a 1,04 s depois do começo da voz, no limite da meta de 1 s
+- ajustar os limites do `MedidorDeEntrada` com microfone de verdade, no Linux e no Windows (item 11)
+- o usuário ouvir as quatro falas `teste-<idioma>.wav`, em `Resources/Personagens/narrador/`, e ler os textos `teste.*`
 
 ## 16. VSync
 **P1. [Usuário]:** "quero que adicione VSync também".

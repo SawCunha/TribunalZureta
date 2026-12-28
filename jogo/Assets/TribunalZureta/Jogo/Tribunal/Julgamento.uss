@@ -203,6 +203,11 @@
     padding: 36px 50px;
 }
 
+/* Três botões lado a lado, nos quatro idiomas. */
+.papel--largo {
+    width: 1500px;
+}
+
 .papel-rolo {
     width: 100%;
     max-height: 560px;

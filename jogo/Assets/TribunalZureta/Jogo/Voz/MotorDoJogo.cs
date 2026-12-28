@@ -9,6 +9,9 @@ namespace TribunalZureta
     /// <summary>O que o jogador vê a IA fazendo no menu.</summary>
     public enum CargaDaIA { Parada, Abrindo, TrocandoDeIdioma }
 
+    /// <summary>Se a IA pode transcrever o jogador agora.</summary>
+    public enum EstadoDoOuvido { Pronto, PorTexto, Acordando, Falhou }
+
     /// <summary>
     /// Dono do motor de IA: liga quando o jogo abre, atravessa as cenas e garante que nenhum servidor fique aberto depois do jogo.
     /// </summary>
@@ -39,6 +42,27 @@ namespace TribunalZureta
                 if (motor == null || motor._ligando == null || motor._ligando.IsCompleted || motor._esperandoEscolha) return CargaDaIA.Parada;
                 return motor._trocando ? CargaDaIA.TrocandoDeIdioma : CargaDaIA.Abrindo;
             }
+        }
+
+        /// <summary>O ouvido, para testar o microfone fora da partida. Só olha: não liga nada, nem para quem joga por texto.</summary>
+        public static (EstadoDoOuvido Estado, IReconhecimentoDeVoz Ouvido) OuvidoDoMenu
+        {
+            get
+            {
+                if (Opcoes.Resposta == FormaDeResposta.Texto) return (EstadoDoOuvido.PorTexto, null);
+                var motor = _doJogoTodo;
+                if (motor == null || motor._ligando == null) return (EstadoDoOuvido.Falhou, null);
+                if (motor.Ouvido != null) return (EstadoDoOuvido.Pronto, motor.Ouvido);
+                // Ligado, sem ouvido e sem erro: ele ainda está carregando.
+                var falhou = motor._ligando.IsFaulted || motor.Motor?.ErroDoOuvido != null;
+                return (falhou ? EstadoDoOuvido.Falhou : EstadoDoOuvido.Acordando, null);
+            }
+        }
+
+        /// <summary>Passa o volume da voz das opções para quem já está falando.</summary>
+        public static void AplicarVolume()
+        {
+            if (_doJogoTodo != null) _doJogoTodo._som.volume = Opcoes.Ganho(Opcoes.VolumeVoz);
         }
 
         /// <summary>O motor que atravessa as cenas.</summary>

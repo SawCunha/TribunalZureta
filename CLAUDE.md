@@ -40,6 +40,7 @@ Arte e som do menu são gerados por script; edite o script, não o arquivo expor
 - `arte/historia/gerar_historia.py`: retrato e folha da história do juiz, copiados para `Jogo/Historia/Arte/`
 - `arte/comum/traco.py`: cores e formas usadas por vários desses scripts
 - `arte/som/gerar_som.py`: música e efeitos, pelo SoundCraft. Os tempos do som da abertura seguem os quadros do vídeo, e o martelo do menu segue as batidas da música (112 por minuto, também em `MenuInicial.cs`)
+- `scripts/gerar-fala-do-teste.py`: a fala do Microfônio no teste de som, `Resources/Personagens/narrador/teste-<idioma>.wav`; rode de novo se mudar `teste.fala`
 
 Código em `jogo/Assets/TribunalZureta/`: `Nucleo/` é C# puro, sem `UnityEngine`; `Jogo/` liga o núcleo à Unity; `Testes/` são testes EditMode e `TestesPlay/`, PlayMode (`-testPlatform PlayMode`). Crie, mova e apague arquivos junto com o `.meta`. Nenhum `.cs` fica solto na raiz dessas pastas: cada um vai na subpasta do assunto (`Progressao/`, `Conteudo/`, `Julgamento/`, `Conversa/`, `Voz/`, `Comum/`...), e os testes repetem a mesma divisão.
 

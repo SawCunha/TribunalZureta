@@ -17,6 +17,7 @@ namespace TribunalZureta
         private const float GiroDoMartelo = 96f; // igual a Posicoes.uss
         private const float SubidaDoNarrador = 0.45f, DescidaDoNarrador = 0.3f;
         private const float NarradorEscondido = 430f; // px abaixo do lugar dele: some atrás do balcão
+        internal const float MusicaNoJulgamento = 0.25f; // parte do volume do jogador
         private const int ArtigoDaConsulta = 55; // proíbe ler o regulamento durante o julgamento
 
         [SerializeField] private AudioClip somDaAbertura, somDeVitoria, somDeDerrota;
@@ -116,7 +117,7 @@ namespace TribunalZureta
             var depoimento = Partida.Depoimento;
             Partida.Depoimento = null;
             if (depoimento == null) return;
-            AbaixarMusica(0.25f);
+            AbaixarMusica(MusicaNoJulgamento);
             _julgamento = new GameObject("julgamento").AddComponent<JulgamentoEmCena>();
             _julgamento.Comecar(this, depoimento, LigarFoco);
         }
@@ -230,6 +231,8 @@ namespace TribunalZureta
 
         internal void Selecionar(Focusable alvo) => FocarSemSom(alvo);
         internal void Confirmou() => TocarConfirmar();
+        internal void Voltou() => TocarVoltar();
+        internal void MudarMusica(float parte) => AbaixarMusica(parte);
         internal void SairParaSelecao() => IrPara(Partida.CenaSelecao);
 
         /// <summary>Com uma placa na frente, nada atrás dela recebe seleção nem botão rápido.</summary>

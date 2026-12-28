@@ -18,12 +18,14 @@ namespace TribunalZureta
         public bool Gravando => _gravacao != null;
         public bool Perdido { get; private set; }
 
+        // Sem nenhum microfone, o Linux ainda lista o "padrão", que gravaria silêncio ou o som das caixas.
+        public bool TemAparelho => Microfones.Listar().Count > 0;
+
         public bool Comecar(IEscuta escuta, string aparelho = null)
         {
             Parar();
             Perdido = _gravou = false;
-            // Sem nenhum microfone, o Linux ainda lista o "padrão", que gravaria silêncio ou o som das caixas.
-            if (Microfones.Listar().Count == 0) return false;
+            if (!TemAparelho) return false;
 
             Microphone.GetDeviceCaps(aparelho, out var minima, out var maxima);
             // Zero nas duas quer dizer que aceita qualquer taxa.

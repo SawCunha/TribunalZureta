@@ -93,12 +93,15 @@ namespace TribunalZureta.Testes
             public bool Existe = true, Gravando;
             public int Gravacoes;
             public bool Perdido { get; set; }
+            public bool TemAparelho => Existe;
+            public IEscuta Escuta;
 
             public bool Comecar(IEscuta escuta, string aparelho = null)
             {
                 Perdido = false;
                 if (!Existe) return false;
                 Gravacoes++;
+                Escuta = escuta;
                 return Gravando = true;
             }
 
@@ -1067,6 +1070,87 @@ namespace TribunalZureta.Testes
             Assert.IsFalse(PlacaAberta);
             yield return FalarSemConseguir("partida.mudo");
             Assert.AreEqual("Fala 1 de 34", Texto("painel-fala"));
+        }
+
+        [UnityTest, Timeout(120000)]
+        public IEnumerator PlacaDaVoz_LevaAoTeste_SemGastarAFalaNemContarSilencio()
+        {
+            yield return AbrirPorVoz();
+            string fala = Texto("painel-fala"), juiz = Texto("legenda-texto");
+            var pedidos = _motor.Pedidos.Count;
+            _microfone.Existe = false;
+            yield return FalarSemConseguir("partida.sem-microfone");
+            yield return Confirmar(Peca("escolha-2"));
+            yield return Ate(() => Visivel("tela-teste"), "abrir o teste");
+            Assert.IsFalse(PlacaAberta);
+            Assert.AreSame(Peca("teste-gravar"), Foco);
+            yield return Confirmar(Peca("teste-gravar"));
+            Assert.AreEqual(Textos.De("teste.sem-microfone"), Texto("teste-recado"));
+
+            // Fechar sem conseguir volta à placa, com a saída por texto.
+            yield return Cancelar();
+            yield return Ate(() => PlacaAberta, "voltar à placa");
+            Assert.IsFalse(Visivel("tela-teste"));
+            Assert.AreEqual(Textos.De("partida.sem-voz"), Texto("papel-titulo"));
+
+            _microfone.Existe = true;
+            yield return Confirmar(Peca("escolha-2"));
+            yield return Ate(() => Visivel("tela-teste"), "abrir o teste de novo");
+            _motor.OuvidoPronto.Demora = true;
+            yield return Confirmar(Peca("teste-gravar"));
+            Assert.IsTrue(_microfone.Gravando);
+            _microfone.Escuta.Receber(Enumerable.Range(0, 16000).Select(i => 0.3f * Mathf.Sin(i * 0.07f)).ToArray());
+            yield return Ate(() => Texto("teste-recado") == "Sou inocente", "transcrever ao vivo");
+            yield return Confirmar(Peca("teste-gravar"));
+            yield return Ate(() => Texto("teste-recado") == "Entendi: “Sou inocente”", "entender");
+            Assert.IsFalse(_microfone.Gravando);
+
+            // Agora funciona: Voltar devolve a vez, sem perguntar de novo.
+            yield return Confirmar(Peca("teste-voltar"));
+            yield return Ate(() => MinhaVezDeFalar, "devolver a vez");
+            Assert.IsFalse(PlacaAberta);
+            Assert.AreSame(Peca("acao-falar"), Foco);
+            Assert.AreEqual((fala, juiz, pedidos), (Texto("painel-fala"), Texto("legenda-texto"), _motor.Pedidos.Count));
+            Assert.AreEqual(0, _motor.OuvidoPronto.Abertas);
+            yield return Apertar(Key.V);
+            yield return Ate(() => _microfone.Gravando, "ouvir");
+            yield return Apertar(Key.V);
+            yield return Ate(() => MinhaVezDeFalar && Texto("painel-fala") == "Fala 2 de 34", "o juiz responder");
+        }
+
+        [UnityTest]
+        public IEnumerator SairComOTesteGravando_SoltaOMicrofone()
+        {
+            _motor.OuvidoPronto.Demora = true;
+            yield return AbrirPorVoz();
+            _microfone.Existe = false;
+            yield return FalarSemConseguir("partida.sem-microfone");
+            _microfone.Existe = true;
+            yield return Confirmar(Peca("escolha-2"));
+            yield return Ate(() => Visivel("tela-teste"), "abrir o teste");
+            yield return Confirmar(Peca("teste-gravar"));
+            Assert.IsTrue(_microfone.Gravando);
+            yield return SceneManager.LoadSceneAsync(Partida.CenaSelecao);
+            yield return null;
+            Assert.IsFalse(_microfone.Gravando);
+            Assert.AreEqual(0, _motor.OuvidoPronto.Abertas);
+        }
+
+        [UnityTest]
+        public IEnumerator Falar_MostraVoceNaHora_ESemOuvirNadaDevolveAPergunta()
+        {
+            _motor.OuvidoPronto.Fala = "";
+            _motor.OuvidoPronto.Demora = true;
+            yield return AbrirPorVoz();
+            string quem = Texto("legenda-quem"), juiz = Texto("legenda-texto");
+            Assert.AreNotEqual("Você", quem);
+            yield return Apertar(Key.V);
+            Assert.IsTrue(_microfone.Gravando);
+            Assert.AreEqual(("Você", "…"), (Texto("legenda-quem"), Texto("legenda-texto")));
+            yield return Apertar(Key.V);
+            yield return Ate(() => Texto("aviso") == Textos.De("partida.nao-ouvi"), "avisar que não ouviu");
+            yield return null;
+            Assert.AreEqual((quem, juiz), (Texto("legenda-quem"), Texto("legenda-texto")));
         }
 
         [UnityTest]

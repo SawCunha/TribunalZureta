@@ -34,7 +34,7 @@ namespace TribunalZureta
         private TelaDeCarregamento _carregamento;
         private float _ultimoPulo = -1f;
 
-        private VisualElement _botoes, _aviso, _opcoes, _botoesDaPartida, _conquistas, _status, _perfis, _apagar, _abertura, _raios, _martelo;
+        private VisualElement _botoes, _aviso, _opcoes, _botoesDaPartida, _teste, _conquistas, _status, _perfis, _apagar, _abertura, _raios, _martelo;
         private readonly VisualElement[] _letras = new VisualElement[6];
         private readonly VisualElement[] _vultos = new VisualElement[3];
         private readonly Stack<(VisualElement placa, Focusable origem)> _placas = new Stack<(VisualElement, Focusable)>();
@@ -48,6 +48,9 @@ namespace TribunalZureta
         private bool _saindo;
         private TelaDeOpcoes _controlesDeOpcoes;
         private TelaDeBotoes _escolhaDeBotoes;
+        private TesteDeSom _testeDeSom;
+        private IMicrofone _microfone;
+        private float _parteDaMusica = 1f; // a placa de teste a abaixa
         private TelaDeConquistas _listaDeConquistas;
 
         /// <summary>De onde vem o andamento da IA. Os testes trocam, para não carregar os modelos.</summary>
@@ -55,6 +58,10 @@ namespace TribunalZureta
 
         /// <summary>Carrega na IA o que as opções pedem. Os testes trocam, para não carregar os modelos.</summary>
         public static System.Action PrepararIA { get; set; } = MotorDoJogo.Preparar;
+
+        /// <summary>O ouvido e o microfone da placa de teste. Os testes trocam, para não carregar os modelos nem gravar ninguém.</summary>
+        public static System.Func<(EstadoDoOuvido Estado, IReconhecimentoDeVoz Ouvido)> LerOuvido { get; set; } = () => MotorDoJogo.OuvidoDoMenu;
+        public static System.Func<GameObject, IMicrofone> CriarMicrofone { get; set; } = dono => dono.AddComponent<CapturaDeMicrofone>();
 
         /// <summary>Raiz da tela atual, para testes.</summary>
         public VisualElement Tela { get; private set; }
@@ -83,6 +90,7 @@ namespace TribunalZureta
             _musica = CriarFonte(musicaDoMenu);
             _musica.loop = true;
             _efeitos = CriarFonte(null);
+            _microfone = CriarMicrofone(gameObject);
             AplicarVolumes();
             if (Partida.JaViuAbertura)
             {
@@ -117,6 +125,7 @@ namespace TribunalZureta
             _video.errorReceived -= AoFalharVideo;
             _video.started -= AoComecarVideo;
             SoltarVideo();
+            _testeDeSom?.Dispose();
         }
 
         private void AoCriarTela(PanelRenderer painel, VisualElement raiz, int versao)
@@ -129,6 +138,7 @@ namespace TribunalZureta
             _aviso = Tela.Q("aviso");
             _opcoes = Tela.Q("tela-opcoes");
             _botoesDaPartida = Tela.Q("tela-botoes");
+            _teste = Tela.Q("tela-teste");
             _conquistas = Tela.Q("tela-conquistas");
             _status = Tela.Q("tela-status");
             _perfis = Tela.Q("tela-perfis");
@@ -158,11 +168,28 @@ namespace TribunalZureta
             Tela.Q<Button>("voltar").clicked += FecharPlaca;
             Tela.Q<Button>("opcoes-voltar").clicked += FecharPlaca;
             Tela.Q<Button>("botoes-da-partida").clicked += AbrirBotoes;
+            Tela.Q<Button>("testar-som").clicked += AbrirTeste;
             Tela.Q<Button>("botoes-voltar").clicked += FecharPlaca;
             Tela.Q<Button>("conquistas-voltar").clicked += FecharPlaca;
             _escolhaDeBotoes = new TelaDeBotoes(_botoesDaPartida, () => _efeitos.PlayOneShot(somDeFoco));
             Traduzir();
             _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma, () => PrepararIA());
+            _testeDeSom?.Dispose(); // a tela foi recriada
+            _testeDeSom = new TesteDeSom(_teste, new TesteDeSom.Lugar
+            {
+                Dono = gameObject,
+                Microfone = _microfone,
+                Ouvido = () => LerOuvido(),
+                Idioma = () => Opcoes.Idioma,
+                Musica = parte =>
+                {
+                    _parteDaMusica = parte;
+                    AplicarVolumes();
+                },
+                Efeito = () => _efeitos.PlayOneShot(somDeConfirmar),
+                AoMudar = AoMudarSom,
+                AoVoltar = FecharPlaca
+            });
             _listaDeConquistas = new TelaDeConquistas(_conquistas, LigarFoco);
             _carreira = new TelaDeStatus(_status, LigarFoco);
 
@@ -224,6 +251,7 @@ namespace TribunalZureta
             _livro.Animar(segundos);
             _juizes.Animar(segundos);
             _escolhaDeBotoes.Atualizar();
+            _testeDeSom.Atualizar(segundos);
             _relogio += Time.unscaledDeltaTime;
             AcertarRelogio();
             AnimarFundo(_relogio);
@@ -410,8 +438,9 @@ namespace TribunalZureta
 
         private void AplicarVolumes()
         {
-            _musica.volume = Opcoes.Ganho(Opcoes.VolumeMusica);
+            _musica.volume = Opcoes.Ganho(Opcoes.VolumeMusica) * _parteDaMusica;
             _efeitos.volume = _somDaAbertura.volume = Opcoes.Ganho(Opcoes.VolumeEfeitos);
+            MotorDoJogo.AplicarVolume();
         }
 
         // Só faz som quando é o jogador que muda a seleção.
@@ -475,11 +504,9 @@ namespace TribunalZureta
             else AbrirAviso(string.Format(Textos.De("perfis.nome"), _slotParaApagar), Textos.De("perfis.erro-apagar"), _listaDePerfis.BotaoApagar(_slotParaApagar));
         }
 
-        private void AbrirOpcoes()
-        {
-            _controlesDeOpcoes.ProcurarAparelhos();
-            AbrirPlaca(_opcoes, Tela.Q<Button>("opcoes"), Tela.Q<SliderInt>("volume-musica"));
-        }
+        private void AbrirOpcoes() => AbrirPlaca(_opcoes, Tela.Q<Button>("opcoes"), _controlesDeOpcoes.Mostrar());
+
+        private void AbrirTeste() => AbrirPlaca(_teste, Tela.Q<Button>("testar-som"), _testeDeSom.Abrir(gravar: false));
 
         private void AbrirBotoes() => AbrirPlaca(_botoesDaPartida, Tela.Q<Button>("botoes-da-partida"), _escolhaDeBotoes.Mostrar());
 
@@ -542,6 +569,11 @@ namespace TribunalZureta
             if (_placas.Count == 0) return;
             var (placa, origem) = _placas.Pop();
             if (placa == _opcoes || placa == _botoesDaPartida) Opcoes.Salvar();
+            if (placa == _teste)
+            {
+                _testeDeSom.Fechar();
+                _controlesDeOpcoes.ProcurarAparelhos();
+            }
             _efeitos.PlayOneShot(somDeVoltar);
             placa.RemoveFromClassList("aviso--aberto");
             Topo.SetEnabled(true);
