@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEditor;
@@ -17,6 +18,17 @@ namespace TribunalZureta.Testes
             foreach (var chave in tabela.Chaves)
                 foreach (var idioma in Textos.Idiomas)
                     Assert.IsTrue(tabela.Tem(chave, idioma), $"{chave} em {idioma}");
+        }
+
+        [Test]
+        public void TextoComVaga_TemAsMesmasEmTodoIdioma()
+        {
+            var tabela = Tabela();
+            string Vagas(string chave, string idioma) =>
+                string.Join(" ", Regex.Matches(tabela.De(chave, idioma), @"\{\d\}").Cast<Match>().Select(m => m.Value).OrderBy(v => v, System.StringComparer.Ordinal));
+            foreach (var chave in tabela.Chaves)
+                foreach (var idioma in Textos.Idiomas)
+                    Assert.AreEqual(Vagas(chave, "pt-BR"), Vagas(chave, idioma), $"{chave} em {idioma}");
         }
 
         [Test]

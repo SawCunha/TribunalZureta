@@ -360,7 +360,7 @@ namespace TribunalZureta
         {
             if (evento.Tipo == TipoDeEvento.Depoimento)
             {
-                await LerAsync("partida.narrador", _caso.Depoimento, VozDe("narrador"), _perfil.Jogado(Partida.CasoId), "lendo");
+                await LerDepoimentoAsync();
             }
             else if (evento.Tipo == TipoDeEvento.TestemunhaOculta)
             {
@@ -371,6 +371,16 @@ namespace TribunalZureta
             }
             Arquivar(evento);
             await JuizAsync((dizer, sinal) => _sessao.ComentarAsync(evento, dizer, sinal));
+        }
+
+        /// <summary>O depoimento é em primeira pessoa: o narrador avisa de quem é antes de ler, e que acabou. Quem pula não ouve o fecho.</summary>
+        private async Task LerDepoimentoAsync()
+        {
+            var anuncio = string.Format(Textos.De("partida.depoimento.anuncio", _idioma), _caso.Testemunha);
+            await LerAsync("partida.narrador", new[] { anuncio }, VozDe("narrador"), false, "calmo");
+            var dono = string.Format(Textos.De("partida.depoimento.de", _idioma), _caso.Testemunha);
+            if (await LerAsync("partida.narrador", _caso.Depoimento, VozDe("narrador"), _perfil.Jogado(Partida.CasoId), "lendo", dono))
+                await LerAsync("partida.narrador", new[] { Textos.De("partida.depoimento.fim", _idioma) }, VozDe("narrador"), false, "calmo");
         }
 
         /// <summary>Deixa a prova ou o depoimento à mão do jogador, na barra de ações.</summary>
@@ -619,9 +629,11 @@ namespace TribunalZureta
         /// <summary>Lê um texto pronto, com voz ou só na legenda.</summary>
         /// <param name="quem">Chave do nome, ou null para o juiz.</param>
         /// <param name="narrador">Expressão com que o narrador aparece na sala. Null se quem lê é outro ou se uma cena ocupa a tela.</param>
-        private async Task LerAsync(string quem, IEnumerable<string> paragrafos, Voz voz, bool podePular, string narrador = null)
+        /// <param name="legenda">Nome já pronto para a legenda, no lugar do de <paramref name="quem"/>.</param>
+        /// <returns>False se o jogador pulou.</returns>
+        private async Task<bool> LerAsync(string quem, IEnumerable<string> paragrafos, Voz voz, bool podePular, string narrador = null, string legenda = null)
         {
-            _quemFala = quem == null ? _sessao.Juiz.Nome : Textos.De(quem);
+            _quemFala = legenda ?? (quem == null ? _sessao.Juiz.Nome : Textos.De(quem));
             _boca = quem == null ? Boca.Juiz : narrador != null ? Boca.Narrador : Boca.Ninguem;
             _cena.MostrarNarrador(narrador);
             using (var pular = CancellationTokenSource.CreateLinkedTokenSource(Sinal))
@@ -636,12 +648,13 @@ namespace TribunalZureta
                         else Dizer(paragrafo, false);
                         await EsperarLeituraAsync(pular.Token);
                     }
+                    return true;
                 }
-                catch (OperationCanceledException) when (!Saiu) { /* Pulou. */ }
+                catch (OperationCanceledException) when (!Saiu) { return false; }
                 catch (FalhaDeMotorException e)
                 {
                     PerderVoz(e);
-                    if (!Saiu) await LerAsync(quem, paragrafos, null, podePular, narrador);
+                    return Saiu || await LerAsync(quem, paragrafos, null, podePular, narrador, legenda);
                 }
                 finally
                 {
