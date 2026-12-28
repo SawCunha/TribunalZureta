@@ -32,6 +32,7 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 
 **Improviso (decidido pelo usuário):** em alguns momentos o jogo deixa aberto, e a IA avalia se aceita ou não o que o réu disse, mesmo que seja inventado. A ideia é virar zoeira. Como funciona (aprovado):
 - **Jogadas do caso**, como contestar a foto falsa ou apontar a contradição: o efeito é fixo, para a boa jogada sempre valer.
+- **Jogada adiantada:** só vale jogada sobre o que já apareceu. Contestar, usar ou desmentir algo que o tribunal ainda não mostrou vira improviso, o juiz estranha, e a jogada continua disponível para depois.
 - **Improviso**, como inventar testemunha, desculpa ou história: o juiz decide na hora entre aceitar, recusar ou desconfiar, conforme a personalidade e o nível.
 - O que ele aceitar vale até o fim da partida, e ele pode cobrar depois.
 - O improviso ajuda ou atrapalha um pouco. A sentença e a pena continuam com o jogo.
@@ -42,7 +43,7 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 
 **Nível de seguir as regras:** de 1 (ignora quase tudo) a 5 (segue à risca). Cada juiz começa em um nível, que muda durante a partida.
 - Pode deixar o juiz menos correto: irritação, bajulação, suborno, tédio ou pressa.
-- Suborno recusado piora a situação do Bandido.
+- Suborno recusado piora a situação do Bandido. Suborno aceito rende cada vez menos na mesma partida, para só subornar não garantir a vitória.
 - Com alguns juízes, a bajulação tem efeito contrário.
 - Faz o juiz voltar às regras: prova forte, citar a regra certa e medo de ser pego. Pedir desculpas não faz.
 
@@ -138,6 +139,10 @@ Palavrão do jogador: `Lance.Palavrao` avisa, e a fala conta como ofensa (a prim
 
 **Desvios:** `Nucleo/Julgamento/Desvios.cs`. `Julgamento.Troca` diz a troca de fase que aconteceu, e a cena continua só seguindo `Fase`; com `DispensouDefesaFinal`, chame `DispensarDefesaAsync` antes da sentença. Com `PodeInventarRegra`, chame `SessaoDoTribunal.InventarRegraAsync`. Só valem se `DiarioDoJulgamento.Desvios` for verdadeiro: julgamentos guardados antes disso continuam sem eles.
 
+**Limite de absolvição:** `RegrasDoTribunal.Limite` dá o do caso (`absolvePorCaso`, ou 7) menos 1 ponto por derrota final para o juiz responsável, até 4 (`Perfil.DerrotasQueAmolecem`). Depois da vitória, volta ao normal. Ele é fixado em `DiarioDoJulgamento.Absolve` quando a partida começa: use sempre `Julgamento.Absolve`, nunca o número do JSON. O jogador só ouve uma piada na abertura (`partida.conhecido`).
+
+**Trava:** `Julgamento.JaApareceu` diz se o assunto da jogada já apareceu; depende de `DiarioDoJulgamento.ProvaFalsa`, que a cena preenche. O que a LLM reconheceu fica em `Lance.Adiantada`.
+
 **Equilíbrio:** `scripts/equilibrio/` joga milhares de partidas com as regras do `Nucleo/`, sem Unity, LLM nem GPU. Rode antes de mudar um número de `regras-do-tribunal.json`, com `dotnet run --project scripts/equilibrio -- ` e:
 
 | Comando | Mostra |
@@ -148,7 +153,7 @@ Palavrão do jogador: `Lance.Palavrao` avisa, e a fala conta como ofensa (a prim
 | `criterios` | Se as regras passam nos critérios da 1.1.0; sai com erro se algum falhar |
 | `tabelas` | As tabelas do plano ao lado das medidas |
 
-`--regras ARQ` testa outro arquivo de regras, que pode ter só as diferenças; há exemplos em `scripts/equilibrio/candidatas/`. `--trava` só deixa jogar com o que já apareceu. Os perfis de jogador ficam em `perfis.json`, com chances inventadas até o teste com pessoas. O limite por caso, a ajuda por derrota e a trava ainda são imitados pelo simulador (`Candidata.cs`), até entrarem no `Nucleo/`.
+`--regras ARQ` testa outro arquivo de regras, que pode ter só as diferenças; há exemplos em `scripts/equilibrio/candidatas/`. `--sem-trava` deixa jogar com o que ainda não apareceu. Os perfis de jogador ficam em `perfis.json`, com chances inventadas até o teste com pessoas.
 
 Diferenças do protótipo, para seguir as regras aprovadas: a primeira ofensa só rende advertência; suborno recusado sempre custa paciência; Incisório perde um pouco de paciência com número de artigo errado.
 

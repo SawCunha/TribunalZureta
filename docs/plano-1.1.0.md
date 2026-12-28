@@ -18,6 +18,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 2, Microfônio anuncia o depoimento:** pronto em 28/12/2026, com EditMode 474 de 474 e PlayMode 89 de 91 (os 2 pulados usam as IAs de verdade). Falta o usuário ouvir os nomes.
 - **Item 3, elogio a uma peça:** pronto em português em 27/12/2026; inglês e espanhol seguem no item 25.
 - **Item 4, registro da partida:** pronto em 28/12/2026. Com os itens 4, 15, 22 e 25 juntos: EditMode 571 de 571 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
+- **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 21, conquistas:** feito em 28/12/2026; compila, falta rodar os testes.
@@ -25,12 +26,12 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 22, voz ou texto:** pronto em 28/12/2026, com EditMode 482 de 482 e PlayMode 99 de 102 (3 pulados usam as IAs de verdade). O save já está na versão 8. Falta testar com ouvido e microfone de verdade.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
-**Retomado em 28/12/2026.** Etapa 1: falta o item 25. Etapa 2: faltam as 3 partidas do usuário. Etapa 3: falta o item 6. Vários itens andam ao mesmo tempo, cada um na sua cópia, em `.claude/worktrees/`.
+**Retomado em 28/12/2026.** Etapa 1: falta o item 25. Etapa 2: faltam as 3 partidas do usuário. Etapa 3: feita, falta rodar os testes. Vários itens andam ao mesmo tempo, cada um na sua cópia, em `.claude/worktrees/`.
 
 | Item | Onde está | O que falta |
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
-| 6 | Ramo `wip/item-6` | Em andamento |
+| 24 | Ramo `wip/item-24` | Em andamento |
 | 9 | Ramo `wip/item-9` | Em andamento |
 | 14 | Ramo `wip/item-14` | Em andamento |
 | 13 | Ramo `wip/item-13` | Em andamento |
@@ -283,7 +284,7 @@ Falta conferir com IA, voz e microfone de verdade (os tempos), "Abrir pasta" no 
 - O plano não diz como contava a prova verdadeira nem se o jogador sabe o lado da testemunha oculta, e o roteiro de 15 falas se perdeu. A leitura adotada foi escolhida entre 68 combinações, sem mexer nas chances dos perfis. A causa da diferença nas 34 falas não foi achada.
 
 **O que o simulador mostrou**
-- Os números dos itens 6 e 7 (`candidatas/1.1.0.json`, com a trava) passam nos quatro critérios do item 6. O iniciante vence o caso 1 em 4,4 partidas e o pior caso em 5,4.
+- Os números dos itens 6 e 7 (desde o item 6, os do próprio jogo) passam nos quatro critérios do item 6. O iniciante vence o caso 1 em 4,4 partidas e o pior caso em 5,4.
 - **A dificuldade cresce pouco:** do começo ao fim da carreira, a absolvição do atento cai só de 29% para 26%.
 - **Suborno:** com a ajuda no máximo (limite 4), quem só suborna um juiz que sempre aceita vence em 3 a 5 partidas. Parar a ajuda em 4,5 impede isso, mas tira o iniciante dos critérios.
 - **Paciência:** quase nunca acaba, nem hoje nem com 22 falas. Só pesa para quem só ofende ou só suborna.
@@ -326,11 +327,11 @@ Falta conferir com IA, voz e microfone de verdade (os tempos), "Abrir pasta" no 
 **Alternativa descartada:** diminuir o valor da boa jogada de 3 para 2. Ela é o melhor momento da partida e deve continuar pesando.
 
 **Tarefas**
-- [ ] Trava no núcleo, com testes nas duas jogadas e ao repetir um caso
-- [ ] Ajuda por derrota: conta no `Perfil`, limite no diário, piada nos idiomas e teste de que sair e continuar não muda o limite
-- [ ] Regra do suborno no núcleo, com teste, e medida no simulador com os perfis `so-suborna` e `suborno-sempre-aceito`
-- [ ] Simular os limites nos 20 juízes, já com 22 falas
-- [ ] Atualizar `docs/jogo/tribunal.md`
+- [x] Trava no núcleo, com testes nas duas jogadas e ao repetir um caso
+- [x] Ajuda por derrota: conta no `Perfil`, limite no diário, piada nos idiomas e teste de que sair e continuar não muda o limite
+- [x] Regra do suborno no núcleo, com teste, e medida no simulador com os perfis `so-suborna` e `suborno-sempre-aceito`
+- [x] Simular os limites nos 20 juízes, já com 22 falas
+- [x] Atualizar `docs/jogo/tribunal.md`
 
 **Pronto quando**
 - Na primeira tentativa, nenhum juiz absolve só com duas boas jogadas e falas neutras
@@ -340,6 +341,24 @@ Falta conferir com IA, voz e microfone de verdade (os tempos), "Abrir pasta" no 
 - No simulador, a absolvição média dos casos 14 a 20 é menor que a dos casos 1 a 6
 
 **Cuidado com o save.** `Julgamento.Abrir` refaz a partida pelas regras atuais e descarta a que não termina no mesmo ponto. Mudar falas, roteiro ou trava pode descartar julgamentos pela metade. Carreira, casos e conquistas não são afetados. Avisar o jogador na tela, em vez de só no log, e dizer isso nas novidades.
+
+**Situação:** feito em 28/12/2026; compila e passa em todos os critérios do simulador. **Falta rodar os testes** e ver com a LLM se o juiz estranha a jogada adiantada sem confirmar a prova (direção `adiantou`).
+
+Simulador, 1.500 partidas por juiz e perfil, com as sementes 1, 2 e 3 (o "antes" usa 400 e a semente 1):
+
+| Critério | Antes | Depois |
+|---|---|---|
+| Duas boas jogadas e falas neutras | absolviam em 12 casos | não absolvem em nenhum |
+| Iniciante, partidas até vencer: caso 1 e pior caso | 9,6 e 19,2 | 4,4 a 4,5 e 5,4 a 5,5 |
+| Quatro jogadas e a oculta certa, nos três lados | absolvem | absolvem |
+| Só subornar um juiz que sempre aceita, com a ajuda no máximo | não havia ajuda | vence 19% em média; pior juiz, 20,5% |
+| Absolvição do atento, casos 1 a 6 e 14 a 20 | 39,7% e 37,0% | cerca de 30% e 26% |
+
+Decisões do Claude:
+- **Limites por caso diferentes da tabela acima:** 6 também nos casos 3 e 6, e 8 também nos casos 11, 12 e 13. A tabela original também passa, mas o começo da carreira fica um pouco mais difícil. Para voltar a ela, tire esses cinco de `absolvePorCaso`.
+- **Trava:** quem converte a jogada em improviso é o `Julgamento`. Vale também para a prova verdadeira. A jogada não se gasta: vale quando o assunto aparecer.
+- **Suborno:** o primeiro aceito vale 2, o segundo 1, e o terceiro 1 com 10% de chance.
+- **A ajuda não é contada ao jogador** nem nas novidades: só a piada.
 
 ## 7. Ritmo
 **P0. [Aprovado]:** o interrogatório passa de 34 para 22 falas. Com 30 a 60 segundos por fala, contando a resposta do juiz, cai de 17 a 34 minutos para 11 a 22. É estimativa; o registro (item 4) vai medir.
