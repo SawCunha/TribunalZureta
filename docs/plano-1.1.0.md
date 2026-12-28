@@ -21,6 +21,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 28, Vulkan e 30 quadros:** código feito em 28/12/2026; compila, faltam os testes, as medidas no pacote e o usuário aprovar o movimento.
 - **Item 19, qualidade gráfica:** feito em 28/12/2026; compila, falta rodar os testes e o usuário comparar os vídeos.
 - **Item 13, ata do julgamento:** feito em 28/12/2026; compila, falta rodar os testes.
 - **Item 23, resolução e modo de tela:** feito em 28/12/2026; compila, falta rodar os testes e trocar a tela de verdade.
@@ -38,7 +39,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
 | 27 | Ramo `wip/item-27` | Em andamento; conferir com a LLM fica para depois |
-| 28 | Ramo `wip/item-28` | Em andamento; as medidas esperam a placa livre |
+| 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
 | 14 | Ramo `wip/item-14` | Em andamento |
 
 - **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
@@ -703,7 +704,7 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 - [ ] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
 - [ ] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
 - [ ] **Reconhecer a fala mais rápido. [Aprovado]** Antes de o juiz falar, a IA responde de duas a quatro perguntas em fila: qual foi a jogada, se usou ou quebrou cada regra inventada, que artigo citou e como o juiz reage. As duas primeiras não dependem uma da outra, e o servidor atende dois pedidos por vez: mandar juntas. Pode poupar uns 0,2 s por regra inventada. **Medir antes:** pode disputar a memória da conversa e sair pior
-- [ ] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset`, e as três cenas ainda têm uma luz. O jogo é todo interface. Libera um pouco de VRAM
+- [ ] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset` (o MSAA do item 28 só funciona sem o HDR), e as três cenas ainda têm uma luz. O jogo é todo interface. Libera um pouco de VRAM
 - [ ] **Continuar carregando com o jogo em segundo plano.** `runInBackground` está desligado: quem troca de janela durante o carregamento para o jogo. Ligar só enquanto a IA carrega ou cria um caso
 - [ ] **Parar de animar o que está coberto:** com livro, jornal ou placa na frente, congelar cenário e pecinhas
 - [ ] **Limpar sobras do modelo da Unity:** `SampleScene`, `TutorialInfo`, `Readme.asset` e os pacotes que ninguém usa (navegação, visual scripting, tilemap...). Não muda os quadros; abre e compila mais rápido
@@ -1139,22 +1140,30 @@ Saltos calculados pelas durações que estão no código, com a tela em 1920x108
 - [ ] Uma partida inteira em Vulkan com a LLM respondendo, comparada com o OpenGL
 
 **2. Vulkan**
-- [ ] `ProjectSettings`: no Linux, desligar o automático e pôr Vulkan primeiro e OpenGL de reserva. O Windows fica no DirectX até ser testado
-- [ ] Antes de ligar a LLM, perguntar ao `llama-server` quais placas existem (`--list-devices`, 0,2 s). Sem placa com Vulkan, ele responde "nenhuma" e não dá erro. O aviso ao jogador é o do item 24
-- [ ] Avisar também quando faltar VRAM e parte da LLM for para a CPU: cai de 70 para 8 tokens por segundo
-- [ ] Guardar placa, driver e VRAM livre para o "Copiar diagnóstico" (item 24), em `DadosDoDiagnostico`. Hoje só sai a placa que a Unity usa
+- [x] `ProjectSettings`: no Linux, desligar o automático e pôr Vulkan primeiro e OpenGL de reserva. O Windows fica no DirectX até ser testado
+- [x] Antes de ligar a LLM, perguntar ao `llama-server` quais placas existem (`--list-devices`, 0,2 s). Sem placa com Vulkan, ele responde "nenhuma" e não dá erro. O aviso ao jogador é o do item 24
+- [x] Avisar também quando faltar VRAM e parte da LLM for para a CPU: cai de 70 para 8 tokens por segundo
+- [x] Guardar placa, driver e VRAM livre para o "Copiar diagnóstico" (item 24), em `DadosDoDiagnostico`. Hoje só sai a placa que a Unity usa
 - [ ] Aquecer os pipelines na tela de carregamento, com uma lista (`GraphicsStateCollection`) gravada em Vulkan. A Unity guarda o cache em `/tmp`, que em alguns PCs é apagado ao desligar
 - [ ] Desligar HDR, sombras e luzes sem uso: já está no item 18
 
 **3. 30 quadros com contornos suavizados**
-- [ ] `RitmoDeQuadros.cs`: `QuadrosPorSegundo` em 30, e `RitmoDeQuadrosTestes`
+- [x] `RitmoDeQuadros.cs`: `QuadrosPorSegundo` em 30, e `RitmoDeQuadrosTestes`
 - [ ] Ligar o MSAA 4x em `UniversalRP.asset` e conferir a VRAM com o Qwen: a meta do item 18 é até 7,5 GB
 - [ ] Rever cortina, objeto caindo, carimbo e tremor em 30; se algum ficar duro, alongar um pouco a duração
-- [ ] Vídeo da abertura: é de 60 quadros; exportar em 30 por `arte/abertura/animar_abertura.py` e conferir o som
+- [x] Vídeo da abertura: é de 60 quadros; exportar em 30 por `arte/abertura/animar_abertura.py` e conferir o som
 - [ ] Conferir botões, digitação e controle: nenhum toque rápido pode se perder
-- [ ] Atualizar a decisão de 60 quadros no `CLAUDE.md` e em `docs/tecnico/padroes-codigo.md` (seção 9)
+- [x] Atualizar a decisão de 60 quadros no `CLAUDE.md` e em `docs/tecnico/padroes-codigo.md` (seção 9)
 
 **VSync (item 16) com 30 quadros.** O `vSyncCount` da Unity só vai até 4, então monitores rápidos ficam acima de 30: 60 Hz com N 2 dá 30; 75 Hz com N 2 dá 38; 120 Hz com N 4 dá 30; 144 Hz com N 4 dá 36; 165 Hz com N 4 dá 41. Em 240 Hz, N 4 daria 60: testar junto `OnDemandRendering.renderFrameInterval` em 2.
+
+**Situação:** em 28/12/2026, feito o que não depende de medir; compila, **falta rodar os testes, medir e o usuário aprovar o movimento**.
+- **MSAA 4x está ligado, mas ainda não chega à interface:** com o HDR ligado, a Unity desenha numa imagem intermediária sem suavização. Só vale depois que o item 18 desligar o HDR. Se nem assim aparecer na captura, voltar `m_MSAA` para 1.
+- **Durações para 30 quadros:** cortina 0,65 s; objeto caindo 0,8 s; carimbo 0,18 s; descida do martelo 0,10 s; tremor mais lento. Falta conferir no jogo.
+- **Travadas:** as animações andam por `RitmoDeQuadros.Passo`, até 0,1 s por quadro; a legenda segue o tempo real da voz.
+- **Placa ocupada por outro programa:** o jogo mede de novo e usa o resultado só naquela sessão.
+- **Aquecer os pipelines:** a Unity grava a lista só em pacote de desenvolvimento, sem código; o passo a passo está em `scripts/medir-desenho.py`.
+- **Medir:** `python3 scripts/medir-desenho.py PASTA_DO_PACOTE`, com o PC livre. O roteiro só foi testado com um jogo de mentira.
 
 **Pronto quando**
 - O log do pacote de Linux mostra Vulkan, e uma partida inteira termina sem erro nem engasgo maior que no OpenGL
