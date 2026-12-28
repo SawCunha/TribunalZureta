@@ -3,6 +3,7 @@
     <ui:Style src="Menu.uss" />
     <ui:Style src="Avisos.uss" />
     <ui:Style src="EstePc.uss" />
+    <ui:Style src="OpcoesDeTela.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
     <ui:Template name="TesteDeSom" src="TesteDeSom.uxml" />
     <ui:Template name="Juizes" src="../Juizes/Juizes.uxml" />
@@ -90,8 +91,13 @@
                                 <ui:Label text="&gt;" class="linha-abrir-seta" picking-mode="Ignore" />
                             </ui:Button>
                         </ui:VisualElement>
-                        <!-- Linhas novas entram antes de "este-pc", que ocupa o pé da aba. Cabem mais 3. -->
+                        <!-- Linhas novas entram antes de "este-pc", que ocupa o pé da aba. Cabe mais 1, a do VSync. -->
                         <ui:VisualElement name="painel-tela" class="painel-tela">
+                            <TribunalZureta.Seletor name="modo-de-tela" rotulo="#opcoes.tela.modo" class="seletor--tela" />
+                            <ui:VisualElement name="linha-resolucao" class="linha linha-resolucao">
+                                <TribunalZureta.Seletor name="resolucao" rotulo="#opcoes.tela.resolucao" class="seletor--tela" />
+                                <ui:Button name="resolucao-aplicar" text="#opcoes.tela.aplicar" class="resolucao-aplicar" />
+                            </ui:VisualElement>
                             <ui:Instance template="EstePc" name="este-pc" class="este-pc" />
                         </ui:VisualElement>
                         <ui:VisualElement name="painel-jogo">
@@ -119,6 +125,16 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Button name="opcoes-voltar" text="#menu.voltar" class="botao botao--menor opcoes-voltar" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="tela-confirmar" class="aviso">
+                <ui:VisualElement class="placa">
+                    <ui:Label text="#opcoes.tela.pergunta" class="placa-titulo" />
+                    <ui:Label name="tela-contagem" class="placa-texto" />
+                    <ui:VisualElement class="placa-escolhas">
+                        <ui:Button name="tela-desfazer" text="#opcoes.tela.desfazer" class="botao botao--menor" />
+                        <ui:Button name="tela-manter" text="#opcoes.tela.manter" class="botao botao--menor" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="tela-botoes" class="aviso">

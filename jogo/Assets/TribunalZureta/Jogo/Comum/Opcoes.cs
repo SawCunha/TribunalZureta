@@ -28,6 +28,7 @@ namespace TribunalZureta
         private const string ChaveRitmo = "legenda.ritmo";
         private const string ChaveMovimento = "menos-movimento";
         private const string ChaveConferencia = "conferencia-do-pc";
+        private const string ChaveTela = "tela";
 
         public static int VolumeMusica
         {
@@ -108,6 +109,13 @@ namespace TribunalZureta
         {
             get => PlayerPrefs.GetString(ChaveConferencia, "");
             set => PlayerPrefs.SetString(ChaveConferencia, value);
+        }
+
+        /// <summary>O modo de tela e as resoluções, ou vazio para o padrão. Quem lê e escreve é <see cref="TelaDoJogo"/>.</summary>
+        public static string Tela
+        {
+            get => PlayerPrefs.GetString(ChaveTela, "");
+            set => PlayerPrefs.SetString(ChaveTela, value);
         }
 
         /// <summary>Nome do microfone, ou vazio para o padrão do sistema. Para gravar, use <see cref="Microfones.ParaGravar"/>.</summary>

@@ -20,7 +20,7 @@ namespace TribunalZureta
         {
             "A IA não ligou no menu", "A IA não ligou", "A IA falhou", "A voz da IA parou", "Sem voz da IA", "Sem reconhecimento de voz",
             "O ouvido da IA falhou", "O teste seguiu sem transcrição", "O teste ficou sem transcrição", "A medida da IA parou",
-            "Abertura não tocou", "A pasta dos registros não pôde ser criada", "O registro da partida não foi gravado",
+            "Abertura não tocou", "A pasta não pôde ser criada", "A ata não coube na folha", "A ata não pôde ser desenhada", "A ata não foi guardada", "O registro da partida não foi gravado",
             "O julgamento guardado foi descartado", "O artigo", "O resultado não foi salvo", "O progresso não foi salvo", "Save do slot", "Falta o desenho"
         };
 

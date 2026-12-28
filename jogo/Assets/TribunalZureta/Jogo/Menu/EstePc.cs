@@ -119,7 +119,12 @@ namespace TribunalZureta
         {
             var painel = tela.Q("painel-tela");
             for (var i = painel.IndexOf(tela.Q("este-pc")) - 1; i >= 0; i--)
+            {
                 if (painel[i].canGrabFocus) return painel[i];
+                // Uma linha pode ser dividida entre a opção e um botão.
+                foreach (var parte in painel[i].Children())
+                    if (parte.canGrabFocus) return parte;
+            }
             return tela.Q<Button>("aba-tela");
         }
     }
