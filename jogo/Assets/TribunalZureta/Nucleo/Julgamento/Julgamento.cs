@@ -138,7 +138,7 @@ namespace TribunalZureta
         public DiarioDoJulgamento Diario() => new DiarioDoJulgamento
         {
             Id = _origem.Id, CasoId = _origem.CasoId, JuizId = _origem.JuizId, Papel = _origem.Papel, Idioma = _origem.Idioma,
-            Depoimento = _origem.Depoimento, Semente = _origem.Semente, Desvios = _origem.Desvios, Passos = new List<Passo>(_passos), Fase = Fase, Fala = Fala
+            Depoimento = _origem.Depoimento, Semente = _origem.Semente, Desvios = _origem.Desvios, Absolve = _origem.Absolve, Passos = new List<Passo>(_passos), Fase = Fase, Fala = Fala
         };
 
         private void Refazer(Passo passo)

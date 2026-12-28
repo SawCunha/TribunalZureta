@@ -51,6 +51,13 @@ namespace TribunalZureta
             if (dono == null && tinhaFoco) (Primeira ?? _aoLado).Focus();
         }
 
+        /// <summary>Tira da barra a ação que esta partida não usa. As outras ocupam o lugar dela.</summary>
+        public void Mostrar(AcaoRapida acao, bool visivel)
+        {
+            if (!visivel) Ligar(acao, null);
+            _fichas[(int)acao].Corpo.style.display = visivel ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
         /// <summary>Nenhuma ação vale até <see cref="Retomar"/>.</summary>
         /// <param name="menos">A única que continua valendo, como a que fecha o que ela mesma abriu.</param>
         public void Suspender(AcaoRapida? menos = null)

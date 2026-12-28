@@ -296,6 +296,76 @@ namespace TribunalZureta.Testes
             Assert.AreEqual((Fase.DefesaFinal, (TrocaDeFase?)null), (j.Fase, j.Troca));
         }
 
+        private static RegrasDoTribunal Regras() => RegrasDoTribunal.Ler(File.ReadAllText("Assets/TribunalZureta/Resources/Dados/regras-do-tribunal.json"));
+
+        [Test]
+        public void SaveDaVersao7_GuardaACarreira_EContinuaOJulgamento()
+        {
+            Directory.CreateDirectory(_pasta);
+            File.Copy("Assets/TribunalZureta/Testes/Fixtures/perfil_v7.json", _repo.Caminho(1));
+            for (var vez = 0; vez < 2; vez++) // a segunda já é da versão 8
+            {
+                var p = Abrir();
+                Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
+                Assert.AreEqual((2, 2, 2), (p.TotalJulgamentos, p.Historico.Count, p.ArtigosDescobertos));
+                Assert.IsTrue(p.CasoVencido(Papel.Bandido, Caso));
+                Assert.IsTrue(p.Conquistou("bandido-suborno-aceito"));
+
+                var partida = p.Andamento("02-pombo-aluguel");
+                Assert.AreEqual(((FormaDeResposta?)null, false, (CasoInventado)null, (double?)null), (partida.Resposta, partida.SemFiltro, partida.Caso, partida.Diario.Absolve));
+                Assert.AreEqual("Prossiga, réu.", partida.Sessao.Conversa[1].Texto);
+                var j = Julgamento.Abrir(Regras(), partida.Diario);
+                // Os números que o jogo daquela versão tinha ao salvar.
+                Assert.AreEqual((Fase.Interrogatorio, 24, 5, 12, 3, 3), (j.Fase, j.Fala, j.Nivel, j.Paciencia, j.Provas, j.Humor));
+                Assert.AreEqual(((TrocaDeFase?)TrocaDeFase.DefesaPrimeiro, 1), (j.Troca, j.RegrasInventadas.Count));
+                Assert.IsTrue(p.Salvar(out _));
+            }
+            StringAssert.Contains("\"versao\": 8", File.ReadAllText(_repo.Caminho(1)));
+        }
+
+        [Test]
+        public void CamposDaVersao8_VaoEVoltam()
+        {
+            var dados = new DadosPerfil { SemFiltro = true };
+            dados.GuiaVisto.Add("prova");
+            var contas = typeof(EstatisticasPapel).GetProperties().Where(c => c.PropertyType == typeof(int)).ToList();
+            for (var i = 0; i < contas.Count; i++) contas[i].SetValue(dados.Bandido, i + 1);
+            var textos = TextosDoCaso.Ler(File.ReadAllText($"Assets/TribunalZureta/Resources/{TextosDoCaso.Caminho(Caso, "pt-BR")}.json"), Regras());
+            textos.Desfechos = null; // um caso da IA pode não ter todos os textos de um do catálogo
+            var diario = new DiarioDoJulgamento { CasoId = "ia-1", JuizId = "incisorio-virgulus", Depoimento = "Contra 1", Semente = 3, Desvios = true, Absolve = 6.5 };
+            dados.Andamentos["ia-1"] = new PartidaSalva
+            {
+                Diario = Julgamento.Abrir(Regras(), diario).Diario(), Sessao = new EstadoDaSessao(), Idioma = "pt-BR", Resposta = FormaDeResposta.Texto, SemFiltro = true,
+                Caso = new CasoInventado { Nome = "O cone que fugiu", Testemunha = Caso, Objeto = "02-pombo-aluguel", Cenario = "05-meias-diferentes", Textos = textos }
+            };
+            Assert.IsTrue(_repo.Salvar(1, dados, out var erro), erro);
+
+            var carga = _repo.Carregar(1);
+            Assert.AreEqual(EstadoCarga.Carregado, carga.Estado, carga.Erro);
+            Assert.IsTrue(carga.Dados.SemFiltro);
+            CollectionAssert.AreEqual(new[] { "prova" }, carga.Dados.GuiaVisto);
+            for (var i = 0; i < contas.Count; i++) Assert.AreEqual(i + 1, contas[i].GetValue(carga.Dados.Bandido), contas[i].Name);
+            var partida = carga.Dados.Andamentos["ia-1"];
+            Assert.AreEqual(((FormaDeResposta?)FormaDeResposta.Texto, true, (double?)6.5), (partida.Resposta, partida.SemFiltro, partida.Diario.Absolve), "O diário perdeu o limite ao ser refeito.");
+            Assert.AreEqual(("O cone que fugiu", Caso, "02-pombo-aluguel", "05-meias-diferentes"), (partida.Caso.Nome, partida.Caso.Testemunha, partida.Caso.Objeto, partida.Caso.Cenario));
+            Assert.AreEqual((textos.Crime, textos.PenaSuprema), (partida.Caso.Textos.Crime, partida.Caso.Textos.PenaSuprema));
+            CollectionAssert.AreEqual(textos.Provas.Select(x => (x.Nome, x.Falsa)), partida.Caso.Textos.Provas.Select(x => (x.Nome, x.Falsa)));
+            Assert.AreEqual(textos.Ocultas[0].Versoes[LadoDaTestemunha.Favor].Chave, partida.Caso.Textos.Ocultas[0].Versoes[LadoDaTestemunha.Favor].Chave);
+            Assert.DoesNotThrow(() => Julgamento.Abrir(Regras(), partida.Diario));
+        }
+
+        [Test]
+        public void CamposDaVersao8_Estragados_NaoDerrubamACarreira()
+        {
+            Escrever("", @"{""versao"":8,""guiaVisto"":null,""bandido"":{""julgamentos"":3,""panes"":-2},""andamentos"":{""ia-1"":{
+                ""diario"":{""id"":""a"",""casoId"":""ia-1"",""juizId"":""j"",""passos"":[]},""sessao"":{""conversa"":[]},""idioma"":""en"",""caso"":{""nome"":""x""}}}}");
+            var p = Abrir();
+            Assert.AreEqual(EstadoCarga.Carregado, p.EstadoCarga);
+            Assert.AreEqual((3, 0), (p.TotalJulgamentos, p.Estatisticas(Papel.Bandido).Panes));
+            Assert.IsNull(p.Andamento("ia-1"), "Um caso sem os textos não dá para jogar.");
+            Assert.IsTrue(p.Salvar(out _));
+        }
+
         [Test]
         public void Depoimentos_SoRepetemDepoisDeOuvirTodos()
         {

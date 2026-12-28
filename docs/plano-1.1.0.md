@@ -13,20 +13,22 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o README são atualizados e sai um commit.
 
 - **Item 1, Microfônio aparece:** pronto em 27/12/2026; falta ver a boca com a voz de verdade.
+- **Item 2, Microfônio anuncia o depoimento:** pronto em 28/12/2026, com EditMode 474 de 474 e PlayMode 89 de 91 (os 2 pulados usam as IAs de verdade). Falta o usuário ouvir os nomes.
 - **Item 3, elogio a uma peça:** pronto em português em 27/12/2026; inglês e espanhol seguem no item 25.
+- **Item 15, testar som e microfone:** pronto em 28/12/2026, com EditMode 493 de 493 e PlayMode 113 de 116 (3 pulados usam as IAs de verdade). Falta testar com microfone.
+- **Item 22, voz ou texto:** pronto em 28/12/2026, com EditMode 482 de 482 e PlayMode 99 de 102 (3 pulados usam as IAs de verdade). O save já está na versão 8. Falta testar com ouvido e microfone de verdade.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
-**Parado em 27/12/2026, a pedido do usuário.** Nenhum subagente rodando. Etapa 1: faltam os itens 2, 15, 22 e 25.
+**Retomado em 28/12/2026.** Etapa 1: falta o item 25. Etapa 2 começada pelo item 4.
 
 | Item | Onde está | O que falta |
 |---|---|---|
-| 2 | Nesta branch, com commit feito sem o PlayMode completo, a pedido do usuário | Rodar o PlayMode completo, ouvir os nomes e documentar |
 | 25 | Ramo `wip/item-25`, na cópia `.claude/worktrees/agent-adf730c35fff9c861` | Medir a segunda versão dos textos, conferir as respostas, rodar os testes e juntar |
+| 4 | Nesta branch | Em andamento |
 
-- **Item 2:** código, textos nos idiomas e testes escritos. EditMode passou, 474 de 474, já com o texto novo do item 3. Dos testes PlayMode novos, os 2 que falharam na primeira vez passaram depois de corrigidos. Na transcrição dos nomes em português, só "o cone" saiu errado ("Koni"); "o ípsilon" virou "o Y". A página para ouvir é `item2/index.html`, na pasta abaixo.
-- **Item 25:** o código conta as perguntas e dá até 4 frases ao juiz. A primeira versão dos textos já respondia mais perguntas em português, mas piorou o reconhecimento das jogadas de 104 para 99 em 108. A segunda versão está nos arquivos e **ainda não foi medida**. Falta também o "antes" em espanhol da Espanha. Os testes novos nunca rodaram na Unity.
-- **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária desta sessão: trocar o caminho antes de usar.
-- **Depois deles:** item 22, que sobe o save para a versão 8, e item 15; então as etapas seguintes, em "Ordem".
+- **Item 25:** o código conta as perguntas e dá até 4 frases ao juiz. A primeira versão dos textos já respondia mais perguntas em português, mas piorou o reconhecimento das jogadas de 104 para 99 em 108. Um subagente mede agora a segunda versão.
+- **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
+- **Depois deles:** o pacote de Linux da etapa 1 e as etapas seguintes, em "Ordem".
 
 ## Resumo
 
@@ -191,15 +193,19 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - Durante a leitura, usa a expressão `lendo` (item 1).
 
 **Tarefas**
-- [ ] As três chaves em `textos.json`, nos idiomas do arquivo, conferindo a versão da Espanha
-- [ ] `ApresentarAsync`: anúncio, depoimento e fecho. Usar `Textos.De(chave, _idioma)`, porque um julgamento guardado segue no idioma dele
-- [ ] `LerAsync`: aceitar um nome de legenda já pronto
-- [ ] Pular o depoimento pula também o fecho; o anúncio sempre sai
+- [x] As três chaves em `textos.json`, nos idiomas do arquivo, conferindo a versão da Espanha
+- [x] `ApresentarAsync`: anúncio, depoimento e fecho. Usar `Textos.De(chave, _idioma)`, porque um julgamento guardado segue no idioma dele
+- [x] `LerAsync`: aceitar um nome de legenda já pronto
+- [x] Pular o depoimento pula também o fecho; o anúncio sempre sai
 - [ ] Ouvir os 19 nomes de testemunha na voz da Leonor; "o ípsilon" e "o pôr do sol" são os mais arriscados
 
 **Pronto quando**
 - Teste PlayMode: a ordem é anúncio, depoimento, fecho e comentário do juiz, com a legenda certa em cada parte
 - O texto entregue à LLM não muda: ela não recebe anúncio nem fecho
+
+**Situação:** pronto em 28/12/2026; os dois critérios têm teste PlayMode, em português e inglês. Falta:
+- o usuário ouvir os nomes em `item2/index.html`, na pasta das medições. Em português, conferir 01 (cone), 10 (ípsilon), 13 (pôr do sol), 16 (abacaxi) e o fecho; em espanhol, "la i griega" e, na versão da Espanha, "la puesta de sol"
+- na revisão das traduções, igualar os termos: em inglês, o anúncio diz "Statement" e o botão, "Testimony"; em espanhol, o botão diz "Declaración" e o papel, "Testimonios"
 
 ## 3. Elogio a uma peça deixa de virar ofensa
 **P0.** "Sua toga é uma aquarela", "que bela balança" e "que papel magnífico" são lidos como `Ofender`, e o juiz adverte o réu.
@@ -453,21 +459,31 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - Trocar de aparelho na placa vale na hora e fica salvo, como nas Opções.
 
 **Tarefas**
-- [ ] `Nucleo/Conversa/`: `MedidorDeEntrada`, em C# puro, com nível, pico e a classificação da tabela (nulo, baixo, bom, estourando). Os limites ficam como constantes e são ajustados com microfone de verdade
-- [ ] Uma `IEscuta` que mede, guarda até 5 segundos e repassa o som à escuta do `Ouvido`, se houver. Assim `CapturaDeMicrofone` é usada sem mudança, e o teste passa pelo mesmo caminho da partida
-- [ ] `Jogo/Menu/TesteDeSom.cs`: a placa, usada pelo menu e pelo tribunal; botões, foco por teclado e controle, e Esc para fechar
-- [ ] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções tem 9 linhas e já é justa em 1080p; com esta, a do VSync (item 16) e a do registro (item 4) já não cabem: as Opções passam a ter abas, feitas **aqui**, na etapa 1, e não no item 20. `MenuInicialTestes` e `TelaDeBotoesTestes` contam as linhas e mudam junto
-- [ ] Volume da voz: `MotorDoJogo` só o aplica em `LigarAsync`. Aplicar também quando muda nas Opções, senão o teste sai no volume antigo
-- [ ] Transcrição ao vivo na placa, trocando o texto só quando `Parcial` muda
-- [ ] Na partida, legenda "Você: …" assim que o microfone abre
-- [ ] Fala do Microfônio pronta em áudio, por idioma, para o teste não depender da IA
-- [ ] Textos nos idiomas
+- [x] `Nucleo/Conversa/`: `MedidorDeEntrada`, em C# puro, com nível, pico e a classificação da tabela (nulo, baixo, bom, estourando). Os limites ficam como constantes e são ajustados com microfone de verdade
+- [x] Uma `IEscuta` que mede, guarda até 5 segundos e repassa o som à escuta do `Ouvido`, se houver. Assim `CapturaDeMicrofone` é usada sem mudança, e o teste passa pelo mesmo caminho da partida
+- [x] `Jogo/Menu/TesteDeSom.cs`: a placa, usada pelo menu e pelo tribunal; botões, foco por teclado e controle, e Esc para fechar
+- [x] `Menu.uxml` e `TelaDeOpcoes.cs`: botão novo ao lado de "Botões da partida". A placa das Opções tem 9 linhas e já é justa em 1080p; com esta, a do VSync (item 16) e a do registro (item 4) já não cabem: as Opções passam a ter abas, feitas **aqui**, na etapa 1, e não no item 20. `MenuInicialTestes` e `TelaDeBotoesTestes` contam as linhas e mudam junto
+- [x] Volume da voz: `MotorDoJogo` só o aplica em `LigarAsync`. Aplicar também quando muda nas Opções, senão o teste sai no volume antigo
+- [x] Transcrição ao vivo na placa, trocando o texto só quando `Parcial` muda
+- [x] Na partida, legenda "Você: …" assim que o microfone abre
+- [x] Fala do Microfônio pronta em áudio, por idioma, para o teste não depender da IA
+- [x] Textos nos idiomas
 
 **Pronto quando**
 - Testes EditMode do medidor, com som nulo, baixo, bom e estourado gerados no código
 - Com microfone de verdade, a primeira palavra aparece em até 1 segundo, na placa e na partida
 - Testes PlayMode, com captura falsa: a transcrição muda durante a fala, sem microfone, IA carregando, e fechar a placa no meio da gravação solta o aparelho
 - Funciona com microfone de verdade no Linux e no Windows (item 11). Este PC não tem microfone: até lá, a parte de gravar fica **não testada**
+
+**Situação:** pronto no código em 28/12/2026; **nada foi testado com microfone de verdade**. Decisões do Claude:
+- **No tribunal, a placa abre por um botão**, "Testar microfone", dentro de "O tribunal não ouve você" (item 22), e não sozinha. Assim, a saída por texto continua à vista. Se a IA entende o jogador no teste, Voltar devolve a vez.
+- A aba Tela existe, mas fica escondida até ter opções. As linhas dos itens 16 e 23 entram em `painel-tela`; a do item 4, em `painel-jogo`.
+- No modo texto, a placa não carrega o ouvido: só barra e gravação, com um aviso.
+
+Falta:
+- medir a primeira palavra com microfone: com falas gravadas, no ritmo de um microfone, ela apareceu de 0,98 a 1,04 s depois do começo da voz, no limite da meta de 1 s
+- ajustar os limites do `MedidorDeEntrada` com microfone de verdade, no Linux e no Windows (item 11)
+- o usuário ouvir as quatro falas `teste-<idioma>.wav`, em `Resources/Personagens/narrador/`, e ler os textos `teste.*`
 
 ## 16. VSync
 **P1. [Usuário]:** "quero que adicione VSync também".
@@ -606,7 +622,7 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 | Do início ao menu pronto, depois de ligar o PC | até 50 s (hoje, 31 a 50 s) |
 
 **O que fazer, do maior ganho para o menor**
-- [ ] **Não carregar o ouvido para quem joga por texto.** `MotorDeIA.LigarAsync` sempre carrega tudo. Com "Responder por: Texto", economiza cerca de 1 GB de RAM. Ele só carrega quando o jogador muda a opção para voz (item 22)
+- [x] **Não carregar o ouvido para quem joga por texto** (feito no item 22; falta medir a RAM). Com "Responder por: Texto", economiza cerca de 1 GB de RAM. Ele só carrega quando o jogador muda a opção para voz (item 22)
 - [ ] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
 - [ ] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
 - [ ] **Reconhecer a fala mais rápido. [Aprovado]** Antes de o juiz falar, a IA responde de duas a quatro perguntas em fila: qual foi a jogada, se usou ou quebrou cada regra inventada, que artigo citou e como o juiz reage. As duas primeiras não dependem uma da outra, e o servidor atende dois pedidos por vez: mandar juntas. Pode poupar uns 0,2 s por regra inventada. **Medir antes:** pode disputar a memória da conversa e sair pior
@@ -766,18 +782,28 @@ O save já tem esses dados.
 **Única exceção: a voz não funciona.** Sem microfone, ou se o ouvido da IA falhar, o jogo oferece "Continuar por texto" ou "Tentar de novo". Quem aceita fica em texto até o fim da partida. Sem isso, o jogador ficaria preso sem poder responder.
 
 **Tarefas**
-- [ ] `AbrirVez` e `FecharVez`: ligar só a ação do modo; esconder a outra na barra, em vez de apagá-la
-- [ ] `PartidaSalva`: guardar o modo. É aqui que o save sobe de versão (ver "Save", em Ordem)
-- [ ] Placa da exceção, no lugar dos avisos `partida.sem-microfone`, que hoje manda escrever
-- [ ] `partida.sua-vez`: um texto por modo, nos idiomas
-- [ ] Opções: mudar "Responder por" para voz carrega o ouvido; para texto, solta
-- [ ] Os testes PlayMode respondem escrevendo: fixar o modo texto neles e criar os do modo voz, com ouvido falso
-- [ ] Atualizar `docs/jogo/progressao.md`, o README e o `CLAUDE.md`
+- [x] `AbrirVez` e `FecharVez`: ligar só a ação do modo; esconder a outra na barra, em vez de apagá-la
+- [x] `PartidaSalva`: guardar o modo. É aqui que o save sobe de versão (ver "Save", em Ordem)
+- [x] Placa da exceção, no lugar dos avisos `partida.sem-microfone`, que hoje manda escrever
+- [x] `partida.sua-vez`: um texto por modo, nos idiomas
+- [x] Opções: mudar "Responder por" para voz carrega o ouvido; para texto, solta
+- [x] Os testes PlayMode respondem escrevendo: fixar o modo texto neles e criar os do modo voz, com ouvido falso
+- [x] Atualizar `docs/jogo/progressao.md`, o README e o `CLAUDE.md`
 
 **Pronto quando**
 - No modo texto, apertar a tecla de falar não liga o microfone; no modo voz, a de escrever não abre o campo
 - Sair e continuar mantém o modo, mesmo depois de mudar a opção
 - Tirar o microfone no meio da partida leva à placa, e dá para terminar por texto
+
+**Situação:** pronto em 28/12/2026, com IA, ouvido e microfone falsos nos testes. Decisões do Claude:
+- Na placa, "Tentar de novo" vem selecionado, porque passar para texto não tem volta naquela partida. Aceitar o texto não muda a opção.
+- Duas tentativas seguidas sem ouvir nada também abrem a placa: com o microfone no mudo, o jogador ficaria preso.
+- No Linux, quando só existem "padrão" e "Monitor of", o jogo considera que não há microfone. Um PC em que o microfone só apareça como "padrão" cairia na placa: conferir no item 11.
+
+Falta:
+- rodar `Motor_SoCarregaOOuvidoDeQuemFala` (PlayMode), que usa o ouvido de verdade e mede a RAM
+- microfone de verdade, inclusive desligado no meio da fala, no Linux e no Windows (item 11)
+- o usuário ler os textos novos `partida.sem-voz`, `sem-microfone`, `sem-ouvido`, `mudo` e `por-texto`
 
 ## 23. Resolução e modo de tela
 **P1. [Usuário]:** "quero também poder escolher a resolução".
@@ -983,7 +1009,7 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 
 **Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 27 itens, esperar o fim para jogar esconderia os problemas.
 
-**Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) limite de absolvição da partida (6) e modo sem filtro, no save e na partida pela metade (27). Uma migração e um fixture.
+**Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) limite de absolvição da partida (6) e modo sem filtro, no save e na partida pela metade (27). Uma migração e um fixture. **Feito no item 22**; os campos estão em [progressao.md](jogo/progressao.md). A ata (item 13) ainda precisa de um campo para o par fala e resposta: opcional e vazio por padrão, não pede versão nova.
 
 Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes EditMode e PlayMode passando.
 

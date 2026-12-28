@@ -41,6 +41,12 @@ namespace TribunalZureta
 
         /// <summary>O juiz pode trocar fases e inventar regras. Falso nos julgamentos guardados antes disso, que sorteavam menos coisas.</summary>
         public bool Desvios { get; set; }
+
+        /// <summary>
+        /// Total mínimo para absolver, fixado quando o julgamento começa. Null usa o <see cref="Balanco.Absolve"/>.
+        /// As regras ainda não o leem.
+        /// </summary>
+        public double? Absolve { get; set; }
         public List<Passo> Passos { get; set; } = new List<Passo>();
 
         /// <summary>Onde o julgamento estava, para notar se as regras do jogo mudaram desde então.</summary>

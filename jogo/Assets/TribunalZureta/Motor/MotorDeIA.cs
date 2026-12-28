@@ -16,7 +16,7 @@ namespace TribunalZureta
         private readonly object _trava = new object();
         private ServidorLlm _llm;
         private ServidorVoz _voz;
-        private ReconhecimentoSherpa _ouvido;
+        private readonly OuvidoSobDemanda _ouvido;
         private bool _descartado;
 
         /// <param name="pastaDeControle">Pasta gravável do jogo; ver <see cref="ServidorLocal"/>.</param>
@@ -25,6 +25,7 @@ namespace TribunalZureta
             _arquivos = arquivos ?? throw new ArgumentNullException(nameof(arquivos));
             _pastaDeControle = pastaDeControle ?? throw new ArgumentNullException(nameof(pastaDeControle));
             Idioma = idioma;
+            _ouvido = new OuvidoSobDemanda(() => new ReconhecimentoSherpa(_arquivos), FalhaEsperada);
         }
 
         public Idioma Idioma { get; }
@@ -32,21 +33,22 @@ namespace TribunalZureta
         public ILinguagem Llm => _llm;
         /// <summary>Null se a voz falhou; ver <see cref="ErroDaVoz"/>.</summary>
         public ISinteseDeVoz Voz => _voz;
-        /// <summary>Null se o ouvido falhou; ver <see cref="ErroDoOuvido"/>.</summary>
-        public IReconhecimentoDeVoz Ouvido => _ouvido;
+        /// <summary>Null para quem joga por texto ou se o ouvido falhou; ver <see cref="ErroDoOuvido"/>.</summary>
+        public IReconhecimentoDeVoz Ouvido => _ouvido.Ouvido;
 
         public Exception ErroDaVoz { get; private set; }
-        public Exception ErroDoOuvido { get; private set; }
+        public Exception ErroDoOuvido => _ouvido.Erro;
 
         /// <summary>Ids dos processos ligados, para medir memória.</summary>
         public int PidDaLlm => _llm?.Pid ?? 0;
         public int PidDaVoz => _voz?.Pid ?? 0;
 
         /// <summary>Carrega tudo ao mesmo tempo e aquece os modelos, para a primeira resposta não demorar.</summary>
-        public async Task LigarAsync(CancellationToken cancelar)
+        /// <param name="comOuvido">Falso para quem joga por texto: poupa cerca de 1 GB de RAM.</param>
+        public async Task LigarAsync(CancellationToken cancelar, bool comOuvido = true)
         {
             var voz = TentarAsync(LigarVozAsync, e => ErroDaVoz = e, cancelar);
-            var ouvido = TentarAsync(LigarOuvidoAsync, e => ErroDoOuvido = e, cancelar);
+            var ouvido = PedirOuvidoAsync(comOuvido);
             try
             {
                 await Task.WhenAll(LigarLlmAsync(cancelar), voz, ouvido).ConfigureAwait(false);
@@ -58,6 +60,9 @@ namespace TribunalZureta
             }
         }
 
+        /// <summary>Carrega ou solta só o ouvido, sem mexer na LLM nem na voz. Se ele falhar, o motivo fica em <see cref="ErroDoOuvido"/>.</summary>
+        public Task PedirOuvidoAsync(bool ligado) => _ouvido.PedirAsync(ligado);
+
         public void Dispose()
         {
             lock (_trava)
@@ -65,8 +70,8 @@ namespace TribunalZureta
                 _descartado = true;
                 _llm?.Dispose();
                 _voz?.Dispose();
-                _ouvido?.Dispose();
             }
+            _ouvido.Dispose();
         }
 
         private async Task LigarLlmAsync(CancellationToken cancelar)
@@ -97,12 +102,6 @@ namespace TribunalZureta
             Guardar(voz, s => _voz = s);
         }
 
-        private Task LigarOuvidoAsync(CancellationToken cancelar) => Task.Run(() =>
-        {
-            cancelar.ThrowIfCancellationRequested();
-            Guardar(new ReconhecimentoSherpa(_arquivos), o => _ouvido = o);
-        }, cancelar);
-
         private T Guardar<T>(T parte, Action<T> guardar) where T : IDisposable
         {
             lock (_trava)
@@ -123,11 +122,13 @@ namespace TribunalZureta
             {
                 await ligar(cancelar).ConfigureAwait(false);
             }
-            // DllNotFoundException: a biblioteca do ouvido não existe para este sistema.
-            catch (Exception e) when (e is FalhaDeMotorException || e is DllNotFoundException || e is BadImageFormatException)
+            catch (Exception e) when (FalhaEsperada(e))
             {
                 aoFalhar(e);
             }
         }
+
+        // DllNotFoundException: a biblioteca do ouvido não existe para este sistema.
+        private static bool FalhaEsperada(Exception e) => e is FalhaDeMotorException || e is DllNotFoundException || e is BadImageFormatException;
     }
 }

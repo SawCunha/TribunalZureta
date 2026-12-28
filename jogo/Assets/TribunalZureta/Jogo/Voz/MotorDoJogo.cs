@@ -9,6 +9,9 @@ namespace TribunalZureta
     /// <summary>O que o jogador vê a IA fazendo no menu.</summary>
     public enum CargaDaIA { Parada, Abrindo, TrocandoDeIdioma }
 
+    /// <summary>Se a IA pode transcrever o jogador agora.</summary>
+    public enum EstadoDoOuvido { Pronto, PorTexto, Acordando, Falhou }
+
     /// <summary>
     /// Dono do motor de IA: liga quando o jogo abre, atravessa as cenas e garante que nenhum servidor fique aberto depois do jogo.
     /// </summary>
@@ -25,7 +28,7 @@ namespace TribunalZureta
         private Idioma _idioma;
         private CancellationTokenSource _parar;
         private Task _ligando;
-        private bool _esperandoEscolha, _trocando;
+        private bool _esperandoEscolha, _trocando, _comOuvido;
 
         /// <summary>Os testes desligam, para abrir o menu sem carregar os modelos.</summary>
         public static bool LigaComOJogo { get; set; } = true;
@@ -39,6 +42,27 @@ namespace TribunalZureta
                 if (motor == null || motor._ligando == null || motor._ligando.IsCompleted || motor._esperandoEscolha) return CargaDaIA.Parada;
                 return motor._trocando ? CargaDaIA.TrocandoDeIdioma : CargaDaIA.Abrindo;
             }
+        }
+
+        /// <summary>O ouvido, para testar o microfone fora da partida. Só olha: não liga nada, nem para quem joga por texto.</summary>
+        public static (EstadoDoOuvido Estado, IReconhecimentoDeVoz Ouvido) OuvidoDoMenu
+        {
+            get
+            {
+                if (Opcoes.Resposta == FormaDeResposta.Texto) return (EstadoDoOuvido.PorTexto, null);
+                var motor = _doJogoTodo;
+                if (motor == null || motor._ligando == null) return (EstadoDoOuvido.Falhou, null);
+                if (motor.Ouvido != null) return (EstadoDoOuvido.Pronto, motor.Ouvido);
+                // Ligado, sem ouvido e sem erro: ele ainda está carregando.
+                var falhou = motor._ligando.IsFaulted || motor.Motor?.ErroDoOuvido != null;
+                return (falhou ? EstadoDoOuvido.Falhou : EstadoDoOuvido.Acordando, null);
+            }
+        }
+
+        /// <summary>Passa o volume da voz das opções para quem já está falando.</summary>
+        public static void AplicarVolume()
+        {
+            if (_doJogoTodo != null) _doJogoTodo._som.volume = Opcoes.Ganho(Opcoes.VolumeVoz);
         }
 
         /// <summary>O motor que atravessa as cenas.</summary>
@@ -66,37 +90,45 @@ namespace TribunalZureta
         public IReconhecimentoDeVoz Ouvido => Motor?.Ouvido;
         public float Nivel => _saida.Nivel;
 
-        /// <summary>Começa a carregar o idioma das opções, sem esperar. Chame ao abrir o menu e ao trocar de idioma.</summary>
+        /// <summary>
+        /// Começa a carregar o que as opções pedem, sem esperar. Chame ao abrir o menu e ao mudar o idioma ou a forma de responder.
+        /// Só o ouvido muda com a forma de responder: ele carrega e sai da memória sem a tela de carregamento.
+        /// </summary>
         public static async void Preparar()
         {
             if (!LigaComOJogo) return;
             var idioma = Idiomas.DoCodigo(Opcoes.Idioma);
             var motor = DoJogoTodo;
-            if (motor.Serve(idioma)) return;
-            var primeira = motor._ligando == null;
-            motor.Recomecar(idioma, primeira ? 0 : EsperaPelaEscolha);
-            try { await motor._ligando; }
+            motor._comOuvido = Opcoes.Resposta == FormaDeResposta.Voz;
+            if (!motor.Serve(idioma)) motor.Recomecar(idioma, motor._ligando == null ? 0 : EsperaPelaEscolha);
+            try
+            {
+                await motor._ligando;
+                await motor.AcertarOuvidoAsync();
+            }
             catch (OperationCanceledException) { /* O jogador trocou de idioma ou saiu. */ }
             // A partida tenta de novo e avisa o jogador.
             catch (Exception e) { Debug.LogWarning("A IA não ligou no menu: " + e.Message); }
         }
 
         /// <summary>Volta na hora se o idioma já está ligado; senão, espera ele carregar.</summary>
+        /// <param name="comOuvido">Falso para quem joga por texto: o ouvido não carrega e, se estava na memória, sai.</param>
         /// <param name="cancelar">Só para de esperar: os modelos continuam carregando.</param>
-        public async Task LigarAsync(Idioma idioma, CancellationToken cancelar = default)
+        public async Task LigarAsync(Idioma idioma, bool comOuvido = true, CancellationToken cancelar = default)
         {
+            _comOuvido = comOuvido;
             if (!Serve(idioma)) Recomecar(idioma, 0);
-            var ligando = _ligando;
-            if (!ligando.IsCompleted)
-            {
-                var desistiu = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-                using (cancelar.Register(() => desistiu.TrySetResult(true))) await Task.WhenAny(ligando, desistiu.Task);
-                cancelar.ThrowIfCancellationRequested();
-            }
-            await ligando;
+            await EsperarAsync(_ligando, cancelar);
+            await EsperarAsync(AcertarOuvidoAsync(), cancelar);
             Calar();
             _som.volume = Opcoes.Ganho(Opcoes.VolumeVoz);
             Locutor = Motor.Voz == null ? null : new Locutor(Motor.Voz, _saida);
+        }
+
+        public Task PedirOuvidoAsync(bool ligado, CancellationToken cancelar)
+        {
+            _comOuvido = ligado;
+            return EsperarAsync(AcertarOuvidoAsync(), cancelar);
         }
 
         public Conversa NovaConversa(Interprete interprete)
@@ -120,12 +152,32 @@ namespace TribunalZureta
             Locutor = null;
         }
 
-        // Ainda carregando, ou ligado e com os processos vivos. Se a voz ou o ouvido falhou, a partida tenta de novo.
+        private static async Task EsperarAsync(Task tarefa, CancellationToken cancelar)
+        {
+            if (!tarefa.IsCompleted)
+            {
+                var desistiu = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                using (cancelar.Register(() => desistiu.TrySetResult(true))) await Task.WhenAny(tarefa, desistiu.Task);
+                cancelar.ThrowIfCancellationRequested();
+            }
+            await tarefa;
+        }
+
+        /// <summary>Deixa o ouvido como o último pedido. Quem falhou é tentado de novo, sem religar o resto.</summary>
+        private async Task AcertarOuvidoAsync()
+        {
+            var motor = Motor;
+            if (motor == null) return; // o motor que está abrindo já lê o pedido
+            await motor.PedirOuvidoAsync(_comOuvido);
+            if (motor.ErroDoOuvido != null) Debug.LogWarning("Sem reconhecimento de voz: " + motor.ErroDoOuvido.Message);
+        }
+
+        // Ainda carregando, ou ligado e com os processos vivos. Se a voz falhou, a partida tenta de novo.
         private bool Serve(Idioma idioma)
         {
             if (_ligando == null || _idioma != idioma) return false;
             if (!_ligando.IsCompleted) return true;
-            return Motor != null && Motor.PidDaLlm != 0 && Motor.PidDaVoz != 0 && Motor.Ouvido != null;
+            return Motor != null && Motor.PidDaLlm != 0 && Motor.PidDaVoz != 0;
         }
 
         private void Recomecar(Idioma idioma, int espera)
@@ -147,14 +199,13 @@ namespace TribunalZureta
                 _esperandoEscolha = false;
             }
             var motor = new MotorDeIA(Arquivos(), idioma, Path.Combine(Application.persistentDataPath, "servidores"));
-            await motor.LigarAsync(cancelar);
+            await motor.LigarAsync(cancelar, _comOuvido);
             if (cancelar.IsCancellationRequested)
             {
                 motor.Dispose();
                 throw new OperationCanceledException();
             }
             if (motor.ErroDaVoz != null) Debug.LogWarning("Sem voz da IA: " + motor.ErroDaVoz.Message);
-            if (motor.ErroDoOuvido != null) Debug.LogWarning("Sem reconhecimento de voz: " + motor.ErroDoOuvido.Message);
             Motor = motor;
         }
 

@@ -437,7 +437,7 @@ namespace TribunalZureta.Testes
             Assert.AreEqual(0f, Fonte(0).volume, "A abertura ignora o volume dos efeitos.");
             Assert.AreEqual("Mudo", _menu.Tela.Q<Label>("volume-efeitos-valor").text);
 
-            foreach (var nome in new[] { "volume-voz", "saida", "microfone", "idioma", "resposta", "palavrao", "botoes-da-partida", "opcoes-voltar" })
+            foreach (var nome in new[] { "volume-voz", "saida", "microfone", "testar-som", "opcoes-voltar" })
             {
                 Mover(FocoAtual, NavigationMoveEvent.Direction.Down);
                 yield return null;
@@ -462,6 +462,64 @@ namespace TribunalZureta.Testes
         }
 
         [UnityTest]
+        public IEnumerator Opcoes_AbasTrocamSemMouse_EAVaziaNaoAparece()
+        {
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Apertar("opcoes");
+            Assert.IsTrue(Visivel("painel-som"));
+            Assert.IsFalse(Visivel("painel-jogo"));
+            Assert.AreEqual(0, _menu.Tela.Q("painel-tela").childCount, "A aba Tela ganhou opções: teste também a passagem por ela.");
+            Assert.IsFalse(Visivel("aba-tela"), "Uma aba sem opções apareceu.");
+
+            foreach (var (direcao, foco, painel) in new[]
+            {
+                (NavigationMoveEvent.Direction.Up, "aba-som", "painel-som"), (NavigationMoveEvent.Direction.Left, "aba-som", "painel-som"),
+                (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"), (NavigationMoveEvent.Direction.Right, "aba-jogo", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "resposta", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "botoes-da-partida", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "opcoes-voltar", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "botoes-da-partida", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Up, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "resposta", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Up, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "aba-jogo", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Left, "aba-som", "painel-som"), (NavigationMoveEvent.Direction.Down, "volume-musica", "painel-som")
+            })
+            {
+                Mover(FocoAtual, direcao);
+                yield return null;
+                yield return null;
+                Assert.AreEqual(foco, FocoAtual.name, direcao.ToString());
+                Assert.IsTrue(Visivel(painel), $"{foco}: {painel}");
+            }
+
+            // O mouse seleciona ao passar por cima, mas só o clique troca de aba.
+            Botao("aba-jogo").Focus();
+            yield return null;
+            Assert.IsTrue(Visivel("painel-som"));
+            yield return Apertar("aba-jogo");
+            Assert.IsTrue(Visivel("painel-jogo"));
+
+            foreach (var idioma in Textos.Idiomas)
+            {
+                Opcoes.Idioma = idioma;
+                _menu.SendMessage("Traduzir");
+                foreach (var aba in new[] { "aba-som", "aba-jogo" })
+                {
+                    yield return Apertar(aba);
+                    var paineis = _menu.Tela.Q("opcoes-paineis").worldBound;
+                    var painel = _menu.Tela.Q(aba.Replace("aba", "painel"));
+                    foreach (var linha in painel.Children()) Assert.LessOrEqual(linha.worldBound.yMax, paineis.yMax + 1f, $"{idioma}: {linha.name}");
+                    painel.Query<TextElement>().ForEach(t =>
+                    {
+                        Assert.LessOrEqual(t.worldBound.xMax, paineis.xMax, $"{idioma}: \"{t.text}\" saiu da placa.");
+                        if (string.IsNullOrEmpty(t.text) || t.parent.ClassListContains("seletor--longo")) return; // nomes de aparelho quebram a linha
+                        var largura = t.MeasureTextSize(t.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
+                        Assert.LessOrEqual(largura, t.contentRect.width + 1f, $"{idioma}: \"{t.text}\" não cabe.");
+                    });
+                }
+            }
+        }
+
+        [UnityTest]
         public IEnumerator Idioma_TrocaATelaToda_SemPerderOFoco()
         {
             _menu.TerminarAbertura();
@@ -469,6 +527,7 @@ namespace TribunalZureta.Testes
             Confirmar(Botao("opcoes"));
             yield return null;
             yield return null;
+            yield return Apertar("aba-jogo");
             var idioma = _menu.Tela.Q<Seletor>("idioma");
             var resposta = _menu.Tela.Q<Seletor>("resposta");
             idioma.Focus();
@@ -488,12 +547,22 @@ namespace TribunalZureta.Testes
                 StringAssert.Contains("80%", feitoCom.text);
                 Assert.Greater(feitoCom.worldBound.width, 100f);
                 Assert.Less(feitoCom.worldBound.xMax, _menu.Tela.Q("versao").worldBound.xMin, "A frase bate na versão.");
-                _menu.Tela.Query<TextElement>().ForEach(t => Assert.IsFalse(t.text.StartsWith("#") || t.text.StartsWith("menu.") || t.text.StartsWith("opcoes.") || t.text.StartsWith("conquista") || t.text.StartsWith("perfis."), t.text));
+                _menu.Tela.Query<TextElement>().ForEach(t => Assert.IsFalse(t.text.StartsWith("#") || t.text.StartsWith("menu.") || t.text.StartsWith("opcoes.") || t.text.StartsWith("teste.") || t.text.StartsWith("conquista") || t.text.StartsWith("perfis."), t.text));
             }
 
-            Mover(resposta, NavigationMoveEvent.Direction.Left);
-            Assert.AreEqual(FormaDeResposta.Texto, Opcoes.Resposta);
-            Assert.AreEqual("Texto", resposta.Valor);
+            var preparar = MenuInicial.PrepararIA;
+            var pedidos = new System.Collections.Generic.List<FormaDeResposta>();
+            MenuInicial.PrepararIA = () => pedidos.Add(Opcoes.Resposta);
+            try
+            {
+                Mover(resposta, NavigationMoveEvent.Direction.Left);
+                Assert.AreEqual(FormaDeResposta.Texto, Opcoes.Resposta);
+                Assert.AreEqual("Texto", resposta.Valor);
+                Mover(resposta, NavigationMoveEvent.Direction.Left);
+                Mover(resposta, NavigationMoveEvent.Direction.Left);
+                CollectionAssert.AreEqual(new[] { FormaDeResposta.Texto, FormaDeResposta.Voz, FormaDeResposta.Texto }, pedidos, "A IA não soube da troca.");
+            }
+            finally { MenuInicial.PrepararIA = preparar; }
 
             var palavrao = _menu.Tela.Q<Seletor>("palavrao");
             Assert.AreEqual("Bloqueado", palavrao.Valor);

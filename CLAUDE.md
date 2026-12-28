@@ -20,7 +20,9 @@ Voz e texto são duas entradas para a mesma conversa: a LLM sempre recebe texto.
 
 O projeto Unity (6000.7.1f1) fica em `jogo/`. Já existem a base de save, progressão e conquistas (`docs/jogo/progressao.md`) e a cena `Assets/Scenes/Menu.unity`, com a abertura, o menu inicial, os saves, as conquistas e as opções. O save leva a `Selecao.unity` (mural de casos, escolha do juiz e livro do regulamento) e ela a `Tribunal.unity`, onde a partida acontece (`Jogo/Tribunal/JulgamentoEmCena.cs`), nos quatro idiomas.
 
-A LLM, a voz e o ouvido carregam quando o jogo abre e recarregam na troca de idioma (`MotorDoJogo.Preparar`); enquanto isso, o menu mostra `Jogo/Menu/TelaDeCarregamento.cs`. Todo caso começa pelo jornal da tela de carregamento (`JornalDoCarregamento.cs`), com notícias escritas na hora pela LLM.
+O jogador responde só por voz ou só por texto durante a partida inteira ("Responder por", nas Opções).
+
+A LLM, a voz e o ouvido carregam quando o jogo abre e recarregam na troca de idioma (`MotorDoJogo.Preparar`), mas o ouvido só carrega no modo voz; enquanto isso, o menu mostra `Jogo/Menu/TelaDeCarregamento.cs`. Todo caso começa pelo jornal da tela de carregamento (`JornalDoCarregamento.cs`), com notícias escritas na hora pela LLM.
 
 Cenas depois do menu herdam de `Jogo/Cenas/TelaDeCena.cs` (som, seleção, cortina e relógio) e passam dados por `Partida`. Animação: contas em `Animacao.cs`, personagens com `Boneco`, sempre com `translate`, `scale` e `rotate`.
 
@@ -38,6 +40,7 @@ Arte e som do menu são gerados por script; edite o script, não o arquivo expor
 - `arte/historia/gerar_historia.py`: retrato e folha da história do juiz, copiados para `Jogo/Historia/Arte/`
 - `arte/comum/traco.py`: cores e formas usadas por vários desses scripts
 - `arte/som/gerar_som.py`: música e efeitos, pelo SoundCraft. Os tempos do som da abertura seguem os quadros do vídeo, e o martelo do menu segue as batidas da música (112 por minuto, também em `MenuInicial.cs`)
+- `scripts/gerar-fala-do-teste.py`: a fala do Microfônio no teste de som, `Resources/Personagens/narrador/teste-<idioma>.wav`; rode de novo se mudar `teste.fala`
 
 Código em `jogo/Assets/TribunalZureta/`: `Nucleo/` é C# puro, sem `UnityEngine`; `Jogo/` liga o núcleo à Unity; `Testes/` são testes EditMode e `TestesPlay/`, PlayMode (`-testPlatform PlayMode`). Crie, mova e apague arquivos junto com o `.meta`. Nenhum `.cs` fica solto na raiz dessas pastas: cada um vai na subpasta do assunto (`Progressao/`, `Conteudo/`, `Julgamento/`, `Conversa/`, `Voz/`, `Comum/`...), e os testes repetem a mesma divisão.
 

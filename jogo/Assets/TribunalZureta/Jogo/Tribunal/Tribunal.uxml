@@ -7,6 +7,7 @@
     <ui:Style src="Cenas.uss" />
     <ui:Style src="Jornal.uss" />
     <ui:Template name="Regulamento" src="../Regulamento/Regulamento.uxml" />
+    <ui:Template name="TesteDeSom" src="../Menu/TesteDeSom.uxml" />
     <ui:Template name="Historia" src="../Historia/Historia.uxml" />
     <ui:VisualElement name="tela" class="tela">
         <ui:VisualElement name="palco" class="palco">
@@ -104,6 +105,7 @@
                     <ui:VisualElement name="papel-escolhas" class="placa-escolhas" />
                 </ui:VisualElement>
             </ui:VisualElement>
+            <ui:Instance template="TesteDeSom" name="teste-de-som" class="camada" picking-mode="Ignore" />
             <ui:Instance template="Regulamento" name="regulamento" class="camada" picking-mode="Ignore" />
             <ui:Instance template="Historia" name="historia" class="camada" picking-mode="Ignore" />
             <ui:Label name="infracao" text="#partida.artigo-55" class="infracao" picking-mode="Ignore" />

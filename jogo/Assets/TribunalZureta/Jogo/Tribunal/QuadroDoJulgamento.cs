@@ -79,6 +79,9 @@ namespace TribunalZureta
         public bool Escrevendo { get; private set; }
         public bool TemPlaca => _placas.Count > 0;
 
+        /// <summary>O que está na legenda agora.</summary>
+        public (string Quem, string Texto) Legenda { get; private set; }
+
         // ---- Legenda, aviso e painel ----
 
         /// <param name="chave">Null esconde.</param>
@@ -92,6 +95,7 @@ namespace TribunalZureta
 
         public void Legendar(string quem, string texto)
         {
+            Legenda = (quem, texto);
             _legenda.style.display = string.IsNullOrEmpty(texto) ? DisplayStyle.None : DisplayStyle.Flex;
             _quem.text = quem;
             // Uma fala de 5 minutos cobriria a tela: mostra só o fim, que é o que o jogador acabou de dizer.
@@ -249,6 +253,7 @@ namespace TribunalZureta
             _corpo.text = placa.Texto;
             _rolo.scrollOffset = UnityEngine.Vector2.zero;
             _escolhas.Clear();
+            _papel[0].EnableInClassList("papel--largo", placa.Escolhas.Length > 2);
             for (var i = 0; i < placa.Escolhas.Length; i++)
             {
                 var escolha = i;
@@ -282,6 +287,6 @@ namespace TribunalZureta
             else SelecionarAlgo();
         }
 
-        private void SelecionarAlgo() => _cena.Selecionar(_cena.Acoes.Primeira ?? _cena.Tela.Q("voltar"));
+        public void SelecionarAlgo() => _cena.Selecionar(_cena.Acoes.Primeira ?? _cena.Tela.Q("voltar"));
     }
 }
