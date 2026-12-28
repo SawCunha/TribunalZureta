@@ -5,8 +5,8 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 **Objetivo:** uma partida que o jogador termina rindo, entende por que ganhou ou perdeu e quer repetir. A 1.1.0 melhora o julgamento que já existe e, sobre ele, cria o modo em que a IA inventa o caso.
 
 **Como ler**
-- **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo. **[Sugestão]** ainda espera o usuário dizer se entra.
-- **P0** segura o lançamento, **P1** deve entrar, **P2** entra se sobrar tempo.
+- **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo.
+- **Os 21 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
 - Os caminhos partem de `jogo/Assets/TribunalZureta/`, salvo quando começam por `docs/`, `scripts/` ou `arte/`.
 
 ## Resumo
@@ -26,7 +26,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | 11 | Testes de PC, Windows, microfone e controle | P0 | Plano anterior |
 | 12 | Número da versão, novidades e pacote | P0 | Interno |
 | 13 | Ata do julgamento, para guardar e compartilhar | P1 | Aprovado |
-| 14 | Vozes nativas em inglês e espanhol | P2 | Plano anterior |
+| 14 | Vozes nativas em inglês e espanhol | P1 | Plano anterior |
 | 15 | Testar o som e o microfone dentro do jogo | P0 | Usuário |
 | 16 | VSync | P1 | Usuário |
 | 17 | Novo modo: caso criado pela IA | P1 | Usuário |
@@ -47,6 +47,9 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | VSync | Fica perto de 60 nos monitores de 75, 144 e 165 Hz | 16 |
 | Registro da partida | Opção desligada por padrão; o arquivo nunca sai do PC | 4 |
 | Versão atual | O `main` de hoje vira a `v1.0.0` | 12 |
+| Tamanho da versão | Entra tudo na 1.1.0, sem deixar nada para a 1.2.0 | todos |
+| Desempenho, gráficos, som e conforto | Entram todas as melhorias listadas | 18, 19, 20 |
+| Conquistas | Entram as 19 novas e a revisão das atuais; falta aprovar os nomes | 21 |
 | Novo modo | Entra o caso criado pela IA: tema sempre surpresa, até 1 minuto de espera, e o jogador escolhe quais casos guardar | 17 |
 
 Nenhuma decisão de regra em aberto. Os textos novos (avisos da partida guiada, carimbos, mensagens do microfone, nome do novo modo e conquistas) estão aqui como rascunho: o usuário lê todos antes do lançamento, junto com as traduções.
@@ -324,7 +327,7 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 - O filtro de palavrão vale para a imagem, mesmo no modo livre.
 
 ## 14. Vozes nativas
-**P2.** Em inglês, as vozes dos juízes erram 14% das palavras, contra 4% do narrador. Escolher uma voz nativa masculina e uma feminina por idioma, refazer os 20 tons e medir. O espanhol ainda nem foi medido.
+**P1.** Em inglês, as vozes dos juízes erram 14% das palavras, contra 4% do narrador. Escolher uma voz nativa masculina e uma feminina por idioma, refazer os 20 tons e medir. O espanhol ainda nem foi medido.
 
 ---
 
@@ -486,7 +489,7 @@ Quatro só deste modo, no item 21. As da carreira não avançam aqui.
 - [ ] `scripts/testes-ia/criar-casos.py`: sorteio, 6 etapas, conferência e tempo por etapa
 - [ ] Criar 20 casos com a Maritaca, e o usuário ler todos
 - [ ] Repetir em inglês e espanhol com o Qwen, 10 em cada
-- [ ] **Só seguir se**, em português, 16 de 20 passarem na conferência em até 60 segundos, 16 tiverem uma contradição justa e o usuário achar graça em pelo menos 10. Se não, mostrar o resultado ao usuário e decidir com ele: ajustar, simplificar ou deixar para a 1.2.0
+- [ ] **Só seguir se**, em português, 16 de 20 passarem na conferência em até 60 segundos, 16 tiverem uma contradição justa e o usuário achar graça em pelo menos 10. Se não, mostrar o resultado ao usuário e decidir com ele o que ajustar ou simplificar
 
 **Depois, no jogo**
 - [ ] `Nucleo/Criacao/`: sorteio, etapas e conferência em C# puro, com testes de LLM falsa: formato errado, demora, cancelamento e palavrão
@@ -504,7 +507,7 @@ Quatro só deste modo, no item 21. As da carreira não avançam aqui.
 - A carreira fica idêntica antes e depois de jogar o modo, fora os artigos
 
 ## 18. Desempenho
-**P1. [Usuário]** pediu melhorias de desempenho; a lista é **[Sugestão]**.
+**P1. [Usuário]** pediu melhorias de desempenho; a lista foi sugerida pelo Claude e **[Aprovado]** inteira.
 
 O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Ganhar desempenho aqui é resposta mais rápida do juiz e menos memória, não mais quadros.
 
@@ -532,7 +535,7 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 **Só se faltar GPU:** desenhar a 30 quadros enquanto o juiz pensa, com `OnDemandRendering`. Muda a decisão de 60 fixos, então precisa do usuário.
 
 ## 19. Qualidade gráfica
-**P1. [Usuário]** pediu melhorias gráficas; a lista é **[Sugestão]**.
+**P1. [Usuário]** pediu melhorias gráficas; a lista foi sugerida pelo Claude e **[Aprovado]** inteira.
 
 O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que falta é vida: a sala é bem desenhada, mas quase parada, e os juízes não piscam.
 
@@ -563,7 +566,7 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 **Pronto quando** o usuário compara dois vídeos do mesmo trecho, antes e depois, e prefere o novo.
 
 ## 20. Som, conforto e acessibilidade
-**P1. [Usuário]** pediu mais qualidade; a lista é **[Sugestão]**.
+**P1. [Usuário]** pediu mais qualidade; a lista foi sugerida pelo Claude e **[Aprovado]** inteira.
 
 **Som.** O jogo inteiro tem uma música e sete efeitos, e o martelo toca o mesmo som do botão Confirmar.
 - [ ] Som próprio de martelo, em três forças
@@ -588,7 +591,7 @@ O traço grosso e as cores chapadas são a cara do jogo e **continuam**. O que f
 **Pronto quando** uma partida inteira pode ser jogada só com teclado, sem som e com a legenda enorme, sem texto cortado nos quatro idiomas.
 
 ## 21. Conquistas
-**P1. [Usuário]:** "quero também adicionar novas conquistas e atualizar as que tem". Nomes, metas e textos são **[Sugestão]**, e o usuário aprova um a um.
+**P1. [Usuário]:** "quero também adicionar novas conquistas e atualizar as que tem". Todas entram. Nomes, metas e textos são rascunho até o usuário aprovar.
 
 São 10 hoje e passam a 29: 25 da carreira e 4 do novo modo.
 
@@ -684,10 +687,11 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7 | O simulador passa nos critérios e o usuário joga de novo |
 | 4. Clareza | 8, 9, 10, 16 | Três pessoas jogam e as metas são atingidas |
-| 5. Acabamento | 18, 19, 20, 21 | As medidas do item 18 passam no PC mínimo ou no mais fraco disponível |
+| 5. Acabamento | 13, 14, 18, 19, 20, 21 | As medidas do item 18 passam no PC mínimo ou no mais fraco disponível |
 | 6. Novo modo | 17 | O protótipo passa na medição e uma partida criada pela IA vai até o fim |
 | 7. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
-| Por último | 13, 14 | A ata sai como imagem; as vozes, só se der tempo |
+
+**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 21 itens, esperar o fim para jogar esconderia os problemas.
 
 Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes EditMode e PlayMode passando.
 
@@ -706,4 +710,4 @@ Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes Edi
 | Mudança de regra descartar partida guardada | Avisar na tela e nas novidades |
 | A IA criar casos sem graça ou incoerentes | Medir no protótipo antes de mexer na Unity (item 17) |
 | O novo modo atrasar o resto | Ele vem depois das etapas 1 a 5, que já fazem uma versão completa |
-| O plano crescer | Ideia nova vai para "Fora da 1.1.0", a não ser que substitua um item |
+| A versão demorar por ter 21 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
