@@ -16,9 +16,11 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 - **Pare quando quiser:** o julgamento fica guardado, e você continua de onde parou.
 - **Diário Zureta:** cada caso abre com um jornal de manchetes absurdas, escritas na hora pela IA.
 - **69 artigos** no regulamento, que você descobre e coleciona.
+- **25 conquistas**, três delas secretas, com medalhas que caem na tela.
 - **Voz ou texto:** escolha nas Opções como você responde, falando ou escrevendo; vale para o julgamento inteiro. O juiz sempre responde falando. Nas Opções, dá para testar o som e o microfone antes de jogar. Cada um dos 20 tem a sua voz, e grita ou sussurra quando perde a paciência.
 - **Pode perguntar à vontade:** se a sua fala tem duas ou três perguntas, o juiz responde a todas, do jeito dele.
 - **Testemunha oculta:** depõe atrás de um biombo, com a voz disfarçada, e ninguém avisa de que lado ela está.
+- **Plateia palpiteira:** ela torce contra, se divide ou fica do seu lado, e assim você sabe como vai a defesa.
 - **Juízes imprevisíveis:** eles inventam regras na hora, pulam as perguntas ou pedem a defesa antes da hora.
 - **Entenda a sentença:** se quiser, o jogo guarda um registro de cada partida, que mostra o que pesou em cada fala. Vem desligado, e nada sai do seu computador.
 - **IA no seu computador:** sem conta, sem API e sem custo por uso. Ela carrega ao abrir o jogo e troca junto com o idioma.

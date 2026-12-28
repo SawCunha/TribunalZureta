@@ -13,6 +13,7 @@ namespace TribunalZureta
             public string[] Escolhas;
             public Action<int> AoEscolher;
             public Action AoCancelar;
+            public bool Medalhas;
         }
 
         private const float PassoDoRolo = 90f;
@@ -25,6 +26,7 @@ namespace TribunalZureta
         private readonly TextField _campo;
         private readonly ScrollView _rolo;
         private readonly List<Placa> _placas = new List<Placa>();
+        private readonly PiscaDosMedidores _pisca;
         private readonly int _letras;
         private Focusable _antes;
         private Action _aoPular;
@@ -45,6 +47,7 @@ namespace TribunalZureta
             _paciencia = tela.Q("paciencia");
             _regras = tela.Q("regras");
             _irritacao = tela.Q("irritacao");
+            _pisca = new PiscaDosMedidores(tela);
             _legenda = tela.Q("legenda");
             _quem = tela.Q<Label>("legenda-quem");
             _texto = tela.Q<Label>("legenda-texto");
@@ -102,8 +105,12 @@ namespace TribunalZureta
             _texto.text = texto != null && texto.Length > _letras ? "..." + texto.Substring(texto.Length - _letras) : texto;
         }
 
-        public void Atualizar(Julgamento j, string nome)
+        public void Animar(float segundos) => _pisca.Animar(segundos);
+
+        /// <param name="avisar">Ver <see cref="PiscaDosMedidores.Conferir"/>.</param>
+        public void Atualizar(Julgamento j, string nome, bool avisar = true)
         {
+            _pisca.Conferir(j, avisar);
             _painel.style.display = DisplayStyle.Flex;
             _nome.text = nome;
             _paciencia.Escalar((float)j.Paciencia / j.Juiz.Paciencia, 1f);
@@ -206,10 +213,11 @@ namespace TribunalZureta
 
         /// <summary>Põe uma placa na frente das outras. Escolher ou cancelar devolve a de trás.</summary>
         /// <param name="aoCancelar">Null: Esc não fecha esta placa.</param>
-        public void Mostrar(string titulo, string texto, string[] escolhas, Action<int> aoEscolher, Action aoCancelar)
+        /// <param name="medalhas">Abre espaço para as conquistas do resultado.</param>
+        public void Mostrar(string titulo, string texto, string[] escolhas, Action<int> aoEscolher, Action aoCancelar, bool medalhas = false)
         {
             if (!TemPlaca && !Escrevendo) _antes = _cena.Tela.focusController.focusedElement;
-            _placas.Add(new Placa { Titulo = titulo, Texto = texto, Escolhas = escolhas, AoEscolher = aoEscolher, AoCancelar = aoCancelar });
+            _placas.Add(new Placa { Titulo = titulo, Texto = texto, Escolhas = escolhas, AoEscolher = aoEscolher, AoCancelar = aoCancelar, Medalhas = medalhas });
             Montar();
         }
 
@@ -254,6 +262,7 @@ namespace TribunalZureta
             _rolo.scrollOffset = UnityEngine.Vector2.zero;
             _escolhas.Clear();
             _papel[0].EnableInClassList("papel--largo", placa.Escolhas.Length > 2);
+            _papel[0].EnableInClassList("papel--medalhas", placa.Medalhas);
             for (var i = 0; i < placa.Escolhas.Length; i++)
             {
                 var escolha = i;

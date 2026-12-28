@@ -24,7 +24,9 @@ namespace TribunalZureta
         /// <param name="slot">De 1 a <see cref="RepositorioPerfil.QuantidadeSlots"/>.</param>
         public static Perfil Abrir(int slot)
         {
+            var antes = Atual;
             Atual = Perfil.Abrir(new RepositorioPerfil(Pasta), LerCatalogo(), slot);
+            if (antes?.Slot == slot) Atual.HerdarNovas(antes);
             if (Atual.ErroDeCarga != null)
                 Debug.LogWarning($"Save do slot {slot}: {Atual.EstadoCarga}. {Atual.ErroDeCarga}");
             return Atual;

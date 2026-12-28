@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -52,6 +53,7 @@ namespace TribunalZureta
         private IMicrofone _microfone;
         private float _parteDaMusica = 1f; // a placa de teste a abaixa
         private TelaDeConquistas _listaDeConquistas;
+        private System.Action _aoFecharAviso;
 
         /// <summary>De onde vem o andamento da IA. Os testes trocam, para não carregar os modelos.</summary>
         public static System.Func<CargaDaIA> LerCarga { get; set; } = () => MotorDoJogo.Carga;
@@ -460,6 +462,8 @@ namespace TribunalZureta
         {
             Tela.Q<Label>("aviso-titulo").text = titulo;
             Tela.Q<Label>("aviso-texto").text = texto;
+            Tela.Q<Button>("voltar").text = Textos.De("menu.voltar");
+            _aoFecharAviso = null;
             AbrirPlaca(_aviso, origem, Tela.Q<Button>("voltar"));
         }
 
@@ -481,6 +485,23 @@ namespace TribunalZureta
                 AbrirAviso(string.Format(Textos.De("perfis.nome"), slot), Textos.De("perfis.erro-gravar"), botao);
                 return;
             }
+            var novas = ServicoPerfil.Atual.TirarNovas();
+            if (novas.Count > 0) AvisarConquistas(novas, botao);
+            else IrParaOsCasos();
+        }
+
+        // Uma atualização do jogo pode premiar o que já foi feito: um aviso só, com todas, antes dos casos.
+        private void AvisarConquistas(IReadOnlyList<Conquista> novas, Button origem)
+        {
+            var nomes = string.Join(", ", novas.Select(TelaDeConquistas.Nome));
+            var texto = novas.Count == 1 ? string.Format(Textos.De("conquistas.novas.uma"), nomes) : string.Format(Textos.De("conquistas.novas.varias"), novas.Count, nomes);
+            AbrirAviso(Textos.De("conquistas.novas"), texto + "\n\n" + Textos.De("conquistas.novas.onde"), origem);
+            Tela.Q<Button>("voltar").text = Textos.De("perfis.continuar");
+            _aoFecharAviso = IrParaOsCasos;
+        }
+
+        private void IrParaOsCasos()
+        {
             _saindo = true;
             _efeitos.PlayOneShot(somDeConfirmar);
             Partida.CasoId = null; // cada save começa a olhar o mural do seu ponto
@@ -578,6 +599,10 @@ namespace TribunalZureta
             placa.RemoveFromClassList("aviso--aberto");
             Topo.SetEnabled(true);
             FocarSemSom(origem);
+            if (placa != _aviso) return;
+            var seguir = _aoFecharAviso;
+            _aoFecharAviso = null;
+            seguir?.Invoke();
         }
 
         private VisualElement Topo => _placas.Count > 0 ? _placas.Peek().placa : _botoes;

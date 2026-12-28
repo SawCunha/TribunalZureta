@@ -18,8 +18,30 @@ namespace TribunalZureta
         /// <summary>Como Bandido, só vale caso vencido: ver <see cref="Perfil.CasoVencido"/>.</summary>
         CasosDiferentesComAbsolvicao,
         CasosDiferentesComCondenacao,
-        OponentesDiferentesComAbsolvicao
+        OponentesDiferentesComAbsolvicao,
+
+        // Com o que o save já guardava antes da versão 8.
+        AbsolvicoesNoRecurso,
+        /// <summary>Os artigos são do save, não do papel.</summary>
+        ArtigosDescobertos,
+        /// <summary>A Pena Suprema também conta.</summary>
+        MaisDerrotasNumCaso,
+
+        // Contam desde a versão 8 do save.
+        ContradicoesApontadas,
+        AbsolvicoesComSegredoContado,
+        VitoriasSemOfensa,
+        AbsolvicoesNoUltimoAviso,
+        AbsolvicoesComRegraInventada,
+        SessoesEncerradas,
+        Panes,
+        CasosInventadosTerminados,
+        CasosInventadosAbsolvidos,
+        CasosInventadosGuardados
     }
+
+    /// <summary>Em que parte da tela a conquista fica, nesta ordem. O nome está no texto "conquistas.grupo.X".</summary>
+    public enum GrupoDeConquistas { Carreira, CasoDaIA }
 
     public sealed class Conquista
     {
@@ -31,6 +53,14 @@ namespace TribunalZureta
 
         /// <summary>Só muda o destaque na tela.</summary>
         public bool Rara { get; set; }
+
+        public GrupoDeConquistas Grupo { get; set; }
+
+        /// <summary>Até ser ganha, a tela não conta qual é nem como ganhar.</summary>
+        public bool Secreta { get; set; }
+
+        /// <summary>O modo dela ainda não existe no jogo: não aparece, não entra no total e não pode ser ganha.</summary>
+        public bool Aguarda { get; set; }
     }
 
     public sealed class Caso
