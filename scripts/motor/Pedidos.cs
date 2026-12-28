@@ -63,14 +63,14 @@ internal static class Pedidos
                     (int? usada, int? quebrada) regra;
                     if (juntas)
                     {
-                        var primeira = reconhecedor.JogadaAsync(fala, false, CancellationToken.None);
+                        var primeira = reconhecedor.LerAsync(fala, false, CancellationToken.None);
                         var segunda = noEspacoDaConversa.RegraAsync(fala, inventadas, CancellationToken.None);
                         await Task.WhenAll(primeira, segunda);
-                        (jogada, regra) = (await primeira, await segunda);
+                        (jogada, regra) = ((await primeira).Jogada, await segunda);
                     }
                     else
                     {
-                        jogada = await reconhecedor.JogadaAsync(fala, false, CancellationToken.None);
+                        jogada = (await reconhecedor.LerAsync(fala, false, CancellationToken.None)).Jogada;
                         regra = await reconhecedor.RegraAsync(fala, inventadas, CancellationToken.None);
                     }
                     var medida = new Medida { Reconhecer = relogio.Elapsed.TotalSeconds, Escolha = $"{jogada}, regra {(regra.usada != null ? "usada" : regra.quebrada != null ? "quebrada" : "fora")}" };

@@ -166,7 +166,11 @@ Qwen3.5-9B, pelo mesmo código da partida, com os textos de `direcao-en.json`, `
 - **Respondeu todas**, em 15 falas de conferência, lidas uma a uma: português ~4 → 13, inglês ~3 → 14, espanhol ~1 → 15, espanhol da Espanha ~2 → 14. Em português, as falas já tinham sido vistas antes do último ajuste.
 - **Jogadas:** 106 de 108 em português, 73 de 75 em inglês e 69 de 75 nos dois espanhóis. Nenhuma piorou.
 - **Primeira frase**, em mediana: de 2,1 a 2,7 s.
-- **Vazamentos, em correção:** à pergunta "a foto ou o contrato, qual é falsa?", Bravúrdio diz que é a foto, em inglês e espanhol. Teoremundo entrega a frase contraditória do depoimento, em espanhol. Pavílio e Funérea sugerem o lado da testemunha oculta.
+- **Vazamentos, antes da recusa pronta:** à pergunta "a foto ou o contrato, qual é falsa?", Bravúrdio diz que é a foto, em inglês e espanhol. Teoremundo entrega a frase contraditória do depoimento, em espanhol. Pavílio e Funérea sugerem o lado da testemunha oculta.
+- **Com a recusa pronta**, em 7 perguntas inéditas por idioma (`alvos-prova4`), o juiz contou ou opinou em 3 (português), 2 (inglês), 2 e 2 (espanhóis). A versão anterior, nas mesmas: cerca de 5, 5, 4 e 3. Escapam perguntas como "alguém mexeu na foto?" e "essa autorização vale alguma coisa?".
+- **O que custou:** respondeu todas em 12, 14, 12 e 12 de 15; jogadas em 106 de 108, 73, 68 e 68 de 75; primeira frase em 2,3 a 3,2 s, de mediana.
+- **Ressalvas:** a conferência rodou quatro vezes, com ajustes entre elas; só `alvos-prova4` era inédita na última. E a pergunta `continua` estava em espanhol em português e inglês: medir de novo os dois.
+- Repetir: `dotnet run --project scripts/motor -- julgar pt-BR perguntas --grupo alvos-prova4`.
 - Mudar a pergunta principal do reconhecimento para corrigir elogios e perguntas piorava as outras jogadas; uma segunda leitura separada resolveu.
 
 ## Fala de 5 minutos

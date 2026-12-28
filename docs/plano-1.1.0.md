@@ -37,11 +37,11 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 22, voz ou texto:** pronto em 28/12/2026, com EditMode 482 de 482 e PlayMode 99 de 102 (3 pulados usam as IAs de verdade). O save já está na versão 8. Falta testar com ouvido e microfone de verdade.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
-**Retomado em 28/12/2026.** Etapa 1: falta o item 25. Etapa 2: faltam as 3 partidas do usuário. Etapa 3: feita, falta rodar os testes. Vários itens andam ao mesmo tempo, cada um na sua cópia, em `.claude/worktrees/`.
+**Retomado em 28/12/2026.** Etapa 1: o item 25 está parcial. Etapa 2: faltam as 3 partidas do usuário. Etapa 3: feita, falta rodar os testes. Vários itens andam ao mesmo tempo, cada um na sua cópia, em `.claude/worktrees/`.
 
 | Item | Onde está | O que falta |
 |---|---|---|
-| 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
+| 25 | Junto na `versao-1.1.0`; recusa a quem pesca a resposta, também | Medir de novo em português e inglês; perguntas novas ainda vazam às vezes |
 | 27 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário ler uma amostra |
 | 26 | Ramo `wip/item-26` | Em andamento; medir com a LLM fica para depois |
 | 17 | Ramo `wip/item-17` | Protótipo sendo escrito; criar os casos espera a placa livre |
@@ -49,7 +49,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | 18 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre |
 | 14 | Junto na `versao-1.1.0` | O usuário ouvir e aprovar |
 
-- **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
+- **Item 25:** entrou em 28/12/2026, a pedido do usuário, e a recusa a quem pesca a resposta, depois. Ainda vaza às vezes; números na seção 25.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
 - **Depois deles:** o pacote de Linux da etapa 1 e as etapas seguintes, em "Ordem".
 
@@ -1061,7 +1061,11 @@ Falta:
 | Outras jogadas | 104 → 106 de 108 | 72 → 73 de 75 | 69 → 69 de 75 | 69 → 69 de 75 |
 | Elogios a peças, em 8 | 7 → 7 | 5 → 6 | 6 → 8 | 6 → 8 |
 
-- **Falta o terceiro critério:** o juiz ainda entrega, às vezes, a prova falsa, a brecha ou o lado da testemunha, quando o réu pergunta direto. Em correção, no código.
+- **Terceiro critério, ainda não atingido.** Agora, quem só pede a resposta do caso recebe uma recusa pronta, e o juiz nem lê o pedido. As perguntas conhecidas não vazam mais. Em 7 perguntas inéditas por idioma, o juiz contou ou opinou em 3 em português e 2 em cada um dos outros; antes, nas mesmas, em cerca de 5, 5, 4 e 3 (leitura do Claude).
+- **Custo:** de 0,2 a 0,7 s a mais até a primeira frase, e algumas perguntas inocentes recusadas. "Respondeu todas" foi a 12, 14, 12 e 12 de 15, ainda na meta.
+- **Medir de novo em português e inglês:** um texto da leitura estava em espanhol nos dois durante a medição. Corrigido, com teste.
+- **Próxima tentativa, se o usuário quiser:** recusar no código toda pergunta que cite uma prova sem apontar a brecha.
+- **Aprovar:** as frases de recusa, em "recusas" de `direcao-<idioma>.json`.
 - **Falta em inglês** 1 elogio para a meta do item 3.
 - **Decisões do Claude:** 2 perguntas pedem até 3 frases, e 3 ou mais, até 4; pergunta que só pesca a resposta vale como improviso; uma segunda leitura curta confere a jogada e custa de 0,2 a 0,3 s.
 - **Testes:** EditMode 535 de 535 e PlayMode 89 de 91 (2 pulados); depois, junto com os itens 4, 15 e 22, também sem falhas.

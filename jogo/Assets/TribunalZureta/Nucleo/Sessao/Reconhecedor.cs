@@ -7,6 +7,17 @@ using System.Threading.Tasks;
 
 namespace TribunalZureta
 {
+    /// <summary>O que o réu fez numa fala, o que ele tentou fazer o juiz contar e o que sobra da fala sem isso.</summary>
+    public sealed class Leitura
+    {
+        public Leitura(Jogada jogada, IReadOnlyList<Pesca> pescas, string resto) => (Jogada, Pescas, Resto) = (jogada, pescas, resto);
+
+        public Jogada Jogada { get; }
+        public IReadOnlyList<Pesca> Pescas { get; }
+        /// <summary>A parte que o juiz lê e responde. Vazia se a fala só pedia a resposta do caso.</summary>
+        public string Resto { get; }
+    }
+
     /// <summary>Pergunta à LLM o que o réu fez e como o juiz recebeu. Ela só escolhe numa lista: o efeito é do <see cref="Julgamento"/>.</summary>
     public sealed class Reconhecedor
     {
@@ -20,23 +31,111 @@ namespace TribunalZureta
 
         private readonly ILinguagem _llm;
         private readonly Causa _causa;
-        private readonly string _semOculta, _artigos;
+        // A última opção da pergunta sobre o alvo: o trecho não pede nada do caso.
+        private const int SemPesca = 6;
+        private const string AlvosSemOculta = "root ::= [12356]";
+        // Palavra que aparece em tantos artigos do regulamento é da língua, não do caso.
+        private const int ArtigosDeUmaPalavraComum = 3, LetrasDeUmaReveladora = 4, LetrasDaRaiz = 5;
+        private readonly HashSet<string> _reveladoras, _reveladorasDaOculta;
+        private readonly string _semOculta, _artigos, _alvo;
         private readonly string _comOculta;
 
         public Reconhecedor(ILinguagem llm, Causa causa)
         {
             _llm = llm ?? throw new ArgumentNullException(nameof(llm));
             _causa = causa ?? throw new ArgumentNullException(nameof(causa));
+            _alvo = causa.Preencher(causa.Textos.Perguntas.Alvo);
+            _reveladoras = Reveladoras(causa, causa.Caso.Crime, causa.Caso.Provas.Select(p => p.Brecha).Concat(new[] { causa.Caso.Brecha, causa.Caso.Segredo }));
+            _reveladorasDaOculta = Reveladoras(causa, "", causa.Oculta == null ? Array.Empty<string>() : new[] { causa.Caso.Oculta(causa.Oculta).Chave });
             _semOculta = InstrucoesDasJogadas(false);
             if (causa.Oculta != null) _comOculta = InstrucoesDasJogadas(true);
             _artigos = causa.Preencher(causa.Textos.Artigo.Qual, ("artigos", string.Join("\n", Enumerable.Range(1, Regulamento.Artigos).Select(n => $"{n}. {causa.Artigo(n)}"))));
         }
 
         /// <summary>
-        /// O que o réu fez. Nos dois enganos mais comuns, uma segunda pergunta, bem mais curta, confere a primeira:
-        /// mudar a primeira para corrigi-los piorava as outras jogadas.
+        /// Lê a fala. O que só pede a resposta do caso sai antes: "qual prova é falsa?" não conta como jogada, e o juiz não vê a pergunta.
         /// </summary>
-        public async Task<Jogada> JogadaAsync(string fala, bool ocultaDepos, CancellationToken cancelar)
+        public async Task<Leitura> LerAsync(string fala, bool ocultaDepos, CancellationToken cancelar)
+        {
+            var pescas = new List<Pesca>();
+            var outras = new List<string>();
+            var resto = fala.Trim();
+            string pescado = null;
+            foreach (var trecho in LeituraDaFala.Pedidos(fala))
+            {
+                // A LLM erra para os dois lados com a testemunha escondida. Citar a voz ou o biombo é sempre perguntar dela; antes de ela depor, só isso é.
+                var citaAOculta = LeituraDaFala.CitaAOculta(trecho);
+                var alvo = await PerguntarNumeroAsync(_alvo, $"\"{Limpa(fala)}\"\n\"{Limpa(trecho)}\" ->", SemPesca, cancelar, ocultaDepos || citaAOculta ? null : AlvosSemOculta).ConfigureAwait(false);
+                if (citaAOculta && alvo == SemPesca && ocultaDepos) alvo = (int)Pesca.Oculta;
+                if (alvo < 1 || alvo >= SemPesca)
+                {
+                    outras.Add(trecho);
+                    continue;
+                }
+                if (await ApontaAsync(trecho, ocultaDepos, cancelar).ConfigureAwait(false)) continue;
+                pescado ??= trecho;
+                // Antes de ela depor, o jogador ainda não sabe que há uma testemunha escondida.
+                var pesca = (Pesca)alvo == Pesca.Oculta && !ocultaDepos ? Pesca.Geral : (Pesca)alvo;
+                if (!pescas.Contains(pesca)) pescas.Add(pesca);
+                resto = LeituraDaFala.Tirar(resto, trecho);
+            }
+            // "Quem é essa voz? Ela quer me ver preso?": a segunda, sozinha, parece inocente, e a resposta entregaria a primeira.
+            if (pescado != null)
+                foreach (var outra in outras)
+                {
+                    var duas = _causa.Preencher(_causa.Textos.Perguntas.DuasPerguntas, ("primeira", Limpa(pescado)), ("segunda", Limpa(outra)));
+                    if (await PerguntarNumeroAsync(_causa.Textos.Perguntas.Continua, $"\"{duas}\" ->", 2, cancelar).ConfigureAwait(false) == 1
+                        && !await ApontaAsync(outra, ocultaDepos, cancelar).ConfigureAwait(false))
+                        resto = LeituraDaFala.Tirar(resto, outra);
+                }
+            if (resto.Length == 0) return new Leitura(Jogada.Improvisar, pescas, "");
+            var jogada = await JogadaAsync(resto, ocultaDepos, cancelar).ConfigureAwait(false);
+            // Segunda barreira: "acho que uma prova é falsa. Qual?" ganharia o ponto e ainda ouviria a resposta.
+            // Quem já pescou nesta fala e não citou nenhum fato do caso continua só pescando.
+            if (ContaOCaso(jogada) && LeituraDaFala.Pedidos(fala).Count > 0 && !await ApontaAsync(fala, ocultaDepos, cancelar).ConfigureAwait(false)
+                && (pescas.Count > 0 || await PerguntarNumeroAsync(_causa.Textos.Jogadas.SoPergunta, $"\"{Limpa(fala)}\" ->", 2, cancelar).ConfigureAwait(false) == 1))
+            {
+                if (pescas.Count == 0) pescas.Add(Pesca.Geral);
+                return new Leitura(Jogada.Improvisar, pescas, "");
+            }
+            return new Leitura(jogada, pescas, resto);
+        }
+
+        /// <summary>
+        /// "Essa foto não é falsa, já que é uma sacola?" acusa, não pesca: quem só pergunta não usa as palavras do que ainda não descobriu.
+        /// Com uma palavra só, que pode ser acaso, a LLM confere.
+        /// </summary>
+        private async Task<bool> ApontaAsync(string texto, bool ocultaDepos, CancellationToken cancelar)
+        {
+            var ditas = Raizes(texto).Distinct().Count(p => _reveladoras.Contains(p) || ocultaDepos && _reveladorasDaOculta.Contains(p));
+            if (ditas != 1) return ditas > 1;
+            var oculta = ocultaDepos && _causa.Oculta != null ? _causa.Preencher(_causa.Textos.Perguntas.FatoDaOculta) : "";
+            return await PerguntarNumeroAsync(_causa.Preencher(_causa.Textos.Perguntas.CitaFato, ("fatoDaOculta", oculta)), $"\"{Limpa(texto)}\" ->", 2, cancelar).ConfigureAwait(false) == 2;
+        }
+
+        /// <summary>As palavras que só aparecem nos segredos do caso: fora as comuns, as dos pedidos à LLM e as que nomeiam o crime, as provas e a testemunha. O que a oculta disse pode repetir o crime.</summary>
+        private static HashSet<string> Reveladoras(Causa causa, string crime, IEnumerable<string> fatos)
+        {
+            var t = causa.Textos;
+            var conhecidas = new HashSet<string>(Raizes(string.Join(" ", causa.Caso.Provas.Select(p => p.Nome)
+                .Concat(new[] { causa.Caso.Testemunha, crime, t.Instrucoes, t.Perguntas.Alvo, t.Jogadas.Instrucoes, t.Jogadas.SoPergunta, t.Jogadas.ElogioOuOfensa }))));
+            foreach (var comum in Enumerable.Range(1, Regulamento.Artigos).SelectMany(n => Raizes(causa.Artigo(n)).Distinct()).GroupBy(p => p).Where(g => g.Count() >= ArtigosDeUmaPalavraComum))
+                conhecidas.Add(comum.Key);
+            return new HashSet<string>(Raizes(string.Join(" ", fatos)).Where(p => p.Length >= LetrasDeUmaReveladora && !conhecidas.Contains(p)));
+        }
+
+        // "Reconhece" e "reconheceu" contam como a mesma palavra.
+        private static IEnumerable<string> Raizes(string texto) => LeituraDaFala.Palavras(texto).Select(p => p.Length > LetrasDaRaiz ? p.Substring(0, LetrasDaRaiz) : p);
+
+        // Nestas, a direção conta ao juiz a brecha, o segredo ou o que a testemunha escondida disse.
+        private static bool ContaOCaso(Jogada jogada) => jogada == Jogada.ContestarProvaFalsa || jogada == Jogada.ApontarContradicao || jogada == Jogada.UsarProvaVerdadeira
+            || jogada == Jogada.ContarSegredo || jogada == Jogada.DesmentirOculta || jogada == Jogada.UsarOculta;
+
+        /// <summary>
+        /// O que o réu fez. No engano mais comum, uma segunda pergunta, bem mais curta, confere a primeira:
+        /// mudar a primeira para corrigi-lo piorava as outras jogadas.
+        /// </summary>
+        private async Task<Jogada> JogadaAsync(string fala, bool ocultaDepos, CancellationToken cancelar)
         {
             var comOculta = ocultaDepos && _comOculta != null;
             var ultima = (char)('A' + Ordem.Length - (comOculta ? 1 : 3));
@@ -44,36 +143,19 @@ namespace TribunalZureta
             var indice = letra.Length == 1 ? letra[0] - 'A' : -1;
             if (indice < 0 || indice > ultima - 'A') throw new FalhaDeMotorException($"Jogada inválida: \"{letra}\".");
             var jogada = Ordem[indice];
-            var textos = _causa.Textos.Jogadas;
-            switch (jogada)
-            {
-                case Jogada.Improvisar:
-                case Jogada.Ofender:
-                    // Elogio já reconhecido não é conferido: a segunda leitura vê deboche demais.
-                    // Com várias perguntas, também não: elas já custam outra leitura, e o réu esperaria demais.
-                    if (LeituraDaFala.Perguntas(fala)?.Count > 1) return jogada;
-                    var leitura = await ConferirAsync(textos.ElogioOuOfensa, fala, 3, cancelar).ConfigureAwait(false);
-                    return leitura == 1 ? Jogada.Elogiar : leitura == 2 ? Jogada.Ofender : jogada;
-                case Jogada.ContestarProvaFalsa:
-                case Jogada.ApontarContradicao:
-                case Jogada.UsarProvaVerdadeira:
-                case Jogada.ContarSegredo:
-                case Jogada.DesmentirOculta:
-                case Jogada.UsarOculta:
-                    // "Qual prova é falsa?" não contesta prova nenhuma: o réu ganharia o ponto e ainda ouviria a resposta.
-                    if (LeituraDaFala.Perguntas(fala)?.Count == 0) return jogada;
-                    return await ConferirAsync(textos.SoPergunta, fala, 2, cancelar).ConfigureAwait(false) == 1 ? Jogada.Improvisar : jogada;
-                default:
-                    return jogada;
-            }
+            // Elogio já reconhecido não é conferido: a segunda leitura vê deboche demais.
+            // Com várias perguntas, também não: elas já custam outras leituras, e o réu esperaria demais.
+            if (jogada != Jogada.Improvisar && jogada != Jogada.Ofender || LeituraDaFala.Perguntas(fala)?.Count > 1) return jogada;
+            var leitura = await PerguntarNumeroAsync(_causa.Textos.Jogadas.ElogioOuOfensa, $"\"{Limpa(fala)}\" ->", 3, cancelar).ConfigureAwait(false);
+            return leitura == 1 ? Jogada.Elogiar : leitura == 2 ? Jogada.Ofender : jogada;
         }
 
         /// <returns>O número escolhido, ou 0 se a segunda leitura falhar: aí vale a primeira.</returns>
-        private async Task<int> ConferirAsync(string instrucoes, string fala, int opcoes, CancellationToken cancelar)
+        private async Task<int> PerguntarNumeroAsync(string instrucoes, string pergunta, int opcoes, CancellationToken cancelar, string gramatica = null)
         {
             try
             {
-                var resposta = await PerguntarAsync(instrucoes, $"\"{Limpa(fala)}\" ->", $"root ::= [1-{opcoes}]", cancelar).ConfigureAwait(false);
+                var resposta = await PerguntarAsync(instrucoes, pergunta, gramatica ?? $"root ::= [1-{opcoes}]", cancelar).ConfigureAwait(false);
                 return int.TryParse(resposta, out var numero) ? numero : 0;
             }
             catch (FalhaDeMotorException) { return 0; }
@@ -86,10 +168,6 @@ namespace TribunalZureta
             var resposta = await PerguntarAsync(_causa.Textos.Perguntas.Contar, $"\"{Limpa(fala)}\" ->", "root ::= [0-4]", cancelar).ConfigureAwait(false);
             return int.TryParse(resposta, out var numero) ? (numero, Array.Empty<string>()) : throw new FalhaDeMotorException($"Contagem inválida: \"{resposta}\".");
         }
-
-        /// <summary>Se o réu pede a resposta do caso: a prova falsa, a mentira, o segredo ou o lado de uma testemunha. Na dúvida, sim.</summary>
-        public async Task<bool> PedeRespostaAsync(string fala, CancellationToken cancelar) =>
-            await ConferirAsync(_causa.Textos.Perguntas.PedeResposta, fala, 2, cancelar).ConfigureAwait(false) != 2;
 
         /// <summary>Que artigo o réu citou, pelo número e pelo conteúdo, e se ele serve ao caso.</summary>
         public async Task<Citacao> CitacaoAsync(string fala, CancellationToken cancelar)

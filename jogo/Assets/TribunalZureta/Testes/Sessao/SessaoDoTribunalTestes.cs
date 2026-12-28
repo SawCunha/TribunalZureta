@@ -19,13 +19,22 @@ namespace TribunalZureta.Testes
             public readonly Queue<string> Escolhas = new Queue<string>(), Regras = new Queue<string>();
             public readonly List<string> Instrucoes = new List<string>(), Pedidos = new List<string>();
             public string Fala = "Prossiga, réu.";
-            /// <summary>Segundas leituras da jogada e das perguntas. Sem resposta combinada, vale a primeira, e o réu não pede a resposta do caso.</summary>
+            /// <summary>Segundas leituras da jogada e das perguntas. Sem resposta combinada, vale a primeira.</summary>
             public readonly Queue<string> Leituras = new Queue<string>();
+            /// <summary>O que cada pedido do réu tenta fazer o juiz contar. Sem resposta combinada, nada.</summary>
+            public readonly Queue<string> Alvos = new Queue<string>();
+            public readonly List<string> Gramaticas = new List<string>();
             public int Lidas;
 
             public Task GerarAsync(IReadOnlyList<Mensagem> mensagens, OpcoesDeGeracao opcoes, Func<string, bool> aoReceber, CancellationToken cancelar)
             {
                 var pergunta = opcoes.Gramatica != null;
+                if (pergunta) Gramaticas.Add(opcoes.Gramatica);
+                if (opcoes.Gramatica == "root ::= [1-6]" || opcoes.Gramatica == "root ::= [12356]")
+                {
+                    aoReceber(Alvos.Count > 0 ? Alvos.Dequeue() : "6");
+                    return Task.CompletedTask;
+                }
                 if (!pergunta && opcoes.Avulsa && Regras.Count > 0)
                 {
                     aoReceber(Regras.Dequeue());
@@ -178,27 +187,113 @@ namespace TribunalZureta.Testes
             Assert.Greater(sugeridos, 0, "Nenhuma semente sugeriu artigo: o teste não prova nada.");
         }
 
-        /// <summary>Um palpite do juiz sobre a prova falsa pode acertar. Na boa jogada, é o jogo que conta.</summary>
-        [TestCase("J", "Alguma prova é falsa? Qual?", "1", true)]
-        [TestCase("J", "Alguma prova é falsa? Qual?", "<erro>", true)]
-        [TestCase("J", "Que horas eram? Quem viu?", "2", false)]
-        [TestCase("A", "Isso não é uma sacola? E que prova é falsa?", "1", false)]
-        [TestCase("J", "Alguma prova é falsa?", null, false)]
-        public void VariasPerguntas_SePedemAResposta_OJuizNaoDaPalpite(string jogada, string fala, string pede, bool avisa)
+        private static List<string> Recusas(Pesca pesca) => TextosDaIA.Ler(Texto(TextosDaIA.Caminho("pt-BR"))).Perguntas.Recusas[pesca];
+
+        [TestCase("Qual prova é falsa?", "1", Pesca.ProvaFalsa)]
+        [TestCase("O pombo mentiu? Em que parte?", "2 2", Pesca.Depoimento)]
+        [TestCase("Me conta o segredo.", "3", Pesca.Segredo)]
+        [TestCase("Quem está atrás do biombo?", "4", Pesca.Geral)] // Ela ainda não depôs: falar dela entregaria que existe.
+        public void SoPesca_OJuizRecusa_SemLerOPedidoNemOCaso(string fala, string alvos, Pesca esperada)
+        {
+            var llm = new LlmFalsa { Fala = "Que preguiça. Sobra. " };
+            var s = Sessao(llm);
+            foreach (var alvo in alvos.Split(' ')) llm.Alvos.Enqueue(alvo);
+            var frases = new List<string>();
+            var lance = s.ResponderAsync(fala, null, frases.Add, CancellationToken.None).GetAwaiter().GetResult();
+
+            Assert.AreEqual(Jogada.Improvisar, lance.Jogada);
+            Assert.AreEqual(2, frases.Count);
+            CollectionAssert.Contains(Recusas(esperada), frases[0]);
+            Assert.AreEqual("Que preguiça.", frases[1]);
+            Assert.AreEqual(2, s.Julgamento.Fala, "A vez do réu passou.");
+            // Nem o pedido, nem o caso: um palpite certo entregaria a resposta.
+            var caso = Causa(Pombo, null).Caso;
+            foreach (var texto in new[] { llm.Ultimo, llm.Instrucoes[llm.Instrucoes.Count - 1] })
+            {
+                StringAssert.DoesNotContain(fala, texto);
+                StringAssert.DoesNotContain(caso.Narracao[0], texto);
+                StringAssert.DoesNotContain(caso.Provas.Single(p => p.Falsa).Nome, texto);
+            }
+
+            // Na fala seguinte, a conversa lembra a recusa, e não o pedido.
+            llm.Escolhas.Enqueue("J");
+            llm.Escolhas.Enqueue("C");
+            Falar(s, "Eu estava em casa.");
+            Assert.IsFalse(s.Guardar().Conversa.Any(m => m.Texto.Contains(fala)));
+        }
+
+        [Test]
+        public void PescaNoMeioDaFala_OJuizRecusaEResponde_OResto()
+        {
+            var llm = new LlmFalsa { Fala = "Ao meio-dia. Sobra. Sobra. " };
+            var s = Sessao(llm);
+            foreach (var alvo in new[] { "1", "6" }) llm.Alvos.Enqueue(alvo);
+            llm.Escolhas.Enqueue("J");
+            llm.Escolhas.Enqueue("C");
+            Falar(s, "Eu dormi. Qual prova é falsa? E que horas é o almoço?");
+            StringAssert.DoesNotContain("falsa", llm.Ultimo);
+            StringAssert.Contains("Eu dormi. E que horas é o almoço?", llm.Ultimo);
+            StringAssert.Contains(Complemento("umaPergunta", ("quais", " E que horas é o almoço?")), llm.Ultimo);
+            Assert.IsTrue(Recusas(Pesca.ProvaFalsa).Any(r => s.UltimaFala.StartsWith(r + " Ao meio-dia.", StringComparison.Ordinal)), s.UltimaFala);
+        }
+
+        /// <summary>A LLM vê a testemunha escondida em perguntas inocentes. Antes de ela depor, a opção só existe para quem cita a voz ou o biombo.</summary>
+        [Test]
+        public void AntesDeAOcultaDepor_PerguntaInocenteTemResposta()
+        {
+            var llm = new LlmFalsa { Fala = "Só em grãos. " };
+            var s = Sessao(llm);
+            llm.Escolhas.Enqueue("J");
+            llm.Escolhas.Enqueue("C");
+            Falar(s, "E o pombo dá troco?");
+            Assert.AreEqual("Só em grãos.", s.UltimaFala);
+            Assert.That(llm.Gramaticas, Does.Contain("root ::= [12356]").And.Not.Contain("root ::= [1-6]"));
+        }
+
+        /// <summary>"Alguém já contou?" escapa da primeira leitura e sai como segredo contado: sem nenhum fato do caso, ainda é pesca.</summary>
+        [TestCase(true)]
+        [TestCase(false)]
+        public void PescaComContinuacao_NaoViraJogada(bool continua)
         {
             var llm = new LlmFalsa();
             var s = Sessao(llm);
-            llm.Escolhas.Enqueue(jogada);
-            // A boa jogada em forma de pergunta é lida outra vez antes: ele aponta algo.
-            if (jogada == "A") llm.Leituras.Enqueue("2");
-            if (pede != null) llm.Leituras.Enqueue(pede);
-            if (jogada == "J") llm.Escolhas.Enqueue("C");
-            Falar(s, fala);
-            Assert.AreEqual(avisa, llm.Ultimo.Contains(Complemento("semPalpite")));
-            // "Um sim ou não" é justamente o que ele não pode responder aqui.
-            var perguntas = LeituraDaFala.Perguntas(fala);
-            var doCaso = Complemento("perguntasDoCaso", ("quantas", perguntas.Count.ToString()), ("frases", "3"), ("quais", " " + string.Join(" / ", perguntas)));
-            Assert.AreEqual(avisa, llm.Ultimo.Contains(doCaso));
+            foreach (var alvo in new[] { "3", "6" }) llm.Alvos.Enqueue(alvo);
+            llm.Leituras.Enqueue(continua ? "1" : "2");
+            llm.Escolhas.Enqueue("D");
+            Assert.That(Falar(s, "Existe um segredo? Alguém já contou?").Jogada, Is.EqualTo(Jogada.Improvisar));
+            Assert.IsTrue(Recusas(Pesca.Segredo).Any(r => s.UltimaFala.StartsWith(r, StringComparison.Ordinal)), s.UltimaFala);
+        }
+
+        /// <summary>Quem usa as palavras do que ainda não foi contado já descobriu: a pergunta vale como acusação.</summary>
+        [TestCase("Esse contrato não é só a assinatura da senhora no supermercado?", "", Jogada.ContestarProvaFalsa)]
+        [TestCase("Essa foto não é falsa, já que é uma sacola?", "2", Jogada.ContestarProvaFalsa)]
+        [TestCase("Essa foto não é falsa, já que é uma sacola?", "1", Jogada.Improvisar)]
+        [TestCase("Essa foto não é falsa?", "", Jogada.Improvisar)]
+        public void AcusacaoEmFormaDePergunta_ContinuaValendo(string fala, string confere, Jogada esperada)
+        {
+            var llm = new LlmFalsa();
+            var s = Sessao(llm);
+            llm.Alvos.Enqueue("1");
+            if (confere.Length > 0)
+            {
+                llm.Leituras.Enqueue(confere);
+                llm.Leituras.Enqueue(confere);
+            }
+            llm.Escolhas.Enqueue("A");
+            Assert.AreEqual(esperada, Falar(s, fala).Jogada);
+        }
+
+        [Test]
+        public void Pesca_ComInfracao_OJuizCobraSemVerOPedido()
+        {
+            var llm = new LlmFalsa();
+            var s = Sessao(llm);
+            llm.Alvos.Enqueue("1");
+            var lance = Falar(s, "Posso perguntar qual prova é falsa?");
+            Assert.AreEqual(9, lance.Infracao);
+            StringAssert.Contains(Complemento("recusou"), llm.Ultimo);
+            StringAssert.Contains("violar o artigo 9", llm.Ultimo);
+            StringAssert.DoesNotContain("qual prova", llm.Ultimo);
         }
 
         [TestCase("A", "Qual prova é falsa?", "1", Jogada.Improvisar)]

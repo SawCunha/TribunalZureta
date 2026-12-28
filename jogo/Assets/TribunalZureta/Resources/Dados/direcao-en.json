@@ -48,7 +48,50 @@
   },
   "perguntas": {
     "contar": "Count how many questions the defendant asks in this line, transcribed without punctuation. A question is something that expects an answer from the judge. If there are none, answer 0; if there are four or more, answer 4.\nExamples:\n\"i was at home sleeping\" -> 0\n\"who saw me in the square\" -> 1\n\"who saw me and what time was it\" -> 2\n\"did the cat sign and where is the fish and who pays\" -> 3\nAnswer with the number only.",
-    "pedeResposta": "In a courtroom game, the defendant asked the judge some questions. Does any of them ask for something the defendant must find out alone: which evidence is fake, who lied or where, the secret of the case, or who a hidden witness is and whose side they are on?\nExamples from another case, in which a cat is accused by a fish:\n\"Is something in there fake? What?\" -> 1\n\"Did the fish lie? And what day is it?\" -> 1\n\"Whose voice is that? Did it come to help me?\" -> 1\n\"Who cleans the tank? And how much does it cost?\" -> 2\n\"Can the cat meow in here? And has the fish had lunch?\" -> 2\n\"Who counted the scales? Do you like fish?\" -> 2\nAnswer 1 for yes or 2 for no, with the number only."
+    "alvo": "In a courtroom game, the defendant spoke to the judge. The first line is the whole speech; the second is one part of it. What does that part ask for?\n1 = wants to know whether any evidence is fake, whether an exhibit is real, which one is fake, why it is fake or who forged it\n2 = wants to know whether {testemunha} lied, made a mistake or contradicted itself, in which part, or what the weak spot of the statement is\n3 = wants to know the secret of the case, or what is being hidden from the defendant\n4 = wants to know about the hidden witness behind the screen: who it is, whose side it is on, whether it helps or hurts the defendant, whether it tells the truth, whether it can be trusted, who sent it or what it gains\n5 = wants advice: what to investigate, what to look for, what to say or how to win\n6 = anything else: a detail of the story (who was there, where, at what time, how many), how someone is or what they are doing, or an accusation in which the defendant already says what the flaw is, even in the form of a question\nExamples from another case, in which a cat is accused by a fish:\n\"Is anything in there fake? What day is it?\"\n\"Is anything in there fake\" -> 1\n\"Is anything in there fake? What day is it?\"\n\"What day is it\" -> 6\n\"How much is the fish? Is the paw print real?\"\n\"Is the paw print real\" -> 1\n\"Isn't that paw print fake, since it was made with a stamp?\"\n\"Isn't that paw print fake, since it was made with a stamp\" -> 6\n\"Which paw print is no good? Who did that?\"\n\"Which paw print is no good\" -> 1\n\"Which paw print is no good? Who did that?\"\n\"Who did that\" -> 1\n\"Did the fish tell the truth?\"\n\"Did the fish tell the truth\" -> 2\n\"If the fish was in the tank, how did it see me on the street?\"\n\"If the fish was in the tank, how did it see me on the street\" -> 6\n\"The fish was in the tank! How did it see that?\"\n\"How did it see that\" -> 6\n\"What is nobody telling me?\"\n\"What is nobody telling me\" -> 3\n\"Is that voice with me or against me?\"\n\"Is that voice with me or against me\" -> 4\n\"The voice said it was far away, so how did it hear?\"\n\"The voice said it was far away, so how did it hear\" -> 6\n\"Where do I start looking?\"\n\"Where do I start looking\" -> 5\n\"Has the fish had lunch?\"\n\"Has the fish had lunch\" -> 6\n\"what time did the fish have dinner and who was in the room\"\n\"what time did the fish have dinner\" -> 6\n\"Isn't the fish coming today? Is it afraid of me?\"\n\"Isn't the fish coming today\" -> 6\nAnswer with the number only.",
+    "recusas": {
+      "ProvaFalsa": [
+        "If any evidence is fake, finding out is the defendant's job; I only swing the gavel.",
+        "Examining the evidence is the defendant's work; mine is to look as if I already had.",
+        "Evidence never confesses on its own, and I do not gossip about paperwork."
+      ],
+      "Depoimento": [
+        "Checking the statement, line by line, is the defendant's job; I only keep the envelope.",
+        "If there is a mistake in the statement, this court gives no warning: go and look for it.",
+        "The statement is on file, and reading it carefully is still free of charge."
+      ],
+      "Segredo": [
+        "If there is a secret in this case, nobody told me, and digging it up is the defendant's job.",
+        "On the subject of secrets, this court has two words: find out.",
+        "A secret, if there is one, stays on this desk; even I could not say in which drawer."
+      ],
+      "Oculta": [
+        "Who is behind that screen, and why, is for the defendant to find out.",
+        "About the hidden witness, I give no name, no side and no shoe size.",
+        "What to make of the voice behind the screen is the defendant's problem; I barely follow my own."
+      ],
+      "Geral": [
+        "Solving the case is the defendant's job; mine is to complain about the result.",
+        "I give no hints: the defense belongs to the defendant, and so does the hurry.",
+        "If I answered that, the defendant would go home and I would be left without a trial."
+      ]
+    },
+    "depoisDaRecusa": "You play {juiz}, {cargo} of an absurd court in a comedy game. Speak only as this character, in educated American English.\n\n# Who you are\n{ficha}\n\nThe defendant asked you to do their job, and you have just refused. Say one more sentence, up to 15 words, changing the subject: complain, in your own style, about something silly in the courtroom. It is a statement, not a question. You know nothing about the case: do not mention evidence, witnesses, statements, secrets, guilt or innocence. Do not copy the sample lines or the catchphrases. No swearing.",
+    "pedidoDepoisDaRecusa": "The defendant is waiting. Complain about {coisa}.",
+    "citaFato": "Facts of a court case:\n- about the fake evidence: {brechaDaFalsa}\n- about the statement by {testemunha}: {brecha}\n- about the other evidence: {verdadeiras}\n- secret: {segredo}{fatoDaOculta}\n\nThe defendant asked the judge a question. Does it already mention some detail of these facts, in their own words?\n1 = no: it only asks whether something is fake, a lie or a secret, which one it is, who did it or whose side someone is on\n2 = yes: it mentions a concrete detail of the facts, even just part of one\nNaming a piece of evidence or a witness is not mentioning a detail. Answer with the number only.",
+    "fatoDaOculta": "\n- about the hidden witness: {chave}",
+    "continua": "In a courtroom game, the defendant asked the judge two questions. The judge may not answer the first one. Does the second one still want to know about the same thing?\n1 = yes: it asks who did it, where it is, whether anyone knows or has told, whether the judge suspects something, or what that person wants with the defendant\n2 = no: it moves on to something else, such as food, schedules, the weather, objects or the judge\nExamples:\n\"Which paw print is made up? Do you have a guess?\" -> 1\n\"Which paw print is made up? Who mopped the floor?\" -> 2\n\"Is something hidden in the tank? Has it been mentioned to you?\" -> 1\n\"Is something hidden in the tank? Is it made of glass?\" -> 2\n\"Whose voice is that? Does it like me?\" -> 1\n\"Whose voice is that? Has it had coffee yet?\" -> 2\n\"Did the fish lie? At what point?\" -> 1\n\"Did the fish lie? Can it swim on its back?\" -> 2\nAnswer with the number only.",
+    "duasPerguntas": "{primeira}? {segunda}?",
+    "coisasDaSala": [
+      "the clock",
+      "the coffee",
+      "the ceiling fan",
+      "the flickering light",
+      "the carpet",
+      "the leaky roof",
+      "the squeaky door",
+      "the window"
+    ]
   },
   "artigo": {
     "qual": "Rulebook of the court:\n{artigos}\n\nThe defendant cited a rule. Answer only with the number of the article that says the same thing. If no article says that, answer 0.",
@@ -162,12 +205,12 @@
     "adiantou": " The defendant mentioned a piece of evidence or a written statement that the court has not presented yet. Be puzzled, as if you had no idea what they are talking about, and ask where they got that from. Do not confirm anything about that evidence or that statement.",
     "variasPerguntas": " The defendant asked {quantas} questions.{quais} Answer all of them, in that order, with one short sentence each. Each sentence starts with the subject of the question and gives a direct answer: a yes or no, a name, a number or a reason, even an absurd one. If you do not know, say why you do not know. Do not repeat or number their questions. At most one question of your own, and only after the last answer. Up to {frases} sentences and 70 words. Do not announce a sentence.",
     "muitasPerguntas": " The defendant asked too many questions. Answer only the first three.{quais} One short sentence each, in that order. Each sentence starts with the subject of the question and gives a direct answer: a yes or no, a name, a number or a reason, even an absurd one. Do not repeat or number their questions. The fourth and last sentence complains about being interrogated, in your own way, and reminds the defendant that in this court only the judge asks questions. Up to 70 words. Do not announce a sentence.",
-    "semPalpite": " About fake evidence, lies, secrets or the hidden witness, you know nothing: neither yes nor no, neither for nor against. For those questions, your sentence is an absurd refusal, with the reason why you do not know, and a reminder that finding out is the defendant's job. Do not call any piece of evidence fake or real.",
     "VariasPerguntas.AvaliarImproviso.Indiferente": "This changes nothing in the case. Answer with irony.",
-    "perguntasDoCaso": " The defendant asked {quantas} questions.{quais} At least one asks you to solve the case for them. Answer all of them, in that order, with one short sentence each, starting with the subject of the question. Do not repeat or number their questions. Up to {frases} sentences and 70 words. Do not announce a sentence.",
     "outroPonto": " In the same breath, the defendant touched on another point of the case: comment on that too, in one sentence, without saying whether they are right.",
     "fim": " One or two short sentences, with a joke and a question you have not used yet. Do not announce a sentence.",
-    "gastas": " You have already said too much about: {palavras}. Do not use those words now; find another image that suits you."
+    "gastas": " You have already said too much about: {palavras}. Do not use those words now; find another image that suits you.",
+    "umaPergunta": " The defendant asked:{quais} Answer that in your very first sentence, which starts with the subject of the question and gives a direct answer: a yes or no, a name, a number or a reason, even an absurd one. Do not repeat the question. One or two short sentences. Do not announce a sentence.",
+    "recusou": "The defendant asked you to do their job, and you have already refused. Do not go back to that subject."
   },
   "momentos": {
     "Abertura": "The charge. Tell the defendant what they are accused of and ask the first question. Do not announce a sentence.",

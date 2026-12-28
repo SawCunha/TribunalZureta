@@ -30,6 +30,8 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 
 **Várias perguntas numa fala:** o juiz responde a todas, uma frase para cada (até 3 frases com duas perguntas e até 4 com três ou mais). A partir de quatro, responde as três primeiras e reclama do interrogatório. A fala continua valendo uma jogada só, e perguntar "qual prova é falsa?" não conta como contestação.
 
+**Pedir a resposta do caso** (qual prova é falsa, quem mentiu, o segredo, quem é a testemunha escondida) não ganha pontos: vale como improviso, e o juiz recusa e muda de assunto. Quem já aponta o erro está acusando, mesmo em forma de pergunta. O resto da fala é respondido normalmente.
+
 **Improviso (decidido pelo usuário):** em alguns momentos o jogo deixa aberto, e a IA avalia se aceita ou não o que o réu disse, mesmo que seja inventado. A ideia é virar zoeira. Como funciona (aprovado):
 - **Jogadas do caso**, como contestar a foto falsa ou apontar a contradição: o efeito é fixo, para a boa jogada sempre valer.
 - **Jogada adiantada:** só vale jogada sobre o que já apareceu. Contestar, usar ou desmentir algo que o tribunal ainda não mostrou vira improviso, o juiz estranha, e a jogada continua disponível para depois.

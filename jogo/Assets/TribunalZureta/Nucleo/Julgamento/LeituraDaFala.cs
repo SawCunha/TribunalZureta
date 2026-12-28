@@ -54,6 +54,13 @@ namespace TribunalZureta
             + @"|no|si|a que si|(?:no es )?(?:verdad|cierto)|vale|eh|(?:me )?entiende|no cree"
             + @"|right|yeah|huh|you know|you see|see|correct|(?:is|are|was|were|do|does|did|have|has|had|could|would|should|ca|wo|ai)(?:n't)? (?:i|you|he|she|it|we|they)))\W*$", Opcoes);
 
+        // Pedido sem interrogação: "me conta o segredo", "tell me which one is fake".
+        private static readonly Regex Pedido = new Regex(@"^\W*(?:(?:por favor|please|e|y|and|entao|entonces|so|then|agora|ahora|now|vai|vamos|come on|excelencia|meritissim[oa]|senoria|your honor)\W+)*(?:"
+            + @"(?:me |nos )(?:cont|di[gz]|fal|revel|expli|mostr|apont|entreg|ajud|sopr)\w*|(?:me |nos )?d[ae] (?:uma|um|a|alguma)\b|(?:cont|revel|mostr|expli|apont|entreg|ajud)(?:a|e|que|ue)\b|diga|diz|fale?\b"
+            + @"|(?:eu )?(?:so )?(?:quero|queria|gostaria de|preciso|quiero|quisiera|me gustaria|necesito) (?:saber|entender|uma dica|una pista)"
+            + @"|(?:diga|di|cuente|cuenta|de|da|revele|revela|muestre|muestra|explique|explica|ayude|ayuda|senale|senala)(?:me|nos)\b"
+            + @"|(?:just )?(?:tell|give|show|help|let) (?:me|us)|reveal|explain|name (?:the|one)|point (?:out|to|me)|i(?: just)? (?:want|need)(?:ed)? to know|i(?:'d| would)(?: just)? like to know)", Opcoes);
+
         private static readonly Dictionary<string, int> EmPortugues = Numerar(
             (1, "zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove"),
             (1, "- uma - - - - - - - - - - - - catorze"),
@@ -111,6 +118,56 @@ namespace TribunalZureta
                 perguntas.Add(original.Substring(inicio + comeco, semMuleta.Length - comeco).Trim() + "?");
             }
             return perguntas;
+        }
+
+        private static readonly Regex Oculta = new Regex(@"\b(?:biombo|voz|voice|behind (?:the|that|this) screen|(?:testemunha|testigo|depoimento|declaracion) (?:escondid|ocult|secret|disfarcad|disfrazad)[ao]"
+            + @"|(?:hidden|secret|disguised|masked) (?:witness|statement))\b", Opcoes);
+
+        /// <summary>Se o trecho cita a testemunha escondida: a voz, o biombo ou ela mesma.</summary>
+        public static bool CitaAOculta(string trecho) => Oculta.IsMatch(SemAcento(trecho));
+
+        /// <summary>Os trechos em que o réu pede que o juiz conte algo: perguntas e "me conta isso". Saem como estão na fala, sem a interrogação.</summary>
+        public static IReadOnlyList<string> Pedidos(string fala)
+        {
+            var perguntas = Perguntas(fala);
+            var trechos = new List<string>();
+            if (perguntas == null)
+            {
+                // Sem pontuação, "quem assinou e onde ele está" ainda se divide.
+                var texto = SemAcento(fala);
+                if (texto.Length != fala.Length) return new[] { fala.Trim() };
+                var comeco = 0;
+                foreach (Match outra in OutraPergunta.Matches(texto))
+                {
+                    trechos.Add(fala.Substring(comeco, outra.Index - comeco).Trim());
+                    comeco = outra.Index;
+                }
+                trechos.Add(fala.Substring(comeco).Trim());
+                return trechos;
+            }
+            trechos.AddRange(perguntas.Select(p => p.TrimEnd('?')));
+            foreach (Match m in Regex.Matches(fala, @"[^.!?…]+[.!…]*(?!\?)(?=\s|$)"))
+            {
+                var frase = m.Value.Trim().TrimEnd('.', '!', '…');
+                if (Pedido.IsMatch(SemAcento(frase).Replace('’', '\'')) && !trechos.Any(t => t.Contains(frase) || frase.Contains(t))) trechos.Add(frase);
+            }
+            return trechos;
+        }
+
+        /// <summary>A fala sem um trecho dela e sem a pontuação que o cercava. Vazia se não sobrou nenhuma palavra.</summary>
+        public static string Tirar(string fala, string trecho)
+        {
+            var inicio = fala.IndexOf(trecho, StringComparison.Ordinal);
+            if (inicio < 0) return "";
+            var fim = inicio + trecho.Length;
+            // Até o fim da frase, para levar junto o "né?"; se outra pergunta vem emendada, só até ela.
+            var depois = fala.Substring(fim);
+            var cauda = Regex.Match(depois, @"^[^.!?…\w]*(?:[.!?…]+|$)");
+            if (!cauda.Success && Muleta.IsMatch(SemAcento(Regex.Match(depois, @"^[^.!?…]*").Value))) cauda = Regex.Match(depois, @"^[^.!?…]*[.!?…]*");
+            fim += cauda.Success ? cauda.Length : 0;
+            while (inicio > 0 && " ¿¡,".IndexOf(fala[inicio - 1]) >= 0) inicio--;
+            var resto = (fala.Substring(0, inicio) + " " + fala.Substring(fim).TrimStart(' ', ',')).Trim();
+            return Palavras(resto).Length == 0 ? "" : resto;
         }
 
         /// <summary>Artigo de linguagem que a fala quebra, ou null. No máximo um por fala.</summary>

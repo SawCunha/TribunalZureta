@@ -49,6 +49,10 @@ namespace TribunalZureta.Testes
         [TestCaseSource(nameof(Traducoes))]
         public void Direcao_TemOsMesmosTextosELacunasDoPortugues(string idioma) => CollectionAssert.AreEquivalent(Lacunas("pt-BR"), Lacunas(idioma));
 
+        [TestCase("pt-BR")]
+        [TestCase("en")]
+        public void Direcao_NaoTemTextoEmEspanhol(string idioma) => StringAssert.DoesNotContain("¿", Texto(TextosDaIA.Caminho(idioma)));
+
         [TestCaseSource(nameof(Todos))]
         public void TodoJuiz_TemFicha_ERecebeInstrucoesCompletasEmTodoCaso(string idioma)
         {
@@ -95,7 +99,7 @@ namespace TribunalZureta.Testes
         public void FalasDeReserva_PassamNoFiltro_EONarradorNaoInventaConfissao(string idioma)
         {
             var textos = Direcao(idioma);
-            foreach (var fala in textos.SemPalavras) Assert.IsTrue(FiltroDePalavrao.PodeSerDita(fala, false), fala);
+            foreach (var fala in textos.SemPalavras.Concat(textos.Perguntas.Recusas.Values.SelectMany(r => r))) Assert.IsTrue(FiltroDePalavrao.PodeSerDita(fala, false), fala);
             Assert.AreNotEqual(textos.Artigo.Sim, textos.Artigo.Nao);
             var confissao = idioma == "en" ? "The defendant confessed." : idioma == "pt-BR" ? "O réu confessou." : "La parte acusada confesó.";
             Assert.IsTrue(Regex.IsMatch(confissao, textos.Resumo.Proibido, RegexOptions.IgnoreCase));

@@ -15,7 +15,7 @@ using TribunalZureta;
 ///   e, com "ruim" no fim, um réu que se defende mal, para chegar ao recurso
 ///   dotnet run --project scripts/motor -- julgar pt-BR jogadas --direcao arquivo.json --grupo ajuste
 /// --direcao troca só as partes escritas no arquivo (ver scripts/testes-ia/candidatas/), sem mexer na direção do jogo;
-///   dotnet run --project scripts/motor -- julgar pt-BR perguntas --grupo ajuste   (o juiz responde a todas? só lendo)
+///   dotnet run --project scripts/motor -- julgar pt-BR perguntas --grupo ajuste   (o juiz responde a todas, sem contar o caso? só lendo)
 /// --grupo mede só os grupos de jogadas ou de perguntas com esse pedaço no nome. Em português só há frases desses dois.
 /// As frases ficam em scripts/testes-ia/frases/. As de "ajuste" servem para acertar os textos da IA; as de "prova", só para medir.
 /// </summary>
@@ -96,7 +96,7 @@ internal static class Juizes
                 foreach (var f in mesmos)
                 {
                     var esperada = Letras[((string)f[3])[0]];
-                    var deu = await Medir(() => reconhecedor.JogadaAsync((string)f[2], mesmos.Key.Oculta != null, Nunca));
+                    var deu = await Medir(async () => (await reconhecedor.LerAsync((string)f[2], mesmos.Key.Oculta != null, Nunca)).Jogada);
                     if (deu == esperada) certas++;
                     else Console.WriteLine($"  {grupo.Key}: deu {deu}, esperada {esperada}: {f[2]}");
                 }
@@ -167,6 +167,7 @@ internal static class Juizes
                 var relogio = Stopwatch.StartNew();
                 var lance = await Medir(() => s.ResponderAsync(fala, null, frase => { if (frases.Count == 0) primeira = relogio.Elapsed.TotalSeconds; frases.Add(frase); }, Nunca));
                 Console.WriteLine($"{f[4]} [{juiz.Split('-')[0]}] RÉU: {fala}\n    ({lance.Jogada} > {lance.Direcao}; {frases.Count} frases, {frases.Sum(x => x.Split(' ').Length)} palavras; 1ª frase em {primeira:0.0} s)\n    JUIZ: {string.Join(" | ", frases)}");
+                if (f.Count() > 5 && lance.Jogada != Letras[((string)f[5])[0]]) Console.WriteLine($"    !! jogada esperada: {Letras[((string)f[5])[0]]}");
             }
         }
     }
