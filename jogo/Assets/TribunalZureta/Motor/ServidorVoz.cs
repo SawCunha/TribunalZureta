@@ -26,7 +26,9 @@ namespace TribunalZureta
             });
         }
 
-        public int TaxaDeAmostragem => 44100;
+        internal const int Taxa = 44100;
+
+        public int TaxaDeAmostragem => Taxa;
 
         public int Pid => _servidor.Pid;
 

@@ -11,8 +11,14 @@ namespace TribunalZureta
         /// <summary>Carrega ou solta só o ouvido, com a partida em andamento. Se não der, <see cref="Ouvido"/> continua null.</summary>
         Task PedirOuvidoAsync(bool ligado, CancellationToken cancelar);
         ILinguagem Llm { get; }
-        /// <summary>Null se não há voz: joga-se lendo.</summary>
+        /// <summary>Quem fala. Null se nunca haverá voz: joga-se lendo.</summary>
         Locutor Locutor { get; }
+        /// <summary>A voz está pronta agora. Com o volume dela no zero, ela não carrega.</summary>
+        bool TemVoz => Locutor != null;
+        /// <summary>O jogador quer ouvir, e a voz não ligou.</summary>
+        bool VozFalhou => false;
+        /// <summary>Carrega ou solta só a voz, com a partida em andamento. Só solte entre duas falas.</summary>
+        Task PedirVozAsync(bool ligada, CancellationToken cancelar) => Task.CompletedTask;
         /// <summary>Null se ninguém pediu ou se ele falhou.</summary>
         IReconhecimentoDeVoz Ouvido { get; }
         /// <summary>Volume do que está tocando, de 0 a 1.</summary>

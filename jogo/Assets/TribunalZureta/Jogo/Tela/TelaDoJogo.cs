@@ -9,9 +9,6 @@ namespace TribunalZureta
     {
         [AutoStaticsCleanup] private static ControleDeTela _controle;
 
-        private bool _soltou; // o jogo está rodando mesmo sem foco, por causa do teste
-        private bool _rodavaSemFoco;
-
         /// <summary>Os testes trocam.</summary>
         public static ControleDeTela Controle
         {
@@ -45,12 +42,7 @@ namespace TribunalZureta
         private void Update()
         {
             // Sem foco, o jogo pausa, e a contagem não desfaria a troca.
-            if (Controle.EmTeste != _soltou)
-            {
-                _soltou = Controle.EmTeste;
-                if (_soltou) _rodavaSemFoco = Application.runInBackground;
-                Application.runInBackground = _soltou || _rodavaSemFoco;
-            }
+            SegundoPlano.Manter(MotivoDoSegundoPlano.TestandoATela, Controle.EmTeste);
             Controle.Atualizar(Time.realtimeSinceStartupAsDouble);
         }
     }

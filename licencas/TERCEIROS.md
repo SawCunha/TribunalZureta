@@ -11,7 +11,7 @@ A licença MIT do projeto vale para o que os autores criaram. Os itens abaixo es
 | Amostras do FluidR3 GM | `arte/som/amostras/` | MIT, texto na mesma pasta |
 | Skills de `gamedev-skills/awesome-gamedev-agent-skills` | `.agents/skills/` | [Apache-2.0](Apache-2.0.txt) |
 | Skills de `Unity-Technologies/skills` | `.agents/skills/`: `create-ui`, `sprite-editor`, `optimize-audio`, `project-auditor-fixes`, `analyze-profiler-captures` e `unity-pipeline` | [Unity Companion License](https://unity3d.com/legal/licenses/unity_companion_license) |
-| Arquivos do modelo de projeto da Unity | `jogo/Assets/TutorialInfo/`, `jogo/Assets/Settings/` e `jogo/Assets/Readme.asset` | Termos da Unity |
+| Arquivos do modelo de projeto da Unity | `jogo/Assets/Settings/` | Termos da Unity |
 
 A Unity não está no repositório e segue os termos dela.
 

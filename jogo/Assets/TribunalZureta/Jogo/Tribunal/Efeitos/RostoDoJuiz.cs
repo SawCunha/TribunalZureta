@@ -42,6 +42,7 @@ namespace TribunalZureta
         {
             _expressao = _pedida;
             _pedida = null;
+            MedicaoDoDesenho.Marcar(MedicaoDoDesenho.TrocouAExpressao);
             _juiz.VestirPersonagem(_id, _expressao);
         }
     }

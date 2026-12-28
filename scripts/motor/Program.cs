@@ -17,6 +17,7 @@ using TribunalZureta;
 ///   dotnet run --project scripts/motor -- julgar IDIOMA partes   os juízes, sem voz; ver Juizes.cs
 ///   dotnet run --project scripts/motor -- reacoes|partida ...      mede os juízes; ver Medicao.cs
 ///   dotnet run --project scripts/motor -- jornal IDIOMA [NN ...]   as manchetes da tela de carregamento; ver Jornal.cs
+///   dotnet run --project scripts/motor -- pedidos roteiro.txt      um pedido depois do outro ou dois juntos; ver Pedidos.cs
 /// Opções: --idioma pt|en|es; --jogo pasta usa as IAs de um pacote do jogo, em pasta/ia
 /// </summary>
 internal static class Program
@@ -40,6 +41,14 @@ internal static class Program
         {
             if (args.Length < f + 3) { Console.Error.WriteLine("Uso: falar lista.json pasta"); return 2; }
             await Falar(arquivos, idioma, args[f + 1], args[f + 2]);
+            return 0;
+        }
+        var p = Array.IndexOf(args, "pedidos");
+        if (p >= 0)
+        {
+            if (args.Length < p + 2) { Console.Error.WriteLine("Uso: pedidos roteiro.txt [--falas N] [--rodadas N]"); return 2; }
+            int Numero(string nome, int padrao) { var n = Array.IndexOf(args, nome); return n >= 0 && n + 1 < args.Length ? int.Parse(args[n + 1]) : padrao; }
+            await Pedidos.Comparar(arquivos, idioma, Controle, args[p + 1], Numero("--falas", 8), Numero("--rodadas", 2));
             return 0;
         }
         var m = Array.IndexOf(args, "jornal");

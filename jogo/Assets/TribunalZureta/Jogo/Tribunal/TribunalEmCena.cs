@@ -56,6 +56,7 @@ namespace TribunalZureta
         private LivroDoRegulamento _livro;
         private Focusable _antesDoLivro;
         private float _abriuOLivro;
+        private float _ar; // relógio do que só enfeita o cenário: para enquanto ele está tapado e continua de onde estava
 
         /// <summary>O jogador abriu o regulamento, o que quebra o artigo 55. Quem julga decide a punição.</summary>
         public event Action ConsultouOsArtigos;
@@ -423,10 +424,7 @@ namespace TribunalZureta
             _rosto.Animar(_efeitos.Relogio);
             if (_plateia.Animar(relogio)) Tocar(somDaPlateia);
             _carimbo.Animar(relogio);
-            _vida.Animar(relogio);
-            var vento = MenosMovimento.Ligado ? 0f : 0.02f;
-            _cortinaEsq.Escalar(1f + vento * Mathf.Sin(relogio * 0.9f), 1f);
-            _cortinaDir.Escalar(1f + vento * Mathf.Sin(relogio * 0.9f + 1.4f), 1f);
+            AnimarCenario(segundos);
             Trilha?.Atualizar(segundos);
             _abertura.Animar(relogio);
             _abertura.Filmar(_sala, _fundo, Martelar(relogio));
@@ -442,6 +440,16 @@ namespace TribunalZureta
             }
             if (Saindo) Acoes.Suspender();
             Acoes.Atualizar();
+        }
+
+        private void AnimarCenario(float segundos)
+        {
+            if (_livro.Aberto || _julgamento != null && _julgamento.TapaASala) return;
+            _ar += segundos;
+            _vida.Animar(_ar);
+            var vento = MenosMovimento.Ligado ? 0f : 0.02f;
+            _cortinaEsq.Escalar(1f + vento * Mathf.Sin(_ar * 0.9f), 1f);
+            _cortinaDir.Escalar(1f + vento * Mathf.Sin(_ar * 0.9f + 1.4f), 1f);
         }
 
         private void AnimarNarrador(float relogio, TamanhoDaBoca boca)

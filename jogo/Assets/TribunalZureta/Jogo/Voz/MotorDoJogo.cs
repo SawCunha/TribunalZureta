@@ -28,7 +28,7 @@ namespace TribunalZureta
         private Idioma _idioma;
         private CancellationTokenSource _parar;
         private Task _ligando;
-        private bool _esperandoEscolha, _trocando, _comOuvido;
+        private bool _esperandoEscolha, _trocando, _comOuvido, _comVoz, _naPartida;
         private double _segundosParaLigar;
 
         /// <summary>Os testes desligam, para abrir o menu sem carregar os modelos.</summary>
@@ -69,16 +69,24 @@ namespace TribunalZureta
                 if (motor == null || motor._ligando == null) return ("desligado", "desligada", 0);
                 if (!motor._ligando.IsCompleted) return ("carregando", "carregando", 0);
                 if (motor.Motor == null) return ("não ligou", "não ligou", 0);
-                return (motor.Motor.PidDaLlm != 0 ? "ligado" : "caiu", motor.Motor.ErroDaVoz != null ? "não ligou" : motor.Motor.PidDaVoz != 0 ? "ligada" : "caiu",
+                return (motor.Motor.PidDaLlm != 0 ? "ligado" : "caiu", motor.EstadoDaVoz,
                     motor._segundosParaLigar);
             }
         }
 
-        /// <summary>Passa o volume da voz das opções para quem já está falando.</summary>
+        private string EstadoDaVoz =>
+            Motor.ErroDaVoz != null ? "não ligou" : Motor.PidDaVoz != 0 ? "ligada" : Motor.Voz != null ? "caiu" : _comVoz ? "carregando" : "desligada, com o volume no zero";
+
+        /// <summary>Passa o volume da voz das opções para quem já está falando. No zero, a voz sai da memória; acima dele, volta.</summary>
         public static void AplicarVolume()
         {
-            if (_doJogoTodo != null) _doJogoTodo._som.volume = Opcoes.Ganho(Opcoes.VolumeVoz);
+            var motor = _doJogoTodo;
+            if (motor == null) return;
+            motor._som.volume = Opcoes.Ganho(Opcoes.VolumeVoz);
+            if (motor._ligando != null && motor._comVoz != QuerVoz) motor.SeguirVolume();
         }
+
+        private static bool QuerVoz => Opcoes.VolumeVoz > 0;
 
         /// <summary>O motor que atravessa as cenas.</summary>
         public static MotorDoJogo DoJogoTodo
@@ -98,16 +106,18 @@ namespace TribunalZureta
         /// <summary>Null até <see cref="LigarAsync"/> terminar.</summary>
         public MotorDeIA Motor { get; private set; }
 
-        /// <summary>Quem lê a narração. Null se a voz falhou.</summary>
+        /// <summary>Quem lê a narração, o mesmo até o fim da partida. Só fala enquanto <see cref="TemVoz"/>.</summary>
         public Locutor Locutor { get; private set; }
 
         public ILinguagem Llm => Motor?.Llm;
         public IReconhecimentoDeVoz Ouvido => Motor?.Ouvido;
+        public bool TemVoz => Motor?.Voz != null;
+        public bool VozFalhou => _comVoz && Motor?.ErroDaVoz != null;
         public float Nivel => _saida.Nivel;
 
         /// <summary>
         /// Começa a carregar o que as opções pedem, sem esperar. Chame ao abrir o menu e ao mudar o idioma ou a forma de responder.
-        /// Só o ouvido muda com a forma de responder: ele carrega e sai da memória sem a tela de carregamento.
+        /// O ouvido segue a forma de responder, e a voz, o volume dela: os dois carregam e saem da memória sem a tela de carregamento.
         /// </summary>
         public static async void Preparar()
         {
@@ -116,11 +126,15 @@ namespace TribunalZureta
             var idioma = Idiomas.DoCodigo(Opcoes.Idioma);
             var motor = DoJogoTodo;
             motor._comOuvido = Opcoes.Resposta == FormaDeResposta.Voz;
+            motor._comVoz = QuerVoz;
+            motor._naPartida = false;
             if (!motor.Serve(idioma)) motor.Recomecar(idioma, motor._ligando == null ? 0 : EsperaPelaEscolha);
             try
             {
                 await motor._ligando;
                 await motor.AcertarOuvidoAsync();
+                // A que acabou de falhar é tentada de novo ao entrar na partida.
+                if (!motor.VozFalhou) await motor.AcertarVozAsync();
                 PcDoJogador.Ligou(motor);
             }
             catch (OperationCanceledException) { /* O jogador trocou de idioma ou saiu. */ }
@@ -140,19 +154,28 @@ namespace TribunalZureta
         {
             PcDoJogador.EntrouNaPartida();
             _comOuvido = comOuvido;
+            _comVoz = QuerVoz;
+            _naPartida = true;
             if (!Serve(idioma)) Recomecar(idioma, 0);
             await EsperarAsync(_ligando, cancelar);
-            await EsperarAsync(AcertarOuvidoAsync(), cancelar);
+            await EsperarAsync(Task.WhenAll(AcertarOuvidoAsync(), AcertarVozAsync()), cancelar);
             Calar();
             Pausar(false);
             _som.volume = Opcoes.Ganho(Opcoes.VolumeVoz);
-            Locutor = Motor.Voz == null ? null : new Locutor(Motor.Voz, _saida);
+            Locutor = new Locutor(new VozDoMotor(() => Motor?.Voz), _saida);
         }
 
         public Task PedirOuvidoAsync(bool ligado, CancellationToken cancelar)
         {
             _comOuvido = ligado;
             return EsperarAsync(AcertarOuvidoAsync(), cancelar);
+        }
+
+        public Task PedirVozAsync(bool ligada, CancellationToken cancelar)
+        {
+            _comVoz = ligada;
+            _som.volume = Opcoes.Ganho(Opcoes.VolumeVoz);
+            return EsperarAsync(AcertarVozAsync(), cancelar);
         }
 
         public Conversa NovaConversa(Interprete interprete)
@@ -202,12 +225,35 @@ namespace TribunalZureta
             if (motor.ErroDoOuvido != null) Debug.LogWarning("Sem reconhecimento de voz: " + motor.ErroDoOuvido.Message);
         }
 
-        // Ainda carregando, ou ligado e com os processos vivos. Se a voz falhou, a partida tenta de novo.
+        /// <summary>Deixa a voz como o último pedido, sem religar a LLM. Quem falhou ou caiu é tentado de novo.</summary>
+        private async Task AcertarVozAsync()
+        {
+            var motor = Motor;
+            if (motor == null) return; // o motor que está abrindo já lê o pedido
+            if (_comVoz && motor.Voz != null && motor.PidDaVoz == 0) await motor.PedirVozAsync(false); // caiu: sai o que sobrou dela
+            await motor.PedirVozAsync(_comVoz);
+            if (motor.ErroDaVoz != null) Debug.LogWarning("Sem voz da IA: " + motor.ErroDaVoz.Message);
+        }
+
+        // Quem arrasta o volume passa pelo zero: ligar é na hora, desligar espera. Na partida, quem solta a voz é o julgamento, entre duas falas.
+        private async void SeguirVolume()
+        {
+            _comVoz = QuerVoz;
+            try
+            {
+                if (!_comVoz) await Task.Delay(EsperaPelaEscolha, destroyCancellationToken);
+                if (_comVoz || !_naPartida) await AcertarVozAsync();
+            }
+            catch (OperationCanceledException) { /* O jogo fechou. */ }
+            catch (Exception e) { Debug.LogWarning("Sem voz da IA: " + e.Message); }
+        }
+
+        // Ainda carregando, ou ligado e com a LLM viva. O ouvido e a voz são acertados à parte.
         private bool Serve(Idioma idioma)
         {
             if (_ligando == null || _idioma != idioma) return false;
             if (!_ligando.IsCompleted) return true;
-            return Motor != null && Motor.PidDaLlm != 0 && Motor.PidDaVoz != 0;
+            return Motor != null && Motor.PidDaLlm != 0;
         }
 
         private void Recomecar(Idioma idioma, int espera)
@@ -233,7 +279,7 @@ namespace TribunalZureta
             cancelar.ThrowIfCancellationRequested();
             var motor = new MotorDeIA(Arquivos(), idioma, Path.Combine(Application.persistentDataPath, "servidores"));
             var relogio = System.Diagnostics.Stopwatch.StartNew();
-            await motor.LigarAsync(cancelar, _comOuvido);
+            await motor.LigarAsync(cancelar, _comOuvido, _comVoz);
             _segundosParaLigar = relogio.Elapsed.TotalSeconds;
             if (cancelar.IsCancellationRequested)
             {
@@ -250,6 +296,13 @@ namespace TribunalZureta
             _som = GetComponent<AudioSource>();
         }
 
-        private void OnDestroy() => Desligar();
+        // Sem foco, a Unity para o jogo, e quem trocou de janela para esperar acharia a IA no mesmo ponto.
+        private void Update() => SegundoPlano.Manter(MotivoDoSegundoPlano.Carregando, _ligando != null && !_ligando.IsCompleted);
+
+        private void OnDestroy()
+        {
+            Desligar();
+            SegundoPlano.Manter(MotivoDoSegundoPlano.Carregando, false);
+        }
     }
 }

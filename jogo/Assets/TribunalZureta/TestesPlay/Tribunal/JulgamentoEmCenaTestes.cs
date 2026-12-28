@@ -47,7 +47,21 @@ namespace TribunalZureta.Testes
             public TaskCompletionSource<bool> Escrevendo;
 
             public ILinguagem Llm => this;
-            public Locutor Locutor => null;
+            public Locutor Locutor { get; set; }
+            public bool TemVoz { get; set; }
+            public bool VozFalhou { get; set; }
+            public int FalhasDaVoz;
+            public readonly List<bool> VozesPedidas = new List<bool>();
+
+            /// <summary>A voz pedida só fica pronta quando o teste liga <see cref="TemVoz"/>.</summary>
+            public Task PedirVozAsync(bool ligada, CancellationToken cancelar)
+            {
+                VozesPedidas.Add(ligada);
+                VozFalhou = ligada && FalhasDaVoz-- > 0;
+                if (!ligada) TemVoz = false;
+                return Task.CompletedTask;
+            }
+
             public IReconhecimentoDeVoz Ouvido { get; private set; }
             public float Nivel => 0f;
             public void Calar() { }

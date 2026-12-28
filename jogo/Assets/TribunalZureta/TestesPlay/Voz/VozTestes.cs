@@ -28,10 +28,13 @@ namespace TribunalZureta.Testes
 
         private GameObject _objeto;
         private GameObject _ouvinte;
+        private int _volumeDoJogador;
 
         [SetUp]
         public void Preparar()
         {
+            _volumeDoJogador = Opcoes.VolumeVoz;
+            Opcoes.VolumeVoz = Opcoes.VolumeMaximo; // no zero, a voz não carrega
             _ouvinte = new GameObject("ouvinte", typeof(AudioListener));
             _objeto = new GameObject("voz", typeof(SaidaDeVoz));
         }
@@ -39,6 +42,7 @@ namespace TribunalZureta.Testes
         [TearDown]
         public void Limpar()
         {
+            Opcoes.VolumeVoz = _volumeDoJogador;
             UnityEngine.Object.Destroy(_objeto);
             UnityEngine.Object.Destroy(_ouvinte);
         }
@@ -170,6 +174,51 @@ namespace TribunalZureta.Testes
                 MotorDoJogo.LigaComOJogo = false;
                 Opcoes.Resposta = respostaDoJogador;
             }
+        }
+
+        [UnityTest, Explicit("Usa a GPU e os modelos de verdade; leva cerca de 60 s."), Timeout(240000)]
+        public IEnumerator Motor_SoCarregaAVozDeQuemOuve()
+        {
+            MotorDoJogo.LigaComOJogo = true;
+            try
+            {
+                Opcoes.VolumeVoz = 0;
+                MotorDoJogo.Preparar();
+                var motor = MotorDoJogo.DoJogoTodo;
+                yield return Ate(() => motor.Motor != null, 120f, "A IA não ligou.");
+                Assert.IsFalse(motor.TemVoz, "A voz carregou para quem a deixou no zero.");
+                Assert.IsFalse(motor.VozFalhou);
+                var llm = motor.Motor.PidDaLlm;
+
+                Opcoes.VolumeVoz = 5;
+                MotorDoJogo.AplicarVolume();
+                yield return Ate(() => motor.TemVoz, 120f, "A voz não carregou.");
+                Assert.AreEqual(CargaDaIA.Parada, MotorDoJogo.Carga, "Só a voz não abre a tela de carregamento.");
+                var voz = motor.Motor.PidDaVoz;
+
+                // Quem arrasta o volume passa pelo zero.
+                Opcoes.VolumeVoz = 0;
+                MotorDoJogo.AplicarVolume();
+                yield return new WaitForSecondsRealtime(0.3f);
+                Opcoes.VolumeVoz = 3;
+                MotorDoJogo.AplicarVolume();
+                yield return new WaitForSecondsRealtime(2f);
+                Assert.AreEqual(voz, motor.Motor.PidDaVoz, "Passar pelo zero religou a voz.");
+
+                Opcoes.VolumeVoz = 0;
+                MotorDoJogo.AplicarVolume();
+                yield return Ate(() => !motor.TemVoz && !Vivo(voz), 10f, "A voz não saiu.");
+                Assert.AreEqual(llm, motor.Motor.PidDaLlm, "Mudar o volume religou a LLM.");
+                UnityEngine.Object.Destroy(motor.gameObject);
+                yield return null;
+            }
+            finally { MotorDoJogo.LigaComOJogo = false; }
+        }
+
+        private static IEnumerator Ate(Func<bool> pronto, float segundos, string senao)
+        {
+            for (var limite = Time.realtimeSinceStartup + segundos; !pronto() && Time.realtimeSinceStartup < limite;) yield return null;
+            Assert.IsTrue(pronto(), senao);
         }
 
         private static long MegasDoProcesso()

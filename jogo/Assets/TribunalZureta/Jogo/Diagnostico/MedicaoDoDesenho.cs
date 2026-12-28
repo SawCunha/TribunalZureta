@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -10,10 +11,21 @@ namespace TribunalZureta
 {
     /// <summary>
     /// Grava o tempo de cada quadro do jogo compilado, para scripts/medir-desenho.py. Só existe quando o jogo abre com -medir-desenho ARQUIVO.csv.
+    /// Ao lado do CSV ficam um .json com o resumo e um .marcas.csv com a hora de cada acontecimento, para scripts/medir-desempenho.py.
     /// Outros argumentos: -medir-segundos S (0 grava até fechar o jogo), -medir-quadros N, -medir-msaa N, -medir-hdr 0|1 e -medir-captura ARQUIVO.png.
     /// </summary>
-    public sealed class MedicaoDoDesenho : MonoBehaviour
+    public sealed partial class MedicaoDoDesenho : MonoBehaviour
     {
+        /// <summary>O julgamento valeu a partir daqui: o jornal já saiu da frente.</summary>
+        internal const string Sessao = "sessao", FimDaSessao = "fim-da-sessao";
+        /// <summary>A demora do ouvido fica entre as duas primeiras. A legenda que o jogador pode corrigir vem depois e não conta.</summary>
+        internal const string SoltouOMicrofone = "soltou-o-microfone", Transcreveu = "transcreveu", ReuRespondeu = "reu";
+        internal const string JuizFalou = "juiz", JuizNaLegenda = "juiz-na-legenda", TrocouAExpressao = "expressao";
+        private const string MenuPronto = "menu-pronto", IaFalhou = "ia-falhou";
+
+        [AutoStaticsCleanup] private static MedicaoDoDesenho _aberta;
+
+        private readonly StringBuilder _marcas = new StringBuilder("quadro;hora;nome\n", 1 << 14);
         private const float LimiteDaCarga = 240f, Assentar = 3f; // s
 
         private readonly List<float> _quadros = new List<float>(1 << 17); // mais de uma hora: aumentar a lista no meio mudaria a medida
@@ -21,7 +33,7 @@ namespace TribunalZureta
         private string _saida, _captura;
         private float _segundos, _comecou = -1f, _pronto = -1f, _fotografou = -1f, _pediu = -1f;
         private int _ritmo;
-        private bool _gravou;
+        private bool _gravou, _menuPronto;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Abrir()
@@ -34,8 +46,18 @@ namespace TribunalZureta
             objeto.AddComponent<MedicaoDoDesenho>().Preparar(saida);
         }
 
+        /// <summary>Anota a hora e o quadro de um acontecimento. Sem medição, não faz nada.</summary>
+        internal static void Marcar(string nome)
+        {
+            if (_aberta != null) _aberta.Anotar(nome);
+        }
+
+        private void Anotar(string nome) => _marcas.Append(_quadros.Count).Append(';')
+            .Append((DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() / 1000.0).ToString("0.000", CultureInfo.InvariantCulture)).Append(';').Append(nome).Append('\n');
+
         private void Preparar(string saida)
         {
+            _aberta = this;
             _saida = saida;
             _captura = Valor("-medir-captura");
             _segundos = Numero("-medir-segundos", 20);
@@ -43,7 +65,7 @@ namespace TribunalZureta
             // Sem referência ao pacote URP, que o código do jogo não usa em mais nenhum lugar.
             Mudar("msaaSampleCount", Valor("-medir-msaa") == null ? (object)null : Numero("-medir-msaa", 1));
             Mudar("supportsHDR", Valor("-medir-hdr") == null ? (object)null : Numero("-medir-hdr", 1) != 0);
-            Application.runInBackground = true;
+            SegundoPlano.Manter(MotivoDoSegundoPlano.Medindo, true);
             Application.quitting += Gravar;
         }
 
@@ -51,6 +73,12 @@ namespace TribunalZureta
         {
             if (Application.targetFrameRate != _ritmo) Application.targetFrameRate = _ritmo;
             var agora = Time.realtimeSinceStartup;
+            if (!_menuPronto)
+            {
+                var ia = MotorDoJogo.EstadoDaIA.Llm;
+                _menuPronto = ia == "ligado" || ia == "não ligou";
+                if (_menuPronto) Anotar(ia == "ligado" ? MenuPronto : IaFalhou);
+            }
             if (_segundos <= 0f)
             {
                 _quadros.Add(Time.unscaledDeltaTime);
@@ -108,6 +136,7 @@ namespace TribunalZureta
             var texto = new StringBuilder("ms\n", _quadros.Count * 8);
             foreach (var quadro in _quadros) texto.Append((quadro * 1000f).ToString("0.###", CultureInfo.InvariantCulture)).Append('\n');
             File.WriteAllText(_saida, texto.ToString());
+            File.WriteAllText(_saida + ".marcas.csv", _marcas.ToString());
 
             var partes = string.Join(", ", _partesPorSegundo.ConvertAll(p => p.ToString("0.0", CultureInfo.InvariantCulture)));
             File.WriteAllText(_saida + ".json", "{\n" +

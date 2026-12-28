@@ -24,6 +24,19 @@ namespace TribunalZureta.Testes
             // Pelo arquivo, para os testes não dependerem do pacote URP.
             var urp = new SerializedObject(AssetDatabase.LoadMainAssetAtPath("Assets/Settings/UniversalRP.asset"));
             Assert.AreEqual(4, urp.FindProperty("m_MSAA").intValue);
+            Assert.IsFalse(urp.FindProperty("m_SupportsHDR").boolValue, "Com HDR, a URP desenha numa imagem à parte, e a suavização não chega à interface.");
+        }
+
+        [Test]
+        public void SemSombrasNemLuzes()
+        {
+            var urp = new SerializedObject(AssetDatabase.LoadMainAssetAtPath("Assets/Settings/UniversalRP.asset"));
+            foreach (var nome in new[] { "m_MainLightShadowsSupported", "m_AdditionalLightShadowsSupported", "m_AnyShadowsSupported", "m_SupportsLightCookies" })
+                Assert.IsFalse(urp.FindProperty(nome).boolValue, nome);
+            foreach (var nome in new[] { "m_MainLightRenderingMode", "m_AdditionalLightsRenderingMode" })
+                Assert.AreEqual(0, urp.FindProperty(nome).intValue, nome);
+            foreach (var cena in EditorBuildSettings.scenes)
+                StringAssert.DoesNotContain("\n--- !u!108 ", System.IO.File.ReadAllText(cena.path), "Sobrou uma luz em " + cena.path);
         }
 
         [Test]

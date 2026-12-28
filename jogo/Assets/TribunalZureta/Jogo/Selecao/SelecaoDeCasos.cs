@@ -33,6 +33,8 @@ namespace TribunalZureta
         private int _escolhida;
         private float _trocou;
         private bool _entrou;
+        private float _ar; // relógio das pecinhas do retrato: para enquanto o livro as tapa
+        private readonly RostosNaMemoria _rostos = new RostosNaMemoria();
 
         protected override void Montar()
         {
@@ -83,6 +85,9 @@ namespace TribunalZureta
             var inicial = _fotos.FindIndex(f => f.Caso.Id == Partida.CasoId);
             if (inicial < 0) inicial = Mathf.Max(0, _fotos.FindLastIndex(f => f.Aberta)); // o caso mais novo que dá para jogar
             Escolher(inicial);
+            // Os da primeira foto já vieram; os das outras chegam aos poucos, para passear pelo mural não engasgar.
+            foreach (var foto in _fotos)
+                foreach (var juiz in _perfil.OponentesDisponiveis(Partida.Papel, foto.Caso.Id)) _rostos.Preparar(juiz.Id, "calmo");
             FocarSemSom(_fotos[inicial].Corpo);
         }
 
@@ -307,7 +312,7 @@ namespace TribunalZureta
         {
             if (!_entrou) Entrar(relogio);
             for (var i = 0; i < _fotos.Count; i++) BalancarFoto(i, relogio);
-            AnimarRetrato(relogio);
+            AnimarRetrato(relogio, segundos);
             _livro.Animar(segundos);
             _livrinho.Girar(MenosMovimento.Ligado ? 0f : 4f * Mathf.Sin(relogio * 1.8f));
             _juizes.Animar(relogio, segundos);
@@ -347,7 +352,7 @@ namespace TribunalZureta
             foto.Corpo.Girar(MenosMovimento.Ligado ? 0f : giro);
         }
 
-        private void AnimarRetrato(float relogio)
+        private void AnimarRetrato(float relogio, float segundos)
         {
             var desde = relogio - Mathf.Max(_trocou, InicioDasFotos); // na entrada, espera a cortina
             var carimbo = Animacao.Salto(Animacao.Parte(desde, 0.3f, 0.18f));
@@ -365,7 +370,9 @@ namespace TribunalZureta
             _objeto.Piscar(relogio);
             _testemunha.Mexer(relogio + 1f);
             _testemunha.Piscar(relogio + 1.9f);
-            _vida.Animar(relogio);
+            if (_livro.Aberto) return;
+            _ar += segundos;
+            _vida.Animar(_ar);
         }
     }
 }

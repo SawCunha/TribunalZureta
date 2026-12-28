@@ -110,6 +110,30 @@ namespace TribunalZureta.Testes
         private IEnumerator Cancelar() => Enviar(NavigationCancelEvent.GetPooled());
 
         [UnityTest]
+        public IEnumerator LivroAberto_ParaOCenario_EEleContinuaDeOndeEstava()
+        {
+            yield return Abrir();
+            Vector3[] Lugares() => _cena.Tela.Q("vida").Children().Select(p => p.resolvedStyle.translate).ToArray();
+            int Mudaram(Vector3[] antes, float distancia) => Lugares().Zip(antes, (a, b) => Vector3.Distance(a, b)).Count(d => d > distancia);
+
+            var solto = Lugares();
+            yield return new WaitForSecondsRealtime(0.5f);
+            Assert.Greater(Mudaram(solto, 1f), 0, "Sem o livro, o cenário deveria se mexer.");
+            yield return Apertar(Key.R);
+            Assert.IsTrue(LivroAberto);
+            yield return null;
+            var parado = Lugares();
+            yield return new WaitForSecondsRealtime(3f);
+            Assert.AreEqual(0, Mudaram(parado, 0.01f), "O cenário continuou atrás do livro.");
+            yield return Apertar(Key.R);
+            Assert.IsFalse(LivroAberto);
+            // Em 3 s, cada uma andaria mais de 200 px. Uma pode ter dado a volta bem agora.
+            Assert.LessOrEqual(Mudaram(parado, 100f), 1, "O cenário pulou quando o livro fechou.");
+            yield return new WaitForSecondsRealtime(0.5f);
+            Assert.Greater(Mudaram(parado, 1f), 0, "O cenário não voltou.");
+        }
+
+        [UnityTest]
         public IEnumerator BotaoRapido_AbreEFechaOLivro_NoTecladoENoControle()
         {
             yield return Abrir();

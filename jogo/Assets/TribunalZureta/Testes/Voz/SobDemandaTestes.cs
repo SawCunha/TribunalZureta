@@ -6,7 +6,7 @@ using NUnit.Framework;
 
 namespace TribunalZureta.Testes
 {
-    public class OuvidoSobDemandaTestes
+    public class SobDemandaTestes
     {
         private sealed class OuvidoFalso : IReconhecimentoDeVoz, IDisposable
         {
@@ -18,7 +18,7 @@ namespace TribunalZureta.Testes
         private readonly ManualResetEventSlim _porta = new ManualResetEventSlim(true);
         private OuvidoFalso[] _abertos;
         private Exception _falha;
-        private OuvidoSobDemanda _ouvido;
+        private SobDemanda<IReconhecimentoDeVoz> _ouvido;
 
         [SetUp]
         public void Preparar()
@@ -26,7 +26,7 @@ namespace TribunalZureta.Testes
             _porta.Set();
             _abertos = Array.Empty<OuvidoFalso>();
             _falha = null;
-            _ouvido = new OuvidoSobDemanda(() =>
+            _ouvido = new SobDemanda<IReconhecimentoDeVoz>(() =>
             {
                 var novo = new OuvidoFalso();
                 _abertos = _abertos.Append(novo).ToArray();
@@ -42,13 +42,13 @@ namespace TribunalZureta.Testes
         public async Task QuemEscreve_NaoCarrega_EQuemMudaDeIdeia_CarregaESolta()
         {
             await _ouvido.PedirAsync(false);
-            Assert.AreEqual((0, true), (_abertos.Length, _ouvido.Ouvido == null));
+            Assert.AreEqual((0, true), (_abertos.Length, _ouvido.Parte == null));
             await _ouvido.PedirAsync(true);
             await _ouvido.PedirAsync(true);
             Assert.AreEqual(1, _abertos.Length, "Carregou de novo o que já estava pronto.");
-            Assert.AreSame(_abertos[0], _ouvido.Ouvido);
+            Assert.AreSame(_abertos[0], _ouvido.Parte);
             await _ouvido.PedirAsync(false);
-            Assert.IsNull(_ouvido.Ouvido);
+            Assert.IsNull(_ouvido.Parte);
             Assert.IsTrue(_abertos[0].Solto, "O ouvido ficou na memória.");
         }
 
@@ -61,10 +61,10 @@ namespace TribunalZureta.Testes
             _ = _ouvido.PedirAsync(false);
             _ = _ouvido.PedirAsync(true);
             var ultimo = _ouvido.PedirAsync(false);
-            Assert.IsNull(_ouvido.Ouvido);
+            Assert.IsNull(_ouvido.Parte);
             _porta.Set();
             await Task.WhenAll(primeiro, ultimo);
-            Assert.IsNull(_ouvido.Ouvido);
+            Assert.IsNull(_ouvido.Parte);
             Assert.AreEqual((1, true), (_abertos.Length, _abertos[0].Solto));
         }
 
@@ -74,11 +74,11 @@ namespace TribunalZureta.Testes
             _falha = new FalhaDeMotorException("falta um arquivo");
             await _ouvido.PedirAsync(true);
             Assert.AreSame(_falha, _ouvido.Erro);
-            Assert.IsNull(_ouvido.Ouvido);
+            Assert.IsNull(_ouvido.Parte);
             _falha = null;
             await _ouvido.PedirAsync(true);
             Assert.IsNull(_ouvido.Erro);
-            Assert.IsNotNull(_ouvido.Ouvido);
+            Assert.IsNotNull(_ouvido.Parte);
         }
 
         [Test]
@@ -91,7 +91,7 @@ namespace TribunalZureta.Testes
             Assert.AreSame(_falha, subiu);
             _falha = null;
             await _ouvido.PedirAsync(true);
-            Assert.IsNotNull(_ouvido.Ouvido);
+            Assert.IsNotNull(_ouvido.Parte);
         }
 
         [Test]
@@ -103,10 +103,23 @@ namespace TribunalZureta.Testes
             _ouvido.Dispose();
             _porta.Set();
             await pedido;
-            Assert.IsNull(_ouvido.Ouvido);
+            Assert.IsNull(_ouvido.Parte);
             Assert.IsTrue(_abertos[0].Solto);
             await _ouvido.PedirAsync(true);
             Assert.AreEqual(1, _abertos.Length, "Carregou depois de fechado.");
+        }
+
+        [Test]
+        public async Task FecharOJogo_QuandoOCarregamentoFalhaPorIsso_NaoViraErro()
+        {
+            _porta.Reset();
+            var pedido = _ouvido.PedirAsync(true);
+            EsperarAbrir();
+            _falha = new OperationCanceledException("o servidor da voz foi fechado");
+            _ouvido.Dispose();
+            _porta.Set();
+            await pedido;
+            Assert.IsNull(_ouvido.Parte);
         }
     }
 }
