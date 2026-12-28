@@ -150,6 +150,8 @@ Qwen3.5-9B, pelo mesmo código da partida, com os textos de `direcao-en.json`, `
 - Juízes, com Leonor e Thiago, que não são nativos: 14%. Das 40 falas, 22 saíram perfeitas e 8 com mais de 30% de erro; uma saiu muda (Dramélio, "I've decided. Nobody hug me. Somebody hug me."). Dá para entender, mas com sotaque e tropeços: faltam as vozes nativas.
 - Espanhol: falta medir.
 
+**"O cone", na voz do narrador (28/12/2026):** o ouvido do jogo escreveu "Koni", mas acertou com outra semente e em outras frases. Escrever "cône" ou "côni" para a voz não deu ganho claro, então o texto ficou como está.
+
 ## Fala de 5 minutos
 - **Ouvido:** áudios sintéticos de 5 a 6 minutos. Palavras erradas: 1,9% em português, 2,2% em inglês, 0,6% em espanhol. Ao vivo, medido em português, o texto fica pronto 0,11 s depois do fim da fala; pico de 1,1 GB de RAM. Falta com microfone e gente de verdade.
 - **LLM:** duas partidas inteiras, com recurso, só com falas desse tamanho (Dramélio, Maritaca e Qwen): 9 falas em cada, sem falha, maior pedido de 13,8 mil letras. VRAM da placa até 6,5 GB, sem o jogo aberto.

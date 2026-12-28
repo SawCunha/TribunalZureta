@@ -13,20 +13,20 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o README são atualizados e sai um commit.
 
 - **Item 1, Microfônio aparece:** pronto em 27/12/2026; falta ver a boca com a voz de verdade.
+- **Item 2, Microfônio anuncia o depoimento:** pronto em 28/12/2026, com EditMode 474 de 474 e PlayMode 89 de 91 (os 2 pulados usam as IAs de verdade). Falta o usuário ouvir os nomes.
 - **Item 3, elogio a uma peça:** pronto em português em 27/12/2026; inglês e espanhol seguem no item 25.
 - **Item 5, simulador:** pronto em 27/12/2026, com ressalva nas tabelas de 34 e 15 falas, aceita pelo usuário.
 
-**Parado em 27/12/2026, a pedido do usuário.** Nenhum subagente rodando. Etapa 1: faltam os itens 2, 15, 22 e 25.
+**Retomado em 28/12/2026.** Etapa 1: faltam os itens 15, 22 e 25.
 
 | Item | Onde está | O que falta |
 |---|---|---|
-| 2 | Nesta branch, com commit feito sem o PlayMode completo, a pedido do usuário | Rodar o PlayMode completo, ouvir os nomes e documentar |
 | 25 | Ramo `wip/item-25`, na cópia `.claude/worktrees/agent-adf730c35fff9c861` | Medir a segunda versão dos textos, conferir as respostas, rodar os testes e juntar |
+| 22 | Nesta branch | Em andamento |
 
-- **Item 2:** código, textos nos idiomas e testes escritos. EditMode passou, 474 de 474, já com o texto novo do item 3. Dos testes PlayMode novos, os 2 que falharam na primeira vez passaram depois de corrigidos. Na transcrição dos nomes em português, só "o cone" saiu errado ("Koni"); "o ípsilon" virou "o Y". A página para ouvir é `item2/index.html`, na pasta abaixo.
-- **Item 25:** o código conta as perguntas e dá até 4 frases ao juiz. A primeira versão dos textos já respondia mais perguntas em português, mas piorou o reconhecimento das jogadas de 104 para 99 em 108. A segunda versão está nos arquivos e **ainda não foi medida**. Falta também o "antes" em espanhol da Espanha. Os testes novos nunca rodaram na Unity.
-- **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária desta sessão: trocar o caminho antes de usar.
-- **Depois deles:** item 22, que sobe o save para a versão 8, e item 15; então as etapas seguintes, em "Ordem".
+- **Item 25:** o código conta as perguntas e dá até 4 frases ao juiz. A primeira versão dos textos já respondia mais perguntas em português, mas piorou o reconhecimento das jogadas de 104 para 99 em 108. Um subagente mede agora a segunda versão.
+- **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
+- **Depois deles:** item 15, o pacote de Linux da etapa 1 e as etapas seguintes, em "Ordem".
 
 ## Resumo
 
@@ -191,15 +191,19 @@ Três jogadores inventados, nos 20 juízes, 400 partidas em cada um. A cada fala
 - Durante a leitura, usa a expressão `lendo` (item 1).
 
 **Tarefas**
-- [ ] As três chaves em `textos.json`, nos idiomas do arquivo, conferindo a versão da Espanha
-- [ ] `ApresentarAsync`: anúncio, depoimento e fecho. Usar `Textos.De(chave, _idioma)`, porque um julgamento guardado segue no idioma dele
-- [ ] `LerAsync`: aceitar um nome de legenda já pronto
-- [ ] Pular o depoimento pula também o fecho; o anúncio sempre sai
+- [x] As três chaves em `textos.json`, nos idiomas do arquivo, conferindo a versão da Espanha
+- [x] `ApresentarAsync`: anúncio, depoimento e fecho. Usar `Textos.De(chave, _idioma)`, porque um julgamento guardado segue no idioma dele
+- [x] `LerAsync`: aceitar um nome de legenda já pronto
+- [x] Pular o depoimento pula também o fecho; o anúncio sempre sai
 - [ ] Ouvir os 19 nomes de testemunha na voz da Leonor; "o ípsilon" e "o pôr do sol" são os mais arriscados
 
 **Pronto quando**
 - Teste PlayMode: a ordem é anúncio, depoimento, fecho e comentário do juiz, com a legenda certa em cada parte
 - O texto entregue à LLM não muda: ela não recebe anúncio nem fecho
+
+**Situação:** pronto em 28/12/2026; os dois critérios têm teste PlayMode, em português e inglês. Falta:
+- o usuário ouvir os nomes em `item2/index.html`, na pasta das medições. Em português, conferir 01 (cone), 10 (ípsilon), 13 (pôr do sol), 16 (abacaxi) e o fecho; em espanhol, "la i griega" e, na versão da Espanha, "la puesta de sol"
+- na revisão das traduções, igualar os termos: em inglês, o anúncio diz "Statement" e o botão, "Testimony"; em espanhol, o botão diz "Declaración" e o papel, "Testimonios"
 
 ## 3. Elogio a uma peça deixa de virar ofensa
 **P0.** "Sua toga é uma aquarela", "que bela balança" e "que papel magnífico" são lidos como `Ofender`, e o juiz adverte o réu.

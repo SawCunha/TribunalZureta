@@ -22,7 +22,7 @@ Construído com o usuário em perguntas e respostas. Os juízes ficam em `docs/p
 
 **Pular a narração:** na primeira vez que o jogador joga cada caso, não pode pular. Ao repetir o mesmo caso, pode. O jogo precisa salvar quais casos já foram jogados. A duração atual (cerca de 76 s) fica.
 
-**Depoimento:** alguns casos têm uma testemunha absurda. Se ela não fala, o narrador lê o depoimento no interrogatório.
+**Depoimento:** alguns casos têm uma testemunha absurda. Se ela não fala, o narrador lê o depoimento no interrogatório. Antes, ele anuncia de quem é; durante a leitura, a legenda vira "Depoimento: o pombo"; no fim, avisa que voltou a ser ele. O anúncio sempre sai, e quem pula o depoimento não ouve o fecho.
 
 **Lado da testemunha (decidido pelo usuário em 27/12/2026):** a cada julgamento, o jogo sorteia se a testemunha está a favor, neutra ou contra **o jogador** (`Testemunha.Sortear`, mesma chance para os três; fica em `Partida.Testemunha`).
 - A voz dela é sempre disfarçada, para não ser identificada: `new Voz(..., disfarcada: true)`. Som aprovado pelo usuário em 27/12/2026.
