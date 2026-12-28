@@ -1,0 +1,16 @@
+{
+  "provisorio": true,
+  "pergunta": "Escreva os números de 1 a 60, separados por espaço, e mais nada.",
+  "partesPorResposta": 40,
+  "rodadas": 3,
+  "segundosBom": 2.0,
+  "segundosLento": 5.0,
+  "segundosDeCorte": 10.0,
+  "origem": {
+    "situacao": "Valores iniciais, tirados do que já estava medido. Trocar pelos do item 18, medidos no jogo compilado e no PC mínimo.",
+    "partesPorResposta": "Fala curta de juiz. A 70 partes por segundo (docs/tecnico/motor.md), 40 saem em cerca de 0,6 s; a resposta inteira tem mediana de 1,1 s (docs/tecnico/testes-ia.md).",
+    "segundosBom": "Meta do item 18: até 2 s na maioria das falas. A RTX 5060 responde em 1 a 1,5 s; a RTX 3050, do PC mínimo, deve levar o dobro (estimativa de docs/tecnico/requisitos.md), o que aqui dá cerca de 1,2 s.",
+    "segundosLento": "Meta do item 18: nunca mais de 5 s. Com parte da LLM na CPU, a velocidade cai para 8 partes por segundo (docs/tecnico/motor.md), e 40 partes levam pouco mais de 5 s: é o caso de não ter cabido na placa.",
+    "segundosDeCorte": "Escolhido, não medido: o dobro do limite de lento. Só serve para a medida não se arrastar num PC muito fraco."
+  }
+}

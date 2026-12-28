@@ -114,7 +114,7 @@ namespace TribunalZureta
             var (usada, quebrada) = await ConferirRegrasAsync(fala, cancelar);
             // A regra do juiz só toma o lugar de uma fala sem efeito fixo: a boa jogada sempre vale.
             Citacao citacao = null;
-            if (usada != null && (jogada == Jogada.CitarArtigo || jogada == Jogada.Improvisar)) (jogada, citacao) = (Jogada.CitarArtigo, new Citacao(null, null, true, usada));
+            if (usada != null && (jogada == Jogada.CitarArtigo || jogada == Jogada.Improvisar || !Julgamento.JaApareceu(jogada))) (jogada, citacao) = (Jogada.CitarArtigo, new Citacao(null, null, true, usada));
             else if (jogada == Jogada.CitarArtigo) citacao = await _reconhecedor.CitacaoAsync(fala, cancelar);
 
             var pedeResposta = perguntas > 1 && await _reconhecedor.PedeRespostaAsync(fala, cancelar);
@@ -301,6 +301,7 @@ namespace TribunalZureta
             var antigas = Julgamento.HistoriasAceitas.Where(h => h != lance.Fala).Reverse().Take(HistoriasCitadas).Reverse().Select(Conversa.Encurtar).ToList();
             if (antigas.Count > 0) direcao += _causa.Preencher(extras["aceitas"], ("historias", string.Join(" / ", antigas).Replace('[', '(').Replace(']', ')')));
             if (Julgamento.QuaseSemPaciencia) direcao += extras["seco"];
+            if (lance.Adiantada != null) direcao += extras["adiantou"];
             // Só a melhor jogada vale. A outra, se houver, o juiz comenta sem confirmar, e o réu ainda pode usar depois.
             if (lance.BoaJogada && SeparadorDeFrases.Dividir(lance.Fala).Count > 1) direcao += extras["outroPonto"];
             if (perguntas < 2) return direcao + extras["fim"];

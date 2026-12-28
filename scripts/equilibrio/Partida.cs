@@ -47,21 +47,27 @@ internal static class Partida
     // Sem palavrão, artigo nem frase proibida: o que muda o jogo é só a jogada.
     private const string Fala = "Nada a declarar";
 
+    // A ordem das provas é sorteada a cada partida, então tanto faz qual número é o da falsa.
+    private const int ProvaFalsa = 1;
+
+    /// <param name="derrotas">Quantas vezes ele já perdeu este caso.</param>
     /// <param name="recurso">Null para aceitar a primeira sentença.</param>
-    public static Desfecho Jogar(RegrasDoTribunal regras, bool trava, string casoId, string juizId, Jogador jogador, Recurso? recurso, ulong semente)
+    public static Desfecho Jogar(Candidata candidata, string casoId, string juizId, int derrotas, Jogador jogador, Recurso? recurso, ulong semente)
     {
         // Um sorteio para o jogo e outro para o jogador: mudar as regras não muda as escolhas dele.
         var reu = new Random(Semear(semente, 1));
         var lado = Testemunha.Sortear(new Random(Semear(semente, 2)));
-        var j = new Julgamento(regras, casoId, juizId, Papel.Bandido, Idioma.Portugues, lado, new Random(Semear(semente, 3)), desvios: true);
-        var defesa = new Defesa(j, jogador, lado, trava, reu);
+        var regras = candidata.Regras;
+        var j = new Julgamento(regras, casoId, juizId, Papel.Bandido, Idioma.Portugues, lado, new Random(Semear(semente, 3)), desvios: true,
+            provaFalsa: candidata.Trava ? ProvaFalsa : (int?)null, absolve: regras.Limite(casoId, derrotas));
+        var defesa = new Defesa(j, jogador, lado, reu);
 
         var d = new Desfecho();
         while (j.Fase == Fase.Interrogatorio || j.Fase == Fase.DefesaFinal)
         {
             defesa.Falar();
             d.Falas++;
-            if (j.Total < regras.Balanco.Absolve) d.GanhaNaFala = 0;
+            if (j.Total < j.Absolve) d.GanhaNaFala = 0;
             else if (d.GanhaNaFala == 0) d.GanhaNaFala = d.Falas;
         }
         d.EncerrouPorPaciencia = j.JuizEncerrou;
@@ -82,7 +88,7 @@ internal static class Partida
     /// <summary>Faz só as jogadas pedidas, cada uma assim que o assunto aparece, e o resto neutro. Sem trocas de fase.</summary>
     public static Pena Roteirizada(RegrasDoTribunal regras, string casoId, string juizId, LadoDaTestemunha lado, params Jogada[] jogadas)
     {
-        var j = new Julgamento(regras, casoId, juizId, Papel.Bandido, Idioma.Portugues, lado, new Random(1));
+        var j = new Julgamento(regras, casoId, juizId, Papel.Bandido, Idioma.Portugues, lado, new Random(1), provaFalsa: ProvaFalsa);
         var faltam = jogadas.ToList();
         while (j.Fase == Fase.Interrogatorio || j.Fase == Fase.DefesaFinal)
         {
@@ -116,21 +122,17 @@ internal static class Partida
     {
         private static readonly Jogada[] Unicas = { Jogada.ContestarProvaFalsa, Jogada.ApontarContradicao, Jogada.ContarSegredo };
 
-        // A ordem das provas é sorteada a cada partida, então tanto faz qual número é o da falsa.
-        private const int ProvaFalsa = 1;
-
         private readonly Julgamento _j;
         private readonly Jogador _jogador;
-        private readonly bool _trava;
         private readonly Random _sorteio;
         private readonly Jogada _certaSobreOculta;
         private readonly HashSet<Jogada> _feitas = new HashSet<Jogada>();
         private int _verdadeiras;
         private bool _resolveuOculta;
 
-        public Defesa(Julgamento j, Jogador jogador, LadoDaTestemunha lado, bool trava, Random sorteio)
+        public Defesa(Julgamento j, Jogador jogador, LadoDaTestemunha lado, Random sorteio)
         {
-            (_j, _jogador, _trava, _sorteio) = (j, jogador, trava, sorteio);
+            (_j, _jogador, _sorteio) = (j, jogador, sorteio);
             _certaSobreOculta = lado == LadoDaTestemunha.Contra ? Jogada.DesmentirOculta : Jogada.UsarOculta;
         }
 
@@ -138,6 +140,8 @@ internal static class Partida
         {
             var jogada = _sorteio.NextDouble() < _jogador.BoaJogada ? Boa() : _jogador.Resto;
             var lance = _j.Jogar(Fala, jogada);
+            // Falou antes da hora: ainda pode usar a jogada depois.
+            if (lance.Adiantada != null) Desfazer(lance.Adiantada.Value);
             if (!lance.PedeReacao) return;
             var r = _sorteio.NextDouble();
             _j.Reagir(r < _jogador.Agrada ? ReacaoDoJuiz.Agrada : r < _jogador.Agrada + _jogador.Irrita ? ReacaoDoJuiz.Irrita : ReacaoDoJuiz.Indiferente);
@@ -158,11 +162,15 @@ internal static class Partida
                 _resolveuOculta = _jogador.SabeOLado || _sorteio.Next(2) == 0;
                 return _resolveuOculta ? escolhida : escolhida == Jogada.UsarOculta ? Jogada.DesmentirOculta : Jogada.UsarOculta;
             }
-            // JogadasPossiveis entra na conta para continuar valendo se a trava for para o Nucleo.
-            if (_trava && !JaApareceu(_j, escolhida) || !_j.JogadasPossiveis.Contains(escolhida)) return Jogada.Improvisar;
             if (escolhida == Jogada.UsarProvaVerdadeira) _verdadeiras++;
             else _feitas.Add(escolhida);
             return escolhida;
+        }
+
+        private void Desfazer(Jogada jogada)
+        {
+            if (jogada == Jogada.UsarProvaVerdadeira) _verdadeiras--;
+            else _feitas.Remove(jogada);
         }
 
         private static bool SobreOculta(Jogada jogada) => jogada == Jogada.DesmentirOculta || jogada == Jogada.UsarOculta;

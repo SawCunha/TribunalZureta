@@ -250,6 +250,31 @@ namespace TribunalZureta.Testes
             StringAssert.DoesNotContain(Complemento("outroPonto"), llm.Ultimo);
         }
 
+        [Test]
+        public void ProvaQueNinguemMostrou_OJuizEstranha_SemConfirmar()
+        {
+            var llm = new LlmFalsa();
+            var causa = Causa(Pombo, Contra1);
+            var j = new Julgamento(Regras(), Pombo, Dramelio, Papel.Bandido, Idioma.Portugues, Contra1.Lado, new Random(3), provaFalsa: causa.Caso.NumeroDaFalsa);
+            var s = new SessaoDoTribunal(j, llm, causa, Ficha, i => new Conversa(llm, i), Idioma.Portugues, false);
+            llm.Escolhas.Enqueue("A");
+            llm.Escolhas.Enqueue("C"); // a reação, como a de um improviso
+            Assert.AreEqual(Jogada.ContestarProvaFalsa, Falar(s, "A foto é uma sacola.").Adiantada);
+            Assert.AreEqual(0, j.Provas);
+            StringAssert.Contains(Complemento("adiantou"), llm.Ultimo);
+            StringAssert.DoesNotContain(BrechaDaFalsa(), llm.Ultimo);
+
+            while (!j.JaApareceu(Jogada.ContestarProvaFalsa))
+            {
+                j.Jogar("Nada a declarar", Jogada.Improvisar);
+                j.Reagir(ReacaoDoJuiz.Indiferente);
+            }
+            llm.Escolhas.Enqueue("A");
+            Assert.IsTrue(Falar(s, "A foto é uma sacola.").BoaJogada);
+            StringAssert.DoesNotContain(Complemento("adiantou"), llm.Ultimo);
+            StringAssert.Contains(BrechaDaFalsa(), llm.Ultimo);
+        }
+
         private static string BrechaDaFalsa() => Causa(Pombo, null).Caso.Provas.Single(p => p.Falsa).Brecha;
 
         [TestCase("A", 2, "aceita")]

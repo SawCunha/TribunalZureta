@@ -82,7 +82,7 @@ namespace TribunalZureta
             var queda = Animacao.Mola(Animacao.Parte(_relogio, 0.05f, 0.45f));
             var embalo = 7f * Mathf.Exp(-1.6f * _relogio);
             _retrato.Mover(0f, -900f * (1f - queda));
-            _retrato.Girar((0.9f + embalo) * Mathf.Sin(_relogio * 2.6f));
+            _retrato.Girar(MenosMovimento.Ligado ? 0f : (0.9f + embalo) * Mathf.Sin(_relogio * 2.6f));
             var chegada = Animacao.Mola(Animacao.Parte(_relogio, 0.2f, 0.5f));
             _folha.Mover(1300f * (1f - chegada), 0f);
 
@@ -90,7 +90,7 @@ namespace TribunalZureta
             {
                 var parte = Animacao.Parte(_relogio, InicioDoTexto + i * EntreParagrafos, 0.4f);
                 _linhas[i].style.opacity = parte;
-                _linhas[i].Mover(0f, 18f * (1f - Animacao.Suave(parte)));
+                _linhas[i].Mover(0f, 18f * (1f - Animacao.Suave(Animacao.Salto(parte))));
             }
 
             _juiz.Trocar(_relogio > InicioDoTexto && _relogio < InicioDoTexto + DuracaoDaFala && Mathf.Repeat(_relogio, 0.26f) < 0.14f);

@@ -13,6 +13,9 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 - **20 casos** absurdos, nunca graves, abertos em sequência.
 - **20 juízes**, cada um com o seu caso, a sua mania e uma história que ele só conta depois de absolver você.
 - **Microfônio Vozeirão:** o narrador, um microfone de rádio antigo que sobe de trás do balcão para contar cada caso e lê o depoimento de quem não fala.
+- **Tela cheia ou janela**, na resolução que você escolher, de 1280x720 para cima.
+- **Jogue do seu jeito:** legenda em três tamanhos, menos movimento, pausa de verdade, histórico da conversa e "Falar de novo" quando o microfone entende errado.
+- **Primeira partida guiada:** o Microfônio dá quatro dicas, cada uma na hora certa. Dá para pular e rever.
 - **Pare quando quiser:** o julgamento fica guardado, e você continua de onde parou.
 - **Diário Zureta:** cada caso abre com um jornal de manchetes absurdas, escritas na hora pela IA.
 - **69 artigos** no regulamento, que você descobre e coleciona.
@@ -21,8 +24,10 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 - **Pode perguntar à vontade:** se a sua fala tem duas ou três perguntas, o juiz responde a todas, do jeito dele.
 - **Testemunha oculta:** depõe atrás de um biombo, com a voz disfarçada, e ninguém avisa de que lado ela está.
 - **Plateia palpiteira:** ela torce contra, se divide ou fica do seu lado, e assim você sabe como vai a defesa.
+- **Vitória merecida:** decorar o caso não basta, porque só vale falar do que o tribunal já mostrou. E suborno rende cada vez menos.
 - **Juízes imprevisíveis:** eles inventam regras na hora, pulam as perguntas ou pedem a defesa antes da hora.
 - **Entenda a sentença:** se quiser, o jogo guarda um registro de cada partida, que mostra o que pesou em cada fala. Vem desligado, e nada sai do seu computador.
+- **Seu PC aguenta?** O jogo mede a IA e avisa. Se algo der errado, "Copiar diagnóstico" prepara um texto para pedir ajuda, sem suas falas, seu nome nem suas pastas.
 - **IA no seu computador:** sem conta, sem API e sem custo por uso. Ela carrega ao abrir o jogo e troca junto com o idioma.
 - **Idiomas:** português do Brasil, inglês e espanhol (América Latina e Espanha). Os juízes já julgam em todos, mas em inglês e espanhol ainda falam com sotaque.
 

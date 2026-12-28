@@ -38,6 +38,11 @@ namespace TribunalZureta
         /// <summary>Volume do que está tocando, de 0 a 1: move a boca do personagem.</summary>
         public float Nivel => _nivel;
 
+        /// <summary>Cala a voz sem perder nada: a fila para onde está, e com ela as legendas e quem espera o fim da fala.</summary>
+        public bool Pausada { get => _pausada; set => _pausada = value; }
+
+        private volatile bool _pausada;
+
         public bool Falando => _fila.Lido < _fila.Escrito;
 
         public async Task EscreverAsync(float[] amostras, int inicio, int quantidade, CancellationToken cancelar)
@@ -110,6 +115,12 @@ namespace TribunalZureta
         {
             var passo = _passo;
             if (passo <= 0) return;
+            if (_pausada)
+            {
+                Array.Clear(dados, 0, dados.Length);
+                _nivel = 0f;
+                return;
+            }
             var quadros = dados.Length / canais;
             // Quantas amostras de 44,1 kHz cabem neste bloco da placa de som.
             var necessarias = (int)(_posicao + quadros * passo);

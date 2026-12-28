@@ -1,6 +1,6 @@
 ---
 id: T028
-estado: fila
+estado: fazendo
 entrega: E04
 skills: grafico-vulkan, codigo-desempenho
 ---

@@ -96,7 +96,7 @@ namespace TribunalZureta
         public void Animar(float relogio, float segundos)
         {
             _relogio = relogio;
-            _lugar = Mathf.Lerp(_lugar, Alvo, 1f - Mathf.Exp(-Rapidez * segundos));
+            _lugar = MenosMovimento.Ligado ? Alvo : Mathf.Lerp(_lugar, Alvo, 1f - Mathf.Exp(-Rapidez * segundos));
             _fila.Mover(_lugar, 0f);
             if (!_aberto) return;
             for (var i = 0; i < _aqui.Count; i++)

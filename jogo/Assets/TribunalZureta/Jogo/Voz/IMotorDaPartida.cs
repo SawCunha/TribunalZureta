@@ -19,5 +19,7 @@ namespace TribunalZureta
         float Nivel { get; }
         /// <summary>Para a voz já, quando a cena fecha.</summary>
         void Calar();
+        /// <summary>Para a voz onde ela está e, depois, continua dali. Sem voz, não há o que parar.</summary>
+        void Pausar(bool pausada) { }
     }
 }

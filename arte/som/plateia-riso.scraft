@@ -1,0 +1,1098 @@
+{
+  "format_version": 1,
+  "name": "plateia-riso",
+  "sample_rate": 48000,
+  "bit_depth": "Int24",
+  "frame_rate": "Fps30",
+  "timecode_start": 0,
+  "tempo": {
+    "tempos": [
+      {
+        "tick": 0,
+        "bpm": 60.0
+      }
+    ],
+    "meters": [
+      {
+        "tick": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ]
+  },
+  "key_signatures": [],
+  "tracks": [
+    {
+      "id": 1,
+      "name": "vozes",
+      "kind": "Instrument",
+      "format": "Stereo",
+      "color": [
+        86,
+        132,
+        214
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "vozes",
+          "clips": [
+            {
+              "id": 8,
+              "name": "vozes",
+              "start": 0,
+              "length": 192000,
+              "content": {
+                "Midi": {
+                  "sequence": {
+                    "notes": [
+                      {
+                        "pitch": 72,
+                        "velocity": 104,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 0,
+                        "length": 65
+                      },
+                      {
+                        "pitch": 67,
+                        "velocity": 100,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 58,
+                        "length": 72
+                      },
+                      {
+                        "pitch": 63,
+                        "velocity": 96,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 125,
+                        "length": 79
+                      },
+                      {
+                        "pitch": 71,
+                        "velocity": 96,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 130,
+                        "length": 65
+                      },
+                      {
+                        "pitch": 75,
+                        "velocity": 92,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 192,
+                        "length": 60
+                      },
+                      {
+                        "pitch": 66,
+                        "velocity": 92,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 202,
+                        "length": 72
+                      },
+                      {
+                        "pitch": 71,
+                        "velocity": 88,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 259,
+                        "length": 65
+                      },
+                      {
+                        "pitch": 62,
+                        "velocity": 88,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 283,
+                        "length": 79
+                      },
+                      {
+                        "pitch": 60,
+                        "velocity": 88,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 307,
+                        "length": 86
+                      },
+                      {
+                        "pitch": 74,
+                        "velocity": 84,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 312,
+                        "length": 60
+                      },
+                      {
+                        "pitch": 66,
+                        "velocity": 84,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 346,
+                        "length": 72
+                      },
+                      {
+                        "pitch": 69,
+                        "velocity": 84,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 384,
+                        "length": 67
+                      },
+                      {
+                        "pitch": 70,
+                        "velocity": 80,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 389,
+                        "length": 65
+                      },
+                      {
+                        "pitch": 74,
+                        "velocity": 76,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 432,
+                        "length": 60
+                      },
+                      {
+                        "pitch": 62,
+                        "velocity": 80,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 442,
+                        "length": 79
+                      },
+                      {
+                        "pitch": 59,
+                        "velocity": 80,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 480,
+                        "length": 86
+                      },
+                      {
+                        "pitch": 65,
+                        "velocity": 76,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 490,
+                        "length": 72
+                      },
+                      {
+                        "pitch": 68,
+                        "velocity": 76,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 518,
+                        "length": 67
+                      },
+                      {
+                        "pitch": 69,
+                        "velocity": 72,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 518,
+                        "length": 65
+                      },
+                      {
+                        "pitch": 73,
+                        "velocity": 68,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 552,
+                        "length": 60
+                      },
+                      {
+                        "pitch": 61,
+                        "velocity": 72,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 600,
+                        "length": 79
+                      },
+                      {
+                        "pitch": 64,
+                        "velocity": 68,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 634,
+                        "length": 72
+                      },
+                      {
+                        "pitch": 68,
+                        "velocity": 64,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 648,
+                        "length": 65
+                      },
+                      {
+                        "pitch": 59,
+                        "velocity": 72,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 653,
+                        "length": 86
+                      },
+                      {
+                        "pitch": 68,
+                        "velocity": 68,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 653,
+                        "length": 67
+                      },
+                      {
+                        "pitch": 72,
+                        "velocity": 60,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 672,
+                        "length": 60
+                      },
+                      {
+                        "pitch": 60,
+                        "velocity": 64,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 758,
+                        "length": 79
+                      },
+                      {
+                        "pitch": 64,
+                        "velocity": 60,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 778,
+                        "length": 72
+                      },
+                      {
+                        "pitch": 68,
+                        "velocity": 56,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 778,
+                        "length": 65
+                      },
+                      {
+                        "pitch": 67,
+                        "velocity": 60,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 787,
+                        "length": 67
+                      },
+                      {
+                        "pitch": 72,
+                        "velocity": 52,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 792,
+                        "length": 60
+                      },
+                      {
+                        "pitch": 58,
+                        "velocity": 64,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 826,
+                        "length": 86
+                      },
+                      {
+                        "pitch": 67,
+                        "velocity": 48,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 907,
+                        "length": 65
+                      },
+                      {
+                        "pitch": 71,
+                        "velocity": 44,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 912,
+                        "length": 60
+                      },
+                      {
+                        "pitch": 60,
+                        "velocity": 56,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 917,
+                        "length": 79
+                      },
+                      {
+                        "pitch": 63,
+                        "velocity": 52,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 922,
+                        "length": 72
+                      },
+                      {
+                        "pitch": 66,
+                        "velocity": 52,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 922,
+                        "length": 67
+                      },
+                      {
+                        "pitch": 57,
+                        "velocity": 56,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 998,
+                        "length": 86
+                      },
+                      {
+                        "pitch": 70,
+                        "velocity": 36,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 1032,
+                        "length": 60
+                      },
+                      {
+                        "pitch": 66,
+                        "velocity": 44,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 1056,
+                        "length": 67
+                      },
+                      {
+                        "pitch": 62,
+                        "velocity": 44,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 1066,
+                        "length": 72
+                      },
+                      {
+                        "pitch": 59,
+                        "velocity": 48,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 1075,
+                        "length": 79
+                      },
+                      {
+                        "pitch": 69,
+                        "velocity": 30,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 1152,
+                        "length": 60
+                      },
+                      {
+                        "pitch": 56,
+                        "velocity": 48,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 1171,
+                        "length": 86
+                      },
+                      {
+                        "pitch": 65,
+                        "velocity": 36,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 1190,
+                        "length": 67
+                      }
+                    ],
+                    "ctrls": []
+                  }
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": 0.0,
+        "pan": [
+          -0.6,
+          0.6
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": "None",
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "notes",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": {
+        "plugin": "sampler",
+        "params": {
+          "attack": 1.0,
+          "decay": 300.0,
+          "fine_tune": 0.0,
+          "key_high": 127.0,
+          "key_low": 0.0,
+          "key_track": 1.0,
+          "level": 0.0,
+          "loop_end": 100.0,
+          "loop_mode": 0.0,
+          "loop_start": 0.0,
+          "play_mode": 0.0,
+          "release": 90.0,
+          "root_note": 62.0,
+          "start": 0.0,
+          "sustain": 100.0,
+          "transpose": 0.0,
+          "vel_high": 127.0,
+          "vel_low": 1.0,
+          "velocity": 85.0
+        },
+        "bypass": false,
+        "active": true,
+        "preset": "<factory default>",
+        "sample": 5
+      },
+      "ticks_timebase": true,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 2,
+      "name": "fagote",
+      "kind": "Instrument",
+      "format": "Stereo",
+      "color": [
+        94,
+        170,
+        214
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "fagote",
+          "clips": [
+            {
+              "id": 9,
+              "name": "fagote",
+              "start": 0,
+              "length": 192000,
+              "content": {
+                "Midi": {
+                  "sequence": {
+                    "notes": [
+                      {
+                        "pitch": 50,
+                        "velocity": 80,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 307,
+                        "length": 78
+                      },
+                      {
+                        "pitch": 50,
+                        "velocity": 74,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 480,
+                        "length": 78
+                      },
+                      {
+                        "pitch": 49,
+                        "velocity": 68,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 653,
+                        "length": 78
+                      },
+                      {
+                        "pitch": 48,
+                        "velocity": 62,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 826,
+                        "length": 78
+                      },
+                      {
+                        "pitch": 48,
+                        "velocity": 56,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 998,
+                        "length": 78
+                      },
+                      {
+                        "pitch": 48,
+                        "velocity": 50,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 1171,
+                        "length": 78
+                      }
+                    ],
+                    "ctrls": []
+                  }
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": -13.0,
+        "pan": [
+          -0.9,
+          0.3
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": "None",
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "notes",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": {
+        "plugin": "sampler",
+        "params": {
+          "attack": 1.0,
+          "decay": 300.0,
+          "fine_tune": 0.0,
+          "key_high": 127.0,
+          "key_low": 0.0,
+          "key_track": 1.0,
+          "level": 0.0,
+          "loop_end": 100.0,
+          "loop_mode": 0.0,
+          "loop_start": 0.0,
+          "play_mode": 0.0,
+          "release": 90.0,
+          "root_note": 53.0,
+          "start": 0.0,
+          "sustain": 100.0,
+          "transpose": 0.0,
+          "vel_high": 127.0,
+          "vel_low": 1.0,
+          "velocity": 85.0
+        },
+        "bypass": false,
+        "active": true,
+        "preset": "<factory default>",
+        "sample": 6
+      },
+      "ticks_timebase": true,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 3,
+      "name": "cuica-curta",
+      "kind": "Instrument",
+      "format": "Stereo",
+      "color": [
+        80,
+        190,
+        168
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "cuica-curta",
+          "clips": [
+            {
+              "id": 10,
+              "name": "cuica-curta",
+              "start": 0,
+              "length": 192000,
+              "content": {
+                "Midi": {
+                  "sequence": {
+                    "notes": [
+                      {
+                        "pitch": 60,
+                        "velocity": 70,
+                        "release_velocity": 64,
+                        "channel": 0,
+                        "start": 1296,
+                        "length": 384
+                      }
+                    ],
+                    "ctrls": []
+                  }
+                }
+              },
+              "gain_db": 0.0,
+              "gain_env": [],
+              "fade_in": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "fade_out": {
+                "len": 0,
+                "shape": "EqualPower",
+                "curvature": 0.0
+              },
+              "muted": false,
+              "edit_locked": false,
+              "time_locked": false,
+              "rating": 0,
+              "sync_point": 0,
+              "color": null,
+              "auto_name": null,
+              "stretch": 1.0,
+              "group": null,
+              "loop_id": null
+            }
+          ]
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": -20.0,
+        "pan": [
+          -0.4,
+          0.8
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": "None",
+        "output": "Main",
+        "inserts": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "notes",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": {
+        "plugin": "sampler",
+        "params": {
+          "attack": 1.0,
+          "decay": 300.0,
+          "fine_tune": 0.0,
+          "key_high": 127.0,
+          "key_low": 0.0,
+          "key_track": 0.0,
+          "level": 0.0,
+          "loop_end": 100.0,
+          "loop_mode": 0.0,
+          "loop_start": 0.0,
+          "play_mode": 1.0,
+          "release": 400.0,
+          "root_note": 60.0,
+          "start": 0.0,
+          "sustain": 100.0,
+          "transpose": 0.0,
+          "vel_high": 127.0,
+          "vel_low": 1.0,
+          "velocity": 85.0
+        },
+        "bypass": false,
+        "active": true,
+        "preset": "<factory default>",
+        "sample": 7
+      },
+      "ticks_timebase": true,
+      "elastic": null,
+      "pinned": false
+    },
+    {
+      "id": 4,
+      "name": "Mestre",
+      "kind": "Master",
+      "format": "Stereo",
+      "color": [
+        140,
+        140,
+        140
+      ],
+      "height": "Medium",
+      "playlists": [
+        {
+          "name": "Mestre",
+          "clips": []
+        }
+      ],
+      "active_playlist": 0,
+      "mixer": {
+        "volume_db": -2.0,
+        "pan": [
+          -1.0,
+          1.0
+        ],
+        "mute": false,
+        "solo": false,
+        "solo_safe": false,
+        "phase_invert": false,
+        "input": "Main",
+        "output": "Main",
+        "inserts": [
+          {
+            "plugin": "room_reverb",
+            "params": {
+              "damping": 5000.0,
+              "decay": 0.8,
+              "diffusion": 70.0,
+              "low_cut": 180.0,
+              "mix": 22.0,
+              "pre_delay": 10.0,
+              "size": 45.0,
+              "width": 100.0
+            },
+            "bypass": false,
+            "active": true,
+            "preset": "<factory default>"
+          },
+          {
+            "plugin": "gain",
+            "params": {
+              "gain": 0.0
+            },
+            "bypass": false,
+            "active": true,
+            "preset": "<factory default>"
+          },
+          {
+            "plugin": "maximizer",
+            "params": {
+              "ceiling": -1.5,
+              "release": 80.0,
+              "threshold": 0.0
+            },
+            "bypass": false,
+            "active": true,
+            "preset": "<factory default>"
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sends": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "automation_mode": "Read",
+        "trim_db": 0.0,
+        "vca": null,
+        "surround": null
+      },
+      "automation": [],
+      "view": "volume",
+      "hidden": false,
+      "inactive": false,
+      "frozen": false,
+      "comments": "",
+      "folder": null,
+      "folder_open": true,
+      "instrument": null,
+      "ticks_timebase": false,
+      "elastic": null,
+      "pinned": false
+    }
+  ],
+  "sources": [
+    {
+      "id": 5,
+      "name": "vozes",
+      "path": "Audio Files/vozes.wav",
+      "channels": 2,
+      "frames": 158400,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 6,
+      "name": "fagote",
+      "path": "Audio Files/fagote.wav",
+      "channels": 2,
+      "frames": 158400,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    },
+    {
+      "id": 7,
+      "name": "cuica-curta",
+      "path": "Audio Files/cuica-curta.wav",
+      "channels": 2,
+      "frames": 38400,
+      "sample_rate": 48000,
+      "format": "Wav",
+      "time_reference": 0,
+      "unsaved": false
+    }
+  ],
+  "videos": [],
+  "busses": [],
+  "outputs": [
+    {
+      "name": "Out 1-2",
+      "first_channel": 0,
+      "format": "Stereo"
+    }
+  ],
+  "markers": [],
+  "groups": [],
+  "auto_names": {},
+  "edit": {
+    "tool": "Smart",
+    "edit_mode": "Slip",
+    "selection": {
+      "start": 0,
+      "end": 0
+    },
+    "selected_tracks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "selected_clips": [],
+    "selected_sources": [],
+    "playhead": 0,
+    "grid": {
+      "Note": {
+        "value": "Sixteenth",
+        "dotted": false,
+        "triplet": false
+      }
+    },
+    "nudge": {
+      "Seconds": 1.0
+    },
+    "grid_follow_main": false,
+    "nudge_follow_main": false,
+    "grid_clips_markers": false,
+    "grid_lines": true,
+    "main_counter": "MinSecs",
+    "sub_counter": "Samples",
+    "zoom": {
+      "samples_per_px": 1024.0,
+      "scroll": 0,
+      "waveform_zoom": 1.0,
+      "presets": [
+        64.0,
+        256.0,
+        1024.0,
+        4096.0,
+        16384.0
+      ]
+    },
+    "zoom_toggle": null,
+    "rulers": [
+      "bars_beats",
+      "min_secs",
+      "tempo",
+      "meter",
+      "markers"
+    ],
+    "link_timeline_edit": true,
+    "link_track_edit": false,
+    "insertion_follows_playback": false,
+    "loop_playback": false,
+    "pre_post_roll": false,
+    "pre_roll": 96000,
+    "post_roll": 96000,
+    "tab_to_transient": false,
+    "automation_follows_edit": true,
+    "markers_follow_edit": false,
+    "layered_editing": false,
+    "mirrored_midi": false,
+    "click": false,
+    "countoff": false,
+    "countoff_bars": 2,
+    "midi_merge": false,
+    "record_mode": "normal",
+    "loop_record": false,
+    "quickpunch": false,
+    "scrolling": "page",
+    "solo_mode": "sip",
+    "pre_fader_metering": false,
+    "delay_compensation": true,
+    "keyboard_focus": "commands",
+    "timeline_selection": {
+      "start": 0,
+      "end": 0
+    },
+    "flags": [
+      "io.none_is_no_input",
+      "view.clip.gain_line",
+      "view.clip.name",
+      "view.clip.overlap_shadows",
+      "view.marker.ruler_lines",
+      "waveform.peak"
+    ],
+    "values": {}
+  },
+  "next_id": 11,
+  "comments": "",
+  "midi_originals": {}
+}

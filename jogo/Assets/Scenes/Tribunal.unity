@@ -159,6 +159,16 @@ MonoBehaviour:
   somDaMedalha: {fileID: 8300000, guid: 409460935703411aadb8a5b4d9f90dc5, type: 3}
   somDaPlateia: {fileID: 8300000, guid: 5bc17cb94c7055469471aa9c0d3e10c1, type: 3}
   folhaDaAta: {fileID: 9197481963319205126, guid: cb31dfe7cf28515fb2599f831782e4de, type: 3}
+  marteloFraco: {fileID: 8300000, guid: 192b496d78745f1a8922547235c1cdce, type: 3}
+  marteloMedio: {fileID: 8300000, guid: a6a0104dd3c15e18b33a061e0d2e54e9, type: 3}
+  marteloForte: {fileID: 8300000, guid: 3726a977afd65f76a11821712af0d5f7, type: 3}
+  plateiaMurmurio: {fileID: 8300000, guid: 92fddd8a49f350bc8c662ea59ceb3c5e, type: 3}
+  plateiaRiso: {fileID: 8300000, guid: 58905b1b93515bf5a74354507cbc292e, type: 3}
+  plateiaAplauso: {fileID: 8300000, guid: 9c1b5a5fe7a350e685fcb204fa5a9e73, type: 3}
+  musicaCalma: {fileID: 8300000, guid: a5ce3a7c38c6516d86aba2b4d9a82d78, type: 3}
+  musicaTensa: {fileID: 8300000, guid: 987d6535d4a75813841d3270c99328a5, type: 3}
+  musicaDoRecurso: {fileID: 8300000, guid: b471bdf4ef1f537c949a0570a0138758, type: 3}
+  musicaDaPenaSuprema: {fileID: 8300000, guid: 496c402a26ef58dca63f5371d031a696, type: 3}
 --- !u!1931382934 &646582857
 PanelRenderer:
   m_ObjectHideFlags: 0

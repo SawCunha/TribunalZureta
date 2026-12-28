@@ -24,11 +24,11 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 primeiras conq
 | `andamentos.<caso>.diario.mostrado` | 7 | Provas, assuntos e testemunhas que já apareceram; null nos antigos, que recomeçam com aviso |
 | `andamentos.<caso>.caso` | 17 | `CasoInventado`: o caso inteiro criado pela IA, ou null |
 | `andamentos.<caso>.semFiltro` e `semFiltro` | 27 | O modo em que a partida começou e a escolha do jogador |
-| `guiaVisto` | 9 | Ids dos avisos já vistos ou pulados |
+| `guiaVisto` | 9 | Ids dos avisos já vistos ou pulados: `resposta`, `prova`, `depoimento` e `paciencia`. Terminar um julgamento como Bandido marca todos; "Rever dicas", nas Opções, esvazia. Na migração, quem já tinha terminado algum começa com todos |
 | Contagens em `EstatisticasPapel` | 21 | Contradições, segredo, ofensas, último aviso, regras inventadas, sessões encerradas, panes e casos da IA |
 
 - **Voz ou texto:** "Responder por", nas Opções, vale para a partida inteira, inclusive o recurso e a Pena Suprema. Na barra, só aparece a ação do modo. Quem sai e continua segue no mesmo modo. Se a voz não funciona (sem microfone, ouvido da IA com falha ou duas tentativas mudas), uma placa oferece "Tentar de novo" ou "Continuar por texto", só até o fim daquele julgamento. "Testar microfone", na mesma placa, abre o teste das Opções.
-- **Opções:** divididas nas abas Som (volumes, aparelhos e "Testar som e microfone") e Jogo (idioma, resposta, palavrão e botões). A aba Tela só aparece quando tiver opções.
+- **Opções:** divididas nas abas Som (volumes, aparelhos e "Testar som e microfone") e Jogo (idioma, resposta, palavrão e botões). Na aba Tela ficam o modo de tela e a resolução, e "Este PC" mostra se a IA roda bem e copia o diagnóstico. A aba Conforto tem tamanho e ritmo da legenda e "Menos movimento".
 - Mudou o formato? Suba `DadosPerfil.VersaoAtual`, crie a migração em `Migracoes` e guarde um save da versão antiga em `Testes/Fixtures/`.
 - Trocar `companyName` ou `productName` na Unity muda a pasta e "some" com os saves. Decidir antes de lançar.
 

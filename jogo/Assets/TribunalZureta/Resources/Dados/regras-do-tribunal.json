@@ -1,5 +1,14 @@
 {
-  "balanco": { "falas": 22, "falasDaRevisao": 4, "falasDaReducao": 3, "absolve": 6.0, "minima": 2.5, "maxima": -0.5 },
+  "balanco": {
+    "falas": 22, "falasDaRevisao": 4, "falasDaReducao": 3,
+    "absolve": 7, "minima": 2.5, "maxima": -0.5,
+    "absolvePorCaso": {
+      "03-cheiro-padaria": 6, "06-bocejo-falso": 6, "07-sofa-velocidade": 6, "17-susto-reflexo": 6, "20-camisa-sem-nota": 6,
+      "11-cocegas-estatua": 8, "12-geladeira-forno": 8, "13-horizonte-cortina": 8, "14-guarda-chuva": 8, "16-abacaxi-advogado": 8, "18-eco-opiniao": 8, "19-folga-ferro": 8
+    },
+    "ajudaPorDerrota": { "desconto": 1, "minimo": 4 },
+    "suborno": [{ "vale": 2, "chance": 1 }, { "vale": 1, "chance": 1 }, { "vale": 1, "chance": 0.1 }]
+  },
   "limites": { "letras": 500, "segundosDeVoz": 300, "segundosDeSilencio": 60 },
   "roteiro": {
     "provas": 4,

@@ -1,0 +1,61 @@
+/* Modo de tela e resolução. Letras menores para "Modo de pantalla" e "Pantalla completa" caberem. */
+.linha-resolucao {
+    flex-direction: row;
+}
+
+.linha-resolucao > .seletor {
+    width: auto;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.seletor--tela .seletor-rotulo {
+    font-size: 36px;
+}
+
+.seletor--tela .seletor-valor {
+    font-size: 34px;
+}
+
+/* Divide a linha com o botão, e a recomendada tem uma segunda linha de texto. */
+.linha-resolucao .seletor-rotulo {
+    width: 230px;
+    min-width: 230px;
+}
+
+.linha-resolucao .seletor-valor {
+    padding: 0;
+    font-size: 28px;
+}
+
+.resolucao-aplicar {
+    width: 210px;
+    height: 80px;
+    margin: 0 0 6px 10px;
+    padding: 0;
+    flex-shrink: 0;
+    border-width: 6px;
+    border-radius: 26px;
+    border-color: var(--tinta);
+    background-color: var(--ouro);
+    color: var(--tinta);
+    -unity-font-definition: var(--fonte-titulo);
+    -unity-text-align: middle-center;
+    font-size: 32px;
+    transition-property: background-color;
+    transition-duration: 120ms;
+}
+
+.resolucao-aplicar:hover,
+.resolucao-aplicar:focus {
+    border-color: var(--tinta);
+    background-color: var(--menta);
+}
+
+/* Sem nada a aplicar: continua no lugar, apagado. */
+.linha-resolucao > .resolucao-aplicar:disabled {
+    border-color: rgba(31, 10, 28, 0);
+    background-color: rgba(217, 185, 138, 0.45);
+    opacity: 0.5;
+}

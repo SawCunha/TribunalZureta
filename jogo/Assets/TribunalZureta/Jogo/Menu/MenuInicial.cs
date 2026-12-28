@@ -48,8 +48,11 @@ namespace TribunalZureta
         private Cortina _cortina;
         private bool _saindo;
         private TelaDeOpcoes _controlesDeOpcoes;
+        private LinhasDeConforto _conforto;
         private TelaDeBotoes _escolhaDeBotoes;
         private TesteDeSom _testeDeSom;
+        private EstePc _estePc;
+        private OpcoesDeTela _opcoesDeTela;
         private IMicrofone _microfone;
         private float _parteDaMusica = 1f; // a placa de teste a abaixa
         private TelaDeConquistas _listaDeConquistas;
@@ -176,6 +179,12 @@ namespace TribunalZureta
             _escolhaDeBotoes = new TelaDeBotoes(_botoesDaPartida, () => _efeitos.PlayOneShot(somDeFoco));
             Traduzir();
             _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma, () => PrepararIA());
+            _conforto = new LinhasDeConforto(_opcoes, AoMudarSom);
+            LinhaDoGuia.Ligar(_opcoes, () => PerfilEmUso, (titulo, texto, origem) =>
+            {
+                _aviso.PlaceInFront(_opcoes);
+                AbrirAviso(titulo, texto, origem);
+            });
             _testeDeSom?.Dispose(); // a tela foi recriada
             _testeDeSom = new TesteDeSom(_teste, new TesteDeSom.Lugar
             {
@@ -192,6 +201,8 @@ namespace TribunalZureta
                 AoMudar = AoMudarSom,
                 AoVoltar = FecharPlaca
             });
+            _estePc = new EstePc(Tela, () => _efeitos.PlayOneShot(somDeConfirmar));
+            _opcoesDeTela = new OpcoesDeTela(Tela, () => _efeitos.PlayOneShot(somDeFoco), AbrirPlaca, FecharPlaca);
             _listaDeConquistas = new TelaDeConquistas(_conquistas, LigarFoco);
             _carreira = new TelaDeStatus(_status, LigarFoco);
 
@@ -254,9 +265,11 @@ namespace TribunalZureta
             _juizes.Animar(segundos);
             _escolhaDeBotoes.Atualizar();
             _testeDeSom.Atualizar(segundos);
+            _estePc.Atualizar(segundos, !_carregamento.Aberta);
+            _opcoesDeTela.Atualizar();
             _relogio += Time.unscaledDeltaTime;
             AcertarRelogio();
-            AnimarFundo(_relogio);
+            AnimarFundo(MenosMovimento.Ligado ? 0f : _relogio);
         }
 
         // A posição do áudio só anda a cada bloco mixado: o relógio segue os quadros e corrige só o desvio.
@@ -420,6 +433,9 @@ namespace TribunalZureta
             PrepararIA();
             Traduzir();
             _controlesDeOpcoes.Traduzir();
+            _conforto.Traduzir();
+            _estePc.Traduzir();
+            _opcoesDeTela.Mostrar();
             _efeitos.PlayOneShot(somDeFoco);
         }
 
@@ -525,7 +541,11 @@ namespace TribunalZureta
             else AbrirAviso(string.Format(Textos.De("perfis.nome"), _slotParaApagar), Textos.De("perfis.erro-apagar"), _listaDePerfis.BotaoApagar(_slotParaApagar));
         }
 
-        private void AbrirOpcoes() => AbrirPlaca(_opcoes, Tela.Q<Button>("opcoes"), _controlesDeOpcoes.Mostrar());
+        private void AbrirOpcoes()
+        {
+            _opcoesDeTela.Mostrar();
+            AbrirPlaca(_opcoes, Tela.Q<Button>("opcoes"), _controlesDeOpcoes.Mostrar());
+        }
 
         private void AbrirTeste() => AbrirPlaca(_teste, Tela.Q<Button>("testar-som"), _testeDeSom.Abrir(gravar: false));
 
@@ -590,6 +610,7 @@ namespace TribunalZureta
             if (_placas.Count == 0) return;
             var (placa, origem) = _placas.Pop();
             if (placa == _opcoes || placa == _botoesDaPartida) Opcoes.Salvar();
+            if (placa == _opcoesDeTela.Placa) _opcoesDeTela.AoFechar();
             if (placa == _teste)
             {
                 _testeDeSom.Fechar();
