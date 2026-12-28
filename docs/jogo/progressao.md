@@ -28,7 +28,7 @@ Base criada em 27/12/2026 em `jogo/Assets/TribunalZureta/`. As 10 primeiras conq
 | Contagens em `EstatisticasPapel` | 21 | Contradições, segredo, ofensas, último aviso, regras inventadas, sessões encerradas, panes e casos da IA |
 
 - **Voz ou texto:** "Responder por", nas Opções, vale para a partida inteira, inclusive o recurso e a Pena Suprema. Na barra, só aparece a ação do modo. Quem sai e continua segue no mesmo modo. Se a voz não funciona (sem microfone, ouvido da IA com falha ou duas tentativas mudas), uma placa oferece "Tentar de novo" ou "Continuar por texto", só até o fim daquele julgamento. "Testar microfone", na mesma placa, abre o teste das Opções.
-- **Opções:** divididas nas abas Som (volumes, aparelhos e "Testar som e microfone") e Jogo (idioma, resposta, palavrão e botões). Na aba Tela ficam o modo de tela e a resolução, e "Este PC" mostra se a IA roda bem e copia o diagnóstico. A aba Conforto tem tamanho e ritmo da legenda e "Menos movimento".
+- **Opções:** divididas nas abas Som (volumes, aparelhos e "Testar som e microfone") e Jogo (idioma, resposta, palavrão e botões). Na aba Tela ficam o modo de tela, a resolução e o VSync, e "Este PC" mostra se a IA roda bem e copia o diagnóstico. A aba Conforto tem tamanho e ritmo da legenda e "Menos movimento".
 - Mudou o formato? Suba `DadosPerfil.VersaoAtual`, crie a migração em `Migracoes` e guarde um save da versão antiga em `Testes/Fixtures/`.
 - Trocar `companyName` ou `productName` na Unity muda a pasta e "some" com os saves. Decidir antes de lançar.
 
@@ -67,6 +67,9 @@ Ficam em `Resources/Dados/conquistas.json`; nomes e descrições, em `textos.jso
 | Ficha Completa (**rara**) | Ser condenado em todos os 20 crimes |
 
 Estas são as 10 primeiras, com nomes aprovados pelo usuário em 27/12/2026. Nas raras, vale ter o resultado ao menos uma vez em cada crime, em partidas diferentes, e a Pena Suprema conta como condenação. Os 20 casos já estão em `conteudo.json`.
+
+## Modo sem filtro
+Abre quando o save venceu e também perdeu cada um dos 20 casos, pelas mesmas contas de Ficha Limpa e Ficha Completa. `semFiltro` guarda se o jogador o ligou e `semFiltroAvisado`, se ele já soube: o aviso sai uma vez, no resultado ou ao abrir o save. São campos opcionais, sem versão nova do save.
 
 ## Atas
 O julgamento guardado leva `respostas`, o que o juiz disse a cada fala: campo opcional, sem versão nova do save. As imagens ficam em `atas/`, na pasta dos saves, e o jogo nunca apaga nem troca uma.

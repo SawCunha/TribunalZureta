@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -33,6 +34,37 @@ namespace TribunalZureta.Testes
             Assert.AreEqual((150f, 2f, 2f, true), (bravo.AlturaFixa.Value, bravo.Tom["texture.deep"], bravo.Tom["delivery.loud"], bravo.AoVivo));
             var calmo = ator.CriarVoz("x", Idioma.Portugues);
             Assert.AreEqual((100f, 0f, false), (calmo.AlturaFixa.Value, calmo.Tom["delivery.loud"], calmo.AoVivo));
+        }
+
+        [Test]
+        public void JuizesETestemunha_TemVozNativaEmCadaIdioma()
+        {
+            var atores = Ator.LerTodos(Resources.Load<TextAsset>("Dados/atores").text);
+            var nativas = new Dictionary<Idioma, string[]>
+            {
+                [Idioma.Portugues] = new[] { "Leonor", "Thiago" }, [Idioma.Ingles] = new[] { "Savannah", "Wyatt" }, [Idioma.Espanhol] = new[] { "Ximena", "Rodrigo" }
+            };
+            foreach (var id in ServicoPerfil.LerCatalogo().Personagens.Where(p => p.Papel == Papel.Juiz).Select(p => p.Id).Append("testemunha-oculta"))
+                foreach (var idioma in nativas)
+                {
+                    var ator = atores[id].Em(idioma.Key);
+                    CollectionAssert.Contains(idioma.Value, ator.Voz, $"{id}: {idioma.Key}");
+                    Assert.That(ator.Altura, Is.InRange(95f, 400f), $"{id}: {idioma.Key}");
+                    if (id == "testemunha-oculta") continue;
+                    Assert.That(ator.AlturaSobPressao, Is.InRange(95f, 400f), $"{id}: {idioma.Key}");
+                    Assert.IsNotEmpty(ator.Tom, $"{id}: {idioma.Key}");
+                    Assert.IsNotEmpty(ator.Pressao, $"{id}: {idioma.Key}");
+                }
+        }
+
+        [Test]
+        public void VozNativa_HerdaOTomQueNaoDiz()
+        {
+            var ator = Ator.LerTodos("{\"a\": {\"voz\": \"x\", \"altura\": 100, \"agrada\": \"feliz\", \"tom\": {\"texture.deep\": 2}, \"pressao\": {\"delivery.loud\": 2}, "
+                + "\"nativos\": {\"Ingles\": {\"voz\": \"y\", \"altura\": 120, \"tom\": {\"texture.deep\": 1}}}}}")["a"];
+            var nativo = ator.Em(Idioma.Ingles);
+            Assert.AreEqual(("y", 120f, "feliz", 1f, 2f), (nativo.Voz, nativo.Altura.Value, nativo.Agrada, nativo.Tom["texture.deep"], nativo.Pressao["delivery.loud"]));
+            Assert.AreSame(ator, ator.Em(Idioma.Espanhol));
         }
 
         [Test]

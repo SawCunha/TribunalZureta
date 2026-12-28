@@ -19,6 +19,11 @@ ROTEIRO
    - "api" é Vulkan em todas, menos na 30-opengl. Se não for, a reserva entrou: ver o log da volta;
    - "msaa na tela" é 4 na configuração que diz suavizar. Se for 1, o MSAA não chegou à interface;
    - a LLM da "30" não está mais lenta que a da "60"; e a VRAM com MSAA fica até 7,5 GB, também com --idioma en (Qwen).
+   - VSync: na "30-vsync", a coluna vsync é de 1 a 4. Se for 0, o monitor não informou a taxa ou o VSync não segurou os quadros.
+     A LLM não pode estar mais lenta que a da "30". Só estas duas: --so 30 30-vsync. O resultado depende do monitor:
+     60 e 120 Hz dão 30 quadros; 75, 38; 144, 36; 165, 41. Em 240 Hz, a mediana tem de ser 33 ms, e não 17:
+     confirma que a Unity respeita juntos o VSync e o intervalo de desenho (campos "hz", "vsync" e "intervalo" do .csv.json).
+     A LLM responde sem parar aqui: a diferença na velocidade dela é o que muda no tempo por fala.
 3. Abra as capturas lado a lado (contornos-*.png, ampliadas 4 vezes): letras do título e martelo.
 4. Uma partida inteira em cada API: --partida 30 e --partida 30-opengl. Compare os dois CSVs com
    python3 .claude/skills/codigo-desempenho/scripts/comparar_quadros.py OPENGL.csv VULKAN.csv --coluna ms --meta 33.3
@@ -47,13 +52,14 @@ import time
 from pathlib import Path
 
 VULKAN, OPENGL = "-force-vulkan", "-force-glcore"
-# nome: (API, quadros, MSAA, HDR, o que mostra)
+# nome: (API, quadros, MSAA, HDR, VSync, o que mostra)
 CONFIGURACOES = {
-    "60": (VULKAN, 60, 1, 1, "como era, mas em Vulkan"),
-    "30": (VULKAN, 30, 1, 1, "só a metade dos quadros"),
-    "30-msaa": (VULKAN, 30, 4, 1, "MSAA 4x com o HDR ligado: não deve chegar à interface"),
-    "30-msaa-sem-hdr": (VULKAN, 30, 4, 0, "MSAA 4x com o HDR desligado (item 18): deve suavizar"),
-    "30-opengl": (OPENGL, 30, 1, 1, "a API de antes"),
+    "60": (VULKAN, 60, 1, 1, 0, "como era, mas em Vulkan"),
+    "30": (VULKAN, 30, 1, 1, 0, "só a metade dos quadros"),
+    "30-vsync": (VULKAN, 30, 1, 1, 1, "igual à 30, mas com o VSync (item 16)"),
+    "30-msaa": (VULKAN, 30, 4, 1, 0, "MSAA 4x com o HDR ligado: não deve chegar à interface"),
+    "30-msaa-sem-hdr": (VULKAN, 30, 4, 0, 0, "MSAA 4x com o HDR desligado (item 18): deve suavizar"),
+    "30-opengl": (OPENGL, 30, 1, 1, 0, "a API de antes"),
 }
 VOLTAS, VOLTAS_A_MAIS, SEGUNDOS, VARIACAO = 3, 2, 20, 0.10
 LIMITE_DA_VOLTA = 330  # s: carregar a IA, medir e fechar
@@ -99,11 +105,11 @@ def fechar(processo):
 
 
 def rodar(jogo, nome, volta, saida, config, segundos):
-    api, quadros, msaa, hdr, _ = CONFIGURACOES[nome]
+    api, quadros, msaa, hdr, vsync, _ = CONFIGURACOES[nome]
     csv, log = saida / f"{nome}-{volta}.csv", saida / f"{nome}-{volta}.log"
     captura = saida / f"captura-{nome}.png"
     comando = [str(jogo), api, "-screen-width", "1920", "-screen-height", "1080", "-screen-fullscreen", "1", "-logFile", str(log),
-               "-medir-desenho", str(csv), "-medir-segundos", str(segundos), "-medir-quadros", str(quadros), "-medir-msaa", str(msaa), "-medir-hdr", str(hdr)]
+               "-medir-desenho", str(csv), "-medir-segundos", str(segundos), "-medir-quadros", str(quadros), "-medir-msaa", str(msaa), "-medir-hdr", str(hdr), "-medir-vsync", str(vsync)]
     if segundos and volta == 1:
         comando += ["-medir-captura", str(captura)]
     leituras = []
@@ -137,11 +143,11 @@ def varia(voltas, campo):
 
 
 def tabela(resultados):
-    print(f"\n{'configuração':<17}{'api':<13}{'msaa na tela':>13}{'mediana':>9}{'p99':>8}{'pior':>8}{'uso':>7}{'watts':>7}{'VRAM':>9}{'LLM':>9}{'voltas':>8}")
+    print(f"\n{'configuração':<17}{'api':<13}{'msaa na tela':>13}{'vsync':>7}{'mediana':>9}{'p99':>8}{'pior':>8}{'uso':>7}{'watts':>7}{'VRAM':>9}{'LLM':>9}{'voltas':>8}")
     for nome, voltas in resultados.items():
         def meio(campo):
             return statistics.median(v[campo] for v in voltas)
-        print(f"{nome:<17}{voltas[0]['api']:<13}{voltas[0]['msaaDaTela']:>13}{meio('mediana'):>7.1f}ms{meio('p99'):>6.1f}ms{max(v['pior'] for v in voltas):>6.0f}ms"
+        print(f"{nome:<17}{voltas[0]['api']:<13}{voltas[0]['msaaDaTela']:>13}{voltas[0].get('vsync', 0):>7}{meio('mediana'):>7.1f}ms{meio('p99'):>6.1f}ms{max(v['pior'] for v in voltas):>6.0f}ms"
               f"{meio('uso'):>6.0f}%{meio('potencia'):>7.0f}{max(v['vram'] for v in voltas):>7.0f}MB{meio('llm'):>6.1f}/s{len(voltas):>8}")
     print("Medianas entre as voltas; \"pior\" e VRAM são os maiores. VRAM é da placa toda, com o jogo, a LLM e o sistema.")
 

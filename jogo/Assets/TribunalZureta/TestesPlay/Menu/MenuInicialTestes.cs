@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace TribunalZureta.Testes
 {
-    public class MenuInicialTestes
+    public partial class MenuInicialTestes
     {
         private MenuInicial _menu;
 
@@ -486,7 +486,8 @@ namespace TribunalZureta.Testes
                 (NavigationMoveEvent.Direction.Up, "legenda-ritmo", "painel-conforto"), (NavigationMoveEvent.Direction.Up, "legenda-tamanho", "painel-conforto"),
                 (NavigationMoveEvent.Direction.Up, "aba-conforto", "painel-conforto"), (NavigationMoveEvent.Direction.Left, "aba-jogo", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "resposta", "painel-jogo"),
-                (NavigationMoveEvent.Direction.Down, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "registro", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "sem-filtro", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "registro", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "abrir-registros", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "botoes-da-partida", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Right, "rever-guia", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "abrir-registros", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "botoes-da-partida", "painel-jogo"), (NavigationMoveEvent.Direction.Right, "rever-guia", "painel-jogo"),
@@ -494,7 +495,7 @@ namespace TribunalZureta.Testes
                 (NavigationMoveEvent.Direction.Right, "rever-guia", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "opcoes-voltar", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "botoes-da-partida", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Up, "abrir-registros", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "registro", "painel-jogo"),
-                (NavigationMoveEvent.Direction.Up, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "resposta", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Up, "sem-filtro", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "resposta", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Up, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "aba-jogo", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Left, "aba-tela", "painel-tela"),
                 (NavigationMoveEvent.Direction.Left, "aba-som", "painel-som"), (NavigationMoveEvent.Direction.Down, "volume-musica", "painel-som")

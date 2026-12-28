@@ -25,19 +25,8 @@ Terminar a versão 1.1.0, com os 27 itens de [plano-1.1.0.md](../plano-1.1.0.md)
 - Assets/Scenes/Tribunal.unity
 
 ### Pacotes ou plugins
-Nenhum código usa navegação, Visual Scripting, tilemap ou Timeline; limpar já faz parte do item 18.
+Os 13 pacotes sem uso do modelo da Unity (2D, navegação, Visual Scripting, Timeline...) saíram no item 18 da 1.1.0.
 
-- com.unity.2d.animation 17.0.4
-- com.unity.2d.aseprite 7.0.2
-- com.unity.2d.physics 1.2.0
-- com.unity.2d.psdimporter 16.0.3
-- com.unity.2d.sprite 1.0.0
-- com.unity.2d.spriteshape 17.0.2
-- com.unity.2d.tilemap 1.0.0
-- com.unity.2d.tilemap.extras 10.0.2
-- com.unity.2d.tooling 5.0.2
-- com.unity.ai.navigation 2.0.17
-- com.unity.collab-proxy 2.15.0
 - com.unity.ide.rider 3.1.2
 - com.unity.ide.visualstudio 2.0.29
 - com.unity.inputsystem 6.7.0
@@ -45,9 +34,7 @@ Nenhum código usa navegação, Visual Scripting, tilemap ou Timeline; limpar j�
 - com.unity.pipeline 1.2.0
 - com.unity.render-pipelines.universal 17.7.0
 - com.unity.test-framework 1.9.0
-- com.unity.timeline 6.7.0
 - com.unity.ugui 2.7.0
-- com.unity.visualscripting 1.9.13
 
 ### Onde está o código
 - Assets/TribunalZureta/Jogo/Menu: 13

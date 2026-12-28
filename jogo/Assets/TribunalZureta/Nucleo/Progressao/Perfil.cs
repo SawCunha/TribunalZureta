@@ -16,6 +16,9 @@ namespace TribunalZureta
         /// <summary>Id do oponente que absolveu o jogador pela primeira vez, ou null. Ele fica disponível para os outros casos.</summary>
         public string HistoriaLiberada { get; internal set; }
 
+        /// <summary>Este julgamento abriu o modo sem filtro. Vem true uma vez só por save.</summary>
+        public bool AbriuSemFiltro { get; internal set; }
+
         /// <summary>Se false, avise o jogador: o progresso está só na memória.</summary>
         public bool Salvo { get; internal set; }
         public string ErroAoSalvar { get; internal set; }
@@ -180,6 +183,22 @@ namespace TribunalZureta
         /// <summary>Os avisos voltam a aparecer, até o fim do próximo julgamento.</summary>
         public void ReverGuia() => _dados.GuiaVisto.Clear();
 
+        /// <summary>Quanto falta para o modo sem filtro. Por enquanto só a carreira de Bandido conta, como nas conquistas.</summary>
+        public ModoSemFiltro ModoSemFiltro => new ModoSemFiltro(CasosVencidos(Papel.Bandido), CasosPerdidos(Papel.Bandido), _catalogo.Casos.Count);
+
+        /// <summary>O modo sem filtro vale para os próximos julgamentos. O que já começou segue como estava; ver <see cref="PartidaSalva.SemFiltro"/>.</summary>
+        public bool SemFiltro => _dados.SemFiltro && ModoSemFiltro.Aberto;
+
+        /// <summary>Chame <see cref="Salvar"/> depois. Com o modo ainda fechado, não liga.</summary>
+        public void LigarSemFiltro(bool ligado) => _dados.SemFiltro = ligado && ModoSemFiltro.Aberto;
+
+        /// <returns>True se o modo está aberto e o jogador ainda não soube. Sai uma vez só; chame <see cref="Salvar"/> depois.</returns>
+        public bool TirarAvisoSemFiltro()
+        {
+            if (_dados.SemFiltroAvisado || !ModoSemFiltro.Aberto) return false;
+            return _dados.SemFiltroAvisado = true;
+        }
+
         /// <summary>O julgamento deixado pela metade neste caso, ou null.</summary>
         public PartidaSalva Andamento(string casoId) => _dados.Andamentos.TryGetValue(casoId, out var partida) ? partida : null;
 
@@ -220,6 +239,7 @@ namespace TribunalZureta
                 resumo.NovasConquistas = TirarNovas().Concat(ConcederConquistas()).ToList();
                 if (!jaVenceu && Venceu(r.Papel, r.OponenteId)) resumo.HistoriaLiberada = r.OponenteId;
                 resumo.CasoLiberado = fechados.FirstOrDefault(c => Liberado(c.Id));
+                resumo.AbriuSemFiltro = TirarAvisoSemFiltro();
             }
 
             EsquecerAndamento(r.CasoId);
@@ -306,6 +326,10 @@ namespace TribunalZureta
             return novas;
         }
 
+        private int CasosVencidos(Papel papel) => _dados.Do(papel).Casos.Values.Count(p => papel == Papel.Bandido ? p.Vencido : p.Absolvicoes > 0);
+
+        private int CasosPerdidos(Papel papel) => _dados.Do(papel).Casos.Values.Count(p => p.Julgamentos > p.Absolvicoes);
+
         private int Medir(Conquista c)
         {
             var e = _dados.Do(c.Papel.Value);
@@ -319,8 +343,8 @@ namespace TribunalZureta
                 case Metrica.SubornosAceitos: return e.SubornosAceitos;
                 case Metrica.SubornosRecusados: return e.SubornosRecusados;
                 case Metrica.CasosDiferentes: return e.Casos.Count;
-                case Metrica.CasosDiferentesComAbsolvicao: return e.Casos.Values.Count(p => c.Papel == Papel.Bandido ? p.Vencido : p.Absolvicoes > 0);
-                case Metrica.CasosDiferentesComCondenacao: return e.Casos.Values.Count(p => p.Julgamentos > p.Absolvicoes);
+                case Metrica.CasosDiferentesComAbsolvicao: return CasosVencidos(c.Papel.Value);
+                case Metrica.CasosDiferentesComCondenacao: return CasosPerdidos(c.Papel.Value);
                 case Metrica.OponentesDiferentesComAbsolvicao: return e.Oponentes.Values.Count(p => p.Absolvicoes > 0);
                 case Metrica.AbsolvicoesNoRecurso: return _dados.Historico.Count(r => r.Papel == c.Papel && r.JuizDoRecursoId != null && r.Veredito == Veredito.Absolvido);
                 case Metrica.ArtigosDescobertos: return ArtigosDescobertos;

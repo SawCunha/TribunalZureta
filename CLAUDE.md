@@ -22,7 +22,7 @@ O projeto Unity (6000.7.1f1) fica em `jogo/`. Já existem a base de save, progre
 
 O jogador responde só por voz ou só por texto durante a partida inteira ("Responder por", nas Opções).
 
-A LLM, a voz e o ouvido carregam quando o jogo abre e recarregam na troca de idioma (`MotorDoJogo.Preparar`), mas o ouvido só carrega no modo voz; enquanto isso, o menu mostra `Jogo/Menu/TelaDeCarregamento.cs`. Todo caso começa pelo jornal da tela de carregamento (`JornalDoCarregamento.cs`), com notícias escritas na hora pela LLM.
+A LLM, a voz e o ouvido carregam quando o jogo abre e recarregam na troca de idioma (`MotorDoJogo.Preparar`), mas o ouvido só carrega no modo voz, e a voz, com o volume dela acima de zero; enquanto isso, o menu mostra `Jogo/Menu/TelaDeCarregamento.cs`. Todo caso começa pelo jornal da tela de carregamento (`JornalDoCarregamento.cs`), com notícias escritas na hora pela LLM.
 
 Cenas depois do menu herdam de `Jogo/Cenas/TelaDeCena.cs` (som, seleção, cortina e relógio) e passam dados por `Partida`. Animação: contas em `Animacao.cs`, personagens com `Boneco`, sempre com `translate`, `scale` e `rotate`.
 
@@ -86,7 +86,7 @@ Decidido pelo usuário:
 - Crimes sempre absurdos, nunca graves
 - Narrador com voz clara, que respeita a pontuação
 - Todos os textos dos casos e dos juízes em PT-BR, inglês e espanhol (América Latina e Espanha)
-- 30 quadros por segundo fixos, com contornos suavizados, e uma única qualidade gráfica, sem opção para o jogador
+- 30 quadros por segundo (com o VSync, o valor mais próximo que o monitor permite), com contornos suavizados, e uma única qualidade gráfica, sem opção para o jogador
 - Cada caso tem um juiz responsável, só dele. O caso só é vencido, e só abre o seguinte, com a absolvição desse juiz ou no recurso contra ele. O juiz que absolve fica disponível para qualquer caso; o do recurso, não. Casos já jogados podem ser revisitados
 - Todas as IAs rodam localmente, sem API, para não ter custos
 - PC mínimo do jogador: 8 GB de RAM e 8 GB de VRAM

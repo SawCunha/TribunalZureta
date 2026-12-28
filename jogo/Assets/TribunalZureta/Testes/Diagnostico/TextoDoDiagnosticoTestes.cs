@@ -73,6 +73,18 @@ namespace TribunalZureta.Testes
             StringAssert.Contains("Placas com Vulkan: não informado", TextoDoDiagnostico.Escrever(dados));
         }
 
+        [TestCase(true, 144, true, "VSync: ligado, monitor de 144,0 Hz, 36,0 quadros por segundo")]
+        [TestCase(true, 0, true, "VSync: ligado nas opções, mas sem efeito; taxa do monitor não informada, limite de 30 quadros por segundo")]
+        [TestCase(true, 60, false, "VSync: ligado nas opções, mas não segurou os quadros neste PC; monitor de 60,0 Hz, limite de 30 quadros por segundo")]
+        [TestCase(false, 60, false, "VSync: desligado, monitor de 60,0 Hz, limite de 30 quadros por segundo")]
+        public void VSync_DizSeEstaLigadoEQuantosQuadrosDa(bool opcao, double hz, bool emUso, string linha)
+        {
+            var dados = Dados();
+            (dados.VSync, dados.HzDoMonitor, dados.LimiteDeQuadros) = (opcao, hz, 30);
+            if (emUso) dados.Ritmo = RitmoDoMonitor.Calcular(hz, 30);
+            StringAssert.Contains(linha + "\n", TextoDoDiagnostico.Escrever(dados));
+        }
+
         [Test]
         public void MemoriaAbaixoDoMinimo_FicaClaro()
         {

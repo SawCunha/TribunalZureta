@@ -56,6 +56,8 @@ ENDERECOS = {
     "voz/zonos3/vozes-teste/Thiago.embedding.npy": f"{VOZ}/voices/Portuguese/Thiago_pt_M_1.embedding.npy",
     "voz/zonos3/vozes-teste/Savannah.embedding.npy": f"{VOZ}/voices/English/Savannah_en-American_F_1.embedding.npy",
     "voz/zonos3/vozes-teste/Ximena.embedding.npy": f"{VOZ}/voices/Spanish/Ximena_es_F_1.embedding.npy",
+    "voz/zonos3/vozes-teste/Wyatt.embedding.npy": f"{VOZ}/voices/English/Wyatt_en-American_M_1.embedding.npy",
+    "voz/zonos3/vozes-teste/Rodrigo.embedding.npy": f"{VOZ}/voices/Spanish/Rodrigo_es_M_1.embedding.npy",
 }
 NEMOTRON = "sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-1120ms-int8-2026-06-11.tar.bz2"
 SOMA_NEMOTRON = "adbdd5e9fef87300c37cebfcfc4f1ebe56845c860c8a760af0a1dd65ce9beed3"

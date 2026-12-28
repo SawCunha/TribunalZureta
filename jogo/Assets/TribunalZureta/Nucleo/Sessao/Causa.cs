@@ -59,14 +59,15 @@ namespace TribunalZureta
         /// <param name="ocultaDepos">A testemunha oculta já falou.</param>
         /// <param name="regras">As que ele inventou nesta partida.</param>
         /// <param name="recurso">Texto da segunda instância, ou null na primeira.</param>
-        public string Instrucoes(FichaDoJuiz juiz, string juizId, bool palavraoLivre, bool depoimentoLido, bool ocultaDepos, string recurso = null, IReadOnlyList<RegraInventada> regras = null)
+        /// <param name="semFiltro">Troca o trecho do palavrão pelo do modo sem filtro. Só aqui: as perguntas do <see cref="Reconhecedor"/> são as mesmas nos dois modos.</param>
+        public string Instrucoes(FichaDoJuiz juiz, string juizId, bool palavraoLivre, bool depoimentoLido, bool ocultaDepos, string recurso = null, IReadOnlyList<RegraInventada> regras = null, bool semFiltro = false)
         {
             var partes = new List<string>
             {
                 Preencher(Textos.Instrucoes,
                     ("juiz", juiz.Nome), ("cargo", juiz.Cargo), ("ficha", juiz.Ficha), ("narracao", string.Join("\n", Caso.Narracao)),
                     ("provas", string.Join("\n", Caso.Provas.Select(p => Preencher(Textos.Prova, ("nome", p.Nome), ("acusacao", p.Acusacao))))),
-                    ("gancho", Caso.Ganchos[juizId]), ("palavrao", palavraoLivre ? Textos.PalavraoLivre : Textos.PalavraoBloqueado))
+                    ("gancho", Caso.Ganchos[juizId]), ("palavrao", semFiltro ? Textos.SemFiltro : palavraoLivre ? Textos.PalavraoLivre : Textos.PalavraoBloqueado))
             };
             if (depoimentoLido) partes.Add(Preencher(Textos.Depoimento, ("texto", string.Join("\n", Caso.Depoimento))));
             if (ocultaDepos && Oculta != null) partes.Add(Preencher(Textos.Oculta, ("texto", string.Join("\n", Caso.Oculta(Oculta).Texto))));

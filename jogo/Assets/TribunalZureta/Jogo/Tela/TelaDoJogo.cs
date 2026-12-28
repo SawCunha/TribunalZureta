@@ -44,6 +44,12 @@ namespace TribunalZureta
             // Sem foco, o jogo pausa, e a contagem não desfaria a troca.
             SegundoPlano.Manter(MotivoDoSegundoPlano.TestandoATela, Controle.EmTeste);
             Controle.Atualizar(Time.realtimeSinceStartupAsDouble);
+            RitmoDeQuadros.Vigiar(Time.unscaledDeltaTime);
+        }
+
+        private void OnApplicationFocus(bool comFoco)
+        {
+            if (comFoco) RitmoDeQuadros.TentarDeNovo();
         }
     }
 }

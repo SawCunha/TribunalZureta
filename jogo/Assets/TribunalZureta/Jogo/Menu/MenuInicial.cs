@@ -51,6 +51,7 @@ namespace TribunalZureta
         private bool _saindo;
         private TelaDeOpcoes _controlesDeOpcoes;
         private LinhasDeConforto _conforto;
+        private LinhaSemFiltro _semFiltro;
         private TelaDeBotoes _escolhaDeBotoes;
         private TesteDeSom _testeDeSom;
         private EstePc _estePc;
@@ -182,11 +183,8 @@ namespace TribunalZureta
             Traduzir();
             _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma, () => PrepararIA());
             _conforto = new LinhasDeConforto(_opcoes, AoMudarSom);
-            LinhaDoGuia.Ligar(_opcoes, () => PerfilEmUso, (titulo, texto, origem) =>
-            {
-                _aviso.PlaceInFront(_opcoes);
-                AbrirAviso(titulo, texto, origem);
-            });
+            LinhaDoGuia.Ligar(_opcoes, () => PerfilEmUso, AvisarNasOpcoes);
+            _semFiltro = new LinhaSemFiltro(_opcoes, () => PerfilEmUso, AoMudarSom, AvisarNasOpcoes);
             _testeDeSom?.Dispose(); // a tela foi recriada
             _testeDeSom = new TesteDeSom(_teste, new TesteDeSom.Lugar
             {
@@ -436,6 +434,7 @@ namespace TribunalZureta
             Traduzir();
             _controlesDeOpcoes.Traduzir();
             _conforto.Traduzir();
+            _semFiltro.Mostrar();
             _estePc.Traduzir();
             _opcoesDeTela.Mostrar();
             _efeitos.PlayOneShot(somDeFoco);
@@ -487,6 +486,12 @@ namespace TribunalZureta
 
         private void AbrirPerfis() => AbrirPlaca(_perfis, Tela.Q<Button>("jogar"), _listaDePerfis.Mostrar());
 
+        private void AvisarNasOpcoes(string titulo, string texto, Focusable origem)
+        {
+            _aviso.PlaceInFront(_opcoes);
+            AbrirAviso(titulo, texto, origem);
+        }
+
         private void AbrirPerfil(int slot)
         {
             if (_saindo) return;
@@ -504,18 +509,28 @@ namespace TribunalZureta
                 return;
             }
             var novas = ServicoPerfil.Atual.TirarNovas();
-            if (novas.Count > 0) AvisarConquistas(novas, botao);
+            var semFiltro = ServicoPerfil.Atual.TirarAvisoSemFiltro();
+            if (semFiltro) ServicoPerfil.Atual.Salvar(out _); // se falhar, o aviso só se repete na próxima vez
+            if (novas.Count > 0 || semFiltro) AvisarNovidades(novas, semFiltro, botao);
             else IrParaOsCasos();
         }
 
-        // Uma atualização do jogo pode premiar o que já foi feito: um aviso só, com todas, antes dos casos.
-        private void AvisarConquistas(IReadOnlyList<Conquista> novas, Button origem)
+        // Uma atualização do jogo pode premiar o que já foi feito, com conquistas ou com o modo sem filtro: um aviso só, antes dos casos.
+        private void AvisarNovidades(IReadOnlyList<Conquista> novas, bool semFiltro, Button origem)
+        {
+            var partes = new List<string>();
+            if (novas.Count > 0) partes.Add(TextoDasConquistas(novas));
+            if (semFiltro) partes.Add(string.Format(Textos.De("semfiltro.liberado"), ServicoPerfil.Atual.ModoSemFiltro.Total));
+            AbrirAviso(Textos.De(novas.Count > 0 ? "conquistas.novas" : "opcoes.semfiltro"), string.Join("\n\n", partes), origem);
+            Tela.Q<Button>("voltar").text = Textos.De("perfis.continuar");
+            _aoFecharAviso = IrParaOsCasos;
+        }
+
+        private static string TextoDasConquistas(IReadOnlyList<Conquista> novas)
         {
             var nomes = string.Join(", ", novas.Select(TelaDeConquistas.Nome));
             var texto = novas.Count == 1 ? string.Format(Textos.De("conquistas.novas.uma"), nomes) : string.Format(Textos.De("conquistas.novas.varias"), novas.Count, nomes);
-            AbrirAviso(Textos.De("conquistas.novas"), texto + "\n\n" + Textos.De("conquistas.novas.onde"), origem);
-            Tela.Q<Button>("voltar").text = Textos.De("perfis.continuar");
-            _aoFecharAviso = IrParaOsCasos;
+            return texto + "\n\n" + Textos.De("conquistas.novas.onde");
         }
 
         private void IrParaOsCasos()
@@ -546,6 +561,7 @@ namespace TribunalZureta
         private void AbrirOpcoes()
         {
             _opcoesDeTela.Mostrar();
+            _semFiltro.Mostrar();
             AbrirPlaca(_opcoes, Tela.Q<Button>("opcoes"), _controlesDeOpcoes.Mostrar());
         }
 

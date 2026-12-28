@@ -21,7 +21,7 @@ No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O 
 
 ## Como usar numa cena
 1. Um objeto com `MotorDoJogo` (traz junto `SaidaDeVoz` e `AudioSource`). Ele não pode ter outro `AudioSource` nem o `AudioListener`.
-2. O motor liga quando o jogo abre: `MenuInicial` chama `MotorDoJogo.Preparar()`, que carrega o idioma das opções sem travar o menu (de 7 a 11 s). Ao trocar de idioma, a LLM antiga fecha e a do novo idioma carrega, 1,5 s depois da última troca; entre os dois espanhóis, nada muda. O ouvido só carrega para quem responde por voz; ao mudar "Responder por", ele entra ou sai da memória sozinho, sem religar a LLM (`Motor/OuvidoSobDemanda.cs`).
+2. O motor liga quando o jogo abre: `MenuInicial` chama `MotorDoJogo.Preparar()`, que carrega o idioma das opções sem travar o menu (de 7 a 11 s). Ao trocar de idioma, a LLM antiga fecha e a do novo idioma carrega, 1,5 s depois da última troca; entre os dois espanhóis, nada muda. O ouvido só carrega para quem responde por voz; ao mudar "Responder por", ele entra ou sai da memória sozinho, sem religar a LLM (`Motor/SobDemanda.cs`). A voz faz o mesmo com o volume dela: no zero, não fica na memória.
    Na partida: `await MotorDoJogo.DoJogoTodo.LigarAsync(Idiomas.DoCodigo(idioma), comOuvido)`. Volta na hora se já está ligado, espera se está carregando e religa se um servidor caiu. O motor atravessa as cenas e só fecha com o jogo.
 3. Narração: `motor.Locutor.NarrarAsync(texto, voz, mostrarFrase, cancelar)`.
    - Para o timbre não mudar de uma frase para outra, a voz do narrador leva `alturaFixa` (em `atores.json`, `altura`, em Hz): o `Locutor` refaz a frase que foge mais de 0,8 semitom e iguala o volume. Medido em 18 frases: a altura variava 6,2 semitons e passou a 1,8; o volume, 11,3 dB e passou a 0,5. Cada frase leva mais tempo para ficar pronta, então só serve para textos prontos. Trocou a voz? Meça a altura nova com `MedidorDeVoz.Altura`.
@@ -45,7 +45,7 @@ No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O 
 
 ## Pausa e volume zero
 - `IMotorDaPartida.Pausar` cala a voz onde ela está e depois segue dali. A síntese continua até encher a fila.
-- Voz no volume zero ainda é sintetizada; a cena só a trata como sem voz. Não ligar a voz nesse caso é do item 18.
+- No volume zero, a voz sai da memória: no menu, 1,5 s depois; na partida, só entre duas falas (`Jogo/Tribunal/JulgamentoComVoz.cs`). Ao aumentar o volume, ela carrega, e até lá o jogo segue pela legenda.
 
 ## Conferir o PC e diagnóstico
 - **Medida:** `PcDoJogador` faz uma pergunta curta à LLM no menu, depois que ela carrega, e guarda o resultado nas opções. Só repete se a placa ou o modelo mudar, ou pelo botão da aba Tela. `LigarAsync` interrompe a medida: a IA é toda do julgamento.
@@ -67,7 +67,7 @@ No jogo, use `MotorDoJogo.Arquivos()`, que já sabe onde está o executável. O 
 - **Microfone e voz real:** este PC não tem microfone; o ouvido só foi testado com arquivos de áudio.
 - **Windows:** o caminho está previsto, mas nada foi testado. Falta compilar o `zonos3-server` (`docs/tecnico/voz-windows.md`).
 - **Frase de uma ou duas palavras** ("Prossiga."): sozinha, a voz engole o fim ou solta sílabas a mais. O `Locutor` manda a frase com um enchimento depois ("Prossiga. — Vários pássaros...") e corta na pausa do travessão, ou num tempo máximo. Números em `testes-ia.md`. Acerta 104 de 120, contra 56 sem isso.
-- **Vozes:** Leonor e Thiago vêm com o ZONOS3-Mini (Apache-2.0) e são as do jogo em português. A Leonor sai embolada em inglês: por isso o narrador usa Savannah em inglês e Ximena em espanhol, também do modelo (`nativos`, em `atores.json`; `Ator.Em`). Faltam as vozes nativas dos juízes: com as de hoje, o ouvido errou 14% das palavras deles em inglês, contra 4% da Savannah.
+- **Vozes:** Leonor e Thiago vêm com o ZONOS3-Mini (Apache-2.0) e são as do jogo em português. A Leonor sai embolada em inglês: por isso o narrador usa Savannah em inglês e Ximena em espanhol, também do modelo (`nativos`, em `atores.json`; `Ator.Em`). Os juízes usam Savannah e Wyatt em inglês, Ximena e Rodrigo em espanhol; o tom que a voz nativa não disser é herdado. O modelo só tem esse par em espanhol, para os dois países. Falta o usuário ouvir.
 - Uma classificação levou 6 s no primeiro teste e não se repetiu. Suspeita: o driver da GPU compilando shaders, o que agora acontece no carregamento.
 - Tudo junto num PC com 8 GB de RAM.
 

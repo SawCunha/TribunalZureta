@@ -33,6 +33,20 @@ namespace TribunalZureta.Testes
             for (var fim = _agora + segundos; _agora < fim;) controle.Atualizar(_agora += 0.05);
         }
 
+        [Test]
+        public void MonitorMudaDeTaxa_RecalculaComANova_SemTrocarATela()
+        {
+            _tela.Hz = 60;
+            var controle = Criar();
+            Passar(controle, 5);
+            Assert.AreEqual(1, _recalculos);
+            (_tela.Hz, _tela.Assinatura) = (144, 2);
+            Passar(controle, 5);
+            Assert.AreEqual(2, _recalculos);
+            Assert.AreEqual(144, controle.Hz);
+            Assert.AreEqual(0, _tela.Trocas);
+        }
+
         private static EscolhaDeTela EmMenor => default(EscolhaDeTela).ComTamanho(Menor);
 
         [Test]

@@ -21,6 +21,10 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 18, desempenho:** código feito em 28/12/2026; compila, faltam os testes e as medidas no pacote.
+- **Item 16, VSync:** feito em 28/12/2026; compila, faltam os testes e conferir num monitor de verdade.
+- **Item 14, vozes nativas:** feito em 28/12/2026; compila, faltam os testes e o usuário ouvir.
+- **Item 27, modo sem filtro:** código feito em 28/12/2026; compila, faltam os testes, a medição com a LLM e o usuário ler uma amostra.
 - **Item 28, Vulkan e 30 quadros:** código feito em 28/12/2026; compila, faltam os testes, as medidas no pacote e o usuário aprovar o movimento.
 - **Item 19, qualidade gráfica:** feito em 28/12/2026; compila, falta rodar os testes e o usuário comparar os vídeos.
 - **Item 13, ata do julgamento:** feito em 28/12/2026; compila, falta rodar os testes.
@@ -38,11 +42,10 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | Item | Onde está | O que falta |
 |---|---|---|
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
-| 27 | Ramo `wip/item-27` | Em andamento; conferir com a LLM fica para depois |
+| 27 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário ler uma amostra |
 | 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
-| 16 | Ramo `wip/item-16` | Em andamento |
-| 18 | Ramo `wip/item-18` | Em andamento; medir fica para depois |
-| 14 | Ramo `wip/item-14` | Em andamento |
+| 18 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre |
+| 14 | Junto na `versao-1.1.0` | O usuário ouvir e aprovar |
 
 - **Item 25:** entrou em 28/12/2026, a pedido do usuário, com os vazamentos ainda por corrigir. Números na seção 25.
 - **Medições, áudios e regras dos subagentes:** `~/.local/share/tribunal-zureta/estado-1.1.0/`, fora do repositório. As regras (`regras-subagente.md`) citam a pasta temporária da sessão: trocar o caminho ao retomar em outra.
@@ -496,6 +499,12 @@ O que ficar sem teste vai escrito nas novidades e no README, sem segurar o lanç
 ## 14. Vozes nativas
 **P1.** Em inglês, as vozes dos juízes erram 14% das palavras, contra 4% do narrador. Escolher uma voz nativa masculina e uma feminina por idioma, refazer os 20 tons e medir. O espanhol ainda nem foi medido.
 
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes e o usuário ouvir e aprovar**. Página com antes e depois: `~/.local/share/tribunal-zureta/estado-1.1.0/item14/index.html`.
+- **Vozes:** Savannah e Wyatt em inglês; Ximena e Rodrigo em espanhol. Vêm com o ZONOS3-Mini, sem custo. O português não mudou.
+- **Palavras erradas**, em textos fora do ajuste: inglês de 9,3% para 1,2%; espanhol da América Latina de 27,5% para 1,5%; da Espanha de 29,2% para 1,3%. Os 14% antigos não se repetiram: a conta pode ter sido outra.
+- **Só há um par de vozes em espanhol** no modelo. **O usuário decide** se aceita a mesma voz para os dois países.
+- **Ouvir primeiro:** em espanhol, Rimálio, Estrelúcia e Cochílio (os que mais erram), Vetústia, Bisbilhúncia e Dramélio (mais graves que antes) e, em sequência, Rimálio, Dubitônio, Corúncio, Automácio e Sortêncio (parecidos); em inglês, Cronúncio.
+
 ---
 
 ## 15. Testar o som e o microfone
@@ -586,15 +595,26 @@ Falta:
 **Mudou em 28/12/2026:** o jogo passa a 30 quadros, então a tabela e o limite de 60 acima não valem mais. Usar "VSync" do item 28, que deve ser feito antes deste.
 
 **Tarefas**
-- [ ] `RitmoDeQuadros.cs`: conta do N numa função testável; aplicar ao abrir, ao mudar a opção e quando o jogo troca de monitor
-- [ ] `Opcoes.cs`, `Menu.uxml` e `TelaDeOpcoes.cs`: a opção, com texto nos idiomas
-- [ ] Se a taxa do monitor não puder ser lida, deixar o VSync desligado e manter o limite de 60
-- [ ] `RitmoDeQuadrosTestes`: hoje exige `vSyncCount` 0; passar a testar ligado, desligado e a tabela acima
-- [ ] Atualizar a decisão em `docs/tecnico/padroes-codigo.md` (seção 9) e no `CLAUDE.md`
+- [x] `RitmoDeQuadros.cs`: conta do N numa função testável; aplicar ao abrir, ao mudar a opção e quando o jogo troca de monitor
+- [x] `Opcoes.cs`, `Menu.uxml` e `TelaDeOpcoes.cs`: a opção, com texto nos idiomas
+- [x] Se a taxa do monitor não puder ser lida, deixar o VSync desligado e manter o limite de 60
+- [x] `RitmoDeQuadrosTestes`: hoje exige `vSyncCount` 0; passar a testar ligado, desligado e a tabela acima
+- [x] Atualizar a decisão em `docs/tecnico/padroes-codigo.md` (seção 9) e no `CLAUDE.md`
 
 **Pronto quando**
 - Num monitor de 60 Hz, a abertura passa sem cortes na imagem
 - A resposta da LLM não fica mais lenta com o VSync ligado: comparar o tempo por fala com ele ligado e desligado
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes e conferir num monitor de verdade**. Com o VSync, o jogo fica no ritmo mais perto de 30 sem ficar abaixo:
+
+| Monitor | 50 Hz | 60 Hz | 75 Hz | 120 Hz | 144 Hz | 165 Hz | 240 Hz |
+|---|---|---|---|---|---|---|---|
+| Quadros | 50 | 30 | 38 | 30 | 36 | 41 | 30 |
+
+- **Se o VSync não segurar o jogo** (driver ou taxa errada), ele volta sozinho ao limite de 30.
+- **Em 240 Hz**, só metade dos quadros calculados é desenhada (`renderFrameInterval` 2). Não foi visto num monitor assim.
+- **Medir a LLM:** `python3 scripts/medir-desenho.py PASTA_DO_PACOTE --so 30 30-vsync`.
+- **Conferir à mão, no pacote:** abertura em 60 Hz, dois monitores, Alt+Tab, X11, Wayland e Windows.
 
 ## 17. Novo modo: caso criado pela IA
 **P1. [Usuário].** A IA inventa um caso inteiro, sempre surpresa. Botão próprio no menu, conquistas só dele, sem liberar casos nem juízes da carreira. Vem depois dos itens 5 a 7, porque usa as mesmas regras.
@@ -703,16 +723,22 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 
 **O que fazer, do maior ganho para o menor**
 - [x] **Não carregar o ouvido para quem joga por texto** (feito no item 22; falta medir a RAM). Com "Responder por: Texto", economiza cerca de 1 GB de RAM. Ele só carrega quando o jogador muda a opção para voz (item 22)
-- [ ] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
-- [ ] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
+- [x] **Não ligar a voz com o volume dela em zero:** mais 1,5 GB
+- [x] **Carregar as expressões do juiz antes da sessão.** `Boneco.VestirPersonagem` busca o desenho na hora da troca, e a primeira vez pode engasgar. Os desenhos mais pesados são os da Funérea, com cerca de 220 formas
 - [ ] **Reconhecer a fala mais rápido. [Aprovado]** Antes de o juiz falar, a IA responde de duas a quatro perguntas em fila: qual foi a jogada, se usou ou quebrou cada regra inventada, que artigo citou e como o juiz reage. As duas primeiras não dependem uma da outra, e o servidor atende dois pedidos por vez: mandar juntas. Pode poupar uns 0,2 s por regra inventada. **Medir antes:** pode disputar a memória da conversa e sair pior
-- [ ] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset` (o MSAA do item 28 só funciona sem o HDR), e as três cenas ainda têm uma luz. O jogo é todo interface. Libera um pouco de VRAM
-- [ ] **Continuar carregando com o jogo em segundo plano.** `runInBackground` está desligado: quem troca de janela durante o carregamento para o jogo. Ligar só enquanto a IA carrega ou cria um caso
-- [ ] **Parar de animar o que está coberto:** com livro, jornal ou placa na frente, congelar cenário e pecinhas
-- [ ] **Limpar sobras do modelo da Unity:** `SampleScene`, `TutorialInfo`, `Readme.asset` e os pacotes que ninguém usa (navegação, visual scripting, tilemap...). Não muda os quadros; abre e compila mais rápido
+- [x] **Desligar no URP o que o jogo não usa:** HDR e sombras estão ligados em `UniversalRP.asset` (o MSAA do item 28 só funciona sem o HDR). As cenas já não tinham luz. O jogo é todo interface. Libera um pouco de VRAM
+- [x] **Continuar carregando com o jogo em segundo plano.** `runInBackground` está desligado: quem troca de janela durante o carregamento para o jogo. Ligar só enquanto a IA carrega ou cria um caso
+- [x] **Parar de animar o que está coberto:** com livro, jornal ou placa na frente, congelar cenário e pecinhas
+- [x] **Limpar sobras do modelo da Unity:** `SampleScene`, `TutorialInfo`, `Readme.asset` e os pacotes que ninguém usa (navegação, visual scripting, tilemap...). Não muda os quadros; abre e compila mais rápido
 - [ ] Guardar os números de antes e depois em `docs/tecnico/desempenho.md`
 
 **30 quadros:** decidido pelo usuário em 28/12/2026 (item 28).
+
+**Situação:** em 28/12/2026, feito o que não depende de medir; compila, **faltam os testes e todas as medidas**.
+- **Voz:** com o volume dela no zero, não carrega; ao aumentar, liga sozinha, sem religar a LLM. Se falhar, o jogador escolhe entre tentar de novo e jogar lendo.
+- **Livro, jornal e ata** param o cenário e as pecinhas. Atrás das placas ele segue, porque o fundo delas é translúcido.
+- **Saíram** `SampleScene`, `TutorialInfo`, `Readme.asset` e 13 pacotes sem uso. Sobraram em `Assets/Settings/` dois modelos de cena, fora da lista aprovada: **o usuário decide** se saem também.
+- **Medir tudo**, no pacote, com o PC recém-ligado: `python3 scripts/medir-desempenho.py PASTA_DO_PACOTE`. Inclui a comparação dos dois pedidos juntos; o jogo só muda se o tempo cair sem mudar as escolhas.
 
 ## 19. Qualidade gráfica
 **P1. [Usuário]** pediu melhorias gráficas; a lista foi sugerida pelo Claude e **[Aprovado]** inteira.
@@ -1102,10 +1128,10 @@ Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
 - A partida guarda o modo em que começou, para sair e continuar sem mudar o tom.
 
 **Tarefas**
-- [ ] Núcleo: o modo está aberto para este `Perfil`?, com testes em 19 e 20 vencidos, 19 e 20 perdidos e em save antigo
-- [ ] `direcao-<idioma>.json`: complemento "semFiltro", no lugar do trecho do palavrão livre, nos quatro idiomas
-- [ ] `Interprete.PalavraoLivre` ligado pelo modo, sem tocar em `Grave`
-- [ ] Opção com cadeado, aviso na tela de resultado quando abrir e textos nos idiomas; nome a aprovar (rascunho: "Tribunal sem filtro")
+- [x] Núcleo: o modo está aberto para este `Perfil`?, com testes em 19 e 20 vencidos, 19 e 20 perdidos e em save antigo
+- [x] `direcao-<idioma>.json`: complemento "semFiltro", no lugar do trecho do palavrão livre, nos quatro idiomas
+- [x] `Interprete.PalavraoLivre` ligado pelo modo, sem tocar em `Grave`
+- [x] Opção com cadeado, aviso na tela de resultado quando abrir e textos nos idiomas; nome a aprovar (rascunho: "Tribunal sem filtro")
 - [ ] Medir 5 falas de cada um dos 20 juízes, na Maritaca e no Qwen, comparadas com as do palavrão livre
 - [ ] O usuário ler uma amostra antes de entrar
 
@@ -1114,6 +1140,12 @@ Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
 - Nas 100 falas medidas em cada modelo, nenhuma ofensa grave chega à tela ou à voz, e o jogador não fica sem resposta porque a fala foi barrada
 - As mesmas jogadas dão os mesmos pontos e a mesma pena com o modo ligado e desligado
 - O usuário reconhece cada juiz pela fala e acha graça
+
+**Situação:** em 28/12/2026, feito menos a medição; compila, **falta rodar os testes da Unity, medir com a LLM e o usuário ler uma amostra e os textos**. Fora da Unity, com uma LLM de mentira, passou: abre só com 20 e 20, avisa uma vez, mesmos pontos e penas, ofensa grave barrada e nunca sem resposta. Decisões do Claude:
+- A opção é a 7ª linha da aba Jogo, embaixo de "Palavrão". Fechada, mostra o cadeado e as contagens, e confirmar explica.
+- O complemento só entra nas instruções da conversa do juiz. Reconhecer a jogada, reagir, resumir, jornal e narrador ficam iguais.
+- Só a carreira de Bandido conta, como nas conquistas.
+- **Medir** (usa a GPU, cerca de 6 a 10 minutos por modelo): `dotnet run --project scripts/motor -- sem-filtro pt-BR SAIDA.md` e o mesmo com `en`.
 
 ## 28. Vulkan no desenho e 30 quadros por segundo
 **P1. [Usuário]**, em 28/12/2026: manter o Vulkan e usá-lo da melhor forma. **Escolha dele: 30 quadros com contornos suavizados**, porque nenhuma animação precisa de 60.

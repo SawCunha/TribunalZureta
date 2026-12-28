@@ -45,6 +45,8 @@ namespace TribunalZureta
         /// <summary>Segundos até desfazer sozinho.</summary>
         public int Faltam { get; private set; }
         public MonitorDoPc Monitor { get; private set; }
+        /// <summary>A taxa do monitor agora, ou zero se não deu para ler.</summary>
+        public double Hz => _tela.Hz;
         /// <summary>Aumenta quando a escolha ou o monitor muda: quem mostra as opções refaz a lista.</summary>
         public int Versao { get; private set; }
 

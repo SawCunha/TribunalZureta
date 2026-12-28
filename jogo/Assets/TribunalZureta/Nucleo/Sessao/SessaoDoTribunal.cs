@@ -27,7 +27,7 @@ namespace TribunalZureta
         private readonly Func<Interprete, Conversa> _novaConversa;
         private readonly Func<string, Voz> _vozDe;
         private readonly Idioma _idioma;
-        private readonly bool _palavraoLivre;
+        private readonly bool _palavraoLivre, _semFiltro;
         private readonly Reconhecedor _reconhecedor;
         private readonly PalavrasGastas _gastas;
         private readonly List<RespostaDoJuiz> _respostas = new List<RespostaDoJuiz>();
@@ -41,9 +41,10 @@ namespace TribunalZureta
         /// <param name="fichaDe">Ficha pelo id do juiz: no recurso, entra outro.</param>
         /// <param name="novaConversa">Cria a conversa com ou sem voz; ver MotorDoJogo.NovaConversa.</param>
         /// <param name="vozDe">Voz pelo id do juiz, ou null para jogar só com texto.</param>
+        /// <param name="semFiltro">Modo sem filtro: o juiz solta a língua, e o palavrão fica livre seja qual for a opção. Só a fala muda.</param>
         /// <param name="continuar">O que <see cref="Guardar"/> devolveu, ou null para começar.</param>
         public SessaoDoTribunal(Julgamento julgamento, ILinguagem llm, Causa causa, Func<string, FichaDoJuiz> fichaDe,
-            Func<Interprete, Conversa> novaConversa, Idioma idioma, bool palavraoLivre, Func<string, Voz> vozDe = null, EstadoDaSessao continuar = null)
+            Func<Interprete, Conversa> novaConversa, Idioma idioma, bool palavraoLivre, Func<string, Voz> vozDe = null, EstadoDaSessao continuar = null, bool semFiltro = false)
         {
             Julgamento = julgamento ?? throw new ArgumentNullException(nameof(julgamento));
             _llm = llm ?? throw new ArgumentNullException(nameof(llm));
@@ -52,7 +53,8 @@ namespace TribunalZureta
             _novaConversa = novaConversa ?? throw new ArgumentNullException(nameof(novaConversa));
             _vozDe = vozDe;
             _idioma = idioma;
-            _palavraoLivre = palavraoLivre;
+            _semFiltro = semFiltro;
+            _palavraoLivre = palavraoLivre || semFiltro;
             _reconhecedor = new Reconhecedor(llm, causa);
             _gastas = new PalavrasGastas(causa.Assunto);
             if (continuar != null) (_recurso, _depoimentoLido, _semPalavras) = (continuar.Recurso, continuar.DepoimentoLido, continuar.SemPalavras);
@@ -209,7 +211,7 @@ namespace TribunalZureta
         }
 
         private void AtualizarInstrucoes() =>
-            _interprete.Instrucoes = _causa.Instrucoes(Juiz, Julgamento.Juiz.Id, _palavraoLivre, _depoimentoLido || _recurso != null, Julgamento.OcultaDepos, _recurso, Julgamento.RegrasInventadas);
+            _interprete.Instrucoes = _causa.Instrucoes(Juiz, Julgamento.Juiz.Id, _palavraoLivre, _depoimentoLido || _recurso != null, Julgamento.OcultaDepos, _recurso, Julgamento.RegrasInventadas, _semFiltro);
 
         private Task<Resposta> MomentoAsync(Momento momento, Action<string> aoFalar, CancellationToken cancelar, params (string, string)[] extras) =>
             DizerAsync(null, _causa.Preencher(_causa.Textos.Momentos[momento.ToString()], extras), aoFalar, cancelar);

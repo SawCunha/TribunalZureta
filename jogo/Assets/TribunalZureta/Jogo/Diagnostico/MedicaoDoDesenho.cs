@@ -12,7 +12,7 @@ namespace TribunalZureta
     /// <summary>
     /// Grava o tempo de cada quadro do jogo compilado, para scripts/medir-desenho.py. Só existe quando o jogo abre com -medir-desenho ARQUIVO.csv.
     /// Ao lado do CSV ficam um .json com o resumo e um .marcas.csv com a hora de cada acontecimento, para scripts/medir-desempenho.py.
-    /// Outros argumentos: -medir-segundos S (0 grava até fechar o jogo), -medir-quadros N, -medir-msaa N, -medir-hdr 0|1 e -medir-captura ARQUIVO.png.
+    /// Outros argumentos: -medir-segundos S (0 grava até fechar o jogo), -medir-quadros N, -medir-vsync 0|1, -medir-msaa N, -medir-hdr 0|1 e -medir-captura ARQUIVO.png.
     /// </summary>
     public sealed partial class MedicaoDoDesenho : MonoBehaviour
     {
@@ -31,6 +31,7 @@ namespace TribunalZureta
         private readonly List<float> _quadros = new List<float>(1 << 17); // mais de uma hora: aumentar a lista no meio mudaria a medida
         private readonly List<double> _partesPorSegundo = new List<double>();
         private string _saida, _captura;
+        private float _quadro; // s desde o último quadro desenhado
         private float _segundos, _comecou = -1f, _pronto = -1f, _fotografou = -1f, _pediu = -1f;
         private int _ritmo;
         private bool _gravou, _menuPronto;
@@ -62,6 +63,7 @@ namespace TribunalZureta
             _captura = Valor("-medir-captura");
             _segundos = Numero("-medir-segundos", 20);
             _ritmo = Numero("-medir-quadros", RitmoDeQuadros.QuadrosPorSegundo);
+            RitmoDeQuadros.Medir(_ritmo, Numero("-medir-vsync", 0) != 0); // a opção do jogador não muda a medida
             // Sem referência ao pacote URP, que o código do jogo não usa em mais nenhum lugar.
             Mudar("msaaSampleCount", Valor("-medir-msaa") == null ? (object)null : Numero("-medir-msaa", 1));
             Mudar("supportsHDR", Valor("-medir-hdr") == null ? (object)null : Numero("-medir-hdr", 1) != 0);
@@ -71,7 +73,6 @@ namespace TribunalZureta
 
         private void Update()
         {
-            if (Application.targetFrameRate != _ritmo) Application.targetFrameRate = _ritmo;
             var agora = Time.realtimeSinceStartup;
             if (!_menuPronto)
             {
@@ -81,7 +82,7 @@ namespace TribunalZureta
             }
             if (_segundos <= 0f)
             {
-                _quadros.Add(Time.unscaledDeltaTime);
+                AnotarQuadro();
                 return;
             }
             if (_fotografou >= 0f)
@@ -94,9 +95,18 @@ namespace TribunalZureta
                 EsperarAIA(agora);
                 return;
             }
-            _quadros.Add(Time.unscaledDeltaTime);
+            AnotarQuadro();
             ManterAIAOcupada(agora);
             if (agora - _comecou >= _segundos) Terminar(agora);
+        }
+
+        // Em monitor muito rápido, a Unity passa por quadros que não desenha: eles contam como tempo do próximo.
+        private void AnotarQuadro()
+        {
+            _quadro += Time.unscaledDeltaTime;
+            if (!OnDemandRendering.willCurrentFrameRender) return;
+            _quadros.Add(_quadro);
+            _quadro = 0f;
         }
 
         // A primeira medida da IA começa sozinha quando ela liga. Depois, uma atrás da outra: é o jogo com o juiz sempre respondendo.
@@ -144,6 +154,9 @@ namespace TribunalZureta
                 $"  \"driver\": \"{SystemInfo.graphicsDeviceVersion.Replace('"', ' ').Replace('\\', ' ')}\",\n" +
                 $"  \"tela\": \"{Screen.width}x{Screen.height}\",\n" +
                 $"  \"ritmo\": {_ritmo},\n" +
+                $"  \"hz\": {TelaDoJogo.Controle.Hz.ToString("0.##", CultureInfo.InvariantCulture)},\n" +
+                $"  \"vsync\": {QualitySettings.vSyncCount},\n" +
+                $"  \"intervalo\": {OnDemandRendering.renderFrameInterval},\n" +
                 $"  \"msaa\": {Ler("msaaSampleCount")},\n" +
                 $"  \"msaaDaTela\": {Screen.currentBackbufferMSAASamples},\n" +
                 $"  \"hdr\": {Ler("supportsHDR")},\n" +

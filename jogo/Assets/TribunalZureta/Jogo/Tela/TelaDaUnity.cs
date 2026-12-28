@@ -26,6 +26,16 @@ namespace TribunalZureta
             }
         }
 
+        public double Hz
+        {
+            get
+            {
+                var hz = Screen.mainWindowDisplayInfo.refreshRate.value;
+                if (!(hz > 0)) hz = Screen.currentResolution.refreshRateRatio.value;
+                return hz > 0 ? hz : 0; // sem taxa, a conta da Unity pode dar NaN
+            }
+        }
+
         public MonitorDoPc LerMonitor()
         {
             var aceitas = (Screen.resolutions ?? new Resolution[0]).Select(r => new Tamanho(r.width, r.height)).ToList();
