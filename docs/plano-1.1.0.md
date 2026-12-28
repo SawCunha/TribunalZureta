@@ -21,6 +21,7 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 - **Item 6, vitória que não se decide em duas falas:** feito em 28/12/2026; compila e passa nos critérios do simulador, falta rodar os testes.
 - **Item 7, 22 falas:** pronto em 28/12/2026, com EditMode 573 de 573 e PlayMode 119 de 122 (3 pulados usam as IAs de verdade).
 - **Item 8, mostrar que a jogada funcionou:** feito em 28/12/2026; compila, falta rodar os testes.
+- **Item 16, VSync:** feito em 28/12/2026; compila, faltam os testes e conferir num monitor de verdade.
 - **Item 14, vozes nativas:** feito em 28/12/2026; compila, faltam os testes e o usuário ouvir.
 - **Item 27, modo sem filtro:** código feito em 28/12/2026; compila, faltam os testes, a medição com a LLM e o usuário ler uma amostra.
 - **Item 28, Vulkan e 30 quadros:** código feito em 28/12/2026; compila, faltam os testes, as medidas no pacote e o usuário aprovar o movimento.
@@ -42,7 +43,6 @@ Um subagente faz cada item; ao fim de cada um, este plano, os documentos e o REA
 | 25 | Junto na `versao-1.1.0`; a correção segue no ramo `wip/item-25` | Tratar os vazamentos |
 | 27 | Junto na `versao-1.1.0` | Medir com a LLM e o usuário ler uma amostra |
 | 28 | Junto na `versao-1.1.0` | Medir no pacote, com o PC livre, e aquecer os pipelines |
-| 16 | Ramo `wip/item-16` | Em andamento |
 | 18 | Ramo `wip/item-18` | Em andamento; medir fica para depois |
 | 14 | Junto na `versao-1.1.0` | O usuário ouvir e aprovar |
 
@@ -594,15 +594,26 @@ Falta:
 **Mudou em 28/12/2026:** o jogo passa a 30 quadros, então a tabela e o limite de 60 acima não valem mais. Usar "VSync" do item 28, que deve ser feito antes deste.
 
 **Tarefas**
-- [ ] `RitmoDeQuadros.cs`: conta do N numa função testável; aplicar ao abrir, ao mudar a opção e quando o jogo troca de monitor
-- [ ] `Opcoes.cs`, `Menu.uxml` e `TelaDeOpcoes.cs`: a opção, com texto nos idiomas
-- [ ] Se a taxa do monitor não puder ser lida, deixar o VSync desligado e manter o limite de 60
-- [ ] `RitmoDeQuadrosTestes`: hoje exige `vSyncCount` 0; passar a testar ligado, desligado e a tabela acima
-- [ ] Atualizar a decisão em `docs/tecnico/padroes-codigo.md` (seção 9) e no `CLAUDE.md`
+- [x] `RitmoDeQuadros.cs`: conta do N numa função testável; aplicar ao abrir, ao mudar a opção e quando o jogo troca de monitor
+- [x] `Opcoes.cs`, `Menu.uxml` e `TelaDeOpcoes.cs`: a opção, com texto nos idiomas
+- [x] Se a taxa do monitor não puder ser lida, deixar o VSync desligado e manter o limite de 60
+- [x] `RitmoDeQuadrosTestes`: hoje exige `vSyncCount` 0; passar a testar ligado, desligado e a tabela acima
+- [x] Atualizar a decisão em `docs/tecnico/padroes-codigo.md` (seção 9) e no `CLAUDE.md`
 
 **Pronto quando**
 - Num monitor de 60 Hz, a abertura passa sem cortes na imagem
 - A resposta da LLM não fica mais lenta com o VSync ligado: comparar o tempo por fala com ele ligado e desligado
+
+**Situação:** feito em 28/12/2026; compila, **falta rodar os testes e conferir num monitor de verdade**. Com o VSync, o jogo fica no ritmo mais perto de 30 sem ficar abaixo:
+
+| Monitor | 50 Hz | 60 Hz | 75 Hz | 120 Hz | 144 Hz | 165 Hz | 240 Hz |
+|---|---|---|---|---|---|---|---|
+| Quadros | 50 | 30 | 38 | 30 | 36 | 41 | 30 |
+
+- **Se o VSync não segurar o jogo** (driver ou taxa errada), ele volta sozinho ao limite de 30.
+- **Em 240 Hz**, só metade dos quadros calculados é desenhada (`renderFrameInterval` 2). Não foi visto num monitor assim.
+- **Medir a LLM:** `python3 scripts/medir-desenho.py PASTA_DO_PACOTE --so 30 30-vsync`.
+- **Conferir à mão, no pacote:** abertura em 60 Hz, dois monitores, Alt+Tab, X11, Wayland e Windows.
 
 ## 17. Novo modo: caso criado pela IA
 **P1. [Usuário].** A IA inventa um caso inteiro, sempre surpresa. Botão próprio no menu, conquistas só dele, sem liberar casos nem juízes da carreira. Vem depois dos itens 5 a 7, porque usa as mesmas regras.

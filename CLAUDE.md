@@ -86,7 +86,7 @@ Decidido pelo usuário:
 - Crimes sempre absurdos, nunca graves
 - Narrador com voz clara, que respeita a pontuação
 - Todos os textos dos casos e dos juízes em PT-BR, inglês e espanhol (América Latina e Espanha)
-- 30 quadros por segundo fixos, com contornos suavizados, e uma única qualidade gráfica, sem opção para o jogador
+- 30 quadros por segundo (com o VSync, o valor mais próximo que o monitor permite), com contornos suavizados, e uma única qualidade gráfica, sem opção para o jogador
 - Cada caso tem um juiz responsável, só dele. O caso só é vencido, e só abre o seguinte, com a absolvição desse juiz ou no recurso contra ele. O juiz que absolve fica disponível para qualquer caso; o do recurso, não. Casos já jogados podem ser revisitados
 - Todas as IAs rodam localmente, sem API, para não ter custos
 - PC mínimo do jogador: 8 GB de RAM e 8 GB de VRAM

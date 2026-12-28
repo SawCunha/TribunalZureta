@@ -16,7 +16,7 @@ Um jogo 2D de tribunal em que os crimes são absurdos e o juiz é uma inteligên
 - **Sala viva:** os juízes piscam, pensam e mexem a boca com a voz, a testemunha sua quando é desmentida, e o martelo levanta poeira.
 - **Tribunal sem filtro:** vença e perca os 20 casos para liberar juízes de língua solta. Ofensa grave continua barrada.
 - **Ata do julgamento:** guarde a sentença, a sua melhor fala e a resposta do juiz numa imagem para mostrar aos amigos, sem entregar a solução do caso.
-- **Tela cheia ou janela**, na resolução que você escolher, de 1280x720 para cima.
+- **Tela cheia ou janela**, na resolução que você escolher, de 1280x720 para cima, com VSync.
 - **Jogue do seu jeito:** legenda em três tamanhos, menos movimento, pausa de verdade, histórico da conversa e "Falar de novo" quando o microfone entende errado.
 - **Primeira partida guiada:** o Microfônio dá quatro dicas, cada uma na hora certa. Dá para pular e rever.
 - **Pare quando quiser:** o julgamento fica guardado, e você continua de onde parou.

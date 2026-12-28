@@ -11,6 +11,7 @@
 - Vozes nativas para os 20 juízes e a testemunha oculta, em inglês e espanhol.
 - Modo "Tribunal sem filtro", liberado para quem venceu e perdeu os 20 casos.
 - Ata do julgamento: uma imagem com a sentença, a sua melhor fala e a resposta do juiz, para guardar e mostrar.
+- VSync, ligado de início: evita cortes na imagem em movimento.
 - Aba Tela: tela cheia ou janela, e a resolução. A troca volta sozinha se você não confirmar em 15 segundos.
 - Aba Conforto: tamanho e ritmo da legenda e "Menos movimento".
 - Só vale falar de prova ou depoimento que já apareceu: adivinhar antes da hora só deixa o juiz confuso.
