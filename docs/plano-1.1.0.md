@@ -6,7 +6,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 
 **Como ler**
 - **[Usuário]** foi pedido pelo usuário. **[Aprovado]** foi sugerido pelo Claude e aprovado por ele em 27/12/2026. **[Interno]** é ferramenta ou preparo de lançamento, que não muda o jogo.
-- **Os 25 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
+- **Os 26 itens entram na 1.1.0**, por decisão do usuário. **P0** vem primeiro; **P1**, depois.
 - Os caminhos partem de `jogo/Assets/TribunalZureta/`, salvo quando começam por `docs/`, `scripts/` ou `arte/`.
 
 ## Resumo
@@ -38,6 +38,7 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | 23 | Resolução e modo de tela | P1 | Usuário |
 | 24 | Conferir o PC e copiar diagnóstico | P1 | Aprovado |
 | 25 | O juiz responde a todas as perguntas da fala | P0 | Usuário |
+| 26 | Juiz com memória, sentença pessoal e pular a fala | P1 | Aprovado |
 
 ## Decidido pelo usuário em 27/12/2026
 
@@ -58,6 +59,8 @@ Escrito em 27/12/2026 sobre o commit `b602e5e`. Continua o [plano.md](plano.md),
 | Reconhecer a fala | Perguntas internas à IA feitas ao mesmo tempo, se a medição mostrar ganho | 18 |
 | Resolução | O jogador escolhe, nas Opções | 23 |
 | PC e diagnóstico | Conferir o PC na primeira abertura e botão "Copiar diagnóstico" | 24 |
+| Juiz | Lembra das partidas anteriores, cita a partida na sentença, e a fala dele pode ser pulada | 26 |
+| Narração gravada e fala adiantada | **Não entram.** No caso criado pela IA os textos mudam sempre, e o jogo deve funcionar igual nos dois modos | |
 | Tamanho da versão | Entra tudo na 1.1.0, sem deixar nada para a 1.2.0 | todos |
 | Desempenho, gráficos, som e conforto | Entram todas as melhorias listadas | 18, 19, 20 |
 | Conquistas | Entram as 19 novas e a revisão das atuais; falta aprovar os nomes | 21 |
@@ -820,6 +823,44 @@ O save já tem esses dados.
 - Falas com uma pergunta continuam em até duas frases
 - Nenhuma resposta entrega o segredo, uma brecha ou o lado da testemunha
 
+## 26. Juiz com memória, sentença pessoal e pular a fala
+**P1. [Aprovado].** Vale igual na carreira e no caso criado pela IA (item 17).
+
+### O juiz lembra de você
+O save guarda cada julgamento em `Perfil.Historico`, mas o juiz nunca fica sabendo.
+- Na abertura, ele recebe três fatos prontos: quantas vezes já julgou o réu, qual foi o último caso e como terminou. A IA só escreve a frase: "O senhor de novo? Da última vez foi a nuvem."
+- Só na abertura e só se já houve partida com ele. No resto do julgamento, o assunto é o caso.
+- No recurso, o novo juiz lembra das partidas **dele** com o réu, não das do colega.
+- Se o tribunal amoleceu por derrota (item 6), sai só uma das duas piadas: a do item 6.
+
+### A sentença cita a partida
+Hoje, `ComentarSentencaAsync` manda para a IA só a pena.
+- O jogo escolhe **uma** fala do réu e manda junto: na absolvição, a melhor; na condenação, a pior (ofensa, suborno recusado, invenção recusada ou argumento repetido).
+- A escolha é do código. A melhor sai de `FatosParaResumo`; a pior precisa de uma ordem própria.
+- Fala com palavrão não é repetida: vai só "ofendeu o tribunal".
+- Se a partida não teve fala que sirva, fica como hoje.
+- A mesma fala vai para a ata (item 13).
+
+### Pular a fala do juiz
+Hoje, só a narração já ouvida, a abertura e o final podem ser pulados.
+- Um toque em Pular cala a voz e mostra o texto inteiro na legenda. O segundo passa para a próxima parte.
+- **Não pode cancelar a resposta.** `Conversa` guarda só o que foi dito, e o juiz esqueceria o que ia falar. Pular cala a voz; a IA termina de escrever, e o texto entra inteiro na conversa.
+- Vale para respostas, comentários de prova e bordões.
+- Continua valendo a regra de não pular a narração e o depoimento na primeira vez de cada caso.
+
+### Tarefas
+- [ ] Núcleo: resumo do histórico por juiz, com teste para save sem histórico
+- [ ] Núcleo: escolha da pior fala, com testes
+- [ ] `direcao-<idioma>.json`: complementos "jaSeConhecem" e "falaMarcante", nos quatro idiomas
+- [ ] `Conversa` e `Locutor`: calar sem cancelar, com teste de que o histórico guarda o texto inteiro
+- [ ] `JulgamentoEmCena`: botão Pular nas falas do juiz, por teclado e controle, sem tirar o foco da ação do jogador na vez dele
+- [ ] Medir 20 aberturas e 20 sentenças: a IA não pode inventar um caso ou resultado que não aconteceu
+
+**Pronto quando**
+- Na segunda partida com o mesmo juiz, ele cita o caso e o resultado certos em pelo menos 18 de 20
+- Pular todas as falas não muda pontos, pena nem o que o juiz lembra
+- Um texto pulado aparece inteiro na legenda
+
 ---
 
 ## Teste com pessoas
@@ -845,12 +886,12 @@ Se a terceira meta falhar, voltar ao item 7 antes de mexer em qualquer outra coi
 | 1. Correções | 1, 2, 3, 15, 22, 25 | O Microfônio aparece, anuncia o depoimento, elogio é elogio, dá para testar som e microfone, cada partida usa só voz ou só texto, e o juiz responde a tudo o que foi perguntado |
 | 2. Medir | 4, 5 e as 3 partidas do usuário | Há registro das partidas e o simulador repete as tabelas |
 | 3. Equilíbrio | 6 e 7 | O simulador passa nos critérios e o usuário joga de novo |
-| 4. Clareza | 8, 9, 10, 16 | Três pessoas jogam e as metas são atingidas |
+| 4. Clareza | 8, 9, 10, 16, 26 | Três pessoas jogam e as metas são atingidas |
 | 5. Acabamento | 13, 14, 18, 19, 20, 21, 23, 24 | As medidas do item 18 passam no PC mínimo ou no mais fraco disponível |
 | 6. Novo modo | 17 | O protótipo passa na medição e uma partida criada pela IA vai até o fim |
 | 7. Lançar | 11, 12 | Pacote 1.1.0 aberto num PC limpo |
 
-**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 25 itens, esperar o fim para jogar esconderia os problemas.
+**Ao fim de cada etapa**, gerar um pacote (`scripts/build.py --versao 1.1.0-etapa1` e assim por diante) e jogar uma partida inteira nele. Com 26 itens, esperar o fim para jogar esconderia os problemas.
 
 **Save.** Como cada etapa gera um pacote jogável, subir a versão em quatro etapas daria quatro migrações. O save sobe para a **versão 8 uma vez só, na etapa 1**, já com os campos de todos os itens, vazios até serem usados: modo voz ou texto (22), guia já visto (9), contagens das conquistas (21), caso inteiro da partida pela metade (17) e limite de absolvição da partida (6). Uma migração e um fixture.
 
@@ -871,4 +912,4 @@ Cada item vira um commit ou mais nesta branch, `versao-1.1.0`, com os testes Edi
 | Mudança de regra descartar partida guardada | Avisar na tela e nas novidades |
 | A IA criar casos sem graça ou incoerentes | Medir no protótipo antes de mexer na Unity (item 17) |
 | O novo modo atrasar o resto | Ele vem depois das etapas 1 a 5, que já fazem uma versão completa |
-| A versão demorar por ter 25 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
+| A versão demorar por ter 26 itens | Um pacote jogável por etapa; ideia nova vai para "Fora da 1.1.0" |
