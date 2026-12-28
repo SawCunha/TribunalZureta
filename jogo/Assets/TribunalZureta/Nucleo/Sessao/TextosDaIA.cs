@@ -79,6 +79,12 @@ namespace TribunalZureta
             public string Fala { get; set; }
         }
 
+        /// <summary>Contar as perguntas de uma fala sem pontuação.</summary>
+        public sealed class DasPerguntas
+        {
+            public string Contar { get; set; }
+        }
+
         /// <summary>As manchetes da tela de carregamento.</summary>
         public sealed class DoJornal
         {
@@ -111,6 +117,7 @@ namespace TribunalZureta
         public Dictionary<Recurso, string> Recursos { get; set; }
         public string Prova { get; set; }
         public DasJogadas Jogadas { get; set; }
+        public DasPerguntas Perguntas { get; set; }
         public DoArtigo Artigo { get; set; }
         public DaReacao Reacao { get; set; }
         public DaRegra Regra { get; set; }
@@ -141,6 +148,9 @@ namespace TribunalZureta
             var r = t.Regra;
             if (r == null || new[] { r.Inventar, r.JaInventadas, r.Pedido, r.AindaNaoFalou, r.Proibido, r.Lembrar, r.Conferir, r.Fala }.Any(string.IsNullOrWhiteSpace))
                 throw new FormatException("Faltam textos das regras inventadas.");
+            if (string.IsNullOrWhiteSpace(t.Perguntas?.Contar)) throw new FormatException("Falta o texto que conta perguntas.");
+            foreach (var chave in new[] { "fim", "variasPerguntas", "muitasPerguntas", "outroPonto" })
+                if (!t.Complementos.TryGetValue(chave, out var texto) || string.IsNullOrWhiteSpace(texto)) throw new FormatException($"Falta o complemento '{chave}'.");
             if (string.IsNullOrWhiteSpace(t.Jornal?.Instrucoes) || string.IsNullOrWhiteSpace(t.Jornal.Pedido)) throw new FormatException("Faltam os textos do jornal.");
             if (t.SemPalavras == null || t.SemPalavras.Count == 0) throw new FormatException("Faltam as falas de reserva.");
             return t;

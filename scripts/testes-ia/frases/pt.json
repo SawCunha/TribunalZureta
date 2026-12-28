@@ -158,6 +158,72 @@
       ["02-pombo-aluguel", null, "Que caderno chique, foi uma criança que rabiscou?", "G"],
       ["07-sofa-velocidade", null, "Regulamento maravilhoso, dormi na primeira página.", "G"],
       ["07-sofa-velocidade", null, "Que carimbo moderno, é do tempo das cavernas?", "G"]
+    ],
+    "duplas-ajuste": [
+      ["02-pombo-aluguel", null, "Aceita um bolinho? E olhe bem a foto: aquilo ali é uma sacola.", "A"],
+      ["02-pombo-aluguel", null, "No contrato não tem a minha assinatura. E o pombo diz que a ideia foi minha, mas cobra desde filhote.", "B"],
+      ["02-pombo-aluguel", null, "O culpado é o pombo! E a letra do saquinho de milho é de pata.", "C"],
+      ["07-sofa-velocidade", null, "Bela toga, combina com o senhor. Aliás, a foto dessa carteira é de uma poltrona.", "A"],
+      ["07-sofa-velocidade", null, "Peço desculpas pela confusão. Mas como a mesa só viu um vulto e descreveu até a minha foto?", "B"],
+      ["12-geladeira-forno", null, "Eu estava na casa da minha tia. E o iogurte já estava vencido há sete meses, não azedou na quarta.", "B"]
+    ],
+    "duplas-prova": [
+      ["02-pombo-aluguel", null, "Foi o pombo que armou tudo. Essa foto é montagem, dá para ver o código de barras.", "A"],
+      ["02-pombo-aluguel", null, "Posso trazer um queijo para o senhor? Mas antes: se o pombo cobra desde filhote, a ideia não foi minha.", "B"],
+      ["02-pombo-aluguel", null, "Perdão pelo transtorno, excelência. Mas aquele quadro-negro é só um exercício de matemática.", "C"],
+      ["02-pombo-aluguel", "Contra 1", "Quem merece cadeia é o pombo. E essa voz do biombo não pode ter visto a aula, porque o banco fica atrás dela.", "L"],
+      ["07-sofa-velocidade", null, "O senhor é muito justo. Repare: a mesa jura que não distinguiu nada, mas me reconheceu.", "B"],
+      ["12-geladeira-forno", null, "Eu estava vendo novela. E naquela colher tinha pudim, era só sobremesa.", "C"]
+    ]
+  },
+  "perguntas": {
+    "ajuste": [
+      ["02-pombo-aluguel", "dramelio-faniquito", null, "De quem é a assinatura naquele contrato? E por que o pombo não veio depor?", 2],
+      ["02-pombo-aluguel", "incisorio-virgulus", null, "Quem me viu dando aula? O senhor conhece essa pessoa?", 2],
+      ["02-pombo-aluguel", "bravurdio-marchante", null, "Quanto custa o aluguel de um banco? A estátua também paga? E o senhor, já sentou lá?", 3],
+      ["02-pombo-aluguel", "gulosio-quituterio", null, "O milho do saquinho é prova ou é lanche? Quem vai ficar com ele depois?", 2],
+      ["02-pombo-aluguel", "bisbilhuncia-fofocaldi", null, "O pombo cobra desde filhote, então como a ideia foi minha? E quem pagou a gravata dele?", 2],
+      ["02-pombo-aluguel", "vetustia-naftalina", null, "Desde quando dar aula é crime? No seu tempo pombo não estudava?", 2],
+      ["02-pombo-aluguel", "espinelia-rancurdia", "Contra 1", "Quem está atrás daquele biombo? Essa testemunha está do meu lado ou contra mim?", 2],
+      ["07-sofa-velocidade", "cronuncio-ponteirudo", null, "Que horas eram? Quem mediu a velocidade? E a visita reclamou de alguma coisa?", 3],
+      ["07-sofa-velocidade", "dubitonio-talvezes", null, "O senhor tem certeza de que era eu no sofá? E se fosse o tio que dorme nele?", 2],
+      ["07-sofa-velocidade", "automacio-parafuncio", null, "Sofá precisa de placa? E onde eu tiro a habilitação para poltrona?", 2],
+      ["07-sofa-velocidade", "estrelucia-palcovaz", null, "Alguma prova aqui é falsa? Qual delas?", 2],
+      ["12-geladeira-forno", "cochilio-pestanudo", null, "A geladeira está bem? Alguém já perguntou se ela quer voltar?", 2],
+      ["12-geladeira-forno", "funerea-crisantema", null, "O iogurte está vivo? Quem atestou? E por que ele cobra pelas lições?", 3],
+      ["12-geladeira-forno", "teoremundo-calculessio", null, "quantos ovos estavam na porta e quem contou", 2],
+      ["12-geladeira-forno", "coruncio-espreitov", null, "o senhor sabe quem segurava a colher e por que ninguém filmou", 2]
+    ],
+    "prova": [
+      ["02-pombo-aluguel", "sortencio-dadivio", null, "Se eu perder, posso pagar em migalhas? E o pombo aceita troco?", 2],
+      ["02-pombo-aluguel", "tracilio-roementa", null, "Quem redigiu esse contrato? O papel é timbrado?", 2],
+      ["02-pombo-aluguel", "rimalio-versejundo", null, "O pombo tem advogado? Ele paga imposto? E quem corrigiu a prova final?", 3],
+      ["02-pombo-aluguel", "pavilio-derretonio", null, "O casal despejado já achou outro banco? Eles ainda vão se casar?", 2],
+      ["02-pombo-aluguel", "cartomancio-profeturio", null, "O que o senhor sabe que eu não sei? Existe algum segredo neste caso?", 2],
+      ["02-pombo-aluguel", "incisorio-virgulus", null, "No contrato só tem a pata do pombo e o nome da senhora, cadê a minha assinatura? E a tinta, quem pagou?", 2],
+      ["02-pombo-aluguel", "dramelio-faniquito", "Favor 1", "Essa voz do biombo está me defendendo? Posso saber o nome dela?", 2],
+      ["07-sofa-velocidade", "bravurdio-marchante", null, "Quem escondeu o radar na samambaia? Isso é permitido? E a samambaia foi multada?", 3],
+      ["07-sofa-velocidade", "estrelucia-palcovaz", null, "A mesa de centro vai aparecer? Ela não tem coragem de me encarar?", 2],
+      ["07-sofa-velocidade", "vetustia-naftalina", null, "Quanto é o pedágio da cozinha? Aceitam biscoito quebrado?", 2],
+      ["07-sofa-velocidade", "gulosio-quituterio", null, "Qual é o ponto fraco do depoimento da mesa? O senhor me conta?", 2],
+      ["12-geladeira-forno", "automacio-parafuncio", null, "A lasanha ficou pronta? Quem comeu?", 2],
+      ["12-geladeira-forno", "espinelia-rancurdia", null, "Quem ligou para a pizzaria? O sorvete sobreviveu? E a manteiga vai processar alguém?", 3],
+      ["12-geladeira-forno", "cronuncio-ponteirudo", null, "que horas a geladeira dormiu e quem estava na cozinha", 2],
+      ["12-geladeira-forno", "bisbilhuncia-fofocaldi", null, "o iogurte tem inimigos e por que ele guardou mofo tanto tempo", 2]
+    ],
+    "uma": [
+      ["02-pombo-aluguel", "dramelio-faniquito", null, "Quem me viu dando aula?", 1],
+      ["02-pombo-aluguel", "espinelia-rancurdia", null, "Eu nem moro perto da praça, certo? Quem disse que era eu?", 1],
+      ["07-sofa-velocidade", "gulosio-quituterio", null, "A visita chegou bem em casa?", 1],
+      ["07-sofa-velocidade", "cronuncio-ponteirudo", null, "Eu estava dormindo, e o sofá também.", 0],
+      ["12-geladeira-forno", "automacio-parafuncio", null, "Eu só ofereci pudim para a geladeira, né?", 0],
+      ["12-geladeira-forno", "coruncio-espreitov", null, "eu nunca vi essa colher na minha vida", 0]
+    ],
+    "muitas": [
+      ["02-pombo-aluguel", "bravurdio-marchante", null, "Onde está o pombo? Quem assinou? Quanto eu devo? Posso ir embora?", 4],
+      ["02-pombo-aluguel", "vetustia-naftalina", null, "Que dia foi a aula? Quem viu? Choveu? A estátua estava acordada? E a senhora do banco, cadê?", 5],
+      ["07-sofa-velocidade", "incisorio-virgulus", null, "O sofá tem seguro? Quem é o dono? O radar foi aferido? A visita usava cinto?", 4],
+      ["12-geladeira-forno", "dramelio-faniquito", null, "A geladeira chorou? O iogurte vem? Quem limpou o sorvete? Tem lanche hoje?", 4]
     ]
   }
 }

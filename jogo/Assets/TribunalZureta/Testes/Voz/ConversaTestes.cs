@@ -14,13 +14,14 @@ namespace TribunalZureta.Testes
         {
             private readonly Queue<string[]> _respostas;
             public readonly List<IReadOnlyList<Mensagem>> Pedidos = new List<IReadOnlyList<Mensagem>>();
-            public int Entregues;
+            public int Entregues, MaxTokens;
 
             public LlmFalsa(params string[][] respostas) => _respostas = new Queue<string[]>(respostas);
 
             public async Task GerarAsync(IReadOnlyList<Mensagem> mensagens, OpcoesDeGeracao opcoes, Func<string, bool> aoReceber, CancellationToken cancelar)
             {
                 Pedidos.Add(mensagens.ToArray());
+                MaxTokens = opcoes.MaxTokens;
                 foreach (var pedaco in _respostas.Dequeue())
                 {
                     if (pedaco == "<espera>") await Task.Delay(Timeout.Infinite, cancelar);
@@ -144,6 +145,18 @@ namespace TribunalZureta.Testes
             Assert.That(r.Texto, Is.EqualTo("Silêncio! O réu fala."));
             Assert.That(ouvidas, Is.EqualTo(new[] { "Silêncio!", "O réu fala." }));
             Assert.That(llm.Entregues, Is.EqualTo(3), "a LLM deve parar assim que houver frases suficientes");
+        }
+
+        [Test]
+        public async Task LimiteDaResposta_ValeSoParaEla_ELevaMaisTokens()
+        {
+            var frases = new[] { "Uma. ", "Duas. ", "Três. ", "Quatro. ", "Cinco. " };
+            var llm = new LlmFalsa(frases, frases);
+            var c = new Conversa(llm, Personagem());
+            Assert.That((await c.ResponderAsync("oi", null, null, null, CancellationToken.None, 4)).Texto, Is.EqualTo("Uma. Duas. Três. Quatro."));
+            var comMais = llm.MaxTokens;
+            Assert.That((await Responder(c)).Texto, Is.EqualTo("Uma. Duas."));
+            Assert.That(comMais, Is.EqualTo(2 * llm.MaxTokens));
         }
 
         [Test]

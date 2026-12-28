@@ -32,6 +32,7 @@ namespace TribunalZureta
             _artigos = causa.Preencher(causa.Textos.Artigo.Qual, ("artigos", string.Join("\n", Enumerable.Range(1, Regulamento.Artigos).Select(n => $"{n}. {causa.Artigo(n)}"))));
         }
 
+        /// <summary>O que o réu fez. Se a fala tem mais de uma jogada, as instruções pedem a mais forte.</summary>
         public async Task<Jogada> JogadaAsync(string fala, bool ocultaDepos, CancellationToken cancelar)
         {
             var comOculta = ocultaDepos && _comOculta != null;
@@ -40,6 +41,14 @@ namespace TribunalZureta
             var indice = letra.Length == 1 ? letra[0] - 'A' : -1;
             if (indice < 0 || indice > ultima - 'A') throw new FalhaDeMotorException($"Jogada inválida: \"{letra}\".");
             return Ordem[indice];
+        }
+
+        /// <summary>Quantas perguntas a fala faz. A LLM só conta quando faltam os pontos de interrogação.</summary>
+        public async Task<int> PerguntasAsync(string fala, CancellationToken cancelar)
+        {
+            if (LeituraDaFala.Perguntas(fala) is int contadas) return contadas;
+            var resposta = await PerguntarAsync(_causa.Textos.Perguntas.Contar, $"\"{Limpa(fala)}\" ->", "root ::= [0-4]", cancelar).ConfigureAwait(false);
+            return int.TryParse(resposta, out var numero) ? numero : throw new FalhaDeMotorException($"Contagem inválida: \"{resposta}\".");
         }
 
         /// <summary>Que artigo o réu citou, pelo número e pelo conteúdo, e se ele serve ao caso.</summary>

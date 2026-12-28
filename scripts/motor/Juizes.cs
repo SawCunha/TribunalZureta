@@ -48,6 +48,7 @@ internal static class Juizes
         {
             await llm.LigarAsync(Nunca);
             if (partes.Contains("jogadas")) await Jogadas(llm, (JObject)frases["jogadas"], grupo);
+            if (partes.Contains("perguntas")) await Perguntas(llm, (JObject)frases["perguntas"], grupo);
             if (partes.Contains("artigos")) await Artigos(llm, (JArray)frases["artigos"]);
             if (partes.Contains("reacoes")) await Reacoes(llm, (JObject)frases["reacoes"]);
             var p = Array.IndexOf(partes, "partida");
@@ -137,6 +138,37 @@ internal static class Juizes
     }
 
     private static int Ordem(ReacaoDoJuiz r) => r == ReacaoDoJuiz.Agrada ? 0 : r == ReacaoDoJuiz.Irrita ? 1 : 2;
+
+    // ---- Várias perguntas na mesma fala ----
+
+    /// <summary>
+    /// Cada fala vai numa partida nova, com o depoimento já lido. Se ele respondeu tudo, só lendo: aqui saem as respostas e o tamanho delas.
+    /// </summary>
+    private static async Task Perguntas(ILinguagem llm, JObject grupos, string so)
+    {
+        var semente = 0;
+        foreach (var grupo in grupos)
+        {
+            if (so != null && !grupo.Key.Contains(so, StringComparison.Ordinal)) continue;
+            Console.WriteLine($"\n== perguntas, {grupo.Key}");
+            foreach (var f in grupo.Value)
+            {
+                var (caso, juiz, ocultaId, fala) = ((string)f[0], (string)f[1], (string)f[2], (string)f[3]);
+                semente++;
+                var causa = Causa(caso, ocultaId ?? "Contra 1");
+                var julgamento = new Julgamento(_regras, caso, juiz, Papel.Bandido, Idiomas.DoCodigo(_idioma), causa.Oculta.Lado, new Random(semente));
+                for (var n = 0; ocultaId != null && !julgamento.OcultaDepos; n++)
+                    if (julgamento.Jogar($"conversa {n}", Jogada.Improvisar).PedeReacao) julgamento.Reagir(ReacaoDoJuiz.Indiferente);
+                var s = new SessaoDoTribunal(julgamento, llm, causa, Ficha, i => { i.Geracao.Semente = semente; return new Conversa(llm, i); },
+                    Idiomas.DoCodigo(_idioma), false, null, new EstadoDaSessao { DepoimentoLido = true });
+                var frases = new List<string>();
+                double primeira = 0;
+                var relogio = Stopwatch.StartNew();
+                var lance = await Medir(() => s.ResponderAsync(fala, null, frase => { if (frases.Count == 0) primeira = relogio.Elapsed.TotalSeconds; frases.Add(frase); }, Nunca));
+                Console.WriteLine($"{f[4]} [{juiz.Split('-')[0]}] RÉU: {fala}\n    ({lance.Jogada} > {lance.Direcao}; {frases.Count} frases, {frases.Sum(x => x.Split(' ').Length)} palavras; 1ª frase em {primeira:0.0} s)\n    JUIZ: {string.Join(" | ", frases)}");
+            }
+        }
+    }
 
     // ---- Partida ----
 

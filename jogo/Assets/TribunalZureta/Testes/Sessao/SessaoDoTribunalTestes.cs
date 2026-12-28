@@ -118,13 +118,76 @@ namespace TribunalZureta.Testes
                 // "Qualquer outra coisa", que o juiz aceita: a história passa a ser citada nas respostas seguintes.
                 llm.Escolhas.Enqueue("J");
                 llm.Escolhas.Enqueue("A");
-                var fala = $"História {i}: " + string.Join(" ", Enumerable.Repeat("o pombo jurou inocência", 180));
+                var fala = $"História {i}: " + string.Join(" ", Enumerable.Repeat("o pombo jurou inocência", 180)) + ".";
                 Falar(s, fala);
                 maior = Math.Max(maior, llm.Ultimo.Length - fala.Length);
             }
             Assert.Greater(s.Julgamento.HistoriasAceitas.Count, 7);
             Assert.Less(maior, 5000);
             StringAssert.Contains($"História {s.Julgamento.HistoriasAceitas.Count - 2}", llm.Ultimo.Substring(llm.Ultimo.IndexOf("aceitou como verdade", StringComparison.Ordinal)));
+        }
+
+        private static string Complemento(string chave, params (string, string)[] extras) =>
+            Causa(Pombo, null).Preencher(TextosDaIA.Ler(Texto(TextosDaIA.Caminho("pt-BR"))).Complementos[chave], extras);
+
+        [TestCase("Quem viu?", "fim", 2)]
+        [TestCase("Quem viu? E quem assinou?", "variasPerguntas", 4)]
+        [TestCase("Quem viu? Quem assinou? Que horas eram? Posso ir?", "muitasPerguntas", 4)]
+        public void VariasPerguntas_MudamODiscurso_EOLimiteDeFrases(string fala, string complemento, int frases)
+        {
+            var llm = new LlmFalsa { Fala = "Uma. Duas. Três. Quatro. Cinco. " };
+            var s = Sessao(llm);
+            llm.Escolhas.Enqueue("J");
+            llm.Escolhas.Enqueue("C");
+            Falar(s, fala);
+            StringAssert.Contains(Complemento(complemento, ("quantas", "2")), llm.Ultimo);
+            Assert.AreEqual(frases, SeparadorDeFrases.Dividir(s.UltimaFala).Count);
+        }
+
+        [TestCase("2", "variasPerguntas")]
+        [TestCase("1", "fim")]
+        [TestCase("<erro>", "fim")]
+        public void PerguntasSemPontuacao_ALlmConta_ESeFalharAPartidaSegue(string contagem, string complemento)
+        {
+            var llm = new LlmFalsa();
+            var s = Sessao(llm);
+            foreach (var r in new[] { "J", contagem, "C" }) llm.Escolhas.Enqueue(r);
+            Falar(s, "quem viu o pombo e por que ele não veio");
+            StringAssert.Contains(Complemento(complemento, ("quantas", contagem)), llm.Ultimo);
+        }
+
+        [Test]
+        public void VariasPerguntas_DispensamOArtigoSugerido()
+        {
+            var sugeridos = 0;
+            for (var semente = 0; semente < 40; semente++)
+            {
+                var llm = new LlmFalsa();
+                var s = new SessaoDoTribunal(new Julgamento(Regras(), Pombo, Dramelio, Papel.Bandido, Idioma.Portugues, Contra1.Lado, new Random(semente)), llm, Causa(Pombo, Contra1), Ficha,
+                    i => new Conversa(llm, i), Idioma.Portugues, false);
+                llm.Escolhas.Enqueue("J");
+                llm.Escolhas.Enqueue("C");
+                if (Falar(s, "Quem viu? E quem assinou?").ArtigoSugerido != null) sugeridos++;
+                StringAssert.DoesNotContain("Cite o artigo", llm.Ultimo);
+            }
+            Assert.Greater(sugeridos, 0, "Nenhuma semente sugeriu artigo: o teste não prova nada.");
+        }
+
+        [Test]
+        public void DoisPontosNaMesmaFala_SoOMelhorVale_EOOutroPodeSerUsadoDepois()
+        {
+            var llm = new LlmFalsa();
+            var s = Sessao(llm);
+            llm.Escolhas.Enqueue("A");
+            Falar(s, "A foto é uma sacola. E ele cobra desde filhote.");
+            var provas = s.Julgamento.Provas;
+            StringAssert.Contains(Complemento("outroPonto"), llm.Ultimo);
+            StringAssert.DoesNotContain(Causa(Pombo, null).Caso.Brecha, llm.Ultimo);
+
+            llm.Escolhas.Enqueue("B");
+            Assert.IsTrue(Falar(s, "Ele cobra desde filhote!").BoaJogada);
+            Assert.Greater(s.Julgamento.Provas, provas);
+            StringAssert.DoesNotContain(Complemento("outroPonto"), llm.Ultimo);
         }
 
         private static string BrechaDaFalsa() => Causa(Pombo, null).Caso.Provas.Single(p => p.Falsa).Brecha;

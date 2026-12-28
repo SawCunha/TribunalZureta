@@ -73,12 +73,13 @@ namespace TribunalZureta
         /// <param name="tom">Voz desta fala; null usa a do intérprete.</param>
         /// <param name="aoFalar">Recebe cada frase quando ela começa a ser ouvida, ou quando fica pronta se não houver voz. Chamado na thread principal.</param>
         /// <param name="cancelar">Interrompe LLM, voz e áudio juntos. O histórico guarda só o que chegou a ser dito.</param>
-        public async Task<Resposta> ResponderAsync(string fala, string direcao, Voz tom, Action<string> aoFalar, CancellationToken cancelar)
+        /// <param name="maxFrases">Limite só desta resposta; null usa o do intérprete. O espaço em tokens cresce junto.</param>
+        public async Task<Resposta> ResponderAsync(string fala, string direcao, Voz tom, Action<string> aoFalar, CancellationToken cancelar, int? maxFrases = null)
         {
             if (Interlocked.Exchange(ref _ocupada, 1) == 1) throw new InvalidOperationException("A IA ainda está respondendo.");
             try
             {
-                return await ResponderUmaVezAsync(fala, direcao, tom ?? _interprete.Voz, aoFalar, cancelar).ConfigureAwait(false);
+                return await ResponderUmaVezAsync(fala, direcao, tom ?? _interprete.Voz, aoFalar, maxFrases ?? _interprete.MaxFrases, cancelar).ConfigureAwait(false);
             }
             finally
             {
@@ -86,7 +87,7 @@ namespace TribunalZureta
             }
         }
 
-        private async Task<Resposta> ResponderUmaVezAsync(string fala, string direcao, Voz voz, Action<string> aoFalar, CancellationToken cancelar)
+        private async Task<Resposta> ResponderUmaVezAsync(string fala, string direcao, Voz voz, Action<string> aoFalar, int maxFrases, CancellationToken cancelar)
         {
             var pedido = MontarPedido(fala, direcao);
             var lembrado = MontarPedido(Encurtar(fala), direcao);
@@ -135,7 +136,7 @@ namespace TribunalZureta
                 void Aceitar(string frase)
                 {
                     if (aceitas == 0) frase = SemNomeNaFrente(frase);
-                    if (frase.Length == 0 || aceitas >= _interprete.MaxFrases || !PodeSerDita(frase)) return;
+                    if (frase.Length == 0 || aceitas >= maxFrases || !PodeSerDita(frase)) return;
                     falando = FalarDepoisDe(falando, frase, aceitas == 0 ? 0 : Locutor.PausaEntreFrases, tudo.Token);
                     aceitas++;
                 }
@@ -145,10 +146,10 @@ namespace TribunalZureta
                     for (var tentativa = 0; tentativa < Tentativas && aceitas == 0; tentativa++)
                     {
                         var separador = new SeparadorDeFrases();
-                        await _llm.GerarAsync(mensagens, OpcoesDaTentativa(tentativa), pedaco =>
+                        await _llm.GerarAsync(mensagens, OpcoesDaTentativa(tentativa, maxFrases), pedaco =>
                         {
                             foreach (var frase in separador.Juntar(pedaco)) Aceitar(frase);
-                            return aceitas < _interprete.MaxFrases;
+                            return aceitas < maxFrases;
                         }, tudo.Token).ConfigureAwait(false);
 
                         var resto = separador.Terminar();
@@ -190,12 +191,12 @@ namespace TribunalZureta
             else if (foiInterrompida) _semResposta = pedido;
         }
 
-        private OpcoesDeGeracao OpcoesDaTentativa(int tentativa)
+        private OpcoesDeGeracao OpcoesDaTentativa(int tentativa, int maxFrases)
         {
             var g = _interprete.Geracao;
             return new OpcoesDeGeracao
             {
-                Temperatura = g.Temperatura, TopP = g.TopP, MaxTokens = g.MaxTokens, Gramatica = g.Gramatica,
+                Temperatura = g.Temperatura, TopP = g.TopP, MaxTokens = g.MaxTokens * Math.Max(maxFrases, _interprete.MaxFrases) / _interprete.MaxFrases, Gramatica = g.Gramatica,
                 Semente = g.Semente + tentativa
             };
         }
