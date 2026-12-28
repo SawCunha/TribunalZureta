@@ -66,6 +66,15 @@ namespace TribunalZureta
             if (_tempo >= (_inicios[_pagina + 1] - _inicios[_pagina]) * _porLetra) Virar(_pagina + 1);
         }
 
+        /// <summary>Quem lê mais depressa passa a página antes do tempo.</summary>
+        /// <returns>False se a última já está na tela.</returns>
+        public bool VirarPagina()
+        {
+            if (_inicios == null || _pagina + 1 >= _inicios.Count) return false;
+            Virar(_pagina + 1);
+            return true;
+        }
+
         private void Virar(int pagina)
         {
             if (pagina != _pagina) _tempo = 0f;

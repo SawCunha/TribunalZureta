@@ -25,6 +25,12 @@ namespace TribunalZureta
         /// <summary>O juiz sorteado para o recurso, ou null se não houve.</summary>
         public string JuizDoRecursoId { get; set; }
         public Veredito Veredito { get; set; }
+
+        /// <summary>A pena exata da última sentença, para o juiz lembrar.</summary>
+        public Pena? Pena { get; set; }
+
+        /// <summary>A que o primeiro juiz deu, ou null se não houve recurso.</summary>
+        public Pena? PenaAntesDoRecurso { get; set; }
         public int ProvasFalsasDerrubadas { get; set; }
         public int SubornosAceitos { get; set; }
         public int SubornosRecusados { get; set; }

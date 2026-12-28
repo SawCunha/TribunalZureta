@@ -397,7 +397,9 @@ namespace TribunalZureta
             _infracao.style.display = DisplayStyle.None;
             _comandos.SetEnabled(true);
             Acoes.Retomar();
-            FocarSemSom(_antesDoLivro);
+            // Pular pode ter saído da tela com o livro aberto.
+            var sumiu = _antesDoLivro is VisualElement e && e.style.display == DisplayStyle.None;
+            FocarSemSom(sumiu ? Acoes.Primeira ?? _antesDoLivro : _antesDoLivro);
         }
 
         // ---- Animação ----

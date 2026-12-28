@@ -12,7 +12,7 @@ namespace TribunalZureta
     /// Quem chama segue <see cref="Julgamento.Fase"/> e mostra eventos, pena e textos do narrador; aqui não há tela.
     /// Uma chamada por vez. Se uma for cancelada ou falhar antes de a fala valer, o julgamento não muda.
     /// </summary>
-    public sealed class SessaoDoTribunal
+    public sealed partial class SessaoDoTribunal
     {
         private const int TentativasDeRegra = 4;
         private const double RegraRepetida = 0.6;
@@ -78,7 +78,7 @@ namespace TribunalZureta
 
         /// <summary>O juiz lê a acusação e faz a primeira pergunta. O bordão de abertura e a narração vêm antes. Se ele inverteu as fases, já pede a defesa final.</summary>
         public Task<Resposta> AbrirAsync(Action<string> aoFalar, CancellationToken cancelar) =>
-            MomentoAsync(Julgamento.Troca == TrocaDeFase.DefesaPrimeiro ? Momento.DefesaPrimeiro : Momento.Abertura, aoFalar, cancelar);
+            SaudarAsync(Julgamento.Troca == TrocaDeFase.DefesaPrimeiro ? Momento.DefesaPrimeiro : Momento.Abertura, aoFalar, cancelar);
 
         /// <summary>Com as fases invertidas, a defesa final acabou e o interrogatório começa agora.</summary>
         public Task<Resposta> ComecarPerguntasAsync(Action<string> aoFalar, CancellationToken cancelar) => MomentoAsync(Momento.PerguntasDepois, aoFalar, cancelar);
@@ -169,7 +169,7 @@ namespace TribunalZureta
 
         /// <summary>O juiz comenta a pena, que a tela já mostrou. O bordão de sentença vem depois.</summary>
         public Task<Resposta> ComentarSentencaAsync(Action<string> aoFalar, CancellationToken cancelar) =>
-            MomentoAsync(Momento.Sentenca, aoFalar, cancelar, ("pena", _causa.Preencher(_causa.Textos.Penas[Julgamento.Pena.Value])));
+            DizerAsync(null, _causa.Preencher(_causa.Textos.Momentos[Momento.Sentenca.ToString()], ("pena", _causa.Preencher(_causa.Textos.Penas[Julgamento.Pena.Value]))) + Citacao(), aoFalar, cancelar);
 
         /// <summary>Leva a causa a outro juiz.</summary>
         /// <returns>O resumo que o narrador lê antes de o novo juiz falar.</returns>
@@ -187,7 +187,7 @@ namespace TribunalZureta
 
         /// <summary>O novo juiz, depois do bordão dele, comenta a sentença do colega.</summary>
         public Task<Resposta> AssumirRecursoAsync(Action<string> aoFalar, CancellationToken cancelar) =>
-            MomentoAsync(Momento.AssumirRecurso, aoFalar, cancelar, ("anterior", _fichaDe(Julgamento.JuizAnterior.Id).Nome));
+            SaudarAsync(Momento.AssumirRecurso, aoFalar, cancelar, ("anterior", _fichaDe(Julgamento.JuizAnterior.Id).Nome));
 
         /// <summary>Uma tentativa na Pena Suprema.</summary>
         public async Task<RespostaADesculpa> PedirDesculpaAsync(string fala, Action<string> aoFalar, CancellationToken cancelar)

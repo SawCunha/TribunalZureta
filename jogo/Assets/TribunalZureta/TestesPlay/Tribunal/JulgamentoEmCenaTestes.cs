@@ -607,7 +607,8 @@ namespace TribunalZureta.Testes
             {
                 if (Texto("legenda-quem") != "Depoimento: o cone")
                 {
-                    Assert.IsFalse(Visivel("pular"), "Só o depoimento pode ser pulado.");
+                    // O estilo escrito vale na hora; o calculado, só no quadro seguinte.
+                    if (QuemLe("partida.narrador")) Assert.IsTrue(Peca("pular").style.display == DisplayStyle.None, "Do narrador, só o depoimento pode ser pulado.");
                     return;
                 }
                 if (pulou || !Visivel("pular")) return;

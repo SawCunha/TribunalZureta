@@ -57,6 +57,7 @@ namespace TribunalZureta
         private readonly List<Mensagem> _historico = new List<Mensagem>();
         private string _semResposta;
         private int _ocupada;
+        private volatile FalaPulavel _falaDeAgora;
 
         /// <param name="locutor">Null para jogar só com texto.</param>
         public Conversa(ILinguagem llm, Interprete interprete, Locutor locutor = null)
@@ -70,6 +71,9 @@ namespace TribunalZureta
 
         /// <summary>Lembra uma conversa guardada, antes da primeira fala.</summary>
         public void Lembrar(IEnumerable<Mensagem> historico) => _historico.AddRange(historico);
+
+        /// <summary>Cala a voz e mostra já o texto desta resposta. A LLM continua escrevendo, e o histórico fica inteiro. Entre respostas, não faz nada.</summary>
+        public void Pular() => _falaDeAgora?.Pular();
 
         /// <param name="fala">O que o jogador disse, por voz ou texto. Null quando a IA fala primeiro.</param>
         /// <param name="direcao">Ordem do jogo para esta fala: fase, emoção, o que revelar. O jogador não vê.</param>
@@ -105,6 +109,8 @@ namespace TribunalZureta
             var falando = Task.CompletedTask;
             // Sem voz, as frases saem da thread da rede; a tela só pode ser mexida na principal.
             var contexto = SynchronizationContext.Current;
+            var pulavel = new FalaPulavel(_locutor);
+            _falaDeAgora = pulavel;
 
             void Mostrar(string frase)
             {
@@ -127,7 +133,7 @@ namespace TribunalZureta
                 void MostrarUmaVez() { if (Interlocked.Exchange(ref mostrada, 1) == 0) Mostrar(frase); }
                 try
                 {
-                    await _locutor.DizerAsync(frase, voz, pausa, MostrarUmaVez, parar).ConfigureAwait(false);
+                    await pulavel.DizerAsync(frase, voz, pausa, MostrarUmaVez, parar).ConfigureAwait(false);
                 }
                 catch (Exception e) when (!(e is OperationCanceledException))
                 {
@@ -138,6 +144,7 @@ namespace TribunalZureta
                 }
             }
 
+            using (pulavel)
             using (var tudo = CancellationTokenSource.CreateLinkedTokenSource(cancelar))
             {
                 void Aceitar(string frase)

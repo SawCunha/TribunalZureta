@@ -17,7 +17,7 @@ namespace TribunalZureta
         private Conversa NovaConversa(Interprete interprete)
         {
             _interprete = interprete;
-            return new Conversa(_motor.Llm, interprete, _motor.Locutor);
+            return _conversa = new Conversa(_motor.Llm, interprete, _motor.Locutor);
         }
 
         /// <summary>Antes do julgamento: quem deixou o volume ligado e ficou sem voz escolhe entre tentar de novo e jogar lendo.</summary>

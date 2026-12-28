@@ -508,6 +508,8 @@ namespace TribunalZureta
                 JuizDoRecursoId = JuizAnterior == null ? null : Juiz.Id,
                 Veredito = Pena == TribunalZureta.Pena.Absolvido ? Veredito.Absolvido
                     : Pena == TribunalZureta.Pena.Suprema ? Veredito.PenaSuprema : Veredito.Condenado,
+                Pena = Pena,
+                PenaAntesDoRecurso = PenaAntesDoRecurso,
                 ProvasFalsasDerrubadas = _provasFalsas,
                 SubornosAceitos = _subornosAceitos,
                 SubornosRecusados = _subornosRecusados,

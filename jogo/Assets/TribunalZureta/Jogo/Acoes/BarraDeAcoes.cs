@@ -58,6 +58,9 @@ namespace TribunalZureta
             _fichas[(int)acao].Corpo.style.display = visivel ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
+        /// <summary>True recusa o clique ou o confirmar numa ficha. Os botões rápidos não passam por aqui. Null aceita todos.</summary>
+        public Func<bool> IgnorarToque { get; set; }
+
         /// <summary>Nenhuma ação vale até <see cref="Retomar"/>.</summary>
         /// <param name="menos">A única que continua valendo, como a que fecha o que ela mesma abriu.</param>
         public void Suspender(AcaoRapida? menos = null)
@@ -135,7 +138,7 @@ namespace TribunalZureta
             var nome = acao.ToString().ToLowerInvariant();
             var corpo = new Button { name = "acao-" + nome };
             corpo.AddToClassList("ficha");
-            corpo.clicked += () => Acionar(acao);
+            corpo.clicked += () => { if (IgnorarToque?.Invoke() != true) Acionar(acao); };
 
             var desenho = new VisualElement { pickingMode = PickingMode.Ignore };
             desenho.AddToClassList("ficha-desenho");

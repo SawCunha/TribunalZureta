@@ -292,7 +292,7 @@ namespace TribunalZureta
             SomarFeitos(e, r, absolvido, venceu);
             // No recurso, o primeiro juiz condenou e o segundo só foi emprestado.
             SomarPlacar(e.Oponentes, r.OponenteId, absolvido && r.JuizDoRecursoId == null);
-            _dados.Historico.Add(new Registro { Data = Agora(), Papel = r.Papel, CasoId = r.CasoId, OponenteId = r.OponenteId, JuizDoRecursoId = r.JuizDoRecursoId, Veredito = r.Veredito });
+            _dados.Historico.Add(new Registro { Data = Agora(), Papel = r.Papel, CasoId = r.CasoId, OponenteId = r.OponenteId, JuizDoRecursoId = r.JuizDoRecursoId, Veredito = r.Veredito, Pena = r.Pena, PenaAntesDoRecurso = r.PenaAntesDoRecurso });
             _dados.UltimoJulgamentoId = r.Id;
             if (r.Papel == Papel.Bandido) EncerrarGuia(); // o guia é só da primeira partida, mesmo que falte algum aviso
         }
