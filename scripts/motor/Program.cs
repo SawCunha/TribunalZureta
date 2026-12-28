@@ -100,9 +100,12 @@ internal static class Program
         /// <summary>Ver Voz.AlturaFixa. Zero só mede a altura natural de cada frase, sem gravar.</summary>
         public float? AlturaFixa { get; set; }
         public bool AoVivo { get; set; }
+        /// <summary>Sem ele, vale o de --idioma.</summary>
+        [JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        public Idioma? Idioma { get; set; }
     }
 
-    /// <summary>Grava cada fala como o jogo falaria, com o que o ouvido entendeu em um .json ao lado; vazio se não saiu som.</summary>
+    /// <summary>Grava cada fala como o jogo falaria, com o que o ouvido entendeu, a altura e o volume em um .json ao lado; vazio se não saiu som.</summary>
     private static async Task Falar(ArquivosDeIA arquivos, Idioma idioma, string lista, string pasta)
     {
         var falas = JsonConvert.DeserializeObject<List<Fala>>(File.ReadAllText(lista));
@@ -116,7 +119,8 @@ internal static class Program
             var locutor = new Locutor(voz, saida);
             foreach (var fala in falas)
             {
-                var timbre = new Voz(arquivos.VozDeTeste(fala.Timbre), idioma, fala.Tom, fala.Semente, fala.Disfarcada, fala.AlturaFixa, fala.AoVivo);
+                var doTexto = fala.Idioma ?? idioma;
+                var timbre = new Voz(arquivos.VozDeTeste(fala.Timbre), doTexto, fala.Tom, fala.Semente, fala.Disfarcada, fala.AlturaFixa, fala.AoVivo);
                 if (fala.AlturaFixa == 0f)
                 {
                     var alturas = new List<float>();
@@ -141,12 +145,12 @@ internal static class Program
                 var entendido = "";
                 saida.Salvar(Path.Combine(pasta, fala.Arquivo + ".wav"));
                 if (erro == "")
-                    using (var escuta = ouvido.Escutar(idioma))
+                    using (var escuta = ouvido.Escutar(doTexto))
                     {
                         escuta.Receber(saida.Em16k().Concat(new float[16000]).ToArray());
                         entendido = await escuta.TerminarAsync(CancellationToken.None);
                     }
-                File.WriteAllText(Path.Combine(pasta, fala.Arquivo + ".json"), JsonConvert.SerializeObject(new { pedido = fala, entendido }));
+                File.WriteAllText(Path.Combine(pasta, fala.Arquivo + ".json"), JsonConvert.SerializeObject(new { pedido = fala, entendido, altura = saida.Altura, volume = saida.Volume, segundos = saida.Segundos }));
                 Console.WriteLine($"{fala.Arquivo} ({saida.Segundos:0.0} s, começou em {(saida.PrimeiroSom - inicio).TotalSeconds:0.00} s): {(erro == "" ? entendido : "ERRO: " + erro)}");
             }
         }
@@ -289,6 +293,8 @@ internal static class Program
 
         public TimeSpan PrimeiroSom { get; private set; }
         public double Segundos => _som.Count / (double)Taxa;
+        public float Altura => MedidorDeVoz.Altura(_som.ToArray(), _som.Count, Taxa);
+        public float Volume => MedidorDeVoz.Volume(_som.ToArray(), _som.Count);
 
         public void Zerar() { _som.Clear(); PrimeiroSom = default; }
 

@@ -11,7 +11,7 @@ namespace TribunalZureta
         /// <summary>Altura do timbre em Hz, para quem lê textos longos soar sempre igual; ver <see cref="TribunalZureta.Voz.AlturaFixa"/>.</summary>
         public float? Altura { get; set; }
 
-        /// <summary>Quem fala no lugar deste em outro idioma, para o sotaque ser do país.</summary>
+        /// <summary>Quem fala no lugar deste em outro idioma, para o sotaque ser do país. O tom que ele não disser é o de sempre.</summary>
         public Dictionary<Idioma, Ator> Nativos { get; set; }
 
         /// <summary>O jeito de falar: controles do ZONOS3 somados ao timbre.</summary>
@@ -25,7 +25,11 @@ namespace TribunalZureta
         public string Agrada { get; set; }
         public string Irrita { get; set; }
 
-        public Ator Em(Idioma idioma) => Nativos != null && Nativos.TryGetValue(idioma, out var nativo) ? nativo : this;
+        public Ator Em(Idioma idioma) => Nativos == null || !Nativos.TryGetValue(idioma, out var nativo) ? this : new Ator
+        {
+            Voz = nativo.Voz, Altura = nativo.Altura, AlturaSobPressao = nativo.AlturaSobPressao,
+            Tom = nativo.Tom ?? Tom, Pressao = nativo.Pressao ?? Pressao, Agrada = Agrada, Irrita = Irrita
+        };
 
         /// <param name="arquivo">Caminho do timbre <see cref="Voz"/>.</param>
         /// <param name="aoVivo">Para a conversa; em texto pronto, a voz fica mais firme sem isto.</param>
