@@ -482,6 +482,10 @@ namespace TribunalZureta.Testes
                 (NavigationMoveEvent.Direction.Down, "idioma", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "resposta", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "registro", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "abrir-registros", "painel-jogo"), (NavigationMoveEvent.Direction.Down, "botoes-da-partida", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Right, "rever-guia", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "abrir-registros", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Down, "botoes-da-partida", "painel-jogo"), (NavigationMoveEvent.Direction.Right, "rever-guia", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Right, "rever-guia", "painel-jogo"), (NavigationMoveEvent.Direction.Left, "botoes-da-partida", "painel-jogo"),
+                (NavigationMoveEvent.Direction.Right, "rever-guia", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Down, "opcoes-voltar", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "botoes-da-partida", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Up, "abrir-registros", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "registro", "painel-jogo"),
                 (NavigationMoveEvent.Direction.Up, "palavrao", "painel-jogo"), (NavigationMoveEvent.Direction.Up, "resposta", "painel-jogo"),
@@ -522,6 +526,39 @@ namespace TribunalZureta.Testes
                     });
                 }
             }
+        }
+
+        [UnityTest]
+        public IEnumerator ReverDicas_EsvaziaOGuiaDoSave_EAvisaPorCimaDasOpcoes([Values] bool comSave)
+        {
+            if (comSave)
+            {
+                ServicoPerfil.Abrir(1).EncerrarGuia();
+                Assert.IsTrue(ServicoPerfil.Atual.Salvar(out var erro), erro);
+            }
+            _menu.TerminarAbertura();
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Apertar("opcoes");
+            yield return Apertar("aba-jogo");
+            Botao("rever-guia").Focus();
+            foreach (var idioma in Textos.Idiomas)
+            {
+                Opcoes.Idioma = idioma;
+                _menu.SendMessage("Traduzir");
+                yield return Apertar("rever-guia");
+                Assert.IsTrue(AvisoAberto);
+                Assert.AreSame(Botao("voltar"), Foco);
+                var palco = _menu.Tela.Q("palco");
+                Assert.Greater(palco.IndexOf(_menu.Tela.Q("aviso")), palco.IndexOf(_menu.Tela.Q("tela-opcoes")), "O aviso ficou atrás das opções.");
+                var texto = _menu.Tela.Q<Label>("aviso-texto");
+                Assert.AreEqual(Textos.De("opcoes.guia.pronto", idioma), texto.text);
+                Assert.LessOrEqual(texto.MeasureTextSize(texto.text, texto.contentRect.width, VisualElement.MeasureMode.Exactly, 0f, VisualElement.MeasureMode.Undefined).y, texto.contentRect.height + 1f, idioma);
+                yield return Apertar("voltar");
+                Assert.IsFalse(AvisoAberto);
+                Assert.AreSame(Botao("rever-guia"), Foco);
+            }
+            Assert.AreEqual(comSave ? EstadoCarga.Carregado : EstadoCarga.Novo, ServicoPerfil.Resumir(1).Estado, "Rever as dicas não pode criar um save.");
+            foreach (var aviso in GuiaDaPartida.Avisos) Assert.IsFalse(ServicoPerfil.Abrir(1).ViuAviso(aviso), aviso);
         }
 
         [UnityTest]

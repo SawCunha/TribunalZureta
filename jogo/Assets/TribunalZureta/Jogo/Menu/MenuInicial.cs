@@ -174,6 +174,11 @@ namespace TribunalZureta
             _escolhaDeBotoes = new TelaDeBotoes(_botoesDaPartida, () => _efeitos.PlayOneShot(somDeFoco));
             Traduzir();
             _controlesDeOpcoes = new TelaDeOpcoes(_opcoes, AoMudarSom, AoMudarIdioma, () => PrepararIA());
+            LinhaDoGuia.Ligar(_opcoes, () => PerfilEmUso, (titulo, texto, origem) =>
+            {
+                _aviso.PlaceInFront(_opcoes);
+                AbrirAviso(titulo, texto, origem);
+            });
             _testeDeSom?.Dispose(); // a tela foi recriada
             _testeDeSom = new TesteDeSom(_teste, new TesteDeSom.Lugar
             {

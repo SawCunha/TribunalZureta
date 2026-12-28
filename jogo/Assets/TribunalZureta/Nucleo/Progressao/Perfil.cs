@@ -140,6 +140,18 @@ namespace TribunalZureta
             if (ouvidos.Count >= DepoimentoOculto.Todos.Count) ouvidos.Clear();
         }
 
+        /// <summary>Já viu ou pulou este aviso da partida guiada. Os ids estão em <see cref="GuiaDaPartida"/>.</summary>
+        public bool ViuAviso(string aviso) => _dados.GuiaVisto.Contains(aviso);
+
+        /// <summary>Chame <see cref="Salvar"/> depois, como nos dois seguintes.</summary>
+        public void AnotarAviso(string aviso) => _dados.GuiaVisto.Add(aviso);
+
+        /// <summary>O jogador pulou o guia, ou já terminou um julgamento: nenhum aviso aparece mais.</summary>
+        public void EncerrarGuia() => _dados.GuiaVisto.UnionWith(GuiaDaPartida.Avisos);
+
+        /// <summary>Os avisos voltam a aparecer, até o fim do próximo julgamento.</summary>
+        public void ReverGuia() => _dados.GuiaVisto.Clear();
+
         /// <summary>O julgamento deixado pela metade neste caso, ou null.</summary>
         public PartidaSalva Andamento(string casoId) => _dados.Andamentos.TryGetValue(casoId, out var partida) ? partida : null;
 
@@ -232,6 +244,7 @@ namespace TribunalZureta
             SomarPlacar(e.Oponentes, r.OponenteId, absolvido && r.JuizDoRecursoId == null);
             _dados.Historico.Add(new Registro { Data = Agora(), Papel = r.Papel, CasoId = r.CasoId, OponenteId = r.OponenteId, JuizDoRecursoId = r.JuizDoRecursoId, Veredito = r.Veredito });
             _dados.UltimoJulgamentoId = r.Id;
+            if (r.Papel == Papel.Bandido) EncerrarGuia(); // o guia é só da primeira partida, mesmo que falte algum aviso
         }
 
         private static void SomarPlacar(Dictionary<string, Placar> placares, string id, bool absolvido)

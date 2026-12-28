@@ -384,6 +384,7 @@ namespace TribunalZureta
 
         private async Task RodadaAsync()
         {
+            await GuiarAsync();
             var fala = await EsperarFalaAsync(true);
             if (fala == null) return; // a paciência acabou enquanto o réu não respondia
             await JuizAsync((dizer, sinal) =>
@@ -403,6 +404,7 @@ namespace TribunalZureta
             });
             _sessao.Tom = null;
             if (J.PodeInventarRegra) await JuizAsync(_sessao.InventarRegraAsync);
+            await GuiarAsync(); // a paciência pode ter caído agora
         }
 
         /// <summary>O narrador avisa que a ordem mudou de propósito, antes de o juiz dar o motivo dele.</summary>
@@ -438,6 +440,7 @@ namespace TribunalZureta
         /// <summary>Deixa a prova ou o depoimento à mão do jogador, na barra de ações.</summary>
         private void Arquivar(EventoDoRoteiro evento)
         {
+            _guia.Mostrou(evento.Tipo);
             if (evento.Tipo == TipoDeEvento.Prova)
             {
                 var prova = _caso.ProvaDe(evento);
@@ -608,6 +611,7 @@ namespace TribunalZureta
                     _consultou = false;
                     calado = 0f;
                     if (J.Fase != fase) return null;
+                    await GuiarAsync();
                     AbrirVez();
                 }
             }
