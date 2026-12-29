@@ -1,0 +1,25 @@
+# Configuração do projeto. Vale para todos e vai no git.
+# O que é de cada pessoa fica em config.user.toml, que vence este arquivo.
+
+[core]
+document_output_language = "Português (Brasil)"  # idioma dos arquivos em docs/
+
+[code]
+identifier_language = "English"  # nomes de classes, métodos e variáveis
+comment_language = "English"  # comentários no código
+test_language = "English"  # nomes e mensagens dos testes
+diagram_language = "English"  # textos dentro dos diagramas
+commit_language = "English"  # mensagens de commit
+game_text_language = "project"  # textos que o jogador lê. project segue os idiomas do próprio jogo
+comments = "why"  # none, why (só o motivo que o código não mostra) ou all-public
+diagrams = "systems"  # none, systems (quando há sistema ou fluxo novo) ou always
+
+[team]
+max_programmers = 4  # quantos programam ao mesmo tempo, de 1 a 4
+review_rounds = 3  # idas e voltas com o revisor antes de rever o plano
+test_rounds = 3  # rodadas de teste seguidas sem passar antes de parar e perguntar, de 1 a 10
+lean_code = true  # usa a parceira ponytail, se instalada
+
+[skills]
+list = "short"  # short gasta menos tokens; full mostra a descrição inteira. Depois de mudar, rode o instalador
+partners = "latest"  # skills de outros autores: latest pega a última publicada; checked, a que foi conferida

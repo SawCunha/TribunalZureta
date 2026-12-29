@@ -35,5 +35,9 @@ Thumbs.db
 .idea/
 
 # Skills de jogo: refaça com o instalador
-.skills-jogo/biblioteca/
 .skills-jogo/anterior/
+
+# Skills de jogo: refaça com o instalador
+.skills-jogo/previous/
+.skills-jogo/evidence/
+.skills-jogo/config.user.toml
