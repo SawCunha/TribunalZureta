@@ -45,7 +45,7 @@ Arte e som do menu são gerados por script; edite o script, não o arquivo expor
 
 Código em `jogo/Assets/TribunalZureta/`: `Nucleo/` é C# puro, sem `UnityEngine`; `Jogo/` liga o núcleo à Unity; `Testes/` são testes EditMode e `TestesPlay/`, PlayMode (`-testPlatform PlayMode`). Crie, mova e apague arquivos junto com o `.meta`. Nenhum `.cs` fica solto na raiz dessas pastas: cada um vai na subpasta do assunto (`Progressao/`, `Conteudo/`, `Julgamento/`, `Conversa/`, `Voz/`, `Comum/`...), e os testes repetem a mesma divisão.
 
-Cada caso e cada personagem tem a sua pasta, com o id dele, em `docs/`, `arte/` e `Resources/`. A história do juiz, contada na primeira absolvição, fica em `Resources/Personagens/<id>/historia.json` e aparece por `Jogo/Historia/QuadroDaHistoria.cs`. Em `docs/`, as regras do jogo ficam em `jogo/` e a parte técnica, em `tecnico/`; em `scripts/testes-ia/`, os testes da IA e o protótipo por texto.
+Cada caso e cada personagem tem a sua pasta, com o id dele, em `docs/`, `arte/` e `Resources/`. A história do juiz, contada na primeira absolvição, fica em `Resources/Personagens/<id>/historia.json` e aparece por `Jogo/Historia/QuadroDaHistoria.cs`. Em `docs/`, as regras do jogo ficam em `jogo/` e a parte técnica, em `technical/`; em `scripts/testes-ia/`, os testes da IA e o protótipo por texto.
 
 Os textos dos casos vêm de `docs/casos/<id>/pt-BR.md`: e das traduções ao lado (`en.md`, `es-419.md`, `es-ES.md`; guia em `docs/casos/traducao.md`): edite lá e rode `python3 scripts/gerar-casos.py`, nunca o `texto-<idioma>.json` de `Resources/Casos/<id>/`. No código, `TextosDoCaso`.
 
@@ -59,9 +59,9 @@ As regras do julgamento ficam em `Nucleo/Julgamento/` e os números de equilíbr
 
 `Nucleo/Tela/` decide a resolução e o modo de tela, e `Jogo/Tela/` os aplica; no editor e em batch, a tela é simulada. O que depende do monitor é refeito em `RitmoDeQuadros.Recalcular`.
 
-O motor de IA (LLM, voz e ouvido) está pronto e testado no Linux; leia `docs/tecnico/motor.md` antes de usá-lo ou mudá-lo. `Motor/` também é C# puro: abre os servidores locais e o sherpa-onnx de `Plugins/`; a conversa fica em `Nucleo/Conversa/` e a ligação com a cena, em `Jogo/Voz/`. `dotnet run --project scripts/motor` testa tudo com os modelos de verdade, mesmo com o editor aberto.
+O motor de IA (LLM, voz e ouvido) está pronto e testado no Linux; leia `docs/technical/motor.md` antes de usá-lo ou mudá-lo. `Motor/` também é C# puro: abre os servidores locais e o sherpa-onnx de `Plugins/`; a conversa fica em `Nucleo/Conversa/` e a ligação com a cena, em `Jogo/Voz/`. `dotnet run --project scripts/motor` testa tudo com os modelos de verdade, mesmo com o editor aberto.
 
-Build de Linux e Windows: `python3 scripts/build.py`, em `dist/`, mesmo com o editor aberto; faz tudo, do download das IAs ao pacote, sem rodar testes (`--sem-ias` gera só o jogo; o do Windows sai com instalador, e completo só num Windows); no GitHub, `.github/workflows/compilar.yml`. Ver `docs/tecnico/compilar.md`.
+Build de Linux e Windows: `python3 scripts/build.py`, em `dist/`, mesmo com o editor aberto; faz tudo, do download das IAs ao pacote, sem rodar testes (`--sem-ias` gera só o jogo; o do Windows sai com instalador, e completo só num Windows); no GitHub, `.github/workflows/compilar.yml`. Ver `docs/technical/compilar.md`.
 
 Testes, a partir da raiz do repositório e com o editor fechado neste projeto (cerca de 1 minuto):
 
@@ -77,7 +77,7 @@ Use sempre o caminho absoluto: com o relativo, numa cópia do repositório, a Un
 
 Os testes PlayMode rodam mudos e sem carregar as IAs no menu, por causa de `TestesPlay/Comum/SemSom.cs`; não ligue o som neles.
 
-Antes de escrever código, leia `docs/tecnico/padroes-codigo.md` (padrões de C#/Unity e desempenho).
+Antes de escrever código, leia `docs/technical/padroes-codigo.md` (padrões de C#/Unity e desempenho).
 
 Decidido pelo usuário:
 
@@ -96,7 +96,7 @@ Decidido pelo usuário:
 - Palavrão da IA depende de um filtro que o jogador liga ou desliga (regra em `docs/jogo/tribunal.md`). O filtro fica no código do jogo, pois a instrução no prompt falhou nos testes
 - Sotaque do país de cada idioma (PT-BR sempre brasileiro); Juiz sempre culto, Bandido culto ou com gírias
 
-O ponto em que o trabalho parou, as pendências e as etapas estão em `docs/plano.md` (ler primeiro); resultados dos testes da IA em `docs/tecnico/testes-ia.md`; requisitos do PC em `docs/tecnico/requisitos.md`; regras dos personagens da IA em `docs/personagens/indice.md` (fichas em `docs/personagens/<id>/ficha.md`; construídos com o usuário; sugerir nomes, mas só usar os que ele aprovar; guia para novos juízes em `docs/personagens/modelo.md`); regras do tribunal em `docs/jogo/tribunal.md`; crimes e penas em `docs/jogo/crimes.md`; os 69 artigos do regulamento em `docs/jogo/regulamento.md`; casos em `docs/casos/` (guia em `modelo.md`, arquivo para copiar em `em-branco.md`, andamento em `indice.md`). `scripts/instalar.sh` instala tudo no Ubuntu; `sistema` ou `ia` como argumento instala só essa parte, e o script pode ser rodado de novo. Modelos e llama.cpp ficam fora do repositório, em `~/.local/share/tribunal-zureta/`.
+O ponto em que o trabalho parou, as pendências e as etapas estão em `docs/plano.md` (ler primeiro); resultados dos testes da IA em `docs/technical/testes-ia.md`; requisitos do PC em `docs/technical/requisitos.md`; regras dos personagens da IA em `docs/personagens/indice.md` (fichas em `docs/personagens/<id>/ficha.md`; construídos com o usuário; sugerir nomes, mas só usar os que ele aprovar; guia para novos juízes em `docs/personagens/modelo.md`); regras do tribunal em `docs/jogo/tribunal.md`; crimes e penas em `docs/jogo/crimes.md`; os 69 artigos do regulamento em `docs/jogo/regulamento.md`; casos em `docs/casos/` (guia em `modelo.md`, arquivo para copiar em `em-branco.md`, andamento em `indice.md`). `scripts/instalar.sh` instala tudo no Ubuntu; `sistema` ou `ia` como argumento instala só essa parte, e o script pode ser rodado de novo. Modelos e llama.cpp ficam fora do repositório, em `~/.local/share/tribunal-zureta/`.
 
 ## Skills
 

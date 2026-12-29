@@ -16,7 +16,7 @@ Nada no momento.
 
 Adiado pelo usuário para depois da primeira versão:
 - Jogador no papel de Juiz (medidor de suspeita e conquistas)
-- Modo leve para placas mais fracas, como a RX 580 8 GB (`docs/tecnico/requisitos.md`)
+- Modo leve para placas mais fracas, como a RX 580 8 GB (`docs/technical/requisitos.md`)
 
 O caso criado pela IA entrou na 1.1.0: item 17 de [plano-1.1.0.md](plano-1.1.0.md), que substitui a seção "No radar", abaixo
 
@@ -31,7 +31,7 @@ O caso criado pela IA entrou na 1.1.0: item 17 de [plano-1.1.0.md](plano-1.1.0.m
 
 **Para fazer no código**
 - [ ] Reconhecer melhor quem quebra uma regra inventada: a IA acerta 29 de 37 frases e em 7 acusa sem razão, por isso a punição está desligada (`cobrancas` em 0)
-- [ ] Reações: elogio a uma peça (toga, balança) ainda vira ofensa em inglês e espanhol (em português, resolvido); a alternativa "linhas e exemplos" melhora os juízes novos, mas piora o Incisório (`docs/tecnico/testes-ia.md`)
+- [ ] Reações: elogio a uma peça (toga, balança) ainda vira ofensa em inglês e espanhol (em português, resolvido); a alternativa "linhas e exemplos" melhora os juízes novos, mas piora o Incisório (`docs/technical/testes-ia.md`)
 - [ ] Artigo 42 citado demais nos improvisos; "artigo oitenta" confundido com artigo real
 - [ ] Rimálio quase não rima e Dubitônio hesita pouco
 - [ ] Vozes nativas dos juízes em inglês e espanhol
@@ -94,7 +94,7 @@ Ideia do usuário (27/12/2026): um modo em que a IA cria o caso inteiro sozinha.
 - [x] Julgamento em inglês e nos dois espanhóis
 - [x] Juiz que muda a ordem das fases e inventa regras, com os detalhes aprovados
 - [x] `scripts/build.py`: do download das IAs ao pacote, no Linux e no Windows, este sem teste num Windows
-- [x] Pacote com todas as IAs e licenças, e instalador para Windows, este sem teste num Windows (`docs/tecnico/compilar.md`)
+- [x] Pacote com todas as IAs e licenças, e instalador para Windows, este sem teste num Windows (`docs/technical/compilar.md`)
 - [x] Ícone do jogo
 - [x] Partida completa: narração, eventos, defesa por texto, painel do juiz, sentença, recurso, Pena Suprema e resultado
 - [x] Regras do julgamento em C# (`Nucleo/Julgamento/`); ver "No código" em `docs/jogo/tribunal.md`
@@ -130,7 +130,7 @@ Ideia do usuário (27/12/2026): um modo em que a IA cria o caso inteiro sozinha.
 - [x] Narrador em inglês (Savannah) e espanhol (Ximena), vozes femininas escolhidas pelo usuário e ligadas em `atores.json`
 - [x] Sotaque brasileiro aprovado
 
-**IA e testes** (`docs/tecnico/motor.md` e `docs/tecnico/testes-ia.md`)
+**IA e testes** (`docs/technical/motor.md` e `docs/technical/testes-ia.md`)
 - [x] Frases de uma ou duas palavras na voz: 104 de 120 certas, contra 56 antes
 - [x] Dramélio já não insiste em "balde" e "pano": no máximo uma vez cada por partida de 33 falas
 - [x] Fala de 5 minutos por voz: texto pronto em 0,1 s ao terminar de falar, até 2,2% de palavras erradas
@@ -176,7 +176,7 @@ Ideia do usuário (27/12/2026): um modo em que a IA cria o caso inteiro sozinha.
 - **PC mínimo (decidido em 27/12/2026):** 8 GB de RAM e 8 GB de VRAM.
 - **Ouvir, na CPU:** sherpa-onnx 2.x com Silero (detecta o fim da fala) e Nemotron 3.5 para todos os PCs. Teste com 12 falas sintéticas, 4 threads: Nemotron 4% de erro, ~0,6 s por fala, 1,0 GB de RAM; Whisper small 5%, ~1,7 s, 0,9 GB (fica de reserva). Falta testar com microfone.
 - **Falar, na CPU:** ZONOS3-Mini. Medido: começa em ~0,2 s e usa 1,5 GB de RAM. Sotaque e vozes dos juízes aprovados. Supertonic 3 é a reserva leve, sem controle de emoção.
-- **Requisitos do PC:** ver `docs/tecnico/requisitos.md`. **Personagens da IA:** ver `docs/personagens/indice.md`.
+- **Requisitos do PC:** ver `docs/technical/requisitos.md`. **Personagens da IA:** ver `docs/personagens/indice.md`.
 - **Regras no código:** fatos do caso, provas, pontuação e veredito ficam no jogo; a LLM só interpreta e responde em JSON validado.
 
 ## Arte: o que usar da suíte ArtCraft

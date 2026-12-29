@@ -49,7 +49,7 @@ Na primeira versão, a IA faz só os juízes. Nos planos:
 | Placa de vídeo | 8 GB de VRAM, com Vulkan |
 | Espaço | 13 GB em SSD; 26 GB durante a instalação |
 
-O motor de IA só foi testado no Linux até agora. Detalhes em [docs/tecnico/requisitos.md](docs/tecnico/requisitos.md).
+O motor de IA só foi testado no Linux até agora. Detalhes em [docs/technical/requisitos.md](docs/technical/requisitos.md).
 
 ## Instalar (Ubuntu)
 
@@ -92,7 +92,7 @@ As vozes são geradas por IA, a partir das que vêm com o ZONOS3-Mini.
 dotnet run --project scripts/equilibrio
 ```
 
-**Gerar o jogo** para Linux e Windows, em `dist/` ([detalhes](docs/tecnico/compilar.md)):
+**Gerar o jogo** para Linux e Windows, em `dist/` ([detalhes](docs/technical/compilar.md)):
 
 ```bash
 python3 scripts/build.py                # no Linux: tudo, com as IAs (12,6 GB)
@@ -108,11 +108,11 @@ O pacote completo de Windows precisa ser gerado num Windows, por causa da voz; e
 |---|---|
 | `jogo/` | Projeto da Unity |
 | `arte/` | Scripts que geram a arte, a música e os efeitos, com uma pasta por caso e por personagem |
-| `docs/` | `jogo/` (regras), `casos/`, `personagens/`, `tecnico/` e o plano |
+| `docs/` | `jogo/` (regras), `casos/`, `personagens/`, `technical/` e o plano |
 | `scripts/` | Instalação, geração do jogo, protótipo por texto, testes da IA e simulador de equilíbrio |
 | `licencas/` | Licenças das IAs, bibliotecas e fontes |
 
-Comece por [docs/plano.md](docs/plano.md) para ver o que falta, [docs/jogo/tribunal.md](docs/jogo/tribunal.md) para as regras e [docs/tecnico/motor.md](docs/tecnico/motor.md) para a IA.
+Comece por [docs/plano.md](docs/plano.md) para ver o que falta, [docs/jogo/tribunal.md](docs/jogo/tribunal.md) para as regras e [docs/technical/motor.md](docs/technical/motor.md) para a IA.
 
 ## Licença
 

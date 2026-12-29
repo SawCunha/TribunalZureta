@@ -627,7 +627,7 @@ Falta:
 - [x] `Opcoes.cs`, `Menu.uxml` e `TelaDeOpcoes.cs`: a opção, com texto nos idiomas
 - [x] Se a taxa do monitor não puder ser lida, deixar o VSync desligado e manter o limite de 60
 - [x] `RitmoDeQuadrosTestes`: hoje exige `vSyncCount` 0; passar a testar ligado, desligado e a tabela acima
-- [x] Atualizar a decisão em `docs/tecnico/padroes-codigo.md` (seção 9) e no `CLAUDE.md`
+- [x] Atualizar a decisão em `docs/technical/padroes-codigo.md` (seção 9) e no `CLAUDE.md`
 
 **Pronto quando**
 - Num monitor de 60 Hz, a abertura passa sem cortes na imagem
@@ -763,7 +763,7 @@ O jogo divide a placa de vídeo com a LLM e a memória com a voz e o ouvido. Gan
 - [x] **Continuar carregando com o jogo em segundo plano.** `runInBackground` está desligado: quem troca de janela durante o carregamento para o jogo. Ligar só enquanto a IA carrega ou cria um caso
 - [x] **Parar de animar o que está coberto:** com livro, jornal ou placa na frente, congelar cenário e pecinhas
 - [x] **Limpar sobras do modelo da Unity:** `SampleScene`, `TutorialInfo`, `Readme.asset` e os pacotes que ninguém usa (navegação, visual scripting, tilemap...). Não muda os quadros; abre e compila mais rápido
-- [ ] Guardar os números de antes e depois em `docs/tecnico/desempenho.md`
+- [ ] Guardar os números de antes e depois em `docs/technical/desempenho.md`
 
 **30 quadros:** decidido pelo usuário em 28/12/2026 (item 28).
 
@@ -1230,7 +1230,7 @@ Saltos calculados pelas durações que estão no código, com a tela em 1920x108
 - [ ] Rever cortina, objeto caindo, carimbo e tremor em 30; se algum ficar duro, alongar um pouco a duração
 - [x] Vídeo da abertura: é de 60 quadros; exportar em 30 por `arte/abertura/animar_abertura.py` e conferir o som
 - [ ] Conferir botões, digitação e controle: nenhum toque rápido pode se perder
-- [x] Atualizar a decisão de 60 quadros no `CLAUDE.md` e em `docs/tecnico/padroes-codigo.md` (seção 9)
+- [x] Atualizar a decisão de 60 quadros no `CLAUDE.md` e em `docs/technical/padroes-codigo.md` (seção 9)
 
 **VSync (item 16) com 30 quadros.** O `vSyncCount` da Unity só vai até 4, então monitores rápidos ficam acima de 30: 60 Hz com N 2 dá 30; 75 Hz com N 2 dá 38; 120 Hz com N 4 dá 30; 144 Hz com N 4 dá 36; 165 Hz com N 4 dá 41. Em 240 Hz, N 4 daria 60: testar junto `OnDemandRendering.renderFrameInterval` em 2.
 
